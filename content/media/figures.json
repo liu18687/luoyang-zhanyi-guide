@@ -1,0 +1,1418 @@
+{
+  "schema": "luoyang.figures/v1",
+  "generatedAt": "2026-12-22",
+  "snapshot": "2026-12-22 JX3BOX archive; org source jx3box 109804 (modified 2026-12-14T14:44:05Z)",
+  "pathBase": "content/media/",
+  "notes": [
+    "path 相对 content/media/；sha256/width/height/bytes/frames 均由落盘文件实测。",
+    "sourceRefs[0].archivePath：org 指向 raw/01/images 原图；ext 指向 raw/03/guides 的归档文章 JSON（图像文件本身从 imageUrl 下载）。",
+    "所有 alt/caption 依据实际打开原图/抽帧目检后撰写；org-09、ext-111465-01..04 为动图，spec.isAnimated=true。",
+    "社区配图仅为经验示意；冲突/前提见每条 note，规则仍以主攻略与正文为准。"
+  ],
+  "counts": {
+    "total": 35,
+    "org": 12,
+    "ext": 23,
+    "externalPosts": 7,
+    "externalPostIds": [
+      "110520",
+      "111110",
+      "111268",
+      "111274",
+      "111371",
+      "111465",
+      "111595"
+    ],
+    "animated": 5,
+    "byBoss": {
+      "tuli_heshun": 4,
+      "tian_chengsi": 3,
+      "yiman_jieye_zhuyan": 5,
+      "ashina_chengqing": 11,
+      "shi_chaoyi": 12
+    },
+    "byKind": {
+      "timeline": 6,
+      "positions": 20,
+      "path": 2,
+      "other": 7
+    },
+    "orgByBoss": {
+      "tuli_heshun": 1,
+      "tian_chengsi": 1,
+      "yiman_jieye_zhuyan": 2,
+      "ashina_chengqing": 2,
+      "shi_chaoyi": 6
+    },
+    "extByBoss": {
+      "tuli_heshun": 3,
+      "tian_chengsi": 2,
+      "yiman_jieye_zhuyan": 3,
+      "ashina_chengqing": 9,
+      "shi_chaoyi": 6
+    }
+  },
+  "figures": [
+    {
+      "id": "org-01",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "tuli_heshun",
+      "relatedMechanicNames": [
+        "潜渊之刺（近战 3 人矩形）",
+        "倒悬之墨（远程 4 人脚下 5 尺圈）",
+        "玄溟奔涌（2 处 27.5 尺方形，溃浸易伤）",
+        "浊浪登天（25N/25H 水墙）",
+        "玄溟之火（延迟 6.25 秒的全场火）",
+        "死水微澜（封足 18 秒 + 扩散环）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2"
+      ],
+      "kind": "timeline",
+      "alt": "突利和顺25人普通技能时间轴：横轴0:00–7:40，标出潜渊之刺、倒悬之墨、玄溟奔涌、浊浪登天、玄溟之火、死水微澜与喊话等节点。",
+      "caption": "主攻略图01｜首领一·突利和顺 25人普通技能时间轴（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "单次战斗回放样本，不是固定轴；原图未给10人与25H时间轴。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/9/21/15_21567.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/01.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L98-L100"
+        }
+      ],
+      "path": "org/fig-01-boss1-timeline-25n.png",
+      "sha256": "d20c4d074c72c880f592f699df26cc28e7ef5e370f98bd5c6eccb9608dd25ba9",
+      "width": 1133,
+      "height": 564,
+      "isAnimated": false,
+      "bytes": 91256,
+      "frames": 1
+    },
+    {
+      "id": "org-02",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "tian_chengsi",
+      "relatedMechanicNames": [
+        "电扫千军（正面 120° 扇形，瞬发）",
+        "断岳横斩（随机四角、正面 180° 半场）",
+        "鸣镝连珠（弓兵点名圈与军威）",
+        "枪林突刺（枪兵矩形路径与击退）",
+        "千钧锤落（锤兵点名分摊，人数—伤害表）",
+        "天陨一剑（击退、互动承剑、10 秒 / 25 秒致死读条）"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "timeline",
+      "alt": "田承嗣25人普通技能时间轴：横轴0:00–5:44，标有喊话、电扫千军、枪林突刺、鸣镝连珠、断岳横斩、千钧锤落与天陨一剑等事件及重复次数。",
+      "caption": "主攻略图02｜首领二·田承嗣 25人普通技能时间轴（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "单次样本轴；图片上传路径日期2026-09-22，早于后续若干修订，不可当恒定轴。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/9/22/15_729397.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/02.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L160-L162"
+        }
+      ],
+      "path": "org/fig-02-boss2-timeline-25n.png",
+      "sha256": "35359be7064acc1c979ea93aa44d4beaf02a8289f5c3c27e1c6bb93fec4019a8",
+      "width": 1148,
+      "height": 428,
+      "isAnimated": false,
+      "bytes": 97660,
+      "frames": 1
+    },
+    {
+      "id": "org-03",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "yiman_jieye_zhuyan",
+      "relatedMechanicNames": [
+        "链舞火环"
+      ],
+      "phaseIdSuggestion": "p2",
+      "phaseIdSuggestions": [
+        "p2"
+      ],
+      "kind": "path",
+      "alt": "伊曼·逐焰链舞火环前13秒路径图：圆场地内有9个半透明蓝色火环，中心红点标『原点』，蓝色折线串联各火环中心并带箭头。",
+      "caption": "主攻略图03｜首领三·链舞火环前13秒移动路径示意（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "正文只标『某次前13秒的移动路径』；不可从图反推固定坐标或恒定速度。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/9/15_8002489.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/03.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L206-L207"
+        }
+      ],
+      "path": "org/fig-03-boss3-fire-ring-path-13s.png",
+      "sha256": "9c06d7998d8845687f47a2adfc7707e33f0ee4c35db82b0e5ad326902697cc32",
+      "width": 444,
+      "height": 410,
+      "isAnimated": false,
+      "bytes": 67567,
+      "frames": 1
+    },
+    {
+      "id": "org-04",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "yiman_jieye_zhuyan",
+      "relatedMechanicNames": [
+        "链舞火环"
+      ],
+      "phaseIdSuggestion": "p2",
+      "phaseIdSuggestions": [
+        "p2"
+      ],
+      "kind": "path",
+      "alt": "伊曼·逐焰链舞火环完整路径图：圆场地内遍布半透明蓝色火环与多条带箭头的折线路径，中心红点标『原点』。",
+      "caption": "主攻略图04｜首领三·链舞火环完整路径示意（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "原图是某次记录的路径可视化，非通用坐标或恒定路线。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/9/15_9002738.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/04.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L208-L209"
+        }
+      ],
+      "path": "org/fig-04-boss3-fire-ring-path-full.png",
+      "sha256": "bdaa9134266440fbfa326a53a576e274363d468bc5ca6a859ae91f2056f5cfe4",
+      "width": 423,
+      "height": 414,
+      "isAnimated": false,
+      "bytes": 69698,
+      "frames": 1
+    },
+    {
+      "id": "org-05",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "凝渊刀与体虚",
+        "邪渊（小/中/大）与失魂",
+        "邪魂散",
+        "黄泉斩",
+        "染魂（25N/25H）",
+        "聚邪凝渊（25N/25H）",
+        "召唤玄隼与玄隼护壁（25N/25H）",
+        "玄隼弹（25N/25H 搬运与清渊）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "kind": "timeline",
+      "alt": "阿史那承庆25人普通技能时间轴：横轴0:00–6:47，标有染魂、凝渊刀、召唤玄隼、投弹目标、邪魂散、黄泉斩、聚邪凝渊等节点。",
+      "caption": "主攻略图05｜首领四·阿史那承庆 25人普通技能时间轴（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "单次样本轴；图内事件密集重叠，仅作时序参考。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/9/22/15_2629797.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/05.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L301-L303"
+        }
+      ],
+      "path": "org/fig-05-boss4-timeline-25n.png",
+      "sha256": "ef2505ecc2791f6e56f7705254e55292daca47744e3209ef68c971ee6c8816c0",
+      "width": 1148,
+      "height": 496,
+      "isAnimated": false,
+      "bytes": 130489,
+      "frames": 1
+    },
+    {
+      "id": "org-06",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "染魂（25N/25H）",
+        "凝渊刀与体虚",
+        "邪魂散",
+        "黄泉斩",
+        "聚邪凝渊（25N/25H）",
+        "爆裂残魂（25H 新增）",
+        "召唤玄隼与玄隼护壁（25N/25H）",
+        "玄隼弹（25N/25H 搬运与清渊）",
+        "伏焰（25H 新增）",
+        "召唤炽虎（25H 新增）",
+        "机铁怒啸（25H）",
+        "铁颚扑咬（25H）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "kind": "timeline",
+      "alt": "阿史那承庆25人英雄长图时间轴：横轴以6秒为刻度直到约7分43秒，密集标出染魂、凝渊刀、邪魂散、玄隼、伏焰锁定、黄泉斩、聚邪、炽虎、机铁怒啸、铁颚扑咬等图标事件。",
+      "caption": "主攻略图06｜首领四·阿史那承庆 25人英雄技能时间轴（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "原图仅画6秒刻度、事件约100个；不是精确到0.1秒的轴，『×17』等长条数字含义未解释。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/16/15_5415685.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/06.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L304-L305"
+        }
+      ],
+      "path": "org/fig-06-boss4-timeline-25h.png",
+      "sha256": "d0d76248eebef4c78dfefdf9598f9ef2505324c4a74b9b2b1d227ffd972277ed",
+      "width": 1436,
+      "height": 1460,
+      "isAnimated": false,
+      "bytes": 299498,
+      "frames": 1
+    },
+    {
+      "id": "org-07",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "玄天剑符与激活剑符"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "史朝义玄天剑符出现位置图：圆场地内7个蓝色圆圈按1–7编号环绕分布，左侧另有一个橙色无编号圆和中心『原点』红点。",
+      "caption": "主攻略图07｜首领五·玄天剑符出现位置（红色圈为李复；作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "正文说明红色圈位置为李复；本稿不从截图反推坐标。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/9/15_2713180.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/07.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L317-L319"
+        }
+      ],
+      "path": "org/fig-07-boss5-sword-talisman-positions.png",
+      "sha256": "43a055ad3daa747dfaa85380ccd2a633f6b45ce73111c1a1419a5871a8f2586c",
+      "width": 407,
+      "height": 414,
+      "isAnimated": false,
+      "bytes": 42755,
+      "frames": 1
+    },
+    {
+      "id": "org-08",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "戾芒天坠（红黑煞气落点）",
+        "赤煞/幽煞层数、抵消、隔绝与五层爆发"
+      ],
+      "phaseIdSuggestion": "p2",
+      "phaseIdSuggestions": [
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "史朝义煞气生成落点记录：红色边界圆内散布紫色圆点与青绿色圆点，中心为红色『原点』；为某次记录，无坐标数值。",
+      "caption": "主攻略图08｜首领五·某次煞气生成的落点记录（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "仅一次记录的可视化，不能据此提取固定落点表或概率。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/9/15_4212372.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/08.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L367-L369"
+        }
+      ],
+      "path": "org/fig-08-boss5-shaqi-landing-record.png",
+      "sha256": "8ff4583c9789b644c551c7a2dd0c58e3457f172b7b6cabcb2e7b99c80e8311ee",
+      "width": 416,
+      "height": 415,
+      "isAnimated": false,
+      "bytes": 63961,
+      "frames": 1
+    },
+    {
+      "id": "org-09",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "戾芒天坠（红黑煞气落点）",
+        "赤煞/幽煞层数、抵消、隔绝与五层爆发"
+      ],
+      "phaseIdSuggestion": "p2",
+      "phaseIdSuggestions": [
+        "p2"
+      ],
+      "kind": "timeline",
+      "alt": "史朝义煞气生成随时间变化的GIF：436×420、254帧，紫色与青绿色圆点在红色边界圆内逐帧出现并留下轨迹，展示落点随时间的演化。",
+      "caption": "主攻略图09｜首领五·煞气生成随时间变化的展示（作者明确标注『非匀速』；作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "作者明确『非匀速』；254帧是文件属性，不是游戏帧数或机制时长；不能按帧间隔换算游戏时间。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/9/15_4843618.gif",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/09.gif",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L371-L373"
+        }
+      ],
+      "path": "org/fig-09-boss5-shaqi-evolution.gif",
+      "sha256": "4c00f277c2363e5296a51271c1c40e147a26e400a09eb5c1119c3e145ec49bdc",
+      "width": 436,
+      "height": 420,
+      "isAnimated": true,
+      "bytes": 114423,
+      "frames": 254
+    },
+    {
+      "id": "org-10",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "利刃",
+        "刃轮",
+        "杀机",
+        "戾芒天坠（红黑煞气落点）",
+        "裂峰斩·一式",
+        "裂峰斩·二式",
+        "幽影斩",
+        "戾煞（赤/幽人数差结算）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "kind": "timeline",
+      "alt": "史朝义25人普通技能时间轴：横轴0:00–8:12，标有利刃、刃轮、杀机喊话、戾芒天坠、裂峰斩·一式、裂峰斩·二式、幽影斩、戾煞与喊话等节点。",
+      "caption": "主攻略图10｜首领五·史朝义 25人普通技能时间轴（作者：yunmoer，《洛阳之战》，2026-12-14 版）。",
+      "note": "无25H史朝义时间轴；图内2:04.9出现二阶段、8:12结束与正文5分钟限时的关系待核实，图片只作样本。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/9/22/15_4319609.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/10.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L428-L430"
+        }
+      ],
+      "path": "org/fig-10-boss5-timeline-25n.png",
+      "sha256": "8b1c7a29e887d88af5d229bbac8ead96e5bec6f240cb44631caf8ed478c9b17d",
+      "width": 1133,
+      "height": 632,
+      "isAnimated": false,
+      "bytes": 105178,
+      "frames": 1
+    },
+    {
+      "id": "org-11",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "玄天剑符与激活剑符"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "历史测试服记录·第二个破煞剑符初始位置调整前：圆场地内蓝色剑符圈与红色编号1–7标记，左侧另有橙色圆标记。",
+      "caption": "主攻略图11｜历史调整前·第二个破煞剑符初始位置（作者：yunmoer，《洛阳之战》，2026-12-14 版；位于文末测试服过往记录）。",
+      "note": "仅历史测试服记录（旧称『破煞剑符』）；现行版本请用图07及正文当前规则，不能当现行坐标。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/9/15_5249073.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/11.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L452-L453"
+        }
+      ],
+      "path": "org/fig-11-boss5-sword2-position-before.png",
+      "sha256": "a99d0a8555575a5a4bd99540dcf87cc1b831e457e9bd78bf08562bdcafcc16b3",
+      "width": 430,
+      "height": 430,
+      "isAnimated": false,
+      "bytes": 36955,
+      "frames": 1
+    },
+    {
+      "id": "org-12",
+      "sourceGroup": "org",
+      "postId": "109804",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "玄天剑符与激活剑符"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "历史测试服记录·第二个破煞剑符初始位置调整后：与图11同型的位置图，第二个剑符标记位置较调整前有所移动。",
+      "caption": "主攻略图12｜历史调整后·第二个破煞剑符初始位置（作者：yunmoer，《洛阳之战》，2026-12-14 版；位于文末测试服过往记录）。",
+      "note": "仅历史测试服记录；与图11按原文顺序为调整前→调整后，不能当现行坐标。",
+      "sourceRefs": [
+        {
+          "author": "yunmoer",
+          "title": "洛阳之战",
+          "url": "https://www.jx3box.com/fb/109804",
+          "postId": "109804",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/9/15_8461700.png",
+          "modifiedAt": "2026-12-14T14:44:05.000Z",
+          "archivePath": "docs/research/raw/01/images/12.png",
+          "contextRef": "docs/research/raw/01/jx3box-post-109804.readable.txt#L454-L455"
+        }
+      ],
+      "path": "org/fig-12-boss5-sword2-position-after.png",
+      "sha256": "48bedd462a278f2b3654d9fbee3215206067fa74a4fd049cce25d1dba5b6f9f7",
+      "width": 415,
+      "height": 416,
+      "isAnimated": false,
+      "bytes": 36614,
+      "frames": 1
+    },
+    {
+      "id": "ext-111268-01",
+      "sourceGroup": "ext",
+      "postId": "111268",
+      "bossId": "tuli_heshun",
+      "relatedMechanicNames": [
+        "石棺（8 具；≥6 人沉，<6 人升）",
+        "黯穹崩天（25H 吸棺 + 20 尺致死气场）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "25人英雄突利和顺场地俯视截图：八具石棺沿场地外围摆放并有1–8号标记，场地中央另有9、10号标记点。",
+      "caption": "25人英雄突利和顺标点参考（作者：五月雨，《25人英雄洛阳之战自用》，2026-11-16 版）：石棺后方1–8号点与9、10号点；作者注明仅供参考。",
+      "note": "25H个人标点参考，非通用站位规则；作者原文称『贴在点位上且人数足够是不会s的，此图仅供参考』。",
+      "sourceRefs": [
+        {
+          "author": "五月雨",
+          "title": "25人英雄洛阳之战自用",
+          "url": "https://www.jx3box.com/fb/111268",
+          "postId": "111268",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/17/585141_8520567.jpg",
+          "modifiedAt": "2026-11-16T19:51:48.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111268.json",
+          "contextRef": "docs/research/raw/03/guides/post-111268-plain.txt#L5-L9"
+        }
+      ],
+      "path": "ext/111268/25h-boss1-coffin-markers.jpg",
+      "sha256": "243f151632d7433125f5c32de4f6d0b17afb1d55ad129f9a7b8d9e0117e15169",
+      "width": 2560,
+      "height": 1369,
+      "isAnimated": false,
+      "bytes": 813707,
+      "frames": 1
+    },
+    {
+      "id": "ext-111268-02",
+      "sourceGroup": "ext",
+      "postId": "111268",
+      "bossId": "tian_chengsi",
+      "relatedMechanicNames": [
+        "枪林突刺（枪兵矩形路径与击退）",
+        "天陨一剑（击退、互动承剑、10 秒 / 25 秒致死读条）",
+        "千钧锤落（锤兵点名分摊，人数—伤害表）"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "25人英雄田承嗣场地俯视截图：圆形场地中可见1–5与10号标记点，5号点位于中央首领脚下，1/2/3/4/10分布在四周方格。",
+      "caption": "25人英雄田承嗣标点参考（作者：五月雨，《25人英雄洛阳之战自用》，2026-11-16 版）：作者提示如需分三承可把3、4改成分开的3/4/5，灵活处理。",
+      "note": "作者注明『标点仅供参考』；图中未显示6–9号点。",
+      "sourceRefs": [
+        {
+          "author": "五月雨",
+          "title": "25人英雄洛阳之战自用",
+          "url": "https://www.jx3box.com/fb/111268",
+          "postId": "111268",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/17/585141_567953.jpg",
+          "modifiedAt": "2026-11-16T19:51:48.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111268.json",
+          "contextRef": "docs/research/raw/03/guides/post-111268-plain.txt#L17-L19"
+        }
+      ],
+      "path": "ext/111268/25h-boss2-position-markers.jpg",
+      "sha256": "c0a437e990a110ba90f50ffa3af6a6dbe02432e3608451c688f81181ac9d967d",
+      "width": 2560,
+      "height": 1369,
+      "isAnimated": false,
+      "bytes": 731166,
+      "frames": 1
+    },
+    {
+      "id": "ext-111268-03",
+      "sourceGroup": "ext",
+      "postId": "111268",
+      "bossId": "yiman_jieye_zhuyan",
+      "relatedMechanicNames": [
+        "链坠天崩",
+        "逐猎爆弹（25N/25H 新增）",
+        "钉柱链狱（25H 新增）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "25人英雄伊曼·寂夜/逐焰场地俯视截图：中央圆形场地与六处圆台，画面可见右上1号与右侧偏上5号标点。",
+      "caption": "25人英雄伊曼双首领标点参考（作者：五月雨，《25人英雄洛阳之战自用》，2026-11-16 版）：作者称无需额外标记，按普通拉法处理。",
+      "note": "作者注明仅供参考；截图未显示全部标点。",
+      "sourceRefs": [
+        {
+          "author": "五月雨",
+          "title": "25人英雄洛阳之战自用",
+          "url": "https://www.jx3box.com/fb/111268",
+          "postId": "111268",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/17/585141_3503017.jpg",
+          "modifiedAt": "2026-11-16T19:51:48.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111268.json",
+          "contextRef": "docs/research/raw/03/guides/post-111268-plain.txt#L31-L34"
+        }
+      ],
+      "path": "ext/111268/25h-boss3-position-markers.jpg",
+      "sha256": "99c1a1823e951df849be453cb340aa828558573da6678440f38d8364dc4f1857",
+      "width": 2560,
+      "height": 1369,
+      "isAnimated": false,
+      "bytes": 909265,
+      "frames": 1
+    },
+    {
+      "id": "ext-111268-04",
+      "sourceGroup": "ext",
+      "postId": "111268",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "聚邪凝渊（25N/25H）",
+        "爆裂残魂（25H 新增）",
+        "玄隼弹（25N/25H 搬运与清渊）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "kind": "positions",
+      "alt": "25人英雄阿史那承庆场地俯视截图：中央八角台与八处圆盘，画面可见1、2、3、4、5、7、10号光柱标点。",
+      "caption": "25人英雄阿史那承庆标点参考（作者：五月雨，《25人英雄洛阳之战自用》，2026-11-16 版）：横屏截图，作者建议给未标记的3个圈补6、7、8处理P2第一个爆裂残魂。",
+      "note": "作者注明『标点仅供参考』；图中数字与作者文字中的补点建议请结合正文阅读。",
+      "sourceRefs": [
+        {
+          "author": "五月雨",
+          "title": "25人英雄洛阳之战自用",
+          "url": "https://www.jx3box.com/fb/111268",
+          "postId": "111268",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/17/585141_3973887.jpg",
+          "modifiedAt": "2026-11-16T19:51:48.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111268.json",
+          "contextRef": "docs/research/raw/03/guides/post-111268-plain.txt#L43-L46"
+        }
+      ],
+      "path": "ext/111268/25h-boss4-position-markers.jpg",
+      "sha256": "52b743f84a756012c1597bbba0c19404eca052af3cde0273175cd610afbb616d",
+      "width": 2560,
+      "height": 1369,
+      "isAnimated": false,
+      "bytes": 1113200,
+      "frames": 1
+    },
+    {
+      "id": "ext-111268-05",
+      "sourceGroup": "ext",
+      "postId": "111268",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "玄天剑符与激活剑符",
+        "利刃",
+        "刃轮"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "25人英雄史朝义P1场地俯视截图：圆形场内可见1–10号光柱标点（画面自带一条横贯的青色界面线）。",
+      "caption": "25人英雄史朝义P1标点参考（作者：五月雨，《25人英雄洛阳之战自用》，2026-11-16 版）：P1比普通多8、9、10三个引导点；作者说明利刃点名8/9进1号点圈、10进2号点圈，刃轮去9/10引导。",
+      "note": "作者注明该图仅P1参考；标点为团队习惯约定，非通用规则。",
+      "sourceRefs": [
+        {
+          "author": "五月雨",
+          "title": "25人英雄洛阳之战自用",
+          "url": "https://www.jx3box.com/fb/111268",
+          "postId": "111268",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/17/585141_1729596.jpg",
+          "modifiedAt": "2026-11-16T19:51:48.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111268.json",
+          "contextRef": "docs/research/raw/03/guides/post-111268-plain.txt#L71-L76"
+        }
+      ],
+      "path": "ext/111268/25h-boss5-p1-position-markers.jpg",
+      "sha256": "d353976ff771f10c0dc12ef6a9ac97929388946fedb74356966e6aacc285f72f",
+      "width": 2560,
+      "height": 1369,
+      "isAnimated": false,
+      "bytes": 906072,
+      "frames": 1
+    },
+    {
+      "id": "ext-111268-06",
+      "sourceGroup": "ext",
+      "postId": "111268",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "玄天剑符与激活剑符",
+        "利刃",
+        "刃轮",
+        "啸天"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "positions",
+      "alt": "25人英雄史朝义P3场地俯视截图：圆形场地，上方可见5号红色光柱，中央附近有标点，一条青色横带横穿画面。",
+      "caption": "25人英雄史朝义P3标点参考（作者：五月雨，《25人英雄洛阳之战自用》，2026-11-16 版）：作者提示大团站光柱点，远程可提前去5号点等点名，远程不多可提前分散。",
+      "note": "作者注明『标点仅供参考』；截图中多数标点被横带遮挡，仅据作者文字记录其意图。",
+      "sourceRefs": [
+        {
+          "author": "五月雨",
+          "title": "25人英雄洛阳之战自用",
+          "url": "https://www.jx3box.com/fb/111268",
+          "postId": "111268",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/17/585141_6847714.jpg",
+          "modifiedAt": "2026-11-16T19:51:48.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111268.json",
+          "contextRef": "docs/research/raw/03/guides/post-111268-plain.txt#L77-L80"
+        }
+      ],
+      "path": "ext/111268/25h-boss5-p3-position-markers.jpg",
+      "sha256": "760c7937d4f8acbd7b22730b68034d709fbbb465be778e34a20aa4b6ed3c4716",
+      "width": 2560,
+      "height": 1369,
+      "isAnimated": false,
+      "bytes": 953761,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-01",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "tuli_heshun",
+      "relatedMechanicNames": [
+        "石棺（8 具；≥6 人沉，<6 人升）",
+        "潜渊之刺（近战 3 人矩形）",
+        "倒悬之墨（远程 4 人脚下 5 尺圈）",
+        "玄溟奔涌（2 处 27.5 尺方形，溃浸易伤）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "突利和顺场地示意：八具石棺中五具标1–5、三具标『备』；场中3个『刀』、4个『墨』、『团』标记与首领面向半圆。",
+      "caption": "新世纪铁牢战士的突利和顺站位示意（《洛阳之战细节技巧指北》，2026-11-25 版）：作者用于说明把首领沿面向往后拉5–8尺、近战远程分站石棺间的思路。",
+      "note": "图为作者手绘示意；标签含义来自该帖上下文，不是主攻略原图。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/9/43449_140888.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L38-L40"
+        }
+      ],
+      "path": "ext/111110/boss1-coffin-positions.png",
+      "sha256": "5a05c1e1d07672d0a7b8cb45e69c2865053ffb43a5b74e0b8d8a1d3d6de0d1d6",
+      "width": 725,
+      "height": 603,
+      "isAnimated": false,
+      "bytes": 81245,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-02",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "tuli_heshun",
+      "relatedMechanicNames": [
+        "死水微澜（封足 18 秒 + 扩散环）",
+        "黯穹崩天（25H 吸棺 + 20 尺致死气场）"
+      ],
+      "phaseIdSuggestion": "p2",
+      "phaseIdSuggestions": [
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "25人英雄突利和顺范围示意：与上图同型的八棺场地示意，叠加一个几乎覆盖全场的红色大椭圆，圈内包含首领、刀/墨/团与1–5号石棺。",
+      "caption": "新世纪铁牢战士标注的25H突利和顺『幻歌结束后的结算』红圈示意（《洛阳之战细节技巧指北》，2026-11-25 版）；作者经验称红色圈内必死。",
+      "note": "作者口语『幻歌/幻歌结束后的结算』与主攻略标准机制名的精确对应待核实；红圈范围是作者经验，不是主攻略原文。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/14/43449_4226228.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L52-L54"
+        }
+      ],
+      "path": "ext/111110/boss1-hero-chan-refrain-range.png",
+      "sha256": "0496c75c31f026e173f0588276fb0b50feaf11f775de1989778b7967f64f0084",
+      "width": 770,
+      "height": 767,
+      "isAnimated": false,
+      "bytes": 139724,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-03",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "tian_chengsi",
+      "relatedMechanicNames": [
+        "千钧锤落（锤兵点名分摊，人数—伤害表）",
+        "电扫千军（正面 120° 扇形，瞬发）",
+        "断岳横斩（随机四角、正面 180° 半场）"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "田承嗣场地4×4方格示意：外圈标A1–D4，中央首领、上方T，四周标1–4号点；3号点区域标『左组』、4号点标『右组』。",
+      "caption": "新世纪铁牢战士的田承嗣站位示意（《洛阳之战细节技巧指北》，2026-11-25 版）：作者用于说明双黄圈承伤按BOSS面向分配（点名一去左、二去右）。",
+      "note": "图为作者经验示意，点位不是游戏固定点。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/9/43449_7149767.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L64-L66"
+        }
+      ],
+      "path": "ext/111110/boss2-position-markers.png",
+      "sha256": "3e830d5ae764562336df1382291e4b21098660d5034db3a7e0274e7d36703df0",
+      "width": 721,
+      "height": 613,
+      "isAnimated": false,
+      "bytes": 64614,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-04",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "yiman_jieye_zhuyan",
+      "relatedMechanicNames": [
+        "链坠天崩",
+        "焚天炽焰",
+        "爆裂轰退",
+        "逐猎爆弹（25N/25H 新增）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "伊曼双首领引导站位示意：场地中央附近『逐焰』『治疗』『近战』，周围多个『远程』与右侧『寂夜』，两者各有黄色虚线扇形，一条红色箭头从下方远程指向逐焰。",
+      "caption": "新世纪铁牢战士的伊曼双子引导站位示意（《洛阳之战细节技巧指北》，2026-11-25 版）：用于说明被『妹妹』（逐焰）点名后去找她并向场外引导扇形。",
+      "note": "作者自绘示意，可据其文字理解站位方向，不可当精确坐标。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/9/43449_6456692.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L89-L91"
+        }
+      ],
+      "path": "ext/111110/boss3-guiding-positions.png",
+      "sha256": "f709bce9f83affde8a47ca3c2fb27c76e80e54ff2d339f9b5f83c89ed6bbea7b",
+      "width": 702,
+      "height": 600,
+      "isAnimated": false,
+      "bytes": 124624,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-05",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "yiman_jieye_zhuyan",
+      "relatedMechanicNames": [
+        "链坠天崩",
+        "焚天炽焰",
+        "逐猎爆弹（25N/25H 新增）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "双首领拉开时站位局部示意：左侧『逐焰』附近标1号点与『近』，右侧『寂夜』附近标『远』，下方另有多个『远』与『奶』圆点，两首领各带黄色扇形。",
+      "caption": "新世纪铁牢战士用于讨论两首领分开（姐姐是否去找妹妹）的站位局部图（《洛阳之战细节技巧指北》，2026-11-25 版）。",
+      "note": "267×321 的小尺寸局部截图，仅辅助理解作者文字；非通用站位。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/10/43449_3923123.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L102-L104"
+        }
+      ],
+      "path": "ext/111110/boss3-two-boss-pull.png",
+      "sha256": "733d90f268958fda38fed250b6201b535caab085593ed28371dc04c296bd1015",
+      "width": 267,
+      "height": 321,
+      "isAnimated": false,
+      "bytes": 53594,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-06",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "聚邪凝渊（25N/25H）",
+        "邪渊（小/中/大）与失魂",
+        "玄隼弹（25N/25H 搬运与清渊）"
+      ],
+      "phaseIdSuggestion": null,
+      "phaseIdSuggestions": [
+        "p1",
+        "p2",
+        "p3"
+      ],
+      "kind": "positions",
+      "alt": "阿史那承庆场地示意：八角台中央为首领，左侧虚线圈标『T圈』，下方三个虚线圈标『分担1』『分担2』『分担3』，三个角标『蒸汽』。",
+      "caption": "新世纪铁牢战士的阿史那承庆场地站位示意（《洛阳之战细节技巧指北》，2026-11-25 版）：配合作者『排三圈脑死点位』文字使用（点名站红点、承伤站黄圈外）。",
+      "note": "作者自绘示意，图中点位为经验站位，不是官方场地图。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/9/43449_4785984.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L120-L123"
+        }
+      ],
+      "path": "ext/111110/boss4-steam-share-diagram.png",
+      "sha256": "594faa56081a2263bfbfa1932d207a1b51a04bd8fe9523cd93c931d5984fae3e",
+      "width": 680,
+      "height": 604,
+      "isAnimated": false,
+      "bytes": 223540,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-07",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "玄隼弹（25N/25H 搬运与清渊）",
+        "召唤玄隼与玄隼护壁（25N/25H）"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "positions",
+      "alt": "阿史那承庆玄隼阶段场地示意：中央高台标注『高空投影叠在地面上』，外圈为『环形踏板·高21尺』，右上标『鸟』，三个角标『蒸汽』。",
+      "caption": "新世纪铁牢战士的玄隼/环形踏板/蒸汽位置示意（《洛阳之战细节技巧指北》，2026-11-25 版）：用于说明老四搬弹上高台的位置关系。",
+      "note": "高度与范围是作者示意；具体判定以主攻略正文为准。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/9/43449_3703769.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L126-L128"
+        }
+      ],
+      "path": "ext/111110/boss4-bird-ring-platform.png",
+      "sha256": "3c07a6875d05b897923c517c82dc54536e683576c69f307f3665397f66264029",
+      "width": 689,
+      "height": 602,
+      "isAnimated": false,
+      "bytes": 238516,
+      "frames": 1
+    },
+    {
+      "id": "ext-111110-08",
+      "sourceGroup": "ext",
+      "postId": "111110",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "玄天剑符与激活剑符",
+        "利刃",
+        "刃轮"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "史朝义P1场地示意：七个虚线圆圈1–7环绕中央首领，左下角标『李复』，外圈另有7、8、9三个引导点标记（其中外圈7号带紫色底）。",
+      "caption": "新世纪铁牢战士的史朝义P1剑符与引导点位示意（《洛阳之战细节技巧指北》，2026-11-25 版）：注意外圈引导点7与圈内7号不是同一处；作者提醒剑组提前走位。",
+      "note": "作者经验站位，点位编号为团队约定，不是通用规则。",
+      "sourceRefs": [
+        {
+          "author": "新世纪铁牢战士",
+          "title": "洛阳之战细节技巧指北",
+          "url": "https://www.jx3box.com/fb/111110",
+          "postId": "111110",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/12/43449_435577.png",
+          "modifiedAt": "2026-11-25T06:31:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111110.json",
+          "contextRef": "docs/research/raw/03/guides/post-111110-plain.txt#L137-L139"
+        }
+      ],
+      "path": "ext/111110/boss5-talents-and-guide-points.png",
+      "sha256": "523e86b8b8ffa0d47b2087159756b8732a8d83ba263a1322ecd940342d816da4",
+      "width": 625,
+      "height": 627,
+      "isAnimated": false,
+      "bytes": 134699,
+      "frames": 1
+    },
+    {
+      "id": "ext-111465-01",
+      "sourceGroup": "ext",
+      "postId": "111465",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "伏焰（25H 新增）",
+        "爆裂残魂（25H 新增）"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "other",
+      "alt": "25H阿史那承庆P3前伏焰处理动图：逐帧画出主T、大团、伏焰、凝渊与9/10号点位置变化，随后切到『P3前承伤（6:00）』的承伤画面。",
+      "caption": "破晓歌《25yx洛阳之战老四中轴处理示意图》第一图：5:42起伏焰处理（作者注明图示为较难处理的路线，扩大圈的人必须站进圈中心）。",
+      "note": "作者自制PPT动图；时间点带约数含义，是团队中轴示意，不是固定轴。",
+      "sourceRefs": [
+        {
+          "author": "破晓歌",
+          "title": "25yx洛阳之战老四中轴处理示意图",
+          "url": "https://www.jx3box.com/fb/111465",
+          "postId": "111465",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/19/38227_2281809.gif",
+          "modifiedAt": "2026-11-19T03:38:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111465.json",
+          "contextRef": "docs/research/raw/03/guides/post-111465-plain.txt#L5-L6"
+        }
+      ],
+      "path": "ext/111465/01-boss4-25h-p3-pre-flame.gif",
+      "sha256": "5cbfb38895f73d0541b7a0ef9860671d0d85bee776eb2c6a4b1c4414562589e7",
+      "width": 1080,
+      "height": 1080,
+      "isAnimated": true,
+      "bytes": 394876,
+      "frames": 65
+    },
+    {
+      "id": "ext-111465-02",
+      "sourceGroup": "ext",
+      "postId": "111465",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "玄隼弹（25N/25H 搬运与清渊）",
+        "召唤炽虎（25H 新增）",
+        "凝渊刀与体虚"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "other",
+      "alt": "25H阿史那承庆P3拉边打法动图：从承伤/第一颗炸弹点名（6:17）起，主T把BOSS拉向场地边缘、大团留场中，随后演示换仇排圈等后续帧。",
+      "caption": "破晓歌《25yx老四中轴处理示意图》第二图：老虎出的拉边打法——第一颗炸弹点名时主T拉边（作者建议拉6号点一侧，便于后续换仇排圈）。",
+      "note": "作者自制示意动图，时间/点位为一种团队处理。",
+      "sourceRefs": [
+        {
+          "author": "破晓歌",
+          "title": "25yx洛阳之战老四中轴处理示意图",
+          "url": "https://www.jx3box.com/fb/111465",
+          "postId": "111465",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/19/38227_3083982.gif",
+          "modifiedAt": "2026-11-19T03:38:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111465.json",
+          "contextRef": "docs/research/raw/03/guides/post-111465-plain.txt#L7-L8"
+        }
+      ],
+      "path": "ext/111465/02-boss4-25h-p3-edge-pull-tiger.gif",
+      "sha256": "75d03cfa4eeedc36ec61039f41aee89b3c9cb9aee94d73d008e963a10da743b4",
+      "width": 1080,
+      "height": 1080,
+      "isAnimated": true,
+      "bytes": 493674,
+      "frames": 75
+    },
+    {
+      "id": "ext-111465-03",
+      "sourceGroup": "ext",
+      "postId": "111465",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "铁颚扑咬（25H）",
+        "伏焰（25H 新增）",
+        "黄泉斩"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "other",
+      "alt": "25H阿史那承庆P3老虎扑咬与第二个伏焰处理动图：画面出现6:17炸弹、6:26扑咬与『速度转火！』等标注，逐帧移动老虎、大团与凝渊圈位置。",
+      "caption": "破晓歌《25yx老四中轴处理示意图》第三图：围绕扑咬与第二个伏焰的处理——此时BOSS同步释放扇形，作者建议先在场中处理好扑咬和伏焰。",
+      "note": "作者自制示意动图；仅代表该团队中轴处理。",
+      "sourceRefs": [
+        {
+          "author": "破晓歌",
+          "title": "25yx洛阳之战老四中轴处理示意图",
+          "url": "https://www.jx3box.com/fb/111465",
+          "postId": "111465",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/19/38227_4236140.gif",
+          "modifiedAt": "2026-11-19T03:38:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111465.json",
+          "contextRef": "docs/research/raw/03/guides/post-111465-plain.txt#L9-L10"
+        }
+      ],
+      "path": "ext/111465/03-boss4-25h-p3-bite-second-flame.gif",
+      "sha256": "1e978665bd75dfafe44cca4a7238f16ab7be569d870ed4f0e27da01fef0f404f",
+      "width": 1080,
+      "height": 1080,
+      "isAnimated": true,
+      "bytes": 645162,
+      "frames": 75
+    },
+    {
+      "id": "ext-111465-04",
+      "sourceGroup": "ext",
+      "postId": "111465",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "召唤炽虎（25H 新增）",
+        "机铁怒啸（25H）",
+        "凝渊刀与体虚",
+        "爆裂残魂（25H 新增）"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "other",
+      "alt": "25H阿史那承庆P3溜虎流程动图：标注6:43主T排圈、副T继续遛虎、7:13注意引导怒吼，并逐帧给出主T换仇排圈、搬炸弹等步骤。",
+      "caption": "破晓歌《25yx老四中轴处理示意图》第四图：溜老虎过程，注意副T引导怒吼（7:13）；作者另附未实践的扶摇预想打法（正文明确未验证）。",
+      "note": "作者自制示意动图；正文中的扶摇预想打法作者自述未实践，不得当已验证策略。",
+      "sourceRefs": [
+        {
+          "author": "破晓歌",
+          "title": "25yx洛阳之战老四中轴处理示意图",
+          "url": "https://www.jx3box.com/fb/111465",
+          "postId": "111465",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/19/38227_578463.gif",
+          "modifiedAt": "2026-11-19T03:38:45.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111465.json",
+          "contextRef": "docs/research/raw/03/guides/post-111465-plain.txt#L11-L12"
+        }
+      ],
+      "path": "ext/111465/04-boss4-25h-p3-tiger-kite.gif",
+      "sha256": "4078aab3de4b03dcdcdf98c284ead93b9fe06147c446c947aa2f71cdd1af297e",
+      "width": 1080,
+      "height": 1080,
+      "isAnimated": true,
+      "bytes": 387762,
+      "frames": 70
+    },
+    {
+      "id": "ext-111595-01",
+      "sourceGroup": "ext",
+      "postId": "111595",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "伏焰（25H 新增）",
+        "爆裂残魂（25H 新增）",
+        "玄隼弹（25N/25H 搬运与清渊）"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "other",
+      "alt": "25H阿史那承庆P3阶段6『先打伏焰后承伤』点位流程图：八个圆盘以1–8号点标注，图内写有『1蛋炸鸟』『2蛋消圈』『伏焰就近消圈』『下8蛋固定从4开始』『残魂优先进右侧123小圈』，红箭头示意路线。",
+      "caption": "红小七《【自用】25英雄洛阳之战——注意事项》阶段6图：先打伏焰后承伤（底图致谢：新世纪铁牢战士）。",
+      "note": "作者自用阶段流程图；底图致谢新世纪铁牢战士（据正文末句）；须结合其阶段1–6文字阅读。",
+      "sourceRefs": [
+        {
+          "author": "红小七",
+          "title": "【自用】25英雄洛阳之战——注意事项",
+          "url": "https://www.jx3box.com/fb/111595",
+          "postId": "111595",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/24/217602_3564905.png",
+          "modifiedAt": "2026-11-25T01:06:29.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111595.json",
+          "contextRef": "docs/research/raw/03/guides/post-111595-plain.txt#L10-L11",
+          "credit": "底图致谢：新世纪铁牢战士（作者正文末句）"
+        }
+      ],
+      "path": "ext/111595/01-boss4-25h-p3-stage6-flame-then-share.png",
+      "sha256": "bd587c8f21499b21a171944504ea7ea0d8e0eb8443587c47d5f6634b698eb289",
+      "width": 1626,
+      "height": 1317,
+      "isAnimated": false,
+      "bytes": 509002,
+      "frames": 1
+    },
+    {
+      "id": "ext-111595-02",
+      "sourceGroup": "ext",
+      "postId": "111595",
+      "bossId": "ashina_chengqing",
+      "relatedMechanicNames": [
+        "伏焰（25H 新增）",
+        "召唤炽虎（25H 新增）",
+        "铁颚扑咬（25H）",
+        "爆裂残魂（25H 新增）"
+      ],
+      "phaseIdSuggestion": "p3",
+      "phaseIdSuggestions": [
+        "p3"
+      ],
+      "kind": "other",
+      "alt": "25H阿史那承庆P3『虎啸结束后』点位流程图：1–8号圆盘及中央区域上标注『T排圈+BOSS回中+扇形』『伏焰2+打鸟』『炸弹3点名消圈』『炸弹4-5点名炸鸟』『伏焰1消圈打掉』『残魂点名进圈』『老虎溜在半场』等。",
+      "caption": "红小七《【自用】25英雄洛阳之战——注意事项》虎啸结束后流程图（底图致谢：新世纪铁牢战士）。",
+      "note": "作者自用阶段流程图；底图致谢新世纪铁牢战士（据正文末句）；内文为作者团队方案。",
+      "sourceRefs": [
+        {
+          "author": "红小七",
+          "title": "【自用】25英雄洛阳之战——注意事项",
+          "url": "https://www.jx3box.com/fb/111595",
+          "postId": "111595",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/24/217602_7587724.png",
+          "modifiedAt": "2026-11-25T01:06:29.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111595.json",
+          "contextRef": "docs/research/raw/03/guides/post-111595-plain.txt#L13-L14",
+          "credit": "底图致谢：新世纪铁牢战士（作者正文末句）"
+        }
+      ],
+      "path": "ext/111595/02-boss4-25h-p3-after-roar-flow.png",
+      "sha256": "02dd85c4ec71ec7214d16b8e29d105159ff167fb00c2be1746a712aefa4d3bd3",
+      "width": 1501,
+      "height": 1267,
+      "isAnimated": false,
+      "bytes": 519456,
+      "frames": 1
+    },
+    {
+      "id": "ext-111274-01",
+      "sourceGroup": "ext",
+      "postId": "111274",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "戾芒天坠（红黑煞气落点）",
+        "赤煞/幽煞层数、抵消、隔绝与五层爆发",
+        "戾煞（赤/幽人数差结算）"
+      ],
+      "phaseIdSuggestion": "p2",
+      "phaseIdSuggestions": [
+        "p2"
+      ],
+      "kind": "positions",
+      "alt": "统计散点图『正式服25人普通史朝义：生成区域存在固定的8圈周期』：左图把416个落点按周期位置1–8着色，右图按每轮生成序号显示与14尺、22尺候选边界的关系。",
+      "caption": "花姐《【洛阳之战】yx打法优化速报》附图：作者据4场、11轮、416个圈统计主张正式服生成区域存在固定8圈周期（作者并称普通与英雄规律相同）。",
+      "note": "社区统计结论（作者自述4场/11轮/416个圈），非主攻略规则，也未独立复算；图中14/22尺为数据支持的候选边界。",
+      "sourceRefs": [
+        {
+          "author": "花姐",
+          "title": "【洛阳之战】yx打法优化速报",
+          "url": "https://www.jx3box.com/fb/111274",
+          "postId": "111274",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/14/19463_7414922.png",
+          "modifiedAt": "2026-11-14T01:21:13.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111274.json",
+          "contextRef": "docs/research/raw/03/guides/post-111274-plain.txt#L11-L12"
+        }
+      ],
+      "path": "ext/111274/boss5-p2-eight-zone-cycle-chart.png",
+      "sha256": "98cbb5408e48388ac2d592b052cf59e0cf71e19264faf91bf6ccc1b7893a3a21",
+      "width": 2475,
+      "height": 1155,
+      "isAnimated": false,
+      "bytes": 353567,
+      "frames": 1
+    },
+    {
+      "id": "ext-110520-01",
+      "sourceGroup": "ext",
+      "postId": "110520",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "戾煞（赤/幽人数差结算）",
+        "赤煞/幽煞层数、抵消、隔绝与五层爆发"
+      ],
+      "phaseIdSuggestion": "p2",
+      "phaseIdSuggestions": [
+        "p2"
+      ],
+      "kind": "other",
+      "alt": "普通老五配平决策流程图：按『不炸圈（平衡）→不吃背→3个1/2幽远程远离』『炸黑圈（幽多）→吃背→赤多时3个0/1赤远离、幽多时献祭幽』『炸红圈（赤多）→不吃背→2个0/1赤远离、其它全部抱团』分支。",
+      "caption": "云天涯《普通洛阳之战老五配平思路》唯一附图：『简易处理方案 供参考』。",
+      "note": "作者自述仅供参考的社区配平流程图，分支正确性未独立验证；不得当硬规则。",
+      "sourceRefs": [
+        {
+          "author": "云天涯",
+          "title": "普通洛阳之战老五配平思路",
+          "url": "https://www.jx3box.com/fb/110520",
+          "postId": "110520",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/10/28/216861_9441333.png",
+          "modifiedAt": "2026-10-28T11:08:08.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-110520.json",
+          "contextRef": "docs/research/raw/03/guides/post-110520-plain.txt#L1-L2"
+        }
+      ],
+      "path": "ext/110520/boss5-balance-decision-flow.png",
+      "sha256": "991df40185b2433eb767c55efb9d17f8bcb7f40819031bc6a86c16c4171446c9",
+      "width": 1375,
+      "height": 727,
+      "isAnimated": false,
+      "bytes": 1288995,
+      "frames": 1
+    },
+    {
+      "id": "ext-111371-01",
+      "sourceGroup": "ext",
+      "postId": "111371",
+      "bossId": "shi_chaoyi",
+      "relatedMechanicNames": [
+        "利刃",
+        "刃轮",
+        "玄天剑符与激活剑符"
+      ],
+      "phaseIdSuggestion": "p1",
+      "phaseIdSuggestions": [
+        "p1"
+      ],
+      "kind": "positions",
+      "alt": "25普通史朝义低承疗引导点位图：绿色边界场地内用红圆1–7标出引刀点，左上标『蓝色▪为推荐刀气引导点』，图内另有刃轮组排刃轮位置与中心『原点』。",
+      "caption": "翔子喵喵喵《25普通洛阳之战老五引导低承疗引导方案》附图：后期rush奶少时刀气组与刃轮组分开引导的点位示意。",
+      "note": "作者给出的特定团队方案（适用后期rush、奶妈数量减少时），并列出倒T/减员时需临时补人的风险；不是通用站位。",
+      "sourceRefs": [
+        {
+          "author": "翔子喵喵喵",
+          "title": "25普通洛阳之战老五引导低承疗引导方案",
+          "url": "https://www.jx3box.com/fb/111371",
+          "postId": "111371",
+          "imageUrl": "https://cdn.jx3box.com/upload/post/2026/11/16/28805_6201634.png",
+          "modifiedAt": "2026-11-16T14:21:33.000Z",
+          "archivePath": "docs/research/raw/03/guides/post-111371.json",
+          "contextRef": "docs/research/raw/03/guides/post-111371-plain.txt#L15-L16"
+        }
+      ],
+      "path": "ext/111371/boss5-low-healing-taunt-guide-positions.png",
+      "sha256": "b37a4aac6166d3f0ad7e701aaa52cca771d397547b69dfabbcf48abc459f0e1b",
+      "width": 402,
+      "height": 387,
+      "isAnimated": false,
+      "bytes": 44614,
+      "frames": 1
+    }
+  ]
+}

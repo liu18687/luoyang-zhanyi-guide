@@ -1,0 +1,17 @@
+{
+  "schema": "luoyang.cloud-dist/v1",
+  "buildId": "89fa63f70bcd",
+  "deployBuild": "luoyang-89fa63f70bcd",
+  "cleanSha256": "426dd864fe9751dd7930a29e028fd9d7a7d6c040efb23c4bc2b9540d45fc060f",
+  "figuresSha256": "fa3c8b591cd02225cc8393cc01b10461c6e3bcecb32e00d2715304fa72419523",
+  "appSha256": "c93af5535a98732c0962c707ac2a20cb4e13c9369be304039667a8aad86c40e7",
+  "htmlSha256": "ea1ad147118c6f887005e455a388a37b56952a9c3450fe9fd7ed46b23f1bc1bf",
+  "cleanBytes": 198934,
+  "figureCount": 35,
+  "mediaBytes": 12280889,
+  "pathAdaptation": {
+    "from": "new URL(\"../content/",
+    "to": "new URL(\"./content/",
+    "replacements": 3
+  }
+}

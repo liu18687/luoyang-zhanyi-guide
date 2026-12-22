@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#a53324"/>
+  <rect x="5.5" y="5.5" width="53" height="53" rx="10" fill="none" stroke="#f4e6cd" stroke-opacity="0.72" stroke-width="1.6"/>
+  <rect x="10.5" y="10.5" width="43" height="43" rx="7" fill="none" stroke="#f4e6cd" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="32" y="45" text-anchor="middle" font-family="Songti SC, STSong, SimSun, serif" font-size="35" font-weight="700" fill="#f6ebd6">洛</text>
+</svg>
