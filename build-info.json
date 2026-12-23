@@ -1,20 +1,49 @@
 {
   "schema": "luoyang.cloud-dist/v2",
-  "buildId": "9e653f0c7956",
-  "deployBuild": "luoyang-9e653f0c7956",
+  "buildId": "5b9c21e5ac33",
+  "deployBuild": "luoyang-5b9c21e5ac33",
   "cleanSha256": "426dd864fe9751dd7930a29e028fd9d7a7d6c040efb23c4bc2b9540d45fc060f",
   "figuresSha256": "fa3c8b591cd02225cc8393cc01b10461c6e3bcecb32e00d2715304fa72419523",
-  "appSha256": "638f7521550cc193a1fe205a81bef954e506f6f9266f4fe7bf2bfdef23d13697",
+  "appSha256": "00ed439af9462a2db9f415119dfdda703a1d9f3f59bcda6ec525b1922c601878",
   "diagramsSha256": "71109ed1d303561c8045202fc9043b85bd7a4f1ec0c135b7ee9f1caab044ae08",
   "dungeonsSha256": "2fafba64b6375af551c90af9ab0fd9dc06afbd086f60bcaaa0b881afd550966c",
-  "htmlSha256": "5923877d094e76f717da5b513ff1202a64c1238debf04387a28ce6a4a3bfd4ab",
+  "sectsSha256": "15bd2469bc7f6bf9c3263ea5f3d53ce2576c0cdf32685bbe05525bd7ecbcbde0",
+  "handbookSha256": "7acf6502c74457573f25e8b7d1208b46c032098dd3336f2ddd895b4c1435facd",
+  "pveArtSha256": "cc777c450739de2c398c4371a9536b6ac2b4666d4df6705062a3132db7724838",
+  "htmlSha256": "ee5458fc64f1fc1be8db608de45fbecff710d7b78dd423967d720d379a4548c3",
   "cleanBytes": 198934,
-  "appBytes": 140804,
+  "appBytes": 231807,
   "diagramsBytes": 60680,
   "figureCount": 35,
   "mediaBytes": 12280889,
   "curatedCount": 39,
   "curatedManifestSha256": "af30b0c10784ef8efa665562b6e83b98d36bce2c8ee52c07ae76ba89031d57c2",
+  "sects": {
+    "count": 21,
+    "specs": 33,
+    "byUtility": {
+      "dispel": 16,
+      "interrupt": 23,
+      "raidMitigation": 12,
+      "singleMitigation": 33,
+      "raidBuff": 17,
+      "revive": 10,
+      "mobility": 33,
+      "special": 22
+    },
+    "sha256": "15bd2469bc7f6bf9c3263ea5f3d53ce2576c0cdf32685bbe05525bd7ecbcbde0"
+  },
+  "handbook": {
+    "chapters": 10,
+    "quickStart": 6,
+    "headings": 51,
+    "paragraphs": 36,
+    "bullets": 46,
+    "steps": 51,
+    "cards": 32,
+    "tables": 16,
+    "sha256": "7acf6502c74457573f25e8b7d1208b46c032098dd3336f2ddd895b4c1435facd"
+  },
   "atlas": {
     "totalEntries": 179,
     "stdEntries": 120,
@@ -259,17 +288,19 @@
   "pathAdaptation": {
     "from": "../content/ (quoted string literal)",
     "to": "./content/",
-    "replacements": 2,
+    "replacements": 4,
     "references": [
       "curated/",
-      "dungeons/index.json"
+      "dungeons/index.json",
+      "pve/handbook.json",
+      "sects/index.json"
     ]
   },
   "files": [
     {
       "path": "assets/app.js",
-      "bytes": 140804,
-      "sha256": "638f7521550cc193a1fe205a81bef954e506f6f9266f4fe7bf2bfdef23d13697"
+      "bytes": 231807,
+      "sha256": "00ed439af9462a2db9f415119dfdda703a1d9f3f59bcda6ec525b1922c601878"
     },
     {
       "path": "assets/cover.svg",
@@ -287,9 +318,14 @@
       "sha256": "3fc2635f636aae29a2a96fba4746b57bc873a32b7817e2262b540e4c27f05071"
     },
     {
+      "path": "assets/pve-art.js",
+      "bytes": 8768,
+      "sha256": "cc777c450739de2c398c4371a9536b6ac2b4666d4df6705062a3132db7724838"
+    },
+    {
       "path": "assets/style.css",
-      "bytes": 134684,
-      "sha256": "f71d9277f5314193268cc48ed05e9372e3586423200a2be04641e7b3b79193f3"
+      "bytes": 186579,
+      "sha256": "f656b2b3e591f80522c07a6ffd846821a6ff030e10117718af7ed0bd54faa289"
     },
     {
       "path": "content/clean/bosses/ashina-chengqing.json",
@@ -707,9 +743,19 @@
       "sha256": "48bedd462a278f2b3654d9fbee3215206067fa74a4fd049cce25d1dba5b6f9f7"
     },
     {
+      "path": "content/pve/handbook.json",
+      "bytes": 45904,
+      "sha256": "7acf6502c74457573f25e8b7d1208b46c032098dd3336f2ddd895b4c1435facd"
+    },
+    {
+      "path": "content/sects/index.json",
+      "bytes": 149407,
+      "sha256": "15bd2469bc7f6bf9c3263ea5f3d53ce2576c0cdf32685bbe05525bd7ecbcbde0"
+    },
+    {
       "path": "index.html",
-      "bytes": 2909,
-      "sha256": "5923877d094e76f717da5b513ff1202a64c1238debf04387a28ce6a4a3bfd4ab"
+      "bytes": 3012,
+      "sha256": "ee5458fc64f1fc1be8db608de45fbecff710d7b78dd423967d720d379a4548c3"
     }
   ]
 }

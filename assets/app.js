@@ -1,9 +1,11 @@
-/* 剑网三 · 副本图鉴 — 旗舰服全副本目录 + 原创精编攻略阅读
+/* 剑网3 · PVE 手册 — 副本图鉴 + 门派图鉴 + 开团手册
  * 原生 ES Module：零框架、零构建、零外部请求。
- * 数据只来自 ../content/dungeons/index.json（旗舰服 120 条）与 ../content/curated/<atlasId>.json。
+ * 数据只来自 ../content/dungeons/index.json、../content/curated/<atlasId>.json、
+ * ../content/sects/index.json 与 ../content/pve/handbook.json。
  */
 
 import { renderDiagram } from "./diagrams.js";
+import { sectBadge, sectCover, safeSectColor } from "./pve-art.js";
 
 /* ------------------------------------------------------------------ *
  * 常量与状态
@@ -13,13 +15,46 @@ const CN_NUM = ["零", "一", "二", "三", "四", "五", "六", "七", "八", "
 
 const DUNGEONS_URL = new URL("./content/dungeons/index.json", location.href);
 const CURATED_BASE = new URL("./content/curated/", location.href);
+const SECTS_URL = new URL("./content/sects/index.json", location.href);
+const HANDBOOK_URL = new URL("./content/pve/handbook.json", location.href);
 const DIFF_STORE_KEY = "luoyang-reader-difficulty-v2";
 const CURATED_SCHEMA = "jx3.curated-dungeon/v1";
+const SECTS_SCHEMA = "jx3.pve-sects/v1";
+const HANDBOOK_SCHEMA = "jx3.pve-handbook/v1";
 
 const ATLAS_FAV_KEY = "jx3-atlas-favorites-v1";
 const ATLAS_RECENT_KEY = "jx3-atlas-recent-v1";
 const ATLAS_PAGE_SIZE = 24;
 const ATLAS_RECENT_MAX = 12;
+const SECT_FAV_KEY = "jx3-sect-favorites-v1";
+const SECT_RECENT_KEY = "jx3-sect-recent-v1";
+const SECT_RECENT_MAX = 8;
+
+/* 开团功能统一分类。数据里无该类功能就省略整个键，界面不会渲染空框。 */
+const UTILITY_META = [
+  { key: "dispel", label: "驱散", glyph: "散", desc: "移除我方减益或敌方增益" },
+  { key: "interrupt", label: "打断", glyph: "断", desc: "打断敌方读条，阻止关键技能" },
+  { key: "raidMitigation", label: "团队减伤", glyph: "减", desc: "让全团少掉血，撑过危险窗口" },
+  { key: "singleMitigation", label: "单体减伤", glyph: "护", desc: "给点名或承伤的人一次保命" },
+  { key: "raidBuff", label: "团队增益", glyph: "增", desc: "给团队加属性、加伤害或加回复" },
+  { key: "revive", label: "复活 / 战复", glyph: "生", desc: "脱战复活或战斗中把人拉起来" },
+  { key: "mobility", label: "位移 / 机动", glyph: "行", desc: "快速换位、拉脱或到达机制点" },
+  { key: "special", label: "特殊工具", glyph: "器", desc: "传送、免疫、解控等专门工具" },
+];
+const UTILITY_BY_KEY = new Map(UTILITY_META.map((item) => [item.key, item]));
+const UTILITY_ALIASES = {
+  dispel: ["dispel", "cleanse", "驱散"],
+  interrupt: ["interrupt", "kick", "打断"],
+  raidMitigation: ["raidMitigation", "raid_mitigation", "teamMitigation", "groupMitigation", "团队减伤"],
+  singleMitigation: ["singleMitigation", "single_mitigation", "personalMitigation", "selfMitigation", "单体减伤", "保命", "单体减伤/保命"],
+  raidBuff: ["raidBuff", "raid_buff", "teamBuff", "groupBuff", "团队增益"],
+  revive: ["revive", "resurrect", "resurrection", "battleRez", "combatRez", "复活", "战复", "复活/战复", "复活 / 战复"],
+  mobility: ["mobility", "move", "位移", "机动", "位移/机动"],
+  special: ["special", "utility", "特殊", "特殊工具", "其他"],
+};
+
+/* 首页「按功能找心法」快捷入口：驱散 / 打断 / 团队减伤 / 团队增益 / 复活 / 战复 */
+const PORTAL_FUNCTION_KEYS = ["dispel", "interrupt", "raidMitigation", "raidBuff", "revive"];
 
 const ATLAS_TYPE_LABEL = { team: "团队秘境", five: "五人秘境", special: "特殊活动" };
 const ATLAS_DATASET_LABEL = { std: "旗舰服", origin: "缘起服" };
@@ -64,6 +99,27 @@ const state = {
     lightbox: null,
     lightboxReturn: null,
   },
+  sectFavorites: new Set(),
+  sectRecent: [],
+  portal: { searchScope: "local", globalQ: "" },
+  sects: {
+    loaded: false,
+    loading: false,
+    error: false,
+    items: [],
+    byId: new Map(),
+    stats: null,
+    filter: { q: "", role: "all", range: "all", damage: "all", funcs: new Set(), view: "list", fav: false },
+  },
+  handbook: {
+    loaded: false,
+    loading: false,
+    error: false,
+    data: null,
+    q: "",
+    drawer: false,
+    drawerReturn: null,
+  },
 };
 
 /* ------------------------------------------------------------------ *
@@ -85,6 +141,12 @@ const ICON_PATHS = {
   share: '<circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.7 7.4-4.4M8.3 13.3l7.4 4.4"/>',
   spark: '<path d="M12 3.5v4M12 16.5v4M3.5 12h4M16.5 12h4M6 6l2.6 2.6M15.4 15.4 18 18M18 6l-2.6 2.6M8.6 15.4 6 18"/>',
   trash: '<path d="M4 7h16M9 7V4.8h6V7M6.5 7l.9 12.2h9.2L17.5 7"/>',
+  map: '<path d="m3 6 6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/>',
+  badge: '<circle cx="12" cy="9" r="5"/><path d="M8.5 13.5 7 21l5-2.5 5 2.5-1.5-7.5"/>',
+  book: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19a2.5 2.5 0 0 1 2.5-2.5H20"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+  reset: '<path d="M4 11a8 8 0 1 1 2.3 5.7"/><path d="M4 5v6h6"/>',
+  up: '<path d="m6 14 6-6 6 6"/>',
 };
 
 function icon(name, size = 18) {
@@ -1026,42 +1088,68 @@ function atlasStatCard(label, value, unit, note) {
 
 function atlasHeroHtml(stats) {
   const totals = stats.curatedTotals;
-  const quick = [
-    { key: "all", label: "全部副本", count: stats.total, unit: "条" },
-    { key: "team", label: "团队秘境", count: stats.teams, unit: "个" },
-    { key: "five", label: "五人秘境", count: stats.fives, unit: "个" },
-    { key: "special", label: "特殊活动", count: stats.specials, unit: "个" },
-    { key: "curated", label: "已上线原创精编", count: stats.curated, unit: "本" },
-  ];
   const curatedLine = totals
     ? `其中 ${stats.curated} 本已有原创精编上线，共 ${totals.bosses} 位首领、${totals.modeBlocks} 个首领×难度块、${totals.mechanics} 个机制、${totals.diagrams} 张原创示意图`
     : `其中 ${stats.curated} 本已有原创精编上线，按已上线难度逐首领、逐技能配机制示意图`;
-  return `<section class="atlas-hero" aria-labelledby="atlas-title">
-    <div class="wrap atlas-hero__grid">
-      <div class="atlas-hero__copy">
-        <p class="atlas-eyebrow"><span class="atlas-eyebrow__line" aria-hidden="true"></span>剑网三 · 旗舰服全副本图鉴</p>
-        <h1 class="atlas-title" id="atlas-title">副本图鉴<span class="atlas-title__seal" aria-hidden="true">鉴</span></h1>
-        <p class="atlas-lead">山河入卷，秘境成图。<br />从风起稻香到苍生铸世，每一卷都翻得到。</p>
-        <p class="atlas-sub">旗舰服 ${stats.total} 本副本按版本与类型翻阅；${curatedLine}，制作中的模式会单独标出。</p>
-        <form class="atlas-hero__search" role="search" data-atlas-search-form>
-          <label class="sr-only" for="atlas-hero-search">搜索副本名、别名、首领或版本</label>
+  const sectMeta = state.sects.loaded && state.sects.stats ? `${state.sects.stats.sects} 条门派 / 流派 · ${state.sects.stats.kungfus} 个心法` : "门派、流派与心法";
+  return `<section class="atlas-hero portal-hero" aria-labelledby="atlas-title">
+    <div class="wrap portal-hero__top">
+      <div class="portal-hero__copy">
+        <p class="atlas-eyebrow"><span class="atlas-eyebrow__line" aria-hidden="true"></span>剑网3 · 旗舰服 PVE 手册</p>
+        <h1 class="atlas-title portal-title" id="atlas-title">PVE 手册<span class="atlas-title__seal" aria-hidden="true">册</span></h1>
+        <p class="portal-lead">下本之前，先翻开这一本。</p>
+        <p class="atlas-sub">副本目录、门派功能与开团方法收在一处。旗舰服 ${stats.total} 本副本按版本与类型翻阅；${curatedLine}，制作中的模式会单独标出。</p>
+        <form class="atlas-hero__search portal-search" role="search" data-atlas-search-form>
+          <label class="sr-only" for="atlas-hero-search">搜索副本名、别名、首领或版本；切到全站可搜门派与手册</label>
           <span class="atlas-search__icon" aria-hidden="true">${icon("search", 21)}</span>
           <input id="atlas-hero-search" class="atlas-search__input" type="search" data-atlas-q="hero" placeholder="搜副本、首领或版本…" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="atlas-results" value="" />
+          <div class="portal-scope" role="group" aria-label="搜索范围">
+            <button class="portal-scope__btn is-active" type="button" data-search-scope="local" aria-pressed="true">本板块</button>
+            <button class="portal-scope__btn" type="button" data-search-scope="global" aria-pressed="false">全站</button>
+          </div>
           <button class="atlas-search__submit" type="submit">检索图鉴</button>
         </form>
-        <div class="atlas-quick" aria-label="快捷入口">
-          ${quick
-            .map(
-              (item) =>
-                `<button class="atlas-quick__item${item.key === "curated" ? " atlas-quick__item--featured" : ""}" type="button" data-quick="${item.key}"><span class="atlas-quick__text"><strong>${esc(item.label)}</strong><small>${item.count} ${item.unit}</small></span>${item.key === "curated" ? icon("arrow", 16) : ""}</button>`,
-            )
-            .join("")}
-        </div>
+        <p class="portal-search__hint" id="portal-search-hint">本板块查副本名、别名、首领与版本；切到「全站」同时翻门派与开团手册。</p>
+        <div class="portal-search-results" id="portal-search-results" hidden></div>
       </div>
-      <div class="atlas-hero__art">${atlasHeroArt()}</div>
+      <div class="atlas-hero__art portal-hero__art">${atlasHeroArt()}</div>
+    </div>
+    <div class="wrap portal-entries-wrap">
+      <div class="portal-entries" aria-label="三大入口">
+        <a class="portal-entry portal-entry--atlas" href="#/atlas">
+          <span class="portal-entry__no" aria-hidden="true">01</span>
+          <span class="portal-entry__icon" aria-hidden="true">${icon("map", 22)}</span>
+          <span class="portal-entry__body">
+            <span class="portal-entry__meta">${stats.total} 条目录 · 10 卷山河</span>
+            <strong class="portal-entry__title">副本图鉴</strong>
+            <span class="portal-entry__desc">从十卷山河里找到要打的本，逐首领、逐机制读懂每一招。</span>
+          </span>
+          <span class="portal-entry__go" aria-hidden="true">${icon("arrow", 18)}</span>
+        </a>
+        <a class="portal-entry portal-entry--curated" href="#/?scroll=curated">
+          <span class="portal-entry__no" aria-hidden="true">02</span>
+          <span class="portal-entry__icon" aria-hidden="true">${icon("spark", 22)}</span>
+          <span class="portal-entry__body">
+            <span class="portal-entry__meta">${stats.curated} 本原创精编${totals ? ` · ${totals.mechanics} 个机制` : ""}</span>
+            <strong class="portal-entry__title">原创精编</strong>
+            <span class="portal-entry__desc">按已上线难度逐档精编，配原创示意图与团长速查公告。</span>
+          </span>
+          <span class="portal-entry__go" aria-hidden="true">${icon("arrow", 18)}</span>
+        </a>
+        <a class="portal-entry portal-entry--sects" href="#/sects">
+          <span class="portal-entry__no" aria-hidden="true">03</span>
+          <span class="portal-entry__icon" aria-hidden="true">${icon("badge", 22)}</span>
+          <span class="portal-entry__body">
+            <span class="portal-entry__meta">${esc(sectMeta)}</span>
+            <strong class="portal-entry__title">门派图鉴</strong>
+            <span class="portal-entry__desc">按职责、远近战与开团功能筛心法，一眼找到谁能驱散、打断、群减。</span>
+          </span>
+          <span class="portal-entry__go" aria-hidden="true">${icon("arrow", 18)}</span>
+        </a>
+      </div>
     </div>
     <div class="wrap">
-      <dl class="atlas-stats" aria-label="图鉴数据统计">
+      <dl class="atlas-stats atlas-stats--compact" aria-label="图鉴数据统计">
         ${atlasStatCard("旗舰副本", stats.total, "条", "旗舰服全副本目录")}
         ${atlasStatCard("团队秘境", stats.teams, "个", "10 / 25 人团队副本")}
         ${atlasStatCard("五人秘境", stats.fives, "个", "五人小队副本")}
@@ -1070,6 +1158,223 @@ function atlasHeroHtml(stats) {
       </dl>
     </div>
   </section>`;
+}
+
+function atlasQuickHtml(stats) {
+  const quick = [
+    { key: "all", label: "全部副本", count: stats.total, unit: "条" },
+    { key: "team", label: "团队秘境", count: stats.teams, unit: "个" },
+    { key: "five", label: "五人秘境", count: stats.fives, unit: "个" },
+    { key: "special", label: "特殊活动", count: stats.specials, unit: "个" },
+    { key: "curated", label: "已上线原创精编", count: stats.curated, unit: "本" },
+  ];
+  return `<div class="atlas-quick atlas-quick--inline" aria-label="副本快捷入口">
+    ${quick
+      .map(
+        (item) =>
+          `<button class="atlas-quick__item${item.key === "curated" ? " atlas-quick__item--featured" : ""}" type="button" data-quick="${item.key}"><span class="atlas-quick__text"><strong>${esc(item.label)}</strong><small>${item.count} ${item.unit}</small></span>${item.key === "curated" ? icon("arrow", 16) : ""}</button>`,
+      )
+      .join("")}
+  </div>`;
+}
+
+/* ------------------------------ 首页：按功能找心法 ------------------------------ */
+
+function portalFunctionsHtml() {
+  const ready = state.sects.loaded;
+  return `<section class="portal-band portal-functions" aria-labelledby="portal-functions-title">
+    <div class="wrap">
+      <header class="atlas-sec-head">
+        <div>
+          <p class="kicker">团长速查</p>
+          <h2 id="portal-functions-title">按功能找心法</h2>
+        </div>
+        <p class="atlas-sec-head__side">团里缺谁？点一个功能，直接筛出有这个心法的人。完整的职责与功能对照在「功能速查表」。</p>
+      </header>
+      <div class="portal-functions__grid">
+        ${PORTAL_FUNCTION_KEYS.map((key) => {
+          const meta = UTILITY_BY_KEY.get(key);
+          const count = ready ? utilityKungfuCount(key) : null;
+          return `<a class="function-card" href="#/sects?func=${key}">
+            <span class="function-card__glyph" aria-hidden="true">${esc(meta.glyph)}</span>
+            <span class="function-card__body">
+              <strong>${esc(meta.label)}</strong>
+              <small>${count == null ? "查看哪些心法" : `${count} 个心法`}</small>
+            </span>
+            ${icon("arrow", 16)}
+          </a>`;
+        }).join("")}
+      </div>
+      <p class="portal-band__more"><a class="portal-more-link" href="#/sects?view=matrix">打开门派功能速查表${icon("arrow", 15)}</a><span>行是门派与心法，列是驱散、打断、团队减伤、复活与战复。</span></p>
+    </div>
+  </section>`;
+}
+
+/* ------------------------------ 首页：开团手册精选 ------------------------------ */
+
+function portalHandbookPicksHtml() {
+  if (!state.handbook.loaded || !state.handbook.data.sections.length) return "";
+  const sections = state.handbook.data.sections;
+  const preferred = ["before-raid", "roster", "dispel", "mitigation"];
+  const picks = [];
+  for (const id of preferred) {
+    const hit = sections.find((section) => section.id === id);
+    if (hit) picks.push(hit);
+  }
+  for (const section of sections) {
+    if (picks.length >= 4) break;
+    if (!picks.includes(section)) picks.push(section);
+  }
+  return `<section class="portal-band portal-handbook" aria-labelledby="portal-handbook-title">
+    <div class="wrap">
+      <header class="atlas-sec-head">
+        <div>
+          <p class="kicker">开团手册 · 先翻这几页</p>
+          <h2 id="portal-handbook-title">开团前，先把这几件事说清楚</h2>
+        </div>
+        <p class="atlas-sec-head__side">给团长和回归玩家的动作手册。每一条都写「现在该做什么」，看一章就能用。</p>
+      </header>
+      <p class="portal-handbook__cta"><a class="btn btn-ink" href="#/handbook">打开完整开团手册${icon("arrow", 16)}</a><span>从开团前准备到指挥口令，共 ${state.handbook.data.sections.length} 章 · ${state.handbook.data.quickStart.length} 件开团前的事 · 可按目录检索。</span></p>
+      <div class="portal-picks">
+        ${picks
+          .map((section, index) => {
+            const sectionIndex = sections.indexOf(section) + 1;
+            return `<a class="portal-pick" href="#/handbook/${encodeURIComponent(section.id)}">
+              <span class="portal-pick__no" aria-hidden="true">${pad2(sectionIndex)}</span>
+              <span class="portal-pick__body">
+                <strong>${esc(section.title)}</strong>
+                <small>${esc(section.subtitle || "")}</small>
+                <span class="portal-pick__intro">${esc(clampText(section.intro, 64))}</span>
+              </span>
+              <span class="portal-pick__go" aria-hidden="true">${icon("arrow", 16)}</span>
+            </a>`;
+          })
+          .join("")}
+      </div>
+      <p class="portal-band__more"><a class="portal-more-link" href="#/handbook">读完整开团手册${icon("arrow", 15)}</a><span>${state.handbook.data.sections.length} 章 · ${state.handbook.data.quickStart.length} 件开团前的事 · 可按目录检索。</span></p>
+    </div>
+  </section>`;
+}
+
+/** 首页中段的编辑精选区：左「按功能找心法」，下「开团手册精选」。 */
+function portalGuidesHtml() {
+  return `${portalFunctionsHtml()}${portalHandbookPicksHtml()}`;
+}
+
+/* ------------------------------ 首页：全站搜索 ------------------------------ */
+
+function portalDungeonHits(term, limit = 5) {
+  const terms = term.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length || !state.atlas.loaded) return [];
+  return state.atlas.items.filter((item) => terms.every((t) => item.searchText.includes(t))).slice(0, limit);
+}
+
+function portalSectHits(term, limit = 5) {
+  const terms = term.toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length || !state.sects.loaded) return [];
+  const hits = [];
+  for (const sect of state.sects.items) {
+    const sectHit = terms.every((t) => sect.searchText.includes(t));
+    const kungfus = sect.kungfus.filter((kf) => sectHit || terms.every((t) => kf.searchText.includes(t)));
+    if (sectHit || kungfus.length) hits.push({ sect, kungfus: kungfus.length ? kungfus : sect.kungfus });
+    if (hits.length >= limit) break;
+  }
+  return hits;
+}
+
+function portalHandbookHits(term, limit = 4) {
+  if (!term.trim() || !state.handbook.loaded) return [];
+  const terms = term.toLowerCase().split(/\s+/).filter(Boolean);
+  return state.handbook.data.sections
+    .filter((section) => terms.every((t) => handbookSectionText(section).includes(t)))
+    .slice(0, limit)
+    .map((section) => ({ section, snippet: handbookSectionSnippet(section, terms[0]) }));
+}
+
+function portalSearchResultsHtml(q) {
+  const term = q.trim();
+  if (!term) return "";
+  const dungeons = portalDungeonHits(term);
+  const sects = portalSectHits(term);
+  const handbook = portalHandbookHits(term);
+  if (!dungeons.length && !sects.length && !handbook.length) {
+    return `<div class="portal-search-empty"><span aria-hidden="true">空</span><p>全站没有翻到与「${esc(term)}」相符的内容。换个短一点的词，或到对应板块里筛一筛。</p></div>`;
+  }
+  const group = (title, count, href, items) => `<div class="portal-result-group">
+    <header><strong>${esc(title)}</strong><span>${count} 条</span>${href ? `<a href="${href}">查看全部${icon("arrow", 13)}</a>` : ""}</header>
+    <ul>${items}</ul>
+  </div>`;
+  return [
+    dungeons.length
+      ? group(
+          "副本图鉴",
+          dungeons.length,
+          `#/?q=${encodeURIComponent(term)}`,
+          dungeons
+            .map((item) => `<li><a href="#/dungeon/${encodeURIComponent(item.id)}"><span class="portal-result__kind">${esc(item.typeLabel)}</span><span><strong>${esc(item.name)}</strong><small>${esc(item.era)} · ${item.bosses.length} 位首领${item.curated ? " · 原创精编" : ""}</small></span></a></li>`)
+            .join(""),
+        )
+      : "",
+    sects.length
+      ? group(
+          "门派图鉴",
+          sects.length,
+          `#/sects?q=${encodeURIComponent(term)}`,
+          sects
+            .map(({ sect, kungfus }) => `<li><a href="#/sect/${encodeURIComponent(sect.id)}"><span class="portal-result__kind">${esc(sect.type)}</span><span><strong>${esc(sect.name)}</strong><small>${esc(kungfus.map((kf) => kf.name).slice(0, 3).join(" / "))}</small></span></a></li>`)
+            .join(""),
+        )
+      : "",
+    handbook.length
+      ? group(
+          "开团手册",
+          handbook.length,
+          "",
+          handbook
+            .map(({ section, snippet }) => `<li><a href="#/handbook/${encodeURIComponent(section.id)}"><span class="portal-result__kind">章节</span><span><strong>${esc(section.title)}</strong><small>${esc(snippet)}</small></span></a></li>`)
+            .join(""),
+        )
+      : "",
+  ].join("");
+}
+
+function updatePortalSearchUi() {
+  const globalOn = state.portal.searchScope === "global";
+  document.querySelectorAll("[data-search-scope]").forEach((button) => {
+    const on = button.getAttribute("data-search-scope") === state.portal.searchScope;
+    button.classList.toggle("is-active", on);
+    button.setAttribute("aria-pressed", String(on));
+  });
+  const hero = document.getElementById("atlas-hero-search");
+  if (hero) {
+    hero.placeholder = globalOn ? "搜副本、门派、心法或手册…" : "搜副本、首领或版本…";
+    if (globalOn) hero.value = state.portal.globalQ;
+  }
+  const hint = document.getElementById("portal-search-hint");
+  if (hint) hint.textContent = globalOn ? "全站搜索：同时翻副本图鉴、门派图鉴与开团手册。" : "本板块查副本名、别名、首领与版本；切到「全站」同时翻门派与开团手册。";
+  const results = document.getElementById("portal-search-results");
+  if (results) {
+    if (globalOn && state.portal.globalQ.trim()) {
+      results.innerHTML = portalSearchResultsHtml(state.portal.globalQ);
+      results.hidden = false;
+    } else {
+      results.innerHTML = "";
+      results.hidden = true;
+    }
+  }
+}
+
+function setPortalSearchScope(scope) {
+  state.portal.searchScope = scope === "global" ? "global" : "local";
+  const hero = document.getElementById("atlas-hero-search");
+  if (hero) hero.value = state.portal.searchScope === "global" ? state.portal.globalQ : state.atlas.filter.q;
+  updatePortalSearchUi();
+  hero?.focus({ preventScroll: true });
+}
+
+function handlePortalGlobalInput(input) {
+  state.portal.globalQ = input.value;
+  updatePortalSearchUi();
 }
 
 function curatedShelfItems() {
@@ -1366,6 +1671,7 @@ function atlasListHtml(view) {
         </div>
         <p class="atlas-list__hint">按版本与类型筛选；点卡片看副本档案，点星标收进收藏。原创精编从「阅读原创精编」直接进。</p>
       </header>
+      ${state.atlas.stats ? atlasQuickHtml(state.atlas.stats) : ""}
       <div class="atlas-tools">
         <div class="atlas-tools__top">
           <div class="atlas-search atlas-search--list">
@@ -1394,18 +1700,43 @@ function collectionHeadHtml() {
   </section>`;
 }
 
+function collectionSectFavoritesHtml() {
+  const items = [...state.sectFavorites].map((id) => state.sects.byId.get(id)).filter(Boolean);
+  return `<section class="collection-sects" id="collection-sects" aria-labelledby="collection-sects-title">
+    <div class="wrap">
+      <header class="atlas-sec-head">
+        <div>
+          <p class="kicker">本机书签</p>
+          <h2 id="collection-sects-title">收藏的门派</h2>
+        </div>
+        <p class="atlas-sec-head__side">门派收藏记在这台设备的浏览器里，下次打开还在。</p>
+      </header>
+      ${
+        items.length
+          ? `<ol class="collection-sects__list">${items
+              .map(
+                (sect) => `<li><a class="recent-sect" href="#/sect/${encodeURIComponent(sect.id)}"><span class="recent-sect__badge">${sectBadge(sect, { size: 44 })}</span><span class="recent-sect__text"><strong>${esc(sect.name)}</strong><small>${esc(sect.type)} · ${esc(sect.kungfus.map((kf) => kf.name).join(" / "))}</small></span></a>${sectFavButtonHtml(sect)}</li>`,
+              )
+              .join("")}</ol>`
+          : `<p class="collection-sects__empty">还没有收藏门派。到 <a href="#/sects">门派图鉴</a> 点一下星标，常翻的心法就会留在这里。</p>`
+      }
+    </div>
+  </section>`;
+}
+
 function renderAtlas(view) {
   const main = document.getElementById("main");
   state.atlas.collectionOnly = view === "collection";
   const stats = state.atlas.stats;
   if (!stats) return;
   if (view === "collection") {
-    main.innerHTML = `<div class="atlas atlas--collection">${collectionHeadHtml()}${atlasListHtml("collection")}${recentRailHtml()}</div>`;
+    main.innerHTML = `<div class="atlas atlas--collection">${collectionHeadHtml()}${collectionSectFavoritesHtml()}${atlasListHtml("collection")}${recentRailHtml()}${sectsRecentHtml()}</div>`;
   } else {
-    main.innerHTML = `<div class="atlas atlas--home">${atlasHeroHtml(stats)}${curatedShelfHtml(stats)}${atlasShelfHtml()}${recentRailHtml()}${atlasListHtml("atlas")}</div>`;
+    main.innerHTML = `<div class="atlas atlas--home">${atlasHeroHtml(stats)}${portalGuidesHtml()}${curatedShelfHtml(stats)}${atlasShelfHtml()}${recentRailHtml()}${atlasListHtml("atlas")}</div>`;
   }
   updateFavCount();
   updateAtlasSearchInputs();
+  if (view !== "collection") updatePortalSearchUi();
 }
 
 function atlasSkeletonHtml(label = "正在翻开图鉴…") {
@@ -1453,6 +1784,46 @@ async function loadAtlasData() {
     state.atlas.error = true;
   } finally {
     state.atlas.loading = false;
+  }
+}
+
+async function loadSectsData() {
+  state.sects.loading = true;
+  state.sects.error = false;
+  try {
+    const response = await fetch(SECTS_URL, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`sects ${response.status}`);
+    const normalized = normalizeSectsData(await response.json());
+    if (!normalized.items.length) throw new Error("sects empty");
+    state.sects.items = normalized.items;
+    state.sects.byId = normalized.byId;
+    state.sects.stats = normalized.stats;
+    state.sects.loaded = true;
+    state.sects.error = false;
+  } catch {
+    state.sects.loaded = false;
+    state.sects.error = true;
+  } finally {
+    state.sects.loading = false;
+  }
+}
+
+async function loadHandbookData() {
+  state.handbook.loading = true;
+  state.handbook.error = false;
+  try {
+    const response = await fetch(HANDBOOK_URL, { cache: "no-cache" });
+    if (!response.ok) throw new Error(`handbook ${response.status}`);
+    const data = normalizeHandbook(await response.json());
+    if (!data.sections.length) throw new Error("handbook empty");
+    state.handbook.data = data;
+    state.handbook.loaded = true;
+    state.handbook.error = false;
+  } catch {
+    state.handbook.loaded = false;
+    state.handbook.error = true;
+  } finally {
+    state.handbook.loading = false;
   }
 }
 
@@ -2229,7 +2600,9 @@ function queueSpy() {
   spyQueued = true;
   requestAnimationFrame(() => {
     spyQueued = false;
-    if (currentRoute().view === "guide") updateGuideSpy();
+    const view = currentRoute().view;
+    if (view === "guide") updateGuideSpy();
+    else if (view === "handbook") updateHandbookSpy();
   });
 }
 
@@ -2240,6 +2613,30 @@ function queueSpy() {
 function renderDrawer() {
   const root = document.getElementById("drawer-root");
   if (!root) return;
+  if (state.handbook.drawer && state.handbook.data) {
+    const data = state.handbook.data;
+    root.innerHTML = `<div class="drawer-layer">
+      <div class="drawer-scrim" data-action="drawer-close"></div>
+      <aside class="drawer drawer--toc hb-drawer" role="dialog" aria-modal="true" aria-labelledby="hb-drawer-title">
+        <div class="drawer-head">
+          <div>
+            <p class="kicker">开团手册目录</p>
+            <h2 id="hb-drawer-title">${esc(data.title)}</h2>
+          </div>
+          <button class="icon-btn drawer-close" type="button" data-action="drawer-close" aria-label="关闭目录">${icon("close", 20)}</button>
+        </div>
+        <label class="hb-aside__search">
+          <span class="sr-only">搜索手册目录</span>
+          ${icon("search", 16)}
+          <input type="search" data-handbook-q placeholder="搜章节、口令或术语…" value="${esc(state.handbook.q)}" autocomplete="off" spellcheck="false" />
+        </label>
+        <p class="hb-aside__count" data-handbook-toc-count role="status">共 ${data.sections.length} 章</p>
+        ${handbookTocInnerHtml()}
+      </aside>
+    </div>`;
+    applyHandbookTocFilter(state.handbook.q);
+    return;
+  }
   if (!state.guide.drawer || !state.guide.data) {
     root.innerHTML = "";
     return;
@@ -2262,6 +2659,7 @@ function renderDrawer() {
 
 function openGuideDrawer() {
   if (!state.guide.data) return;
+  state.handbook.drawer = false;
   state.guide.drawerReturn = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   state.guide.drawer = true;
   renderDrawer();
@@ -2272,15 +2670,31 @@ function openGuideDrawer() {
   });
 }
 
-function closeDrawer(restore = true) {
-  if (!state.guide.drawer) return;
+function openHandbookDrawer() {
+  if (!state.handbook.data) return;
+  state.handbook.drawerReturn = document.activeElement instanceof HTMLElement ? document.activeElement : null;
   state.guide.drawer = false;
+  state.handbook.drawer = true;
+  renderDrawer();
+  document.documentElement.classList.add("is-locked");
+  document.querySelectorAll('[aria-controls="drawer-root"]').forEach((el) => el.setAttribute("aria-expanded", "true"));
+  requestAnimationFrame(() => {
+    document.querySelector("#drawer-root .drawer-close")?.focus();
+  });
+}
+
+function closeDrawer(restore = true) {
+  if (!state.guide.drawer && !state.handbook.drawer) return;
+  const wasHandbook = state.handbook.drawer;
+  state.guide.drawer = false;
+  state.handbook.drawer = false;
   const root = document.getElementById("drawer-root");
   if (root) root.innerHTML = "";
   if (!state.guide.lightbox) document.documentElement.classList.remove("is-locked");
   document.querySelectorAll('[aria-controls="drawer-root"]').forEach((el) => el.setAttribute("aria-expanded", "false"));
-  if (restore) state.guide.drawerReturn?.focus?.();
+  if (restore) (wasHandbook ? state.handbook.drawerReturn : state.guide.drawerReturn)?.focus?.();
   state.guide.drawerReturn = null;
+  state.handbook.drawerReturn = null;
 }
 
 /* ------------------------------------------------------------------ *
@@ -2468,6 +2882,454 @@ async function handleGuideCopy(kind, button) {
  * 路由
  * ------------------------------------------------------------------ */
 
+/* ------------------------------------------------------------------ *
+ * PVE 手册：门派图鉴 / 开团手册 数据规整
+ * ------------------------------------------------------------------ */
+
+function clampText(value, max = 96) {
+  const text = String(value ?? "").replace(/\s+/g, " ").trim();
+  if (text.length <= max) return text;
+  return `${text.slice(0, max - 1)}…`;
+}
+
+function normalizeUtilityKey(raw) {
+  const text = String(raw ?? "").trim();
+  if (!text) return "";
+  const lowered = text.toLowerCase();
+  for (const meta of UTILITY_META) {
+    const aliases = UTILITY_ALIASES[meta.key] || [meta.key];
+    if (aliases.some((alias) => alias.toLowerCase() === lowered)) return meta.key;
+  }
+  return "";
+}
+
+function normalizeSectSkill(raw) {
+  if (typeof raw === "string") {
+    const name = raw.trim();
+    return name ? { name, effect: "", note: "" } : null;
+  }
+  if (!raw || typeof raw !== "object") return null;
+  const name = String(raw.name ?? raw.skill ?? raw.title ?? raw.技能 ?? "").trim();
+  if (!name) return null;
+  const effectRaw = raw.what ?? raw.effect ?? raw.purpose ?? raw.use ?? raw.desc ?? raw.description ?? raw.text ?? raw.作用 ?? raw.作用说明 ?? "";
+  const noteRaw = raw.note ?? raw.notes ?? raw.limit ?? raw.limitation ?? raw.cooldown ?? raw.cd ?? raw.限制 ?? raw.备注 ?? "";
+  const effect = (Array.isArray(effectRaw) ? effectRaw.join(" ") : String(effectRaw ?? "")).replace(/\s+/g, " ").trim();
+  const note = (Array.isArray(noteRaw) ? noteRaw.join(" ") : String(noteRaw ?? "")).replace(/\s+/g, " ").trim();
+  return { name, effect, note };
+}
+
+function normalizeUtilities(raw) {
+  const out = {};
+  if (!raw) return out;
+  const groups = [];
+  if (Array.isArray(raw)) {
+    for (const item of raw) {
+      if (!item) continue;
+      if (typeof item === "string") continue;
+      const key = normalizeUtilityKey(item.key ?? item.id ?? item.type ?? item.label ?? item.name);
+      if (!key) continue;
+      groups.push([key, item.skills ?? item.items ?? item.list ?? item]);
+    }
+  } else if (typeof raw === "object") {
+    for (const [rawKey, value] of Object.entries(raw)) {
+      const key = normalizeUtilityKey(rawKey);
+      if (!key) continue;
+      groups.push([key, value]);
+    }
+  }
+  for (const [key, value] of groups) {
+    let list = [];
+    if (Array.isArray(value)) list = value;
+    else if (value && typeof value === "object") {
+      if (Array.isArray(value.skills)) list = value.skills;
+      else if (Array.isArray(value.items)) list = value.items;
+      else list = [value];
+    } else if (typeof value === "string") list = [value];
+    const skills = list.map(normalizeSectSkill).filter(Boolean);
+    if (!skills.length) continue;
+    out[key] = (out[key] || []).concat(skills);
+  }
+  return out;
+}
+
+function normalizeSkillRole(raw) {
+  const text = String(raw ?? "").trim();
+  const lowered = text.toLowerCase();
+  if (["tank", "t", "防御", "坦克", "承伤", "mt", "st"].includes(lowered)) return "tank";
+  if (["healer", "heal", "治疗", "奶", "治疗者"].includes(lowered)) return "healer";
+  if (["dps", "输出", "伤害", "输出者"].includes(lowered)) return "dps";
+  if (/防御|坦克/.test(text)) return "tank";
+  if (/治疗|奶/.test(text)) return "healer";
+  return "dps";
+}
+
+function roleLabelOf(role) {
+  return role === "tank" ? "防御" : role === "healer" ? "治疗" : "输出";
+}
+
+function normalizeSkillRange(raw, rawLabel) {
+  const text = `${raw ?? ""} ${rawLabel ?? ""}`.toLowerCase();
+  if (/ranged|远程|遠程/.test(text)) return "ranged";
+  if (/melee|近战|近戰/.test(text)) return "melee";
+  return "";
+}
+
+function rangeLabelOf(range) {
+  return range === "ranged" ? "远程" : range === "melee" ? "近战" : "";
+}
+
+function normalizeSkillDamage(raw, role) {
+  const text = String(raw ?? "").trim();
+  if (/治疗/.test(text) || role === "healer") return "治疗";
+  if (/内/.test(text)) return "内功";
+  if (/外/.test(text)) return "外功";
+  return text;
+}
+
+function normalizeKungfu(raw, sect, index) {
+  if (!raw || typeof raw !== "object") return null;
+  const name = String(raw.name ?? raw.specName ?? "").trim();
+  if (!name) return null;
+  const id = String(raw.id ?? raw.slug ?? `${sect.id}-${index + 1}`).trim() || `${sect.id}-${index + 1}`;
+  const role = normalizeSkillRole(raw.role ?? raw.dutyType ?? raw.duty ?? "dps");
+  const range = normalizeSkillRange(raw.range ?? raw.rangeLabel ?? raw.attackRange, raw.rangeLabel);
+  const damageType = normalizeSkillDamage(raw.damageType ?? raw.duty ?? raw.type ?? "", role);
+  const aliases = toList(raw.aliases ?? raw.alias);
+  const kf = {
+    id,
+    name,
+    role,
+    roleLabel: roleLabelOf(role),
+    range,
+    rangeLabel: rangeLabelOf(range),
+    damageType,
+    primaryAttribute: String(raw.primaryAttribute ?? raw.primaryAttr ?? raw.attribute ?? "").trim(),
+    resource: String(raw.resource ?? raw.energy ?? "").trim(),
+    aliases,
+    oneLiner: String(raw.oneLiner ?? raw.tagline ?? "").trim(),
+    overview: String(raw.overview ?? raw.intro ?? raw.description ?? "").trim(),
+    strengths: toList(raw.strengths ?? raw.pros),
+    watch: toList(raw.watch ?? raw.notes ?? raw.cautions),
+    raidLeaderNote: String(raw.raidLeaderNote ?? raw.leaderNote ?? "").trim(),
+    utilities: normalizeUtilities(raw.utilities ?? raw.functions ?? raw.tools),
+  };
+  const utilityText = [];
+  for (const meta of UTILITY_META) {
+    for (const skill of kf.utilities[meta.key] || []) {
+      utilityText.push(skill.name, skill.effect, skill.note, meta.label);
+    }
+  }
+  kf.searchText = [kf.name, ...aliases, kf.oneLiner, kf.overview, ...kf.strengths, ...kf.watch, kf.primaryAttribute, kf.resource, ...utilityText]
+    .join(" ")
+    .toLowerCase();
+  return kf;
+}
+
+function normalizeSectsData(raw) {
+  const doc = Array.isArray(raw) ? { sects: raw } : raw && typeof raw === "object" ? raw : {};
+  const list = Array.isArray(doc.sects) ? doc.sects : Array.isArray(doc.items) ? doc.items : Array.isArray(doc.entries) ? doc.entries : [];
+  const seen = new Set();
+  const items = [];
+  for (const rawSect of list) {
+    if (!rawSect || typeof rawSect !== "object") continue;
+    const name = String(rawSect.name ?? "").trim();
+    if (!name) continue;
+    let id = String(rawSect.id ?? rawSect.slug ?? "").trim();
+    if (!id) id = name;
+    if (seen.has(id)) id = `${id}-${items.length + 1}`;
+    seen.add(id);
+    const aliases = toList(rawSect.aliases ?? rawSect.alias);
+    const rawType = String(rawSect.type ?? rawSect.kind ?? "门派").trim();
+    const type = /流派|liupai|branch/i.test(rawType) ? "流派" : /门派|sect|school|门主/i.test(rawType) || !rawType ? "门派" : rawType;
+    const element = String(rawSect.element ?? rawSect.motif ?? "").trim();
+    const color = safeSectColor(rawSect.color ?? rawSect.colorHex ?? rawSect.accent, "#7a5b34");
+    const rawKungfus = Array.isArray(rawSect.specs) ? rawSect.specs : Array.isArray(rawSect.kungfus) ? rawSect.kungfus : Array.isArray(rawSect.kungfu) ? rawSect.kungfu : [];
+    const sect = {
+      id,
+      name,
+      type,
+      aliases,
+      color,
+      element,
+      tagline: String(rawSect.tagline ?? rawSect.motto ?? "").trim(),
+      intro: String(rawSect.intro ?? rawSect.introduction ?? rawSect.description ?? "").trim(),
+      kungfus: [],
+      searchText: "",
+    };
+    sect.kungfus = rawKungfus.map((kf, index) => normalizeKungfu(kf, sect, index)).filter(Boolean);
+    sect.searchText = [sect.name, ...aliases, type, sect.tagline, sect.intro, ...sect.kungfus.map((kf) => kf.name)].join(" ").toLowerCase();
+    items.push(sect);
+  }
+  const stats = { sects: items.length, kungfus: 0, utilities: {} };
+  for (const sect of items) {
+    stats.kungfus += sect.kungfus.length;
+    for (const kf of sect.kungfus) {
+      for (const meta of UTILITY_META) {
+        if ((kf.utilities[meta.key] || []).length) stats.utilities[meta.key] = (stats.utilities[meta.key] || 0) + 1;
+      }
+    }
+  }
+  return { items, byId: new Map(items.map((sect) => [sect.id, sect])), stats, meta: { title: String(doc.title ?? "门派图鉴"), subtitle: String(doc.subtitle ?? "") } };
+}
+
+function kungfuHasFunction(kf, key) {
+  return Boolean(kf.utilities[key] && kf.utilities[key].length);
+}
+
+function utilityKungfuCount(key) {
+  return state.sects.stats && state.sects.stats.utilities ? state.sects.stats.utilities[key] || 0 : 0;
+}
+
+function kungfuMatchesFilter(kf, filter, ignore = "") {
+  if (ignore !== "role" && filter.role !== "all" && kf.role !== filter.role) return false;
+  if (ignore !== "range" && filter.range !== "all" && kf.range !== filter.range) return false;
+  if (ignore !== "damage" && filter.damage !== "all" && kf.damageType !== filter.damage) return false;
+  if (ignore !== "func") {
+    for (const key of filter.funcs) {
+      if (!kungfuHasFunction(kf, key)) return false;
+    }
+  }
+  return true;
+}
+
+function filterSects(filter) {
+  const terms = String(filter.q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const out = [];
+  for (const sect of state.sects.items) {
+    if (filter.fav && !state.sectFavorites.has(sect.id)) continue;
+    const sectHit = terms.length > 0 && terms.every((term) => sect.searchText.includes(term));
+    const kungfus = [];
+    for (const kf of sect.kungfus) {
+      const qOk = !terms.length || sectHit || terms.every((term) => kf.searchText.includes(term));
+      if (qOk && kungfuMatchesFilter(kf, filter)) kungfus.push(kf);
+    }
+    if (kungfus.length) out.push({ sect, kungfus });
+  }
+  return out;
+}
+
+function filteredSectsSummary(entries) {
+  return { sects: entries.length, kungfus: entries.reduce((sum, entry) => sum + entry.kungfus.length, 0) };
+}
+
+function sectsFacetCount(dimension, value) {
+  const base = state.sects.filter;
+  const filter = { ...base, funcs: new Set(base.funcs) };
+  if (dimension === "func") filter.funcs = value === "all" ? new Set() : new Set([value]);
+  else if (dimension === "fav") filter.fav = false;
+  else filter[dimension] = value;
+  return filteredSectsSummary(filterSects(filter)).kungfus;
+}
+
+/* ------------------------------ 门派收藏与最近浏览 ------------------------------ */
+
+function loadStoredSectPrefs() {
+  const favorites = readStoredList(SECT_FAV_KEY).filter((id) => typeof id === "string");
+  state.sectFavorites = new Set(favorites);
+  const recent = readStoredList(SECT_RECENT_KEY)
+    .map((item) => (typeof item === "string" ? { id: item, ts: 0 } : item))
+    .filter((item) => item && typeof item.id === "string")
+    .slice(0, SECT_RECENT_MAX);
+  state.sectRecent = recent;
+}
+
+function saveSectFavorites() {
+  writeStoredList(SECT_FAV_KEY, [...state.sectFavorites]);
+}
+
+function saveSectRecent() {
+  writeStoredList(SECT_RECENT_KEY, state.sectRecent);
+}
+
+function recordSectRecent(id) {
+  if (!state.sects.byId.has(id)) return;
+  state.sectRecent = [{ id, ts: Date.now() }, ...state.sectRecent.filter((item) => item.id !== id)].slice(0, SECT_RECENT_MAX);
+  saveSectRecent();
+}
+
+function clearSectRecent() {
+  state.sectRecent = [];
+  saveSectRecent();
+  document.querySelectorAll(".sects-recent").forEach((node) => node.remove());
+  showToast("已清除最近浏览的门派");
+}
+
+function updateSectFavUi(id) {
+  const on = state.sectFavorites.has(id);
+  const sect = state.sects.byId.get(id);
+  document.querySelectorAll(`[data-sect-fav="${cssEscape(id)}"]`).forEach((button) => {
+    button.classList.toggle("is-on", on);
+    button.setAttribute("aria-pressed", String(on));
+    const label = on ? `取消收藏 ${sect ? sect.name : ""}`.trim() : `收藏 ${sect ? sect.name : ""}`.trim();
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+    const text = button.querySelector(".fav-btn__label");
+    if (text) text.textContent = on ? "已收藏" : "收藏";
+  });
+  document.querySelectorAll("[data-sect-fav-count]").forEach((el) => {
+    el.textContent = String(state.sectFavorites.size);
+    el.hidden = state.sectFavorites.size === 0;
+  });
+}
+
+function toggleSectFavorite(id) {
+  if (!state.sects.byId.has(id)) return;
+  if (state.sectFavorites.has(id)) state.sectFavorites.delete(id);
+  else state.sectFavorites.add(id);
+  saveSectFavorites();
+  updateSectFavUi(id);
+  if (state.sects.filter.fav && currentRoute().view === "sects") refreshSectsPage();
+  const collectionSects = document.getElementById("collection-sects");
+  if (collectionSects) collectionSects.outerHTML = collectionSectFavoritesHtml();
+  const active = document.querySelector(".sect-card .fav-btn, .sect-hero .fav-btn");
+  if (active) active.focus({ preventScroll: true });
+}
+
+function sectFavButtonHtml(sect, withText = false) {
+  const on = state.sectFavorites.has(sect.id);
+  const label = on ? `取消收藏 ${sect.name}` : `收藏 ${sect.name}`;
+  return `<button class="fav-btn${on ? " is-on" : ""}${withText ? " fav-btn--text" : ""}" type="button" data-sect-fav="${esc(sect.id)}" aria-pressed="${on}" aria-label="${esc(label)}" title="${esc(label)}">${icon("star", withText ? 17 : 18)}${withText ? `<span class="fav-btn__label">${on ? "已收藏" : "收藏"}</span>` : ""}</button>`;
+}
+
+/* ------------------------------ 门派页 URL 状态 ------------------------------ */
+
+function buildSectsQuery(filter) {
+  const params = new URLSearchParams();
+  const q = String(filter.q || "").trim();
+  if (q) params.set("q", q);
+  if (filter.role !== "all") params.set("role", filter.role);
+  if (filter.range !== "all") params.set("range", filter.range);
+  if (filter.damage !== "all") params.set("damage", filter.damage);
+  if (filter.funcs && filter.funcs.size) params.set("func", [...filter.funcs].join(","));
+  if (filter.fav) params.set("fav", "1");
+  if (filter.view === "matrix") params.set("view", "matrix");
+  return params.toString();
+}
+
+function sectsHref(overrides = {}) {
+  const filter = { ...state.sects.filter, funcs: new Set(state.sects.filter.funcs), ...overrides };
+  if (overrides.funcs && !(overrides.funcs instanceof Set)) filter.funcs = new Set(overrides.funcs);
+  const qs = buildSectsQuery(filter);
+  return `#/sects${qs ? `?${qs}` : ""}`;
+}
+
+function syncSectsUrl() {
+  const qs = buildSectsQuery(state.sects.filter);
+  history.replaceState(null, "", `${location.pathname}${location.search}#/sects${qs ? `?${qs}` : ""}`);
+}
+
+function syncSectsFilterFromRoute(route) {
+  const params = route.query || new URLSearchParams();
+  const funcs = new Set();
+  const funcParams = [...params.getAll("func"), ...params.getAll("functions")];
+  for (const raw of funcParams) {
+    for (const piece of String(raw || "").split(/[,\s]+/)) {
+      const key = normalizeUtilityKey(piece);
+      if (key) funcs.add(key);
+    }
+  }
+  const pick = (value, allowed) => (allowed.includes(value) ? value : "all");
+  state.sects.filter = {
+    q: params.get("q") || "",
+    role: pick(params.get("role"), ["all", "tank", "healer", "dps"]),
+    range: pick(params.get("range"), ["all", "melee", "ranged"]),
+    damage: pick(params.get("damage"), ["all", "内功", "外功", "治疗"]),
+    funcs,
+    fav: params.get("fav") === "1",
+    view: params.get("view") === "matrix" ? "matrix" : "list",
+  };
+  // 兼容中文角色/范围参数
+  if (params.get("role") === "防御" || params.get("role") === "坦克") state.sects.filter.role = "tank";
+  if (params.get("role") === "治疗" || params.get("role") === "奶") state.sects.filter.role = "healer";
+  if (params.get("role") === "输出") state.sects.filter.role = "dps";
+  if (params.get("range") === "近战") state.sects.filter.range = "melee";
+  if (params.get("range") === "远程") state.sects.filter.range = "ranged";
+}
+
+function hasSectsFilters() {
+  const f = state.sects.filter;
+  return Boolean(f.q.trim()) || f.role !== "all" || f.range !== "all" || f.damage !== "all" || f.funcs.size > 0 || f.fav;
+}
+
+/* ------------------------------------------------------------------ *
+ * PVE 手册：开团手册数据规整
+ * ------------------------------------------------------------------ */
+
+function normalizeHandbookBlock(block) {
+  if (!block || typeof block !== "object" || Array.isArray(block)) return null;
+  const out = { heading: String(block.heading ?? block.title ?? "").trim() };
+  out.paragraphs = toList(block.paragraphs ?? block.paragraph);
+  out.bullets = toList(block.bullets ?? block.list);
+  out.steps = toList(block.steps);
+  if (Array.isArray(block.cards)) {
+    out.cards = block.cards
+      .filter((card) => card && typeof card === "object")
+      .map((card) => ({
+        title: String(card.title ?? card.name ?? "").trim(),
+        text: String(card.text ?? card.body ?? card.description ?? "").trim(),
+        tag: String(card.tag ?? card.label ?? "").trim(),
+      }))
+      .filter((card) => card.title || card.text);
+  } else out.cards = [];
+  if (block.table && typeof block.table === "object" && Array.isArray(block.table.rows)) {
+    out.table = {
+      headers: toList(block.table.headers),
+      rows: block.table.rows.filter(Array.isArray).map((row) => row.map((cell) => String(cell ?? ""))),
+    };
+  } else out.table = null;
+  out.empty = !out.paragraphs.length && !out.bullets.length && !out.steps.length && !out.cards.length && !out.table;
+  return out;
+}
+
+function normalizeHandbook(raw) {
+  const doc = raw && typeof raw === "object" ? raw : {};
+  const sections = (Array.isArray(doc.sections) ? doc.sections : [])
+    .filter((section) => section && typeof section === "object")
+    .map((section, index) => {
+      const id = String(section.id ?? section.slug ?? `section-${index + 1}`).trim() || `section-${index + 1}`;
+      return {
+        id,
+        title: String(section.title ?? "").trim(),
+        subtitle: String(section.subtitle ?? "").trim(),
+        intro: String(section.intro ?? "").trim(),
+        blocks: (Array.isArray(section.blocks) ? section.blocks : []).map(normalizeHandbookBlock).filter(Boolean),
+      };
+    })
+    .filter((section) => section.title);
+  return {
+    schema: String(doc.schema ?? ""),
+    title: String(doc.title ?? "开团手册").trim(),
+    subtitle: String(doc.subtitle ?? "").trim(),
+    intro: String(doc.intro ?? "").trim(),
+    quickStart: toList(doc.quickStart),
+    sections,
+  };
+}
+
+function handbookSectionText(section) {
+  if (!section) return "";
+  const parts = [section.title, section.subtitle, section.intro];
+  for (const block of section.blocks) {
+    parts.push(block.heading, ...block.paragraphs, ...block.bullets, ...block.steps);
+    for (const card of block.cards) parts.push(card.title, card.text, card.tag);
+    if (block.table) parts.push(...block.table.headers, ...block.table.rows.flat());
+  }
+  return parts.join(" ").toLowerCase();
+}
+
+function handbookSectionSnippet(section, term) {
+  if (!section) return "";
+  const haystacks = [];
+  for (const block of section.blocks) {
+    haystacks.push(...block.paragraphs, ...block.bullets, ...block.steps);
+    for (const card of block.cards) haystacks.push(card.text);
+    if (block.table) haystacks.push(...block.table.rows.map((row) => row.join(" · ")));
+  }
+  const needle = String(term || "").toLowerCase();
+  const hit = haystacks.find((text) => String(text).toLowerCase().includes(needle));
+  return clampText(hit || section.intro || section.subtitle || "", 84);
+}
+
 function currentRoute() {
   const raw = location.hash.replace(/^#/, "");
   const queryAt = raw.indexOf("?");
@@ -2488,6 +3350,9 @@ function currentRoute() {
   if (segments[0] === "atlas") return { view: "atlas", query: params };
   if (segments[0] === "dungeon" && segments[1]) return { view: "dungeon", id: decodeSegment(segments[1]), query: params };
   if (segments[0] === "guide" && segments[1]) return { view: "guide", id: decodeSegment(segments[1]), query: params };
+  if (segments[0] === "sects") return { view: "sects", query: params };
+  if (segments[0] === "sect" && segments[1]) return { view: "sect", id: decodeSegment(segments[1]), query: params };
+  if (segments[0] === "handbook") return { view: "handbook", section: segments[1] ? decodeSegment(segments[1]) : "", query: params };
   if (segments[0] === "boss" && segments[1]) return { view: "boss", id: decodeSegment(segments[1]), diff: params.get("d"), query: params };
   return { view: "atlas", query: params };
 }
@@ -2498,11 +3363,701 @@ function redirectHash(hash) {
 }
 
 /* ------------------------------------------------------------------ *
+ * 门派图鉴：列表 / 筛选 / 功能矩阵
+ * ------------------------------------------------------------------ */
+
+function currentSectsTerms() {
+  return String(state.sects.filter.q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+function domToken(value) {
+  return String(value ?? "").replace(/[^a-zA-Z0-9_-]+/g, "-").replace(/^-+|-+$/g, "") || "item";
+}
+
+function kungfuDomId(sect, kf) {
+  return `kf-${domToken(sect.id)}-${domToken(kf.id)}`;
+}
+
+function hbDomId(id) {
+  return `hb-${domToken(id)}`;
+}
+
+function sectsStatsHtml() {
+  const stats = state.sects.stats || { sects: 0, kungfus: 0, utilities: {} };
+  const categories = UTILITY_META.filter((meta) => (stats.utilities[meta.key] || 0) > 0).length;
+  return `<dl class="sects-hero__stats" aria-label="门派图鉴数据">
+    <div><dt>门派 / 流派</dt><dd><strong>${stats.sects}</strong><span>条</span></dd></div>
+    <div><dt>可切心法</dt><dd><strong>${stats.kungfus}</strong><span>个</span></dd></div>
+    <div><dt>开团功能</dt><dd><strong>${categories}</strong><span>类</span></dd></div>
+  </dl>`;
+}
+
+function sectsSwitchHtml() {
+  const view = state.sects.filter.view;
+  return `<nav class="sects-switch" aria-label="门派图鉴视图切换">
+    <a class="sects-switch__tab${view === "list" ? " is-active" : ""}" href="${sectsHref({ view: "list" })}" aria-current="${view === "list" ? "page" : "false"}">${icon("badge", 17)}门派卡片</a>
+    <a class="sects-switch__tab${view === "matrix" ? " is-active" : ""}" href="${sectsHref({ view: "matrix" })}" aria-current="${view === "matrix" ? "page" : "false"}">${icon("grid", 17)}功能速查表</a>
+  </nav>`;
+}
+
+function sectsHeroHtml() {
+  return `<section class="sects-hero">
+    <div class="wrap">
+      <nav class="atlas-crumbs" aria-label="面包屑"><a href="#/">PVE 手册</a><span aria-hidden="true">/</span><span aria-current="page">门派图鉴</span></nav>
+      <div class="sects-hero__grid">
+        <div class="sects-hero__copy">
+          <p class="kicker">剑网3 · 旗舰服</p>
+          <h1 class="sects-hero__title">门派图鉴</h1>
+          <p class="sects-hero__lead">二十一个门派与流派，三十三个心法。<br />按职责、远近战与开团功能，找到这一车缺的那个人。</p>
+          <p class="sects-hero__sub">每个心法都写明定位、资源、开团注意与团长视角；开团功能按「驱散、打断、团队减伤、单体减伤、团队增益、复活与战复、位移、特殊工具」分类，没有的类别不写。</p>
+        </div>
+        ${sectsStatsHtml()}
+      </div>
+      ${sectsSwitchHtml()}
+    </div>
+  </section>`;
+}
+
+function sectsChipHtml(attr, value, label, active, count) {
+  const countHtml = count == null ? "" : `<span class="filter-chip__n">${count}</span>`;
+  return `<button class="filter-chip${active ? " is-active" : ""}${count === 0 && !active ? " is-empty" : ""}" type="button" ${attr}="${esc(value)}" aria-pressed="${active}">${esc(label)}${countHtml}</button>`;
+}
+
+function sectsFilterRowsHtml() {
+  const f = state.sects.filter;
+  const roleRow = [["all", "全部"], ["tank", "防御"], ["healer", "治疗"], ["dps", "输出"]]
+    .map(([value, label]) => sectsChipHtml("data-sf-role", value, label, f.role === value, sectsFacetCount("role", value)))
+    .join("");
+  const rangeRow = [["all", "全部"], ["melee", "近战"], ["ranged", "远程"]]
+    .map(([value, label]) => sectsChipHtml("data-sf-range", value, label, f.range === value, sectsFacetCount("range", value)))
+    .join("");
+  const damageRow = [["all", "全部"], ["外功", "外功"], ["内功", "内功"], ["治疗", "治疗"]]
+    .map(([value, label]) => sectsChipHtml("data-sf-damage", value, label, f.damage === value, sectsFacetCount("damage", value)))
+    .join("");
+  const funcRow = [
+    sectsChipHtml("data-sf-func", "all", "全部", f.funcs.size === 0, sectsFacetCount("func", "all")),
+    ...UTILITY_META.map((meta) => sectsChipHtml("data-sf-func", meta.key, meta.label, f.funcs.has(meta.key), sectsFacetCount("func", meta.key))),
+  ].join("");
+  const favChip = `<button class="filter-chip filter-chip--fav${f.fav ? " is-active" : ""}" type="button" data-sf-fav aria-pressed="${f.fav}">${icon("star", 14)}只看收藏的门派<span class="filter-chip__n">${state.sectFavorites.size}</span></button>`;
+  return `<div class="filter-rows sects-filterrows">
+    <div class="filter-row" role="group" aria-label="职责"><span class="filter-row__label">职责</span><div class="filter-chips">${roleRow}</div></div>
+    <div class="filter-row" role="group" aria-label="攻击距离"><span class="filter-row__label">范围</span><div class="filter-chips">${rangeRow}</div></div>
+    <div class="filter-row" role="group" aria-label="伤害类型"><span class="filter-row__label">伤害</span><div class="filter-chips">${damageRow}</div></div>
+    <div class="filter-row filter-row--func" role="group" aria-label="开团功能"><span class="filter-row__label">功能</span><div class="filter-chips">${funcRow}${favChip}</div></div>
+  </div>`;
+}
+
+function sectsToolbarHtml() {
+  const f = state.sects.filter;
+  return `<section class="sects-tools" aria-label="门派搜索与筛选">
+    <div class="atlas-tools__top sects-tools__top">
+      <div class="atlas-search atlas-search--list sects-search">
+        <label class="sr-only" for="sects-search">搜索门派、心法、别称或技能名</label>
+        <span class="atlas-search__icon" aria-hidden="true">${icon("search", 19)}</span>
+        <input id="sects-search" class="atlas-search__input" type="search" placeholder="搜门派、心法、别称或技能名…" value="${esc(f.q)}" autocomplete="off" spellcheck="false" enterkeyhint="search" aria-controls="sects-results" />
+        <button class="atlas-search__clear" type="button" data-action="sects-search-clear" aria-label="清空搜索" ${f.q ? "" : "hidden"}>${icon("close", 16)}</button>
+      </div>
+      <p class="sects-tools__hint">支持搜门派别称、心法名与开团技能名</p>
+    </div>
+    <div id="sects-filter-rows">${sectsFilterRowsHtml()}</div>
+  </section>`;
+}
+
+function sectsActiveHtml() {
+  const f = state.sects.filter;
+  const active = [];
+  if (f.q.trim()) active.push(["q", `关键词：${f.q.trim()}`]);
+  if (f.role !== "all") active.push(["role", `职责：${roleLabelOf(f.role)}`]);
+  if (f.range !== "all") active.push(["range", `范围：${rangeLabelOf(f.range)}`]);
+  if (f.damage !== "all") active.push(["damage", `伤害：${f.damage}`]);
+  for (const key of f.funcs) {
+    const meta = UTILITY_BY_KEY.get(key);
+    if (meta) active.push([`func:${key}`, `功能：${meta.label}`]);
+  }
+  if (f.fav) active.push(["fav", "只看收藏的门派"]);
+  if (!active.length) return `<div class="atlas-active atlas-active--none"><span class="atlas-active__hint">可以按职责、范围、伤害类型、功能标签继续缩小范围。</span></div>`;
+  return `<div class="atlas-active" aria-label="已选条件"><span class="atlas-active__label">已选条件</span>${active
+    .map(([key, label]) => `<button class="atlas-active__chip" type="button" data-sects-remove="${esc(key)}" aria-label="移除条件：${esc(label)}">${esc(label)}${icon("close", 12)}</button>`)
+    .join("")}<button class="atlas-active__clear" type="button" data-action="sects-reset">清除全部</button></div>`;
+}
+
+function sectsUtilityBrief(kf) {
+  const cats = UTILITY_META.filter((meta) => kungfuHasFunction(kf, meta.key));
+  if (!cats.length) return "";
+  return `<span class="sect-kf__utils" aria-label="开团功能">${cats
+    .map((meta) => `<i class="util-dot util-dot--${meta.key}" title="${esc(meta.label)}：${esc((kf.utilities[meta.key] || []).map((skill) => skill.name).join("、"))}">${esc(meta.glyph)}</i>`)
+    .join("")}</span>`;
+}
+
+function sectCardHtml(entry, index) {
+  const { sect, kungfus } = entry;
+  const terms = currentSectsTerms();
+  const filtered = kungfus.length !== sect.kungfus.length;
+  return `<article class="sect-card" style="--sect-color:${esc(sect.color)};--i:${Math.min(index, 9)}">
+    <a class="sect-card__cover" href="#/sect/${encodeURIComponent(sect.id)}" tabindex="-1" aria-hidden="true">${sectCover(sect)}<span class="sect-card__cover-label">${esc(sect.type)} · ${sect.kungfus.length} 个心法</span></a>
+    <div class="sect-card__body">
+      <div class="sect-card__head">
+        <span class="sect-card__badge">${sectBadge(sect, { size: 58 })}</span>
+        <div class="sect-card__names">
+          <p class="sect-card__meta"><span class="sect-card__type">${esc(sect.type)}</span>${sect.aliases.length ? `<span>别名 ${esc(sect.aliases.slice(0, 3).join(" / "))}</span>` : ""}</p>
+          <h3 class="sect-card__name"><a href="#/sect/${encodeURIComponent(sect.id)}">${markText(sect.name, terms)}</a></h3>
+        </div>
+        ${sectFavButtonHtml(sect)}
+      </div>
+      <ul class="sect-card__kungfus">
+        ${kungfus
+          .map((kf) => {
+            const hitSkills = terms.length
+              ? Object.values(kf.utilities)
+                  .flat()
+                  .filter((skill) => terms.some((term) => `${skill.name} ${skill.effect} ${skill.note}`.toLowerCase().includes(term)))
+                  .map((skill) => skill.name)
+              : [];
+            return `<li class="sect-kf"><a class="sect-kf__link" href="#/sect/${encodeURIComponent(sect.id)}?kf=${encodeURIComponent(kf.id)}">
+              <strong class="sect-kf__name">${markText(kf.name, terms)}</strong>
+              <span class="role-tag role-tag--${kf.role}">${esc(kf.roleLabel)}</span>
+              <span class="sect-kf__meta">${esc([kf.rangeLabel, kf.damageType].filter(Boolean).join(" · "))}</span>
+              ${sectsUtilityBrief(kf)}
+              ${hitSkills.length ? `<span class="sect-kf__hit">命中技能：${markText([...new Set(hitSkills)].slice(0, 3).join(" / "), terms)}</span>` : ""}
+            </a></li>`;
+          })
+          .join("")}
+      </ul>
+      <p class="sect-card__line">${esc(clampText(sect.tagline || sect.intro, 70))}</p>
+      <div class="sect-card__foot">
+        <span class="sect-card__count">${filtered ? `当前条件命中 ${kungfus.length} / ${sect.kungfus.length} 个心法` : `${sect.kungfus.length} 个心法`}</span>
+        <a class="sect-card__cta" href="#/sect/${encodeURIComponent(sect.id)}">查看门派详情${icon("arrow", 15)}</a>
+      </div>
+    </div>
+  </article>`;
+}
+
+function sectsMatrixHtml(entries) {
+  const activeFunc = state.sects.filter.funcs.size === 1 ? [...state.sects.filter.funcs][0] : "";
+  const cols = UTILITY_META;
+  const body = entries
+    .flatMap(({ sect, kungfus }) =>
+      kungfus.map(
+        (kf, i) => `<tr class="matrix-row" data-matrix-kf="${esc(kf.id)}">
+          ${
+            i === 0
+              ? `<th scope="rowgroup" rowspan="${kungfus.length}" class="matrix-sect"><span class="matrix-sect__badge">${sectBadge(sect, { size: 34 })}</span><span class="matrix-sect__text"><a href="#/sect/${encodeURIComponent(sect.id)}">${esc(sect.name)}</a><small>${esc(sect.type)}</small></span></th>`
+              : ""
+          }
+          <th scope="row" class="matrix-kf"><a href="#/sect/${encodeURIComponent(sect.id)}?kf=${encodeURIComponent(kf.id)}">${esc(kf.name)}</a><small>${esc(kf.rangeLabel)}${kf.rangeLabel && kf.damageType ? " · " : ""}${esc(kf.damageType)}</small></th>
+          <td class="matrix-role"><span class="role-tag role-tag--${kf.role}">${esc(kf.roleLabel)}</span></td>
+          ${cols
+            .map((meta) => {
+              const skills = kf.utilities[meta.key] || [];
+              if (!skills.length) return `<td class="matrix-cell"><span class="matrix-no" aria-label="没有${esc(meta.label)}技能">—</span></td>`;
+              const names = skills.map((skill) => skill.name).join("、");
+              return `<td class="matrix-cell${activeFunc === meta.key ? " is-active" : ""}"><span class="matrix-yes has" title="${esc(meta.label)}：${esc(names)}" aria-label="${esc(meta.label)}：${esc(names)}"><b aria-hidden="true">✓</b><i>${skills.length}</i></span></td>`;
+            })
+            .join("")}
+        </tr>`,
+      ),
+    )
+    .join("");
+  return `<div class="matrix-scroll" tabindex="0" role="region" aria-label="门派开团功能速查表，可横向滚动">
+    <table class="func-matrix">
+      <caption class="sr-only">行是门派与心法，列是职责与开团功能。对勾后的数字是可用的技能数，悬停或读屏可听技能名。</caption>
+      <thead><tr>
+        <th scope="col" class="matrix-sect">门派</th>
+        <th scope="col" class="matrix-kf">心法</th>
+        <th scope="col" class="matrix-role">职责</th>
+        ${cols.map((meta) => `<th scope="col" class="matrix-fn${activeFunc === meta.key ? " is-active" : ""}">${esc(meta.label)}</th>`).join("")}
+      </tr></thead>
+      <tbody>${body}</tbody>
+    </table>
+  </div>
+  <p class="matrix-legend"><span class="matrix-yes has"><b aria-hidden="true">✓</b><i>2</i></span> 有该功能，数字是可用技能数 · <span class="matrix-no">—</span> 没有收录该功能。点门派或心法名字进入详情；点上方功能标签可按功能筛。</p>`;
+}
+
+function sectsEmptyHtml() {
+  return `<div class="atlas-empty sects-empty"><span class="atlas-empty__seal" aria-hidden="true">空</span><h3>没有符合当前条件的门派</h3><p>放宽一项筛选，或者换个短一点的关键词；也可以从功能标签里取消一个条件再翻。</p><div class="atlas-empty__actions"><button class="btn btn-ink" type="button" data-action="sects-reset">清除全部条件</button></div></div>`;
+}
+
+function sectsResultsInnerHtml() {
+  const entries = filterSects(state.sects.filter);
+  const summary = filteredSectsSummary(entries);
+  const view = state.sects.filter.view;
+  const head = `<div class="sects-results__head">
+    <p class="sects-result-count" role="status">共 <strong>${summary.sects}</strong> 个门派 / 流派 · <strong>${summary.kungfus}</strong> 个心法</p>
+    <p class="sects-result-view">${view === "matrix" ? "功能速查表：勾选数 = 可用技能数" : "门派卡片：点名字进详情，点功能标签筛人"}</p>
+  </div>`;
+  if (!entries.length) return head + sectsEmptyHtml();
+  if (view === "matrix") return head + sectsMatrixHtml(entries);
+  return head + `<div class="sects-grid">${entries.map(sectCardHtml).join("")}</div>`;
+}
+
+function refreshSectsPage(focusSelector = "") {
+  const rows = document.getElementById("sects-filter-rows");
+  if (rows) rows.innerHTML = sectsFilterRowsHtml();
+  const active = document.getElementById("sects-active");
+  if (active) active.innerHTML = sectsActiveHtml();
+  const results = document.getElementById("sects-results");
+  if (results) results.innerHTML = sectsResultsInnerHtml();
+  syncSectsUrl();
+  if (focusSelector) requestAnimationFrame(() => document.querySelector(focusSelector)?.focus({ preventScroll: true }));
+}
+
+function sectsRecentHtml() {
+  const items = state.sectRecent.map((record) => state.sects.byId.get(record.id)).filter(Boolean);
+  if (!items.length) return "";
+  return `<section class="sects-recent" aria-labelledby="sects-recent-title">
+    <div class="wrap">
+      <div class="sects-recent__head">
+        <h2 id="sects-recent-title">最近翻阅的门派</h2>
+        <button class="atlas-text-btn" type="button" data-action="sect-clear-recent">${icon("trash", 15)}清除最近浏览</button>
+      </div>
+      <ol class="sects-recent__list">
+        ${items
+          .map(
+            (sect) => `<li><a class="recent-sect" href="#/sect/${encodeURIComponent(sect.id)}"><span class="recent-sect__badge">${sectBadge(sect, { size: 42 })}</span><span class="recent-sect__text"><strong>${esc(sect.name)}</strong><small>${esc(sect.type)} · ${esc(sect.kungfus.slice(0, 2).map((kf) => kf.name).join(" / "))}</small></span></a></li>`,
+          )
+          .join("")}
+      </ol>
+    </div>
+  </section>`;
+}
+
+function renderSects() {
+  const mainEl = document.getElementById("main");
+  if (!mainEl) return;
+  mainEl.innerHTML = `<div class="sects-page">
+    ${sectsHeroHtml()}
+    ${sectsRecentHtml()}
+    <section class="sects-browse" aria-label="门派列表与筛选">
+      <div class="wrap">
+        ${sectsToolbarHtml()}
+        <div id="sects-active">${sectsActiveHtml()}</div>
+        <div id="sects-results">${sectsResultsInnerHtml()}</div>
+      </div>
+    </section>
+  </div>`;
+  document.title = state.sects.filter.view === "matrix" ? "功能速查表 · 门派图鉴 · 剑网3 PVE 手册" : "门派图鉴 · 剑网3 PVE 手册";
+  updateSectFavUi("");
+  scrollWindowInstant(0);
+}
+
+function sectsLoadingHtml() {
+  return `<div class="atlas atlas--loading"><div class="wrap atlas-loading"><p class="atlas-loading__text" role="status">正在翻开门派图鉴…</p><div class="atlas-skel-grid">${Array.from({ length: 6 }, () => `<div class="atlas-skel-card" aria-hidden="true"><span class="atlas-skel-card__cover"></span><span class="atlas-skel-card__line"></span><span class="atlas-skel-card__line atlas-skel-card__line--short"></span></div>`).join("")}</div></div></div>`;
+}
+
+function sectsErrorHtml() {
+  return `<section class="error-state wrap"><span class="error-seal" aria-hidden="true">门</span><h1>门派图鉴没能翻开</h1><p>可能是本地资料读取失败或文件暂时不可用。可以重试一次，或先回到副本图鉴。</p><div class="error-state__actions"><button class="btn btn-ink" type="button" data-action="sects-retry">重新读取</button><a class="btn btn-ghost" href="#/">回到首页</a></div></section>`;
+}
+
+function sectsMissingHtml() {
+  return `<section class="error-state wrap"><span class="error-seal" aria-hidden="true">门</span><h1>没有找到这个门派</h1><p>链接里的门派编号不在当前图鉴里，可能是地址抄错了。回到门派图鉴重新找一位。</p><div class="error-state__actions"><a class="btn btn-ink" href="#/sects">回到门派图鉴</a></div></section>`;
+}
+
+/* ------------------------------------------------------------------ *
+ * 门派详情
+ * ------------------------------------------------------------------ */
+
+function utilitySkillHtml(skill) {
+  return `<li class="utility-skill">
+    <strong class="utility-skill__name">${esc(skill.name)}</strong>
+    ${skill.effect ? `<p class="utility-skill__effect">${esc(skill.effect)}</p>` : ""}
+    ${skill.note ? `<p class="utility-skill__note"><span>限制</span>${esc(skill.note)}</p>` : ""}
+  </li>`;
+}
+
+function utilityGroupsHtml(kf) {
+  const groups = UTILITY_META.filter((meta) => kungfuHasFunction(kf, meta.key));
+  if (!groups.length) {
+    return `<p class="utility-none">门派图鉴还没有列出这个心法的开团功能。实际技能以游戏内说明为准。</p>`;
+  }
+  return groups
+    .map(
+      (meta) => `<section class="utility-group" aria-labelledby="util-${esc(meta.key)}">
+        <header class="utility-group__head">
+          <span class="utility-group__glyph" aria-hidden="true">${esc(meta.glyph)}</span>
+          <div class="utility-group__title"><h4 id="util-${esc(meta.key)}">${esc(meta.label)}</h4><p>${esc(meta.desc)}</p></div>
+          <span class="utility-group__n">${(kf.utilities[meta.key] || []).length} 个技能</span>
+        </header>
+        <ul class="utility-skills">${(kf.utilities[meta.key] || []).map(utilitySkillHtml).join("")}</ul>
+      </section>`,
+    )
+    .join("");
+}
+
+function kungfuBlockHtml(sect, kf, index, total) {
+  const tags = [
+    `<span class="role-tag role-tag--${kf.role}">${esc(kf.roleLabel)}</span>`,
+    kf.rangeLabel ? `<span class="kf-meta">${esc(kf.rangeLabel)}</span>` : "",
+    kf.damageType ? `<span class="kf-meta">${esc(kf.damageType)}</span>` : "",
+    kf.primaryAttribute ? `<span class="kf-meta">主属性 · ${esc(kf.primaryAttribute)}</span>` : "",
+    kf.resource ? `<span class="kf-meta">资源 · ${esc(kf.resource)}</span>` : "",
+  ]
+    .filter(Boolean)
+    .join("");
+  return `<section class="kungfu-block" id="${kungfuDomId(sect, kf)}" data-kungfu="${esc(kf.id)}" aria-labelledby="kf-title-${domToken(kf.id)}">
+    <header class="kungfu-head">
+      <div class="kungfu-head__top">
+        <div class="kungfu-head__copy">
+          <p class="kungfu-head__no">心法 ${pad2(index + 1)} / ${pad2(total)}</p>
+          <h2 class="kungfu-head__name" id="kf-title-${domToken(kf.id)}">${esc(kf.name)}</h2>
+          ${kf.aliases.length ? `<p class="kungfu-head__aliases">别称：${esc(kf.aliases.join(" / "))}</p>` : ""}
+          <div class="kungfu-tags">${tags}</div>
+        </div>
+        ${kf.oneLiner ? `<p class="kungfu-oneliner">${esc(kf.oneLiner)}</p>` : ""}
+      </div>
+    </header>
+    <div class="kungfu-grid">
+      <div class="kungfu-main">
+        ${kf.overview ? `<p class="kungfu-overview">${esc(kf.overview)}</p>` : ""}
+        ${kf.strengths.length || kf.watch.length
+          ? `<div class="kungfu-points">
+              ${kf.strengths.length ? `<section class="kungfu-points__col kungfu-points__col--good" aria-label="心法优势"><h3>心法优势</h3><ul>${kf.strengths.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></section>` : ""}
+              ${kf.watch.length ? `<section class="kungfu-points__col kungfu-points__col--watch" aria-label="开团注意"><h3>开团注意</h3><ul>${kf.watch.map((item) => `<li>${esc(item)}</li>`).join("")}</ul></section>` : ""}
+            </div>`
+          : ""}
+        ${kf.raidLeaderNote ? `<aside class="leader-note" aria-label="团长视角"><span class="leader-note__label">团长视角</span><p>${esc(kf.raidLeaderNote)}</p></aside>` : ""}
+      </div>
+      <aside class="kungfu-utils" aria-label="${esc(kf.name)} 开团功能速查">
+        <header class="kungfu-utils__head"><p class="kicker">开团功能速查</p><h3>${esc(kf.name)} 能做什么</h3></header>
+        ${utilityGroupsHtml(kf)}
+      </aside>
+    </div>
+  </section>`;
+}
+
+function sectRelatedHtml(sect) {
+  const index = state.sects.items.findIndex((item) => item.id === sect.id);
+  if (index < 0) return "";
+  const prev = state.sects.items[(index - 1 + state.sects.items.length) % state.sects.items.length];
+  const next = state.sects.items[(index + 1) % state.sects.items.length];
+  if (!prev || !next || prev.id === next.id) return "";
+  return `<nav class="sect-related" aria-label="相邻门派">
+    <a class="sect-related__link" href="#/sect/${encodeURIComponent(prev.id)}"><small>上一个</small><strong>${esc(prev.name)}</strong><span>${esc(prev.kungfus.map((kf) => kf.name).join(" / "))}</span></a>
+    <a class="sect-related__link sect-related__link--next" href="#/sect/${encodeURIComponent(next.id)}"><small>下一个</small><strong>${esc(next.name)}</strong><span>${esc(next.kungfus.map((kf) => kf.name).join(" / "))}</span></a>
+  </nav>`;
+}
+
+function sectDetailHtml(sect) {
+  const kungfus = sect.kungfus;
+  return `<div class="sect-page" style="--sect-color:${esc(sect.color)}">
+    <header class="sect-hero">
+      <div class="sect-hero__cover" aria-hidden="true">${sectCover(sect, { className: "sect-cover--hero" })}</div>
+      <div class="wrap sect-hero__inner">
+        <nav class="atlas-crumbs sect-crumbs" aria-label="面包屑"><a href="#/">PVE 手册</a><span aria-hidden="true">/</span><a href="#/sects">门派图鉴</a><span aria-hidden="true">/</span><span aria-current="page">${esc(sect.name)}</span></nav>
+        <div class="sect-hero__grid">
+          <div class="sect-hero__badge">${sectBadge(sect, { size: 216 })}</div>
+          <div class="sect-hero__copy">
+            <p class="sect-hero__meta"><span class="sect-type">${esc(sect.type)}</span>${sect.aliases.length ? `<span>别名 · ${esc(sect.aliases.join(" / "))}</span>` : ""}</p>
+            <h1 class="sect-hero__title">${esc(sect.name)}</h1>
+            ${sect.tagline ? `<p class="sect-hero__tagline">${esc(sect.tagline)}</p>` : ""}
+            ${sect.intro ? `<p class="sect-hero__intro">${esc(sect.intro)}</p>` : ""}
+            <div class="sect-hero__actions">
+              ${sectFavButtonHtml(sect, true)}
+              <button class="btn btn-ghost sect-share" type="button" data-share-sect="${esc(sect.id)}">${icon("share", 16)}复制分享链接</button>
+              <a class="btn btn-ghost" href="#/sects">${icon("chevronLeft", 16)}返回门派图鉴</a>
+            </div>
+          </div>
+        </div>
+        <nav class="sect-kfjump" aria-label="心法锚点">
+          <span class="sect-kfjump__label">心法</span>
+          ${kungfus
+            .map(
+              (kf) => `<a class="sect-kfjump__item" href="#/sect/${encodeURIComponent(sect.id)}?kf=${encodeURIComponent(kf.id)}" data-kfjump="${esc(kf.id)}"><strong>${esc(kf.name)}</strong><span>${esc(kf.roleLabel)} · ${esc(kf.rangeLabel || kf.damageType)}</span></a>`,
+            )
+            .join("")}
+          <button class="sect-kfjump__item sect-kfjump__matrix" type="button" data-action="sect-open-matrix" data-funcs="${esc([...new Set(kungfus.flatMap((kf) => UTILITY_META.filter((meta) => kungfuHasFunction(kf, meta.key)).map((meta) => meta.key)))].join(","))}">在功能速查表里看${icon("arrow", 14)}</button>
+        </nav>
+      </div>
+    </header>
+    <div class="wrap sect-body">
+      ${kungfus.map((kf, index) => kungfuBlockHtml(sect, kf, index, kungfus.length)).join("")}
+      ${sectRelatedHtml(sect)}
+      <p class="sect-footnote">门派定位与开团功能整理自公开资料，仅供团队参考；具体技能效果、范围与冷却以游戏内说明为准。</p>
+    </div>
+  </div>`;
+}
+
+function scrollToKungfu(sect, kfId, smooth = true) {
+  const el = document.getElementById(`kf-${domToken(sect.id)}-${domToken(kfId)}`);
+  if (!el) return;
+  el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
+  el.classList.add("is-target");
+  document.querySelectorAll("[data-kfjump]").forEach((link) => {
+    const on = link.getAttribute("data-kfjump") === kfId;
+    link.classList.toggle("is-active", on);
+    if (on) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  window.setTimeout(() => el.classList.remove("is-target"), 2200);
+}
+
+function renderSect(sect, route) {
+  const mainEl = document.getElementById("main");
+  if (!mainEl) return;
+  mainEl.innerHTML = sectDetailHtml(sect);
+  document.title = `${sect.name} · 门派图鉴 · 剑网3 PVE 手册`;
+  scrollWindowInstant(0);
+  const kfId = route && route.query ? route.query.get("kf") : "";
+  if (kfId && sect.kungfus.some((kf) => kf.id === kfId)) {
+    requestAnimationFrame(() => scrollToKungfu(sect, kfId, false));
+  }
+}
+
+/* ------------------------------------------------------------------ *
+ * 开团手册
+ * ------------------------------------------------------------------ */
+
+const HANDBOOK_FUNCTION_LINKS = {
+  "before-raid": ["raidBuff", "raidMitigation"],
+  roster: ["raidBuff", "singleMitigation"],
+  dispel: ["dispel"],
+  interrupt: ["interrupt"],
+  mitigation: ["raidMitigation", "singleMitigation"],
+  "battle-rez": ["revive"],
+  command: ["interrupt", "raidMitigation"],
+  terms: ["dispel"],
+  progression: ["raidBuff"],
+};
+
+function handbookFunctionLinksHtml(section) {
+  const keys = HANDBOOK_FUNCTION_LINKS[section.id] || [];
+  if (!keys.length) return "";
+  return `<nav class="hb-section__func" aria-label="按功能找门派"><span>按功能找门派</span>${keys
+    .map((key) => {
+      const meta = UTILITY_BY_KEY.get(key);
+      return `<a href="#/sects?func=${encodeURIComponent(key)}">${esc(meta.label)}${icon("arrow", 13)}</a>`;
+    })
+    .join("")}</nav>`;
+}
+
+function handbookTableHtml(table, label) {
+  if (!table || !table.rows.length) return "";
+  const headers = table.headers.length ? table.headers : [];
+  return `<div class="hb-table-wrap" tabindex="0" role="region" aria-label="${esc(label)}，可横向滚动">
+    <table class="hb-table">
+      ${headers.length ? `<thead><tr>${headers.map((cell) => `<th scope="col">${esc(cell)}</th>`).join("")}</tr></thead>` : ""}
+      <tbody>${table.rows
+        .map(
+          (row) => `<tr>${row.map((cell, cellIndex) => (cellIndex === 0 ? `<th scope="row">${esc(cell)}</th>` : `<td>${esc(cell)}</td>`)).join("")}</tr>`,
+        )
+        .join("")}</tbody>
+    </table>
+  </div>`;
+}
+
+function handbookCardsHtml(cards) {
+  return `<div class="hb-cards">${cards
+    .map(
+      (card) => `<article class="hb-card">
+        ${card.tag ? `<span class="hb-card__tag">${esc(card.tag)}</span>` : ""}
+        <h4 class="hb-card__title">${esc(card.title)}</h4>
+        ${card.text ? `<p class="hb-card__text">${esc(card.text)}</p>` : ""}
+      </article>`,
+    )
+    .join("")}</div>`;
+}
+
+function handbookBlockHtml(block, section, blockIndex) {
+  const parts = [];
+  if (block.paragraphs.length) parts.push(`<div class="hb-paras">${block.paragraphs.map((text) => `<p>${esc(text)}</p>`).join("")}</div>`);
+  if (block.bullets.length) parts.push(`<ul class="hb-bullets">${block.bullets.map((item) => `<li>${esc(item)}</li>`).join("")}</ul>`);
+  if (block.steps.length) parts.push(`<ol class="hb-steps">${block.steps.map((item, index) => `<li><span class="hb-steps__no" aria-hidden="true">${index + 1}</span><p>${esc(item)}</p></li>`).join("")}</ol>`);
+  if (block.cards.length) parts.push(handbookCardsHtml(block.cards));
+  if (block.table) parts.push(handbookTableHtml(block.table, `${section.title} · ${block.heading || "表格"}`));
+  if (!parts.length) return "";
+  return `<div class="hb-block" data-hb-block="${blockIndex}">
+    ${block.heading ? `<h3 class="hb-heading">${esc(block.heading)}</h3>` : ""}
+    ${parts.join("")}
+  </div>`;
+}
+
+function handbookSectionHtml(section, index) {
+  return `<section class="hb-section" id="${hbDomId(section.id)}" data-hb-section="${esc(section.id)}" aria-labelledby="hb-title-${domToken(section.id)}">
+    <header class="hb-section__head">
+      <div class="hb-section__top">
+        <p class="hb-section__no">第 ${CN_NUM[index + 1] || index + 1} 章</p>
+        <button class="hb-share" type="button" data-copy-hb="${esc(section.id)}" aria-label="复制「${esc(section.title)}」的章节链接">${icon("share", 15)}复制锚点</button>
+      </div>
+      <h2 class="hb-section__title" id="hb-title-${domToken(section.id)}">${esc(section.title)}</h2>
+      ${section.subtitle ? `<p class="hb-section__sub">${esc(section.subtitle)}</p>` : ""}
+      ${section.intro ? `<p class="hb-section__intro">${esc(section.intro)}</p>` : ""}
+      ${handbookFunctionLinksHtml(section)}
+    </header>
+    <div class="hb-section__body">${section.blocks.map((block, blockIndex) => handbookBlockHtml(block, section, blockIndex)).join("")}</div>
+  </section>`;
+}
+
+function handbookTocInnerHtml() {
+  const data = state.handbook.data;
+  if (!data) return "";
+  return `<ol class="hb-toc">${data.sections
+    .map(
+      (section, index) => `<li><a href="#/handbook/${encodeURIComponent(section.id)}" data-hb-toc="${esc(section.id)}"><span class="hb-toc__no">${pad2(index + 1)}</span><span class="hb-toc__text"><strong>${esc(section.title)}</strong><small>${esc(section.subtitle)}</small></span></a></li>`,
+    )
+    .join("")}</ol>`;
+}
+
+function handbookHtml(data, route) {
+  const sectionId = route && route.section ? route.section : "";
+  return `<div class="hb-page">
+    <header class="hb-hero">
+      <div class="wrap">
+        <nav class="atlas-crumbs" aria-label="面包屑"><a href="#/">PVE 手册</a><span aria-hidden="true">/</span><span aria-current="page">开团手册</span></nav>
+        <p class="kicker">给团长和回归玩家</p>
+        <h1 class="hb-hero__title">${esc(data.title)}</h1>
+        ${data.subtitle ? `<p class="hb-hero__subtitle">${esc(data.subtitle)}</p>` : ""}
+        ${data.intro ? `<p class="hb-hero__intro">${esc(data.intro)}</p>` : ""}
+        <ul class="hb-hero__meta" aria-label="手册概况"><li><strong>${data.sections.length}</strong> 章</li><li><strong>${data.quickStart.length}</strong> 件开团前的事</li><li>目录可检索 · 每章可复制锚点</li></ul>
+      </div>
+    </header>
+    <div class="wrap hb-quickwrap">
+      <section class="hb-quick" aria-labelledby="hb-quick-title">
+        <header class="hb-quick__head">
+          <p class="kicker">先看这里</p>
+          <h2 id="hb-quick-title">开团前，先做完这几件事</h2>
+          <p>六件事逐条确认，进本之后只做已经说好的事。</p>
+        </header>
+        <ol class="hb-quick__list">${data.quickStart.map((text, index) => `<li class="hb-quick__item"><span class="hb-quick__no" aria-hidden="true">${pad2(index + 1)}</span><p>${esc(text)}</p></li>`).join("")}</ol>
+      </section>
+      <section class="hb-findby" aria-labelledby="hb-findby-title">
+        <div>
+          <p class="kicker">团长速查</p>
+          <h2 id="hb-findby-title">按功能找门派</h2>
+          <p>看哪一章要派人做功能，直接跳到门派图鉴，按功能筛出有心法的人。</p>
+        </div>
+        <div class="hb-findby__chips">${UTILITY_META.map((meta) => `<a href="#/sects?func=${encodeURIComponent(meta.key)}"><span aria-hidden="true">${esc(meta.glyph)}</span>${esc(meta.label)}${icon("arrow", 13)}</a>`).join("")}</div>
+      </section>
+    </div>
+    <div class="wrap hb-layout">
+      <aside class="hb-aside" aria-label="手册目录">
+        <div class="hb-aside__inner">
+          <p class="hb-aside__label">目录</p>
+          <label class="hb-aside__search">
+            <span class="sr-only">搜索手册目录</span>
+            ${icon("search", 16)}
+            <input type="search" data-handbook-q placeholder="搜章节、口令或术语…" value="${esc(state.handbook.q)}" autocomplete="off" spellcheck="false" />
+          </label>
+          <p class="hb-aside__count" data-handbook-toc-count role="status">共 ${data.sections.length} 章</p>
+          ${handbookTocInnerHtml()}
+        </div>
+      </aside>
+      <div class="hb-main">
+        <div class="hb-mobilebar">
+          <button class="hb-mobilebar__toc" type="button" data-action="hb-drawer-open" aria-controls="drawer-root" aria-expanded="false">${icon("toc", 17)}目录</button>
+          <span class="hb-mobilebar__now" data-hb-now>${esc(data.sections[0] ? data.sections[0].title : "")}</span>
+          <label class="hb-mobilebar__search"><span class="sr-only">搜索手册目录</span>${icon("search", 16)}<input type="search" data-handbook-q placeholder="搜目录…" value="${esc(state.handbook.q)}" autocomplete="off" spellcheck="false" /></label>
+        </div>
+        ${data.sections.map((section, index) => handbookSectionHtml(section, index)).join("")}
+        <footer class="hb-foot">
+          <p>读完这一章，回到目录挑下一章；或者把这一页发给今晚的团长。</p>
+          <button class="btn btn-ghost" type="button" data-scroll="top">${icon("up", 16)}回到顶部</button>
+        </footer>
+      </div>
+    </div>
+    <button class="hb-top" type="button" data-scroll="top" aria-label="回到顶部">${icon("up", 20)}</button>
+  </div>`;
+}
+
+function applyHandbookTocFilter(value) {
+  state.handbook.q = String(value ?? "");
+  const term = state.handbook.q.trim().toLowerCase();
+  document.querySelectorAll("input[data-handbook-q]").forEach((input) => {
+    if (input.value !== state.handbook.q) input.value = state.handbook.q;
+  });
+  const data = state.handbook.data;
+  if (!data) return { matches: 0, firstId: "" };
+  let matches = 0;
+  let firstId = "";
+  document.querySelectorAll("[data-hb-toc]").forEach((link) => {
+    const section = data.sections.find((item) => item.id === link.getAttribute("data-hb-toc"));
+    const hit = !term || handbookSectionText(section).includes(term);
+    link.classList.toggle("is-match", Boolean(term) && hit);
+    link.classList.toggle("is-dim", Boolean(term) && !hit);
+    if (term && hit) {
+      matches += 1;
+      if (!firstId) firstId = section.id;
+    }
+  });
+  const label = term ? `命中 ${matches} / ${data.sections.length} 章` : `共 ${data.sections.length} 章`;
+  document.querySelectorAll("[data-handbook-toc-count]").forEach((el) => {
+    el.textContent = label;
+  });
+  return { matches, firstId };
+}
+
+function updateHandbookSpy() {
+  const sections = [...document.querySelectorAll("[data-hb-section]")];
+  if (!sections.length) return;
+  const line = window.scrollY + 170;
+  let current = sections[0];
+  for (const section of sections) {
+    if (section.getBoundingClientRect().top + window.scrollY <= line) current = section;
+    else break;
+  }
+  const id = current.getAttribute("data-hb-section");
+  document.querySelectorAll("[data-hb-toc]").forEach((link) => {
+    const on = link.getAttribute("data-hb-toc") === id;
+    link.classList.toggle("is-current", on);
+    if (on) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+  const now = document.querySelector("[data-hb-now]");
+  if (now) now.textContent = current.querySelector(".hb-section__title")?.textContent || "";
+  const activeLink = document.querySelector(".hb-aside [data-hb-toc].is-current");
+  const aside = activeLink ? activeLink.closest(".hb-aside__inner") : null;
+  if (activeLink && aside && aside.scrollHeight > aside.clientHeight + 4) {
+    const top = activeLink.offsetTop;
+    if (top < aside.scrollTop + 30 || top + activeLink.offsetHeight > aside.scrollTop + aside.clientHeight - 30) {
+      aside.scrollTop = Math.max(0, top - aside.clientHeight / 2);
+    }
+  }
+}
+
+function jumpToHandbookSection(id, smooth = true) {
+  const el = document.getElementById(hbDomId(id));
+  if (!el) return;
+  if (state.handbook.drawer) closeDrawer(false);
+  history.replaceState(null, "", `${location.pathname}${location.search}#/handbook/${encodeURIComponent(id)}`);
+  el.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
+  el.classList.add("is-flash");
+  window.setTimeout(() => el.classList.remove("is-flash"), 1900);
+}
+
+function renderHandbook(route) {
+  const mainEl = document.getElementById("main");
+  const data = state.handbook.data;
+  if (!mainEl || !data) return;
+  mainEl.innerHTML = handbookHtml(data, route);
+  document.title = `${data.title} · 剑网3 PVE 手册`;
+  scrollWindowInstant(0);
+  applyHandbookTocFilter(state.handbook.q || (route && route.query ? route.query.get("q") || "" : ""));
+  updateHandbookSpy();
+  if (route && route.section) {
+    const exists = data.sections.some((section) => section.id === route.section);
+    if (exists) requestAnimationFrame(() => jumpToHandbookSection(route.section, false));
+  }
+}
+
+function handbookErrorHtml() {
+  return `<section class="error-state wrap"><span class="error-seal" aria-hidden="true">册</span><h1>开团手册没能翻开</h1><p>可能是本地资料读取失败或文件暂时不可用。可以重试一次，或先在门派图鉴里按功能找人。</p><div class="error-state__actions"><button class="btn btn-ink" type="button" data-action="hb-retry">重新读取</button><a class="btn btn-ghost" href="#/sects">去门派图鉴</a></div></section>`;
+}
+
+/* ------------------------------------------------------------------ *
  * 全局渲染
  * ------------------------------------------------------------------ */
 
 function updateNav(view) {
-  const activeKey = view === "collection" ? "favorites" : view === "atlas" || view === "dungeon" ? "atlas" : view === "guide" ? "guide" : "";
+  const activeKey =
+    view === "collection"
+      ? "favorites"
+      : view === "atlas" || view === "dungeon"
+        ? "atlas"
+        : view === "guide"
+          ? "guide"
+          : view === "sects" || view === "sect"
+            ? "sects"
+            : view === "handbook"
+              ? "handbook"
+              : "";
   document.querySelectorAll(".main-nav a[data-nav]").forEach((link) => {
     if (link.dataset.nav === activeKey) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -2530,6 +4085,55 @@ function render() {
     return;
   }
 
+  if (view === "sects") {
+    updateNav("sects");
+    if (!state.sects.loaded) {
+      document.getElementById("main").innerHTML = state.sects.error ? sectsErrorHtml() : sectsLoadingHtml();
+      document.title = state.sects.error ? "门派图鉴没能翻开 · 剑网3 PVE 手册" : "正在翻开门派图鉴 · 剑网3 PVE 手册";
+      if (state.sects.error) return;
+      if (!state.sects.loading) loadSectsData().then(() => render());
+      return;
+    }
+    syncSectsFilterFromRoute(route);
+    renderSects();
+    return;
+  }
+
+  if (view === "sect") {
+    updateNav("sects");
+    if (!state.sects.loaded) {
+      document.getElementById("main").innerHTML = state.sects.error ? sectsErrorHtml() : sectsLoadingHtml();
+      if (state.sects.error) {
+        document.title = "门派图鉴没能翻开 · 剑网3 PVE 手册";
+        return;
+      }
+      if (!state.sects.loading) loadSectsData().then(() => render());
+      return;
+    }
+    const sect = state.sects.byId.get(route.id);
+    if (!sect) {
+      document.getElementById("main").innerHTML = sectsMissingHtml();
+      document.title = "没有找到这个门派 · 剑网3 PVE 手册";
+      return;
+    }
+    recordSectRecent(sect.id);
+    renderSect(sect, route);
+    return;
+  }
+
+  if (view === "handbook") {
+    updateNav("handbook");
+    if (!state.handbook.loaded) {
+      document.getElementById("main").innerHTML = state.handbook.error ? handbookErrorHtml() : atlasSkeletonHtml("正在翻开开团手册…");
+      document.title = state.handbook.error ? "开团手册没能翻开 · 剑网3 PVE 手册" : "正在翻开开团手册 · 剑网3 PVE 手册";
+      if (!state.handbook.error && !state.handbook.loading) loadHandbookData().then(() => render());
+      return;
+    }
+    state.handbook.q = route.query.get("q") || state.handbook.q || "";
+    renderHandbook(route);
+    return;
+  }
+
   if (view === "atlas" || view === "collection") {
     if (!state.atlas.loaded) {
       updateNav(view);
@@ -2540,8 +4144,12 @@ function render() {
     syncAtlasFilterFromRoute(route);
     renderAtlas(view);
     updateNav(view);
-    document.title = view === "collection" ? "我的收藏 · 剑网三副本图鉴" : "剑网三 · 副本图鉴 — 旗舰服全副本目录与原创精编攻略";
+    document.title = view === "collection" ? "我的收藏 · 剑网3 PVE 手册" : "副本图鉴 · 剑网3 PVE 手册 — 旗舰服全副本目录与原创精编攻略";
     scrollWindowInstant(0);
+    if (view === "atlas" && route.query.get("scroll") === "curated") {
+      const shelf = document.getElementById("atlas-curated");
+      if (shelf) requestAnimationFrame(() => shelf.scrollIntoView({ behavior: "instant", block: "start" }));
+    }
     return;
   }
 
@@ -2678,6 +4286,107 @@ function bindGlobalEvents() {
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
+
+    const scopeButton = target.closest("[data-search-scope]");
+    if (scopeButton) {
+      event.preventDefault();
+      setPortalSearchScope(scopeButton.getAttribute("data-search-scope") || "local");
+      return;
+    }
+
+    const sectFavButton = target.closest("[data-sect-fav]");
+    if (sectFavButton) {
+      event.preventDefault();
+      toggleSectFavorite(sectFavButton.getAttribute("data-sect-fav") || "");
+      return;
+    }
+
+    const sectFilterButton = target.closest("[data-sf-role], [data-sf-range], [data-sf-damage]");
+    if (sectFilterButton) {
+      event.preventDefault();
+      let key = "role";
+      if (sectFilterButton.hasAttribute("data-sf-range")) key = "range";
+      else if (sectFilterButton.hasAttribute("data-sf-damage")) key = "damage";
+      const value = sectFilterButton.getAttribute(`data-sf-${key}`) || "all";
+      state.sects.filter[key] = value;
+      refreshSectsPage(`[data-sf-${key}="${cssEscape(value)}"]`);
+      return;
+    }
+
+    const sectFuncButton = target.closest("[data-sf-func]");
+    if (sectFuncButton) {
+      event.preventDefault();
+      const value = sectFuncButton.getAttribute("data-sf-func") || "all";
+      if (value === "all") state.sects.filter.funcs.clear();
+      else if (state.sects.filter.funcs.has(value)) state.sects.filter.funcs.delete(value);
+      else state.sects.filter.funcs.add(value);
+      refreshSectsPage(`[data-sf-func="${cssEscape(value)}"]`);
+      return;
+    }
+
+    const sectFavFilter = target.closest("[data-sf-fav]");
+    if (sectFavFilter) {
+      event.preventDefault();
+      state.sects.filter.fav = !state.sects.filter.fav;
+      refreshSectsPage("[data-sf-fav]");
+      return;
+    }
+
+    const sectRemove = target.closest("[data-sects-remove]");
+    if (sectRemove) {
+      event.preventDefault();
+      const key = sectRemove.getAttribute("data-sects-remove") || "";
+      const filter = state.sects.filter;
+      if (key === "q") {
+        filter.q = "";
+        const input = document.getElementById("sects-search");
+        if (input) input.value = "";
+        document.querySelector('[data-action="sects-search-clear"]')?.setAttribute("hidden", "");
+      } else if (key === "fav") filter.fav = false;
+      else if (key.startsWith("func:")) filter.funcs.delete(key.slice(5));
+      else if (["role", "range", "damage"].includes(key)) filter[key] = "all";
+      refreshSectsPage();
+      return;
+    }
+
+    const kfJump = target.closest("[data-kfjump]");
+    if (kfJump) {
+      event.preventDefault();
+      const route = currentRoute();
+      const sect = route.view === "sect" && route.id ? state.sects.byId.get(route.id) : null;
+      const kfId = kfJump.getAttribute("data-kfjump") || "";
+      if (sect && sect.kungfus.some((kf) => kf.id === kfId)) {
+        history.replaceState(null, "", `${location.pathname}${location.search}#/sect/${encodeURIComponent(sect.id)}?kf=${encodeURIComponent(kfId)}`);
+        scrollToKungfu(sect, kfId, true);
+      }
+      return;
+    }
+
+    const shareSect = target.closest("[data-share-sect]");
+    if (shareSect) {
+      event.preventDefault();
+      const sect = state.sects.byId.get(shareSect.getAttribute("data-share-sect") || "");
+      if (!sect) return;
+      const url = `${location.origin}${location.pathname}${location.search}#/sect/${encodeURIComponent(sect.id)}`;
+      copyText(url).then((ok) => showToast(ok ? `已复制 ${sect.name} 的门派链接` : "没复制上，请长按地址栏手动复制"));
+      return;
+    }
+
+    const handbookTocLink = target.closest("[data-hb-toc]");
+    if (handbookTocLink) {
+      event.preventDefault();
+      jumpToHandbookSection(handbookTocLink.getAttribute("data-hb-toc") || "", true);
+      return;
+    }
+
+    const copyHandbook = target.closest("[data-copy-hb]");
+    if (copyHandbook) {
+      event.preventDefault();
+      const id = copyHandbook.getAttribute("data-copy-hb") || "";
+      const url = `${location.origin}${location.pathname}${location.search}#/handbook/${encodeURIComponent(id)}`;
+      copyText(url).then((ok) => showToast(ok ? "已复制本章锚点链接" : "没复制上，请长按地址栏手动复制"));
+      return;
+    }
 
     if (target.classList.contains("lightbox")) {
       closeGuideLightbox(true);
@@ -2879,22 +4588,83 @@ function bindGlobalEvents() {
       } else if (action === "atlas-retry") {
         event.preventDefault();
         retryAtlas();
+      } else if (action === "sects-reset") {
+        event.preventDefault();
+        state.sects.filter = { q: "", role: "all", range: "all", damage: "all", funcs: new Set(), fav: false, view: state.sects.filter.view };
+        const search = document.getElementById("sects-search");
+        if (search) search.value = "";
+        document.querySelector('[data-action="sects-search-clear"]')?.setAttribute("hidden", "");
+        refreshSectsPage();
+      } else if (action === "sects-search-clear") {
+        event.preventDefault();
+        state.sects.filter.q = "";
+        const search = document.getElementById("sects-search");
+        if (search) search.value = "";
+        actionButton.setAttribute("hidden", "");
+        refreshSectsPage();
+        search?.focus({ preventScroll: true });
+      } else if (action === "sects-retry") {
+        event.preventDefault();
+        state.sects.error = false;
+        state.sects.loaded = false;
+        document.getElementById("main").innerHTML = sectsLoadingHtml();
+        loadSectsData().then(() => render());
+      } else if (action === "sect-clear-recent") {
+        event.preventDefault();
+        clearSectRecent();
+      } else if (action === "sect-open-matrix") {
+        event.preventDefault();
+        location.hash = "#/sects?view=matrix";
+      } else if (action === "hb-drawer-open") {
+        event.preventDefault();
+        openHandbookDrawer();
+      } else if (action === "hb-retry") {
+        event.preventDefault();
+        state.handbook.error = false;
+        state.handbook.loaded = false;
+        document.getElementById("main").innerHTML = atlasSkeletonHtml("正在翻开开团手册…");
+        loadHandbookData().then(() => render());
       }
     }
   });
 
   document.addEventListener("input", (event) => {
     const target = event.target;
-    if (target instanceof HTMLInputElement && (target.id === "atlas-search" || target.id === "atlas-hero-search")) {
-      handleAtlasSearchInput(target);
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.id === "sects-search") {
+      state.sects.filter.q = target.value;
+      document.querySelector('[data-action="sects-search-clear"]')?.toggleAttribute("hidden", !target.value);
+      refreshSectsPage();
+      return;
     }
+    if (target.hasAttribute("data-handbook-q")) {
+      applyHandbookTocFilter(target.value);
+      return;
+    }
+    if (target.id === "atlas-hero-search" && state.portal.searchScope === "global") {
+      handlePortalGlobalInput(target);
+      return;
+    }
+    if (target.id === "atlas-search" || target.id === "atlas-hero-search") handleAtlasSearchInput(target);
   });
 
   document.addEventListener("search", (event) => {
     const target = event.target;
-    if (target instanceof HTMLInputElement && (target.id === "atlas-search" || target.id === "atlas-hero-search")) {
-      handleAtlasSearchInput(target);
+    if (!(target instanceof HTMLInputElement)) return;
+    if (target.id === "sects-search") {
+      state.sects.filter.q = target.value;
+      refreshSectsPage();
+      return;
     }
+    if (target.hasAttribute("data-handbook-q")) {
+      applyHandbookTocFilter(target.value);
+      return;
+    }
+    if (target.id === "atlas-hero-search" && state.portal.searchScope === "global") {
+      handlePortalGlobalInput(target);
+      return;
+    }
+    if (target.id === "atlas-search" || target.id === "atlas-hero-search") handleAtlasSearchInput(target);
   });
 
   document.addEventListener("change", (event) => {
@@ -2914,8 +4684,14 @@ function bindGlobalEvents() {
     if (!atlasForm) return;
     event.preventDefault();
     const atlasInput = atlasForm.querySelector("input[data-atlas-q]");
-    if (atlasInput) handleAtlasSearchInput(atlasInput);
-    document.getElementById("atlas-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!atlasInput) return;
+    if (state.portal.searchScope === "global") {
+      handlePortalGlobalInput(atlasInput);
+      document.getElementById("portal-search-results")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } else {
+      handleAtlasSearchInput(atlasInput);
+      document.getElementById("atlas-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   });
 
   document.addEventListener("keydown", (event) => {
@@ -2926,6 +4702,11 @@ function bindGlobalEvents() {
         return;
       }
       if (state.guide.drawer) {
+        event.preventDefault();
+        closeDrawer(true);
+        return;
+      }
+      if (state.handbook.drawer) {
         event.preventDefault();
         closeDrawer(true);
         return;
@@ -2947,6 +4728,31 @@ function bindGlobalEvents() {
       if (event.key === "Tab") trapFocus(document.getElementById("drawer-root"), event);
       return;
     }
+    if (state.handbook.drawer) {
+      if (event.key === "Tab") trapFocus(document.getElementById("drawer-root"), event);
+      return;
+    }
+    if (event.key === "Enter" && event.target instanceof HTMLInputElement && event.target.hasAttribute("data-handbook-q")) {
+      event.preventDefault();
+      const result = applyHandbookTocFilter(event.target.value);
+      if (result.firstId) jumpToHandbookSection(result.firstId, true);
+      return;
+    }
+    if (event.key === "Escape" && event.target instanceof HTMLInputElement && event.target.id === "sects-search") {
+      if (event.target.value) {
+        event.target.value = "";
+        state.sects.filter.q = "";
+        document.querySelector('[data-action="sects-search-clear"]')?.setAttribute("hidden", "");
+        refreshSectsPage();
+      }
+      event.target.blur();
+      return;
+    }
+    if (event.key === "Escape" && event.target instanceof HTMLInputElement && event.target.hasAttribute("data-handbook-q")) {
+      if (event.target.value) applyHandbookTocFilter("");
+      event.target.blur();
+      return;
+    }
     if (event.key === "Escape" && event.target instanceof HTMLInputElement && event.target.dataset.atlasQ) {
       if (event.target.value) {
         event.target.value = "";
@@ -2956,7 +4762,13 @@ function bindGlobalEvents() {
       return;
     }
     if (event.key === "/" && !isEditable(event.target)) {
-      const input = document.getElementById("atlas-search") || document.querySelector("input[data-atlas-q]");
+      const view = currentRoute().view;
+      const input =
+        view === "sects"
+          ? document.getElementById("sects-search")
+          : view === "handbook"
+            ? [...document.querySelectorAll("input[data-handbook-q]")].find((node) => node.offsetParent !== null)
+            : document.getElementById("atlas-search") || document.querySelector("input[data-atlas-q]");
       if (input) {
         event.preventDefault();
         input.focus();
@@ -2966,12 +4778,20 @@ function bindGlobalEvents() {
   });
 
   window.addEventListener("hashchange", () => {
-    const hadOverlay = Boolean(state.guide.drawer || state.guide.lightbox);
+    const hadOverlay = Boolean(state.guide.drawer || state.guide.lightbox || state.handbook.drawer);
     if (state.guide.drawer) closeDrawer(false);
+    if (state.handbook.drawer) closeDrawer(false);
     if (state.guide.lightbox) closeGuideLightbox(false);
     const active = document.activeElement;
     const hadFocus = active instanceof HTMLElement && active !== document.body;
     render();
+    const nextRoute = currentRoute();
+    const wantsAnchor =
+      (nextRoute.view === "guide" && nextRoute.query && nextRoute.query.get("boss")) ||
+      (nextRoute.view === "sect" && nextRoute.query && nextRoute.query.get("kf")) ||
+      (nextRoute.view === "handbook" && nextRoute.section) ||
+      (nextRoute.view === "atlas" && nextRoute.query && nextRoute.query.get("scroll") === "curated");
+    if (!wantsAnchor) requestAnimationFrame(() => scrollWindowInstant(0));
     if (hadOverlay && hadFocus && document.activeElement === document.body) {
       requestAnimationFrame(() => document.getElementById("main")?.focus({ preventScroll: true }));
     }
@@ -2988,7 +4808,8 @@ function bindGlobalEvents() {
 async function boot() {
   bindGlobalEvents();
   loadStoredAtlasPrefs();
-  await loadAtlasData();
+  loadStoredSectPrefs();
+  await Promise.all([loadAtlasData(), loadSectsData(), loadHandbookData()]);
   render();
 }
 
