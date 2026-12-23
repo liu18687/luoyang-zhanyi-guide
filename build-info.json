@@ -1,17 +1,339 @@
 {
-  "schema": "luoyang.cloud-dist/v1",
-  "buildId": "89fa63f70bcd",
-  "deployBuild": "luoyang-89fa63f70bcd",
+  "schema": "luoyang.cloud-dist/v2",
+  "buildId": "7291b5b8a0a9",
+  "deployBuild": "luoyang-7291b5b8a0a9",
   "cleanSha256": "426dd864fe9751dd7930a29e028fd9d7a7d6c040efb23c4bc2b9540d45fc060f",
   "figuresSha256": "fa3c8b591cd02225cc8393cc01b10461c6e3bcecb32e00d2715304fa72419523",
-  "appSha256": "c93af5535a98732c0962c707ac2a20cb4e13c9369be304039667a8aad86c40e7",
-  "htmlSha256": "ea1ad147118c6f887005e455a388a37b56952a9c3450fe9fd7ed46b23f1bc1bf",
+  "appSha256": "2817059d381b3b711f78f05ec19cf541794afa51c46136e292c2fa40fd75ee0f",
+  "diagramsSha256": "0735d4576d6ea48e3ec59d057277b1a88b9ca9e6a3105925c5b489365dd42fea",
+  "dungeonsSha256": "fc3fc1b252ae11fcdaff055c6df3c169251243a4b864c0f7b4244ec394ac26e0",
+  "htmlSha256": "06d4ea4fae7018cfa4cfec8291c97cc08a95053a40727cc43ffa89a2d762e00f",
   "cleanBytes": 198934,
+  "appBytes": 131091,
+  "diagramsBytes": 57727,
   "figureCount": 35,
   "mediaBytes": 12280889,
+  "atlas": {
+    "totalEntries": 179,
+    "stdEntries": 120,
+    "curatedEntries": 5
+  },
+  "curated": [
+    {
+      "id": "std-828",
+      "path": "content/curated/std-828.json",
+      "bytes": 298144,
+      "sha256": "fd5f14a1376b6aa4f452986eafeaced20c2f9b3c60005cbd6823d7c56602c583"
+    },
+    {
+      "id": "std-832",
+      "path": "content/curated/std-832.json",
+      "bytes": 19093,
+      "sha256": "ba577f2e988463452d50e9bd8e866fb155b7cb7b05e91a2d92be539098b97e42"
+    },
+    {
+      "id": "std-842",
+      "path": "content/curated/std-842.json",
+      "bytes": 20941,
+      "sha256": "a6593ac7d3dd428101b7eb03f2ee6ed2441cfb5d9124e25da7c8bc0342fdeea5"
+    },
+    {
+      "id": "std-843",
+      "path": "content/curated/std-843.json",
+      "bytes": 19763,
+      "sha256": "7f68698b2e2f61025ab0f0ed64c160ca128a5bfc017f977919f0dc92c8588810"
+    },
+    {
+      "id": "std-844",
+      "path": "content/curated/std-844.json",
+      "bytes": 24412,
+      "sha256": "2fce5bfc997fa3fdd514b4acd6263d411b0fe08062032ebcb4cc6c30b317a623"
+    }
+  ],
   "pathAdaptation": {
-    "from": "new URL(\"../content/",
-    "to": "new URL(\"./content/",
-    "replacements": 3
-  }
+    "from": "../content/ (quoted string literal)",
+    "to": "./content/",
+    "replacements": 2,
+    "references": [
+      "curated/",
+      "dungeons/index.json"
+    ]
+  },
+  "files": [
+    {
+      "path": "assets/app.js",
+      "bytes": 131091,
+      "sha256": "2817059d381b3b711f78f05ec19cf541794afa51c46136e292c2fa40fd75ee0f"
+    },
+    {
+      "path": "assets/cover.svg",
+      "bytes": 9112,
+      "sha256": "df7cb5d4acc1c9acb21a5f5d644af7e2a6d51107137c898ec9227f633400db62"
+    },
+    {
+      "path": "assets/diagrams.js",
+      "bytes": 57727,
+      "sha256": "0735d4576d6ea48e3ec59d057277b1a88b9ca9e6a3105925c5b489365dd42fea"
+    },
+    {
+      "path": "assets/favicon.svg",
+      "bytes": 526,
+      "sha256": "3fc2635f636aae29a2a96fba4746b57bc873a32b7817e2262b540e4c27f05071"
+    },
+    {
+      "path": "assets/style.css",
+      "bytes": 131104,
+      "sha256": "3107cedddfb070b2e9cd0eb72262ab728343ec8fdb1ba5f767854848cd20a47d"
+    },
+    {
+      "path": "content/clean/bosses/ashina-chengqing.json",
+      "bytes": 46894,
+      "sha256": "12f650d2136a1421df3c7bb511116a5bc87d9530b2248237153c929f10054421"
+    },
+    {
+      "path": "content/clean/bosses/iman.json",
+      "bytes": 31781,
+      "sha256": "3bd52dd1c539970eeedc051d116901f3b175b25ef432d5d7b57080dc2323b9c2"
+    },
+    {
+      "path": "content/clean/bosses/shi-chaoyi.json",
+      "bytes": 58904,
+      "sha256": "cf563ef5bb887cf223477015b4570ed19b2e752d0d8568699390aa847a92b3e6"
+    },
+    {
+      "path": "content/clean/bosses/tian-chengsi.json",
+      "bytes": 30946,
+      "sha256": "f27ad90e9e017f1fedc5bd1b9a7d8b32ba7f1b51985737128f8922e8e95c2de3"
+    },
+    {
+      "path": "content/clean/bosses/tuli-heshun.json",
+      "bytes": 23931,
+      "sha256": "bbb2c31e1a847414c753fdfad5041af1f2042220b31d4c5aaf7ebc6357305586"
+    },
+    {
+      "path": "content/clean/luoyang.json",
+      "bytes": 198934,
+      "sha256": "426dd864fe9751dd7930a29e028fd9d7a7d6c040efb23c4bc2b9540d45fc060f"
+    },
+    {
+      "path": "content/clean/README.md",
+      "bytes": 22882,
+      "sha256": "cfeb413b3e438a77dfd73c0071af4e71e3fa9de76be9ebecc0d07430d1abcf5c"
+    },
+    {
+      "path": "content/curated/std-828.json",
+      "bytes": 298144,
+      "sha256": "fd5f14a1376b6aa4f452986eafeaced20c2f9b3c60005cbd6823d7c56602c583"
+    },
+    {
+      "path": "content/curated/std-832.json",
+      "bytes": 19093,
+      "sha256": "ba577f2e988463452d50e9bd8e866fb155b7cb7b05e91a2d92be539098b97e42"
+    },
+    {
+      "path": "content/curated/std-842.json",
+      "bytes": 20941,
+      "sha256": "a6593ac7d3dd428101b7eb03f2ee6ed2441cfb5d9124e25da7c8bc0342fdeea5"
+    },
+    {
+      "path": "content/curated/std-843.json",
+      "bytes": 19763,
+      "sha256": "7f68698b2e2f61025ab0f0ed64c160ca128a5bfc017f977919f0dc92c8588810"
+    },
+    {
+      "path": "content/curated/std-844.json",
+      "bytes": 24412,
+      "sha256": "2fce5bfc997fa3fdd514b4acd6263d411b0fe08062032ebcb4cc6c30b317a623"
+    },
+    {
+      "path": "content/dungeons/index.json",
+      "bytes": 425851,
+      "sha256": "fc3fc1b252ae11fcdaff055c6df3c169251243a4b864c0f7b4244ec394ac26e0"
+    },
+    {
+      "path": "content/media/ext/110520/boss5-balance-decision-flow.png",
+      "bytes": 1288995,
+      "sha256": "991df40185b2433eb767c55efb9d17f8bcb7f40819031bc6a86c16c4171446c9"
+    },
+    {
+      "path": "content/media/ext/111110/boss1-coffin-positions.png",
+      "bytes": 81245,
+      "sha256": "5a05c1e1d07672d0a7b8cb45e69c2865053ffb43a5b74e0b8d8a1d3d6de0d1d6"
+    },
+    {
+      "path": "content/media/ext/111110/boss1-hero-chan-refrain-range.png",
+      "bytes": 139724,
+      "sha256": "0496c75c31f026e173f0588276fb0b50feaf11f775de1989778b7967f64f0084"
+    },
+    {
+      "path": "content/media/ext/111110/boss2-position-markers.png",
+      "bytes": 64614,
+      "sha256": "3e830d5ae764562336df1382291e4b21098660d5034db3a7e0274e7d36703df0"
+    },
+    {
+      "path": "content/media/ext/111110/boss3-guiding-positions.png",
+      "bytes": 124624,
+      "sha256": "f709bce9f83affde8a47ca3c2fb27c76e80e54ff2d339f9b5f83c89ed6bbea7b"
+    },
+    {
+      "path": "content/media/ext/111110/boss3-two-boss-pull.png",
+      "bytes": 53594,
+      "sha256": "733d90f268958fda38fed250b6201b535caab085593ed28371dc04c296bd1015"
+    },
+    {
+      "path": "content/media/ext/111110/boss4-bird-ring-platform.png",
+      "bytes": 238516,
+      "sha256": "3c07a6875d05b897923c517c82dc54536e683576c69f307f3665397f66264029"
+    },
+    {
+      "path": "content/media/ext/111110/boss4-steam-share-diagram.png",
+      "bytes": 223540,
+      "sha256": "594faa56081a2263bfbfa1932d207a1b51a04bd8fe9523cd93c931d5984fae3e"
+    },
+    {
+      "path": "content/media/ext/111110/boss5-talents-and-guide-points.png",
+      "bytes": 134699,
+      "sha256": "523e86b8b8ffa0d47b2087159756b8732a8d83ba263a1322ecd940342d816da4"
+    },
+    {
+      "path": "content/media/ext/111268/25h-boss1-coffin-markers.jpg",
+      "bytes": 813707,
+      "sha256": "243f151632d7433125f5c32de4f6d0b17afb1d55ad129f9a7b8d9e0117e15169"
+    },
+    {
+      "path": "content/media/ext/111268/25h-boss2-position-markers.jpg",
+      "bytes": 731166,
+      "sha256": "c0a437e990a110ba90f50ffa3af6a6dbe02432e3608451c688f81181ac9d967d"
+    },
+    {
+      "path": "content/media/ext/111268/25h-boss3-position-markers.jpg",
+      "bytes": 909265,
+      "sha256": "99c1a1823e951df849be453cb340aa828558573da6678440f38d8364dc4f1857"
+    },
+    {
+      "path": "content/media/ext/111268/25h-boss4-position-markers.jpg",
+      "bytes": 1113200,
+      "sha256": "52b743f84a756012c1597bbba0c19404eca052af3cde0273175cd610afbb616d"
+    },
+    {
+      "path": "content/media/ext/111268/25h-boss5-p1-position-markers.jpg",
+      "bytes": 906072,
+      "sha256": "d353976ff771f10c0dc12ef6a9ac97929388946fedb74356966e6aacc285f72f"
+    },
+    {
+      "path": "content/media/ext/111268/25h-boss5-p3-position-markers.jpg",
+      "bytes": 953761,
+      "sha256": "760c7937d4f8acbd7b22730b68034d709fbbb465be778e34a20aa4b6ed3c4716"
+    },
+    {
+      "path": "content/media/ext/111274/boss5-p2-eight-zone-cycle-chart.png",
+      "bytes": 353567,
+      "sha256": "98cbb5408e48388ac2d592b052cf59e0cf71e19264faf91bf6ccc1b7893a3a21"
+    },
+    {
+      "path": "content/media/ext/111371/boss5-low-healing-taunt-guide-positions.png",
+      "bytes": 44614,
+      "sha256": "b37a4aac6166d3f0ad7e701aaa52cca771d397547b69dfabbcf48abc459f0e1b"
+    },
+    {
+      "path": "content/media/ext/111465/01-boss4-25h-p3-pre-flame.gif",
+      "bytes": 394876,
+      "sha256": "5cbfb38895f73d0541b7a0ef9860671d0d85bee776eb2c6a4b1c4414562589e7"
+    },
+    {
+      "path": "content/media/ext/111465/02-boss4-25h-p3-edge-pull-tiger.gif",
+      "bytes": 493674,
+      "sha256": "75d03cfa4eeedc36ec61039f41aee89b3c9cb9aee94d73d008e963a10da743b4"
+    },
+    {
+      "path": "content/media/ext/111465/03-boss4-25h-p3-bite-second-flame.gif",
+      "bytes": 645162,
+      "sha256": "1e978665bd75dfafe44cca4a7238f16ab7be569d870ed4f0e27da01fef0f404f"
+    },
+    {
+      "path": "content/media/ext/111465/04-boss4-25h-p3-tiger-kite.gif",
+      "bytes": 387762,
+      "sha256": "4078aab3de4b03dcdcdf98c284ead93b9fe06147c446c947aa2f71cdd1af297e"
+    },
+    {
+      "path": "content/media/ext/111595/01-boss4-25h-p3-stage6-flame-then-share.png",
+      "bytes": 509002,
+      "sha256": "bd587c8f21499b21a171944504ea7ea0d8e0eb8443587c47d5f6634b698eb289"
+    },
+    {
+      "path": "content/media/ext/111595/02-boss4-25h-p3-after-roar-flow.png",
+      "bytes": 519456,
+      "sha256": "02dd85c4ec71ec7214d16b8e29d105159ff167fb00c2be1746a712aefa4d3bd3"
+    },
+    {
+      "path": "content/media/figures.json",
+      "bytes": 60916,
+      "sha256": "fa3c8b591cd02225cc8393cc01b10461c6e3bcecb32e00d2715304fa72419523"
+    },
+    {
+      "path": "content/media/org/fig-01-boss1-timeline-25n.png",
+      "bytes": 91256,
+      "sha256": "d20c4d074c72c880f592f699df26cc28e7ef5e370f98bd5c6eccb9608dd25ba9"
+    },
+    {
+      "path": "content/media/org/fig-02-boss2-timeline-25n.png",
+      "bytes": 97660,
+      "sha256": "35359be7064acc1c979ea93aa44d4beaf02a8289f5c3c27e1c6bb93fec4019a8"
+    },
+    {
+      "path": "content/media/org/fig-03-boss3-fire-ring-path-13s.png",
+      "bytes": 67567,
+      "sha256": "9c06d7998d8845687f47a2adfc7707e33f0ee4c35db82b0e5ad326902697cc32"
+    },
+    {
+      "path": "content/media/org/fig-04-boss3-fire-ring-path-full.png",
+      "bytes": 69698,
+      "sha256": "bdaa9134266440fbfa326a53a576e274363d468bc5ca6a859ae91f2056f5cfe4"
+    },
+    {
+      "path": "content/media/org/fig-05-boss4-timeline-25n.png",
+      "bytes": 130489,
+      "sha256": "ef2505ecc2791f6e56f7705254e55292daca47744e3209ef68c971ee6c8816c0"
+    },
+    {
+      "path": "content/media/org/fig-06-boss4-timeline-25h.png",
+      "bytes": 299498,
+      "sha256": "d0d76248eebef4c78dfefdf9598f9ef2505324c4a74b9b2b1d227ffd972277ed"
+    },
+    {
+      "path": "content/media/org/fig-07-boss5-sword-talisman-positions.png",
+      "bytes": 42755,
+      "sha256": "43a055ad3daa747dfaa85380ccd2a633f6b45ce73111c1a1419a5871a8f2586c"
+    },
+    {
+      "path": "content/media/org/fig-08-boss5-shaqi-landing-record.png",
+      "bytes": 63961,
+      "sha256": "8ff4583c9789b644c551c7a2dd0c58e3457f172b7b6cabcb2e7b99c80e8311ee"
+    },
+    {
+      "path": "content/media/org/fig-09-boss5-shaqi-evolution.gif",
+      "bytes": 114423,
+      "sha256": "4c00f277c2363e5296a51271c1c40e147a26e400a09eb5c1119c3e145ec49bdc"
+    },
+    {
+      "path": "content/media/org/fig-10-boss5-timeline-25n.png",
+      "bytes": 105178,
+      "sha256": "8b1c7a29e887d88af5d229bbac8ead96e5bec6f240cb44631caf8ed478c9b17d"
+    },
+    {
+      "path": "content/media/org/fig-11-boss5-sword2-position-before.png",
+      "bytes": 36955,
+      "sha256": "a99d0a8555575a5a4bd99540dcf87cc1b831e457e9bd78bf08562bdcafcc16b3"
+    },
+    {
+      "path": "content/media/org/fig-12-boss5-sword2-position-after.png",
+      "bytes": 36614,
+      "sha256": "48bedd462a278f2b3654d9fbee3215206067fa74a4fd049cce25d1dba5b6f9f7"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2909,
+      "sha256": "06d4ea4fae7018cfa4cfec8291c97cc08a95053a40727cc43ffa89a2d762e00f"
+    }
+  ]
 }
