@@ -990,34 +990,71 @@ function drawChase(labels, count, co) {
 function drawSwap(labels, count, co) {
   const num = Math.max(1, count ?? 1);
   const parts = [];
-  const rowH = AH / num;
-  for (let i = 0; i < num; i += 1) {
-    const cy = AY + rowH * (i + 0.5);
-    const s = Math.min(1, rowH / 112);
-    const spread = 118 * s;
-    const ax = CX - spread;
-    const bx = CX + spread;
-    const tr = 24 * s;
-    parts.push(`<g class="dg-swap-pair">`);
-    parts.push(`<g class="dg-swap-token"><circle cx="${n(ax)}" cy="${n(cy)}" r="${n(tr)}" fill="${T.ink}" stroke="${T.white}" stroke-width="2"/>${text(ax, cy + 5 * s, "A", { size: Math.max(11, 16 * s), fill: T.white, weight: 700 })}</g>`);
-    parts.push(`<g class="dg-swap-token"><circle cx="${n(bx)}" cy="${n(cy)}" r="${n(tr)}" fill="${T.gold}" stroke="${T.white}" stroke-width="2"/>${text(bx, cy + 5 * s, "B", { size: Math.max(11, 16 * s), fill: T.white, weight: 700 })}</g>`);
-    parts.push(arrow(ax + tr + 8 * s, cy - 50 * s, bx - tr - 8 * s, cy - 50 * s, T.red, { width: Math.max(1.6, 2.2 * s), head: Math.max(6, 8 * s), cls: "dg-arrow dg-swap-arrow" }));
-    parts.push(arrow(bx - tr - 8 * s, cy + 50 * s, ax + tr + 8 * s, cy + 50 * s, T.gold, { width: Math.max(1.6, 2.2 * s), head: Math.max(6, 8 * s), cls: "dg-arrow dg-swap-arrow" }));
-    const star = [];
-    for (let k = 0; k < 16; k += 1) {
-      const ang = (Math.PI * 2 * k) / 16 - Math.PI / 2;
-      const rr = (k % 2 === 0 ? 33 : 15) * s;
-      star.push(`${n(CX + rr * Math.cos(ang))} ${n(cy + rr * Math.sin(ang))}`);
+  if (num > 4) {
+    /* 换位对象多（如 12 人进内场）时改为按场地比例铺网格，A/B 与双箭头保持可读，不挤成一条竖线。 */
+    const gx = AX + 32;
+    const gy = AY + 22;
+    const gw = AW - 64;
+    const gh = AH - 44;
+    const cols = Math.max(1, Math.ceil(Math.sqrt(num * (gw / gh))));
+    const rows = Math.ceil(num / cols);
+    const cellW = gw / cols;
+    const cellH = gh / rows;
+    for (let i = 0; i < num; i += 1) {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const cx = gx + cellW * (col + 0.5);
+      const cy = gy + cellH * (row + 0.5);
+      const tr = Math.min(11, cellW * 0.16, cellH * 0.17);
+      const spread = Math.min(cellW * 0.3, 44);
+      const ax = cx - spread;
+      const bx = cx + spread;
+      const ay = Math.min(cellH * 0.3, 38);
+      const s = Math.min(1, tr / 10);
+      parts.push(`<g class="dg-swap-pair">`);
+      parts.push(`<g class="dg-swap-token"><circle cx="${n(ax)}" cy="${n(cy)}" r="${n(tr)}" fill="${T.ink}" stroke="${T.white}" stroke-width="2"/>${text(ax, cy + 3.2 * s, "A", { size: Math.max(7.5, 9.2 * s), fill: T.white, weight: 700 })}</g>`);
+      parts.push(`<g class="dg-swap-token"><circle cx="${n(bx)}" cy="${n(cy)}" r="${n(tr)}" fill="${T.gold}" stroke="${T.white}" stroke-width="2"/>${text(bx, cy + 3.2 * s, "B", { size: Math.max(7.5, 9.2 * s), fill: T.white, weight: 700 })}</g>`);
+      parts.push(arrow(ax + tr + 3 * s, cy - ay, bx - tr - 3 * s, cy - ay, T.red, { width: Math.max(1.2, 1.7 * s), head: Math.max(4.5, 6 * s), cls: "dg-arrow dg-swap-arrow" }));
+      parts.push(arrow(bx - tr - 3 * s, cy + ay, ax + tr + 3 * s, cy + ay, T.gold, { width: Math.max(1.2, 1.7 * s), head: Math.max(4.5, 6 * s), cls: "dg-arrow dg-swap-arrow" }));
+      const dr = Math.min(9, tr * 0.8);
+      const star = [];
+      for (let k = 0; k < 16; k += 1) {
+        const ang = (Math.PI * 2 * k) / 16 - Math.PI / 2;
+        const rr = (k % 2 === 0 ? dr : dr * 0.45);
+        star.push(`${n(cx + rr * Math.cos(ang))} ${n(cy + rr * Math.sin(ang))}`);
+      }
+      parts.push(`<g class="dg-swap-danger"><circle cx="${n(cx)}" cy="${n(cy)}" r="${n(dr)}" fill="${T.red}" fill-opacity=".1" stroke="${T.red}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M${star.join(" L")} Z" fill="${T.red}" fill-opacity=".25" stroke="${T.red}" stroke-width="1.1"/></g>`);
+      parts.push(`</g>`);
     }
-    parts.push(`<g class="dg-swap-danger"><circle cx="${CX}" cy="${n(cy)}" r="${n(34 * s)}" fill="${T.red}" fill-opacity=".1" stroke="${T.red}" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M${star.join(" L")} Z" fill="${T.red}" fill-opacity=".2" stroke="${T.red}" stroke-width="1.4"/>${text(CX, cy - 1, "爆炸", { size: Math.max(9, 12.5 * s), fill: T.red, weight: 700 })}${text(CX, cy + 14 * s + 3, "危险区", { size: Math.max(7.5, 9.5 * s), fill: T.red, weight: 600 })}</g>`);
-    parts.push(`</g>`);
-    if (i === 0) {
-      parts.push(co(0, ax - 30 * s, Math.max(84, cy - tr - 14 * s)));
-      parts.push(co(1, bx + 30 * s, Math.max(84, cy - tr - 14 * s)));
-      parts.push(co(2, CX - 56 * s, Math.max(84, cy - 30 * s)));
-      parts.push(co(3, CX + 56 * s, Math.min(276, cy + 30 * s)));
+  } else {
+    const rowH = AH / num;
+    for (let i = 0; i < num; i += 1) {
+      const cy = AY + rowH * (i + 0.5);
+      const s = Math.min(1, rowH / 112);
+      const spread = 118 * s;
+      const ax = CX - spread;
+      const bx = CX + spread;
+      const tr = 24 * s;
+      parts.push(`<g class="dg-swap-pair">`);
+      parts.push(`<g class="dg-swap-token"><circle cx="${n(ax)}" cy="${n(cy)}" r="${n(tr)}" fill="${T.ink}" stroke="${T.white}" stroke-width="2"/>${text(ax, cy + 5 * s, "A", { size: Math.max(11, 16 * s), fill: T.white, weight: 700 })}</g>`);
+      parts.push(`<g class="dg-swap-token"><circle cx="${n(bx)}" cy="${n(cy)}" r="${n(tr)}" fill="${T.gold}" stroke="${T.white}" stroke-width="2"/>${text(bx, cy + 5 * s, "B", { size: Math.max(11, 16 * s), fill: T.white, weight: 700 })}</g>`);
+      parts.push(arrow(ax + tr + 8 * s, cy - 50 * s, bx - tr - 8 * s, cy - 50 * s, T.red, { width: Math.max(1.6, 2.2 * s), head: Math.max(6, 8 * s), cls: "dg-arrow dg-swap-arrow" }));
+      parts.push(arrow(bx - tr - 8 * s, cy + 50 * s, ax + tr + 8 * s, cy + 50 * s, T.gold, { width: Math.max(1.6, 2.2 * s), head: Math.max(6, 8 * s), cls: "dg-arrow dg-swap-arrow" }));
+      const star = [];
+      for (let k = 0; k < 16; k += 1) {
+        const ang = (Math.PI * 2 * k) / 16 - Math.PI / 2;
+        const rr = (k % 2 === 0 ? 33 : 15) * s;
+        star.push(`${n(CX + rr * Math.cos(ang))} ${n(cy + rr * Math.sin(ang))}`);
+      }
+      parts.push(`<g class="dg-swap-danger"><circle cx="${CX}" cy="${n(cy)}" r="${n(34 * s)}" fill="${T.red}" fill-opacity=".1" stroke="${T.red}" stroke-width="1.8" stroke-dasharray="5 4"/><path d="M${star.join(" L")} Z" fill="${T.red}" fill-opacity=".2" stroke="${T.red}" stroke-width="1.4"/>${text(CX, cy - 1, "爆炸", { size: Math.max(9, 12.5 * s), fill: T.red, weight: 700 })}${text(CX, cy + 14 * s + 3, "危险区", { size: Math.max(7.5, 9.5 * s), fill: T.red, weight: 600 })}</g>`);
+      parts.push(`</g>`);
     }
   }
+  /* 换位对数多时逐行编号会挤在一起，编号固定放在场地四角，始终不出框、不重叠。 */
+  parts.push(co(0, 40, 96));
+  parts.push(co(1, 440, 96));
+  parts.push(co(2, 40, 262));
+  parts.push(co(3, 440, 262));
   return parts.join("");
 }
 

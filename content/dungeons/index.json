@@ -7301,10 +7301,17 @@
       "guideCountAll": 95,
       "latestGuideModifiedAt": "2026-05-19T15:18:14.000Z",
       "latestGuideDate": "2026-05-19",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《西津渡》是「横刀断浪」的120级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录95篇公开攻略，最近更新于2026-05-19。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《西津渡》是「横刀断浪」的120级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录95篇公开攻略，最近更新于2026-05-19；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-586",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 45028,
@@ -7410,10 +7417,16 @@
       "guideCountAll": 7,
       "latestGuideModifiedAt": "2023-03-21T13:25:08.000Z",
       "latestGuideDate": "2023-03-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《沃石院》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2023-03-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《沃石院》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2023-03-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-596",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 52964,
@@ -7511,10 +7524,16 @@
       "guideCountAll": 4,
       "latestGuideModifiedAt": "2022-09-23T16:08:13.000Z",
       "latestGuideDate": "2022-09-24",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《镇海阁地井》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2022-09-24。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《镇海阁地井》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2022-09-24；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-598",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 45307,
@@ -7588,10 +7607,16 @@
       "guideCountAll": 6,
       "latestGuideModifiedAt": "2023-02-06T01:37:49.000Z",
       "latestGuideDate": "2023-02-06",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《幽藤馆》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2023-02-06。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《幽藤馆》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2023-02-06；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-606",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 46734,
@@ -7681,10 +7706,16 @@
       "guideCountAll": 6,
       "latestGuideModifiedAt": "2022-09-23T16:07:40.000Z",
       "latestGuideDate": "2022-09-24",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《江天夜宴》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2022-09-24。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《江天夜宴》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2022-09-24；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-622",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 45239,
@@ -7783,10 +7814,17 @@
       "guideCountAll": 77,
       "latestGuideModifiedAt": "2026-10-27T12:27:32.000Z",
       "latestGuideDate": "2026-10-27",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《武狱黑牢》是「横刀断浪」的120级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录77篇公开攻略，最近更新于2026-10-27。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《武狱黑牢》是「横刀断浪」的120级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录77篇公开攻略，最近更新于2026-10-27；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-636",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 57177,
@@ -7892,10 +7930,21 @@
       "guideCountAll": 5,
       "latestGuideModifiedAt": "2023-04-05T09:18:24.000Z",
       "latestGuideDate": "2023-04-05",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《鹿桥驿》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2023-04-05。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《鹿桥驿》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2023-04-05；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-639",
+      "curatedModes": [
+        "5h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5c",
+          "label": "5人挑战",
+          "note": "5人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 57162,
@@ -7986,10 +8035,17 @@
       "guideCountAll": 114,
       "latestGuideModifiedAt": "2025-12-20T08:46:12.000Z",
       "latestGuideDate": "2025-12-20",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《九老洞》是「横刀断浪」的120级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录114篇公开攻略，最近更新于2025-12-20。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《九老洞》是「横刀断浪」的120级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录114篇公开攻略，最近更新于2025-12-20；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-648",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 66234,
@@ -8095,10 +8151,16 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2023-09-07T04:31:18.000Z",
       "latestGuideDate": "2023-09-07",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《栖灵洞天》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2023-09-07。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《栖灵洞天》是「横刀断浪」的120级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2023-09-07；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-658",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 65793,
@@ -8172,10 +8234,17 @@
       "guideCountAll": 76,
       "latestGuideModifiedAt": "2025-12-23T13:46:42.000Z",
       "latestGuideDate": "2025-12-23",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《冷龙峰》是「横刀断浪」的120级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录76篇公开攻略，最近更新于2025-12-23。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《冷龙峰》是「横刀断浪」的120级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录76篇公开攻略，最近更新于2025-12-23；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-668",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 75424,
@@ -14234,6 +14303,6 @@
     "缘起荻花圣殿·前厅、荻花圣殿·正殿共享 CMS 分组「荻花圣殿」，两条各显示 38 篇、最近更新时间相同，公开攻略篇数为两子副本共享分组统计，未按子条目拆分，不能按条目相加。",
     "latestGuideModifiedAt 保留接口返回的 UTC ISO 时间；latestGuideDate 是换算为北京时间（UTC+8）后的日期。",
     "只收录目录与公开帖子元数据（标题、作者、时间、链接、推荐标记），不含攻略正文、配图或图标；阅读原文请点外链。",
-    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 17 个：std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
+    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 27 个：std-586、std-596、std-598、std-606、std-622、std-636、std-639、std-648、std-658、std-668、std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
   ]
 }

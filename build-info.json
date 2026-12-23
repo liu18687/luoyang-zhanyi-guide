@@ -1,26 +1,86 @@
 {
   "schema": "luoyang.cloud-dist/v2",
-  "buildId": "2cdf62dea7cc",
-  "deployBuild": "luoyang-2cdf62dea7cc",
+  "buildId": "4876b5e65540",
+  "deployBuild": "luoyang-4876b5e65540",
   "cleanSha256": "426dd864fe9751dd7930a29e028fd9d7a7d6c040efb23c4bc2b9540d45fc060f",
   "figuresSha256": "fa3c8b591cd02225cc8393cc01b10461c6e3bcecb32e00d2715304fa72419523",
   "appSha256": "67690bc8b4d1f74d200818f714e53b00c9e79133875027beed2f8af5460d6649",
-  "diagramsSha256": "d35f2539cc5b6a773f20233faae2bfb718c470e61ec6ec57498ffb7c8d12f936",
-  "dungeonsSha256": "95b7c3af651b8a33533be0b35376bd8d6fe6c681cfddedf2447522696581423a",
-  "htmlSha256": "68295a1ec7bf23e0572fea9048639defcc378a98ff645a88c2c9034335e33ef0",
+  "diagramsSha256": "71109ed1d303561c8045202fc9043b85bd7a4f1ec0c135b7ee9f1caab044ae08",
+  "dungeonsSha256": "ebe74b2c777dcc9f692578821df6feda3156485f778fe74305825ebc9cf81fdf",
+  "htmlSha256": "f8fab642ecd5c6de8532e7b1bb9ac9464f3b717b9e60fbc17288759b8e97df98",
   "cleanBytes": 198934,
   "appBytes": 139966,
-  "diagramsBytes": 58282,
+  "diagramsBytes": 60680,
   "figureCount": 35,
   "mediaBytes": 12280889,
-  "curatedCount": 17,
-  "curatedManifestSha256": "4444e1e75181ca9e8bebf8833f35642186ce881b53280ff4b0579db431f639e7",
+  "curatedCount": 27,
+  "curatedManifestSha256": "8513f2acd9e00cd86cf45c884775286b240774456f9f74a188e7d4e9baf7cb41",
   "atlas": {
     "totalEntries": 179,
     "stdEntries": 120,
-    "curatedEntries": 17
+    "curatedEntries": 27
   },
   "curated": [
+    {
+      "id": "std-586",
+      "path": "content/curated/std-586.json",
+      "bytes": 260543,
+      "sha256": "a6e7fc30560f6cc202d58643d3e3875e58b1a678d095031cf451a78ed74e692e"
+    },
+    {
+      "id": "std-596",
+      "path": "content/curated/std-596.json",
+      "bytes": 58776,
+      "sha256": "e9f5b2bc880211877bc2491e5c505e43d6d9798f91a2c8f2defd37be1fba07ba"
+    },
+    {
+      "id": "std-598",
+      "path": "content/curated/std-598.json",
+      "bytes": 66658,
+      "sha256": "5135ac47347815ffc52f39b8076063379d38238249b5392b40e964b92765b00f"
+    },
+    {
+      "id": "std-606",
+      "path": "content/curated/std-606.json",
+      "bytes": 64366,
+      "sha256": "1187f6a7c517235f9713e577b2d1673c790d4de7ebf235419b7bd928efe8a160"
+    },
+    {
+      "id": "std-622",
+      "path": "content/curated/std-622.json",
+      "bytes": 61578,
+      "sha256": "7ba1fc291ce5f96f507a0d0dae26b2024dfcb9f6fde93dec3b4331cbac22d5ae"
+    },
+    {
+      "id": "std-636",
+      "path": "content/curated/std-636.json",
+      "bytes": 227978,
+      "sha256": "8ce73568d30dee63e57c1ab6fdd3bec0f5bead5921bc10a104a6703ecf134ff7"
+    },
+    {
+      "id": "std-639",
+      "path": "content/curated/std-639.json",
+      "bytes": 43460,
+      "sha256": "f00d852377b02adb5d681e913c6a0bf6a9e2ea4d31646a403c83c31cac2508f4"
+    },
+    {
+      "id": "std-648",
+      "path": "content/curated/std-648.json",
+      "bytes": 362913,
+      "sha256": "90722f8ef0a00fbf0c842a966852f98c9c313c5bac15946f52a244b33348e518"
+    },
+    {
+      "id": "std-658",
+      "path": "content/curated/std-658.json",
+      "bytes": 77451,
+      "sha256": "2e5779a61db439d361b6df90f8b756336e39c1eb2124fca2751566e777804f8e"
+    },
+    {
+      "id": "std-668",
+      "path": "content/curated/std-668.json",
+      "bytes": 204134,
+      "sha256": "defeb0987d074760d13836fd23735fbd4fb3d614c92ffdc83b5155b9be52270c"
+    },
     {
       "id": "std-682",
       "path": "content/curated/std-682.json",
@@ -146,8 +206,8 @@
     },
     {
       "path": "assets/diagrams.js",
-      "bytes": 58282,
-      "sha256": "d35f2539cc5b6a773f20233faae2bfb718c470e61ec6ec57498ffb7c8d12f936"
+      "bytes": 60680,
+      "sha256": "71109ed1d303561c8045202fc9043b85bd7a4f1ec0c135b7ee9f1caab044ae08"
     },
     {
       "path": "assets/favicon.svg",
@@ -193,6 +253,56 @@
       "path": "content/clean/README.md",
       "bytes": 22882,
       "sha256": "cfeb413b3e438a77dfd73c0071af4e71e3fa9de76be9ebecc0d07430d1abcf5c"
+    },
+    {
+      "path": "content/curated/std-586.json",
+      "bytes": 260543,
+      "sha256": "a6e7fc30560f6cc202d58643d3e3875e58b1a678d095031cf451a78ed74e692e"
+    },
+    {
+      "path": "content/curated/std-596.json",
+      "bytes": 58776,
+      "sha256": "e9f5b2bc880211877bc2491e5c505e43d6d9798f91a2c8f2defd37be1fba07ba"
+    },
+    {
+      "path": "content/curated/std-598.json",
+      "bytes": 66658,
+      "sha256": "5135ac47347815ffc52f39b8076063379d38238249b5392b40e964b92765b00f"
+    },
+    {
+      "path": "content/curated/std-606.json",
+      "bytes": 64366,
+      "sha256": "1187f6a7c517235f9713e577b2d1673c790d4de7ebf235419b7bd928efe8a160"
+    },
+    {
+      "path": "content/curated/std-622.json",
+      "bytes": 61578,
+      "sha256": "7ba1fc291ce5f96f507a0d0dae26b2024dfcb9f6fde93dec3b4331cbac22d5ae"
+    },
+    {
+      "path": "content/curated/std-636.json",
+      "bytes": 227978,
+      "sha256": "8ce73568d30dee63e57c1ab6fdd3bec0f5bead5921bc10a104a6703ecf134ff7"
+    },
+    {
+      "path": "content/curated/std-639.json",
+      "bytes": 43460,
+      "sha256": "f00d852377b02adb5d681e913c6a0bf6a9e2ea4d31646a403c83c31cac2508f4"
+    },
+    {
+      "path": "content/curated/std-648.json",
+      "bytes": 362913,
+      "sha256": "90722f8ef0a00fbf0c842a966852f98c9c313c5bac15946f52a244b33348e518"
+    },
+    {
+      "path": "content/curated/std-658.json",
+      "bytes": 77451,
+      "sha256": "2e5779a61db439d361b6df90f8b756336e39c1eb2124fca2751566e777804f8e"
+    },
+    {
+      "path": "content/curated/std-668.json",
+      "bytes": 204134,
+      "sha256": "defeb0987d074760d13836fd23735fbd4fb3d614c92ffdc83b5155b9be52270c"
     },
     {
       "path": "content/curated/std-682.json",
@@ -281,8 +391,8 @@
     },
     {
       "path": "content/dungeons/index.json",
-      "bytes": 428520,
-      "sha256": "95b7c3af651b8a33533be0b35376bd8d6fe6c681cfddedf2447522696581423a"
+      "bytes": 430648,
+      "sha256": "ebe74b2c777dcc9f692578821df6feda3156485f778fe74305825ebc9cf81fdf"
     },
     {
       "path": "content/media/ext/110520/boss5-balance-decision-flow.png",
@@ -467,7 +577,7 @@
     {
       "path": "index.html",
       "bytes": 2909,
-      "sha256": "68295a1ec7bf23e0572fea9048639defcc378a98ff645a88c2c9034335e33ef0"
+      "sha256": "f8fab642ecd5c6de8532e7b1bb9ac9464f3b717b9e60fbc17288759b8e97df98"
     }
   ]
 }
