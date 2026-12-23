@@ -1,26 +1,98 @@
 {
   "schema": "luoyang.cloud-dist/v2",
-  "buildId": "4876b5e65540",
-  "deployBuild": "luoyang-4876b5e65540",
+  "buildId": "9e653f0c7956",
+  "deployBuild": "luoyang-9e653f0c7956",
   "cleanSha256": "426dd864fe9751dd7930a29e028fd9d7a7d6c040efb23c4bc2b9540d45fc060f",
   "figuresSha256": "fa3c8b591cd02225cc8393cc01b10461c6e3bcecb32e00d2715304fa72419523",
-  "appSha256": "67690bc8b4d1f74d200818f714e53b00c9e79133875027beed2f8af5460d6649",
+  "appSha256": "638f7521550cc193a1fe205a81bef954e506f6f9266f4fe7bf2bfdef23d13697",
   "diagramsSha256": "71109ed1d303561c8045202fc9043b85bd7a4f1ec0c135b7ee9f1caab044ae08",
-  "dungeonsSha256": "ebe74b2c777dcc9f692578821df6feda3156485f778fe74305825ebc9cf81fdf",
-  "htmlSha256": "f8fab642ecd5c6de8532e7b1bb9ac9464f3b717b9e60fbc17288759b8e97df98",
+  "dungeonsSha256": "2fafba64b6375af551c90af9ab0fd9dc06afbd086f60bcaaa0b881afd550966c",
+  "htmlSha256": "5923877d094e76f717da5b513ff1202a64c1238debf04387a28ce6a4a3bfd4ab",
   "cleanBytes": 198934,
-  "appBytes": 139966,
+  "appBytes": 140804,
   "diagramsBytes": 60680,
   "figureCount": 35,
   "mediaBytes": 12280889,
-  "curatedCount": 27,
-  "curatedManifestSha256": "8513f2acd9e00cd86cf45c884775286b240774456f9f74a188e7d4e9baf7cb41",
+  "curatedCount": 39,
+  "curatedManifestSha256": "af30b0c10784ef8efa665562b6e83b98d36bce2c8ee52c07ae76ba89031d57c2",
   "atlas": {
     "totalEntries": 179,
     "stdEntries": 120,
-    "curatedEntries": 27
+    "curatedEntries": 39
   },
   "curated": [
+    {
+      "id": "std-468",
+      "path": "content/curated/std-468.json",
+      "bytes": 57624,
+      "sha256": "bfd4c8815f0709c481f1594826a7fe2f4543eb00483c85196010d28e81123e2c"
+    },
+    {
+      "id": "std-476",
+      "path": "content/curated/std-476.json",
+      "bytes": 51449,
+      "sha256": "e64fbaaba60a1513486d00736ee1dcc143fbb1278c224da2f4ebab84df1afc8a"
+    },
+    {
+      "id": "std-477",
+      "path": "content/curated/std-477.json",
+      "bytes": 52838,
+      "sha256": "557365123c17a09026419bbe1c8d7f6231d646a843f237e1184da61050e98058"
+    },
+    {
+      "id": "std-479",
+      "path": "content/curated/std-479.json",
+      "bytes": 47033,
+      "sha256": "8a2d7964b7e31c8cbcc2195e78525ac3002ad60fde7c9ae9837ad018af11b893"
+    },
+    {
+      "id": "std-482",
+      "path": "content/curated/std-482.json",
+      "bytes": 261701,
+      "sha256": "4e09bc09969a5e0d02b4881a8e76c4e57a61a902797e82998f53672fda784227"
+    },
+    {
+      "id": "std-489",
+      "path": "content/curated/std-489.json",
+      "bytes": 54540,
+      "sha256": "de8e880e06737b37897b494aff58d527b42b0f4350ffeb84addbd07f24bda6ea"
+    },
+    {
+      "id": "std-517",
+      "path": "content/curated/std-517.json",
+      "bytes": 104286,
+      "sha256": "7ccc6cc0e6c9da75ea5ec4b3b1659cffc7f35baa24e7f4510038e58d0729c419"
+    },
+    {
+      "id": "std-518",
+      "path": "content/curated/std-518.json",
+      "bytes": 397063,
+      "sha256": "8c3c4daacb87915fa6b09f9de468e10f2f304f197ede5b68f085466a09a28395"
+    },
+    {
+      "id": "std-521",
+      "path": "content/curated/std-521.json",
+      "bytes": 43304,
+      "sha256": "e61158b34eefb744896571965bba2a632aa75362981a447a63a64af2f9d63152"
+    },
+    {
+      "id": "std-559",
+      "path": "content/curated/std-559.json",
+      "bytes": 248771,
+      "sha256": "301df22de1cd996deff509985bc2152f5269fcae5b0c4d89f404271c2b9be592"
+    },
+    {
+      "id": "std-563",
+      "path": "content/curated/std-563.json",
+      "bytes": 54071,
+      "sha256": "6a4792931d865af891e61e428effe929fc2ec74b434223f57ad8954f4757a9bf"
+    },
+    {
+      "id": "std-573",
+      "path": "content/curated/std-573.json",
+      "bytes": 266436,
+      "sha256": "3f5db1fd73b28bbd7309b8542abe945e2dab14d5e8622a9698810dc511584734"
+    },
     {
       "id": "std-586",
       "path": "content/curated/std-586.json",
@@ -196,8 +268,8 @@
   "files": [
     {
       "path": "assets/app.js",
-      "bytes": 139966,
-      "sha256": "67690bc8b4d1f74d200818f714e53b00c9e79133875027beed2f8af5460d6649"
+      "bytes": 140804,
+      "sha256": "638f7521550cc193a1fe205a81bef954e506f6f9266f4fe7bf2bfdef23d13697"
     },
     {
       "path": "assets/cover.svg",
@@ -253,6 +325,66 @@
       "path": "content/clean/README.md",
       "bytes": 22882,
       "sha256": "cfeb413b3e438a77dfd73c0071af4e71e3fa9de76be9ebecc0d07430d1abcf5c"
+    },
+    {
+      "path": "content/curated/std-468.json",
+      "bytes": 57624,
+      "sha256": "bfd4c8815f0709c481f1594826a7fe2f4543eb00483c85196010d28e81123e2c"
+    },
+    {
+      "path": "content/curated/std-476.json",
+      "bytes": 51449,
+      "sha256": "e64fbaaba60a1513486d00736ee1dcc143fbb1278c224da2f4ebab84df1afc8a"
+    },
+    {
+      "path": "content/curated/std-477.json",
+      "bytes": 52838,
+      "sha256": "557365123c17a09026419bbe1c8d7f6231d646a843f237e1184da61050e98058"
+    },
+    {
+      "path": "content/curated/std-479.json",
+      "bytes": 47033,
+      "sha256": "8a2d7964b7e31c8cbcc2195e78525ac3002ad60fde7c9ae9837ad018af11b893"
+    },
+    {
+      "path": "content/curated/std-482.json",
+      "bytes": 261701,
+      "sha256": "4e09bc09969a5e0d02b4881a8e76c4e57a61a902797e82998f53672fda784227"
+    },
+    {
+      "path": "content/curated/std-489.json",
+      "bytes": 54540,
+      "sha256": "de8e880e06737b37897b494aff58d527b42b0f4350ffeb84addbd07f24bda6ea"
+    },
+    {
+      "path": "content/curated/std-517.json",
+      "bytes": 104286,
+      "sha256": "7ccc6cc0e6c9da75ea5ec4b3b1659cffc7f35baa24e7f4510038e58d0729c419"
+    },
+    {
+      "path": "content/curated/std-518.json",
+      "bytes": 397063,
+      "sha256": "8c3c4daacb87915fa6b09f9de468e10f2f304f197ede5b68f085466a09a28395"
+    },
+    {
+      "path": "content/curated/std-521.json",
+      "bytes": 43304,
+      "sha256": "e61158b34eefb744896571965bba2a632aa75362981a447a63a64af2f9d63152"
+    },
+    {
+      "path": "content/curated/std-559.json",
+      "bytes": 248771,
+      "sha256": "301df22de1cd996deff509985bc2152f5269fcae5b0c4d89f404271c2b9be592"
+    },
+    {
+      "path": "content/curated/std-563.json",
+      "bytes": 54071,
+      "sha256": "6a4792931d865af891e61e428effe929fc2ec74b434223f57ad8954f4757a9bf"
+    },
+    {
+      "path": "content/curated/std-573.json",
+      "bytes": 266436,
+      "sha256": "3f5db1fd73b28bbd7309b8542abe945e2dab14d5e8622a9698810dc511584734"
     },
     {
       "path": "content/curated/std-586.json",
@@ -391,8 +523,8 @@
     },
     {
       "path": "content/dungeons/index.json",
-      "bytes": 430648,
-      "sha256": "ebe74b2c777dcc9f692578821df6feda3156485f778fe74305825ebc9cf81fdf"
+      "bytes": 433151,
+      "sha256": "2fafba64b6375af551c90af9ab0fd9dc06afbd086f60bcaaa0b881afd550966c"
     },
     {
       "path": "content/media/ext/110520/boss5-balance-decision-flow.png",
@@ -577,7 +709,7 @@
     {
       "path": "index.html",
       "bytes": 2909,
-      "sha256": "f8fab642ecd5c6de8532e7b1bb9ac9464f3b717b9e60fbc17288759b8e97df98"
+      "sha256": "5923877d094e76f717da5b513ff1202a64c1238debf04387a28ce6a4a3bfd4ab"
     }
   ]
 }

@@ -6268,10 +6268,16 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2021-09-30T09:00:46.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《剑冢惊变》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《剑冢惊变》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-468",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31047,
@@ -6337,10 +6343,16 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2021-09-30T08:59:59.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《梦入集真岛》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《梦入集真岛》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-476",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31053,
@@ -6398,10 +6410,16 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2021-09-30T09:00:28.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《梧桐山庄》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《梧桐山庄》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-477",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31051,
@@ -6459,10 +6477,16 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2021-09-30T09:00:09.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《罗汉门》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《罗汉门》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-479",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31052,
@@ -6529,10 +6553,17 @@
       "guideCountAll": 37,
       "latestGuideModifiedAt": "2026-08-20T16:01:41.000Z",
       "latestGuideDate": "2026-08-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《达摩洞》是「奉天证道」的110级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录37篇公开攻略，最近更新于2026-08-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《达摩洞》是「奉天证道」的110级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录37篇公开攻略，最近更新于2026-08-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-482",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 19972,
@@ -6638,10 +6669,16 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2021-09-30T09:00:56.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《月落三星》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《月落三星》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-489",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31048,
@@ -6699,10 +6736,15 @@
       "guideCountAll": 12,
       "latestGuideModifiedAt": "2022-10-27T04:43:57.000Z",
       "latestGuideDate": "2022-10-27",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《挑战达摩洞》是「奉天证道」的110级25人团队秘境，共1位首领，可选模式：25人英雄。JX3BOX 按作者归类收录12篇公开攻略，最近更新于2022-10-27。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《挑战达摩洞》是「奉天证道」的110级25人团队秘境，共1位首领，可选模式：25人英雄。JX3BOX 按作者归类收录12篇公开攻略，最近更新于2022-10-27；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-517",
+      "curatedModes": [
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 35711,
@@ -6818,10 +6860,17 @@
       "guideCountAll": 55,
       "latestGuideModifiedAt": "2025-12-04T11:28:58.000Z",
       "latestGuideDate": "2025-12-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《白帝江关》是「奉天证道」的110级10/25人团队秘境，共7位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录55篇公开攻略，最近更新于2025-12-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《白帝江关》是「奉天证道」的110级10/25人团队秘境，共7位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录55篇公开攻略，最近更新于2025-12-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-518",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 21728,
@@ -6927,10 +6976,21 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2021-03-31T13:06:42.000Z",
       "latestGuideDate": "2021-03-31",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《漳水南路》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-03-31。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《漳水南路》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-03-31；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-521",
+      "curatedModes": [
+        "5h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5c",
+          "label": "5人挑战",
+          "note": "5人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 21967,
@@ -6997,10 +7057,17 @@
       "guideCountAll": 49,
       "latestGuideModifiedAt": "2025-12-10T12:01:19.000Z",
       "latestGuideDate": "2025-12-10",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《雷域大泽》是「奉天证道」的110级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录48篇公开攻略，最近更新于2025-12-10。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《雷域大泽》是「奉天证道」的110级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录48篇公开攻略，最近更新于2025-12-10；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-559",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 23560,
@@ -7106,10 +7173,16 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2022-03-29T05:24:31.000Z",
       "latestGuideDate": "2022-03-29",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《武氏别院》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2022-03-29。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《武氏别院》是「奉天证道」的110级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2022-03-29；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-563",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31165,
@@ -7183,10 +7256,17 @@
       "guideCountAll": 66,
       "latestGuideModifiedAt": "2025-12-20T14:32:01.000Z",
       "latestGuideDate": "2025-12-20",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《河阳之战》是「奉天证道」的110级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录66篇公开攻略，最近更新于2025-12-20。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《河阳之战》是「奉天证道」的110级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录66篇公开攻略，最近更新于2025-12-20；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-573",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 38510,
@@ -14303,6 +14383,6 @@
     "缘起荻花圣殿·前厅、荻花圣殿·正殿共享 CMS 分组「荻花圣殿」，两条各显示 38 篇、最近更新时间相同，公开攻略篇数为两子副本共享分组统计，未按子条目拆分，不能按条目相加。",
     "latestGuideModifiedAt 保留接口返回的 UTC ISO 时间；latestGuideDate 是换算为北京时间（UTC+8）后的日期。",
     "只收录目录与公开帖子元数据（标题、作者、时间、链接、推荐标记），不含攻略正文、配图或图标；阅读原文请点外链。",
-    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 27 个：std-586、std-596、std-598、std-606、std-622、std-636、std-639、std-648、std-658、std-668、std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
+    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 39 个：std-468、std-476、std-477、std-479、std-482、std-489、std-517、std-518、std-521、std-559、std-563、std-573、std-586、std-596、std-598、std-606、std-622、std-636、std-639、std-648、std-658、std-668、std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
   ]
 }

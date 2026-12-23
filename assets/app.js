@@ -1508,8 +1508,20 @@ async function hydrateCuratedTotals(normalized) {
       }),
     );
     normalized.stats.curatedTotals = summarizeCuratedDocs(docs);
+    /* 精编稿里的正式首领名/别名也能搜到对应副本：目录名与精编稿写法不一致时（如目录「血骨巢心」、精编「血蛊巢心」）两边都命中。 */
+    docs.forEach((doc, index) => {
+      const item = curatedItems[index];
+      if (!doc || !item) return;
+      const extra = [];
+      for (const boss of Array.isArray(doc.bosses) ? doc.bosses : []) {
+        if (!boss) continue;
+        extra.push(boss.name, ...toList(boss.aliases), ...(typeof boss.atlasBoss === "string" ? [boss.atlasBoss] : []), ...toList(boss.atlasBosses));
+      }
+      const aliasesText = extra.map((value) => String(value || "").trim()).filter(Boolean).join(" ");
+      if (aliasesText) item.searchText = `${item.searchText} ${aliasesText}`.toLowerCase();
+    });
   } catch {
-    /* 汇总读取失败时只省略总额，不影响图鉴与精编阅读页。 */
+    /* 汇总读取失败时只省略总额，不影响图鉴与精编阅读页；搜索仍保留目录自带的名称/别名/首领。 */
     normalized.stats.curatedTotals = null;
   }
 }

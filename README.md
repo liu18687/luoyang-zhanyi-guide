@@ -3,7 +3,7 @@
 本仓库由源项目 `luoyang-optimal/scripts/build-cloud-dist.mjs` 自动生成，请勿直接手改。
 
 - 站点地址：<https://liu18687.github.io/luoyang-zhanyi-guide/>
-- 当前构建：`luoyang-4876b5e65540`（旗舰服全副本目录 120 条；原创精编 27 本）
+- 当前构建：`luoyang-9e653f0c7956`（旗舰服全副本目录 120 条；原创精编 39 本）
 - 更新：在源项目执行 `node scripts/deploy-cloud.mjs publish`（构建、提交、推送并验证公网版本）
 - 停止公网发布：`node scripts/deploy-cloud.mjs stop`（撤销 GitHub Pages，仓库保留）
 
