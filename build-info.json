@@ -1,16 +1,16 @@
 {
   "schema": "luoyang.cloud-dist/v2",
-  "buildId": "5b9c21e5ac33",
-  "deployBuild": "luoyang-5b9c21e5ac33",
+  "buildId": "bdec2f395f72",
+  "deployBuild": "luoyang-bdec2f395f72",
   "cleanSha256": "426dd864fe9751dd7930a29e028fd9d7a7d6c040efb23c4bc2b9540d45fc060f",
   "figuresSha256": "fa3c8b591cd02225cc8393cc01b10461c6e3bcecb32e00d2715304fa72419523",
   "appSha256": "00ed439af9462a2db9f415119dfdda703a1d9f3f59bcda6ec525b1922c601878",
   "diagramsSha256": "71109ed1d303561c8045202fc9043b85bd7a4f1ec0c135b7ee9f1caab044ae08",
   "dungeonsSha256": "2fafba64b6375af551c90af9ab0fd9dc06afbd086f60bcaaa0b881afd550966c",
-  "sectsSha256": "15bd2469bc7f6bf9c3263ea5f3d53ce2576c0cdf32685bbe05525bd7ecbcbde0",
-  "handbookSha256": "7acf6502c74457573f25e8b7d1208b46c032098dd3336f2ddd895b4c1435facd",
+  "sectsSha256": "8d091a5ea7eff0a9b383e1a9dfaa020f409cf6bc928c735b2f7cc28787f6f4c4",
+  "handbookSha256": "f96b94fe254c6103572be2569056b8157651537a8a21eb989b1f6cf1ac8c8121",
   "pveArtSha256": "cc777c450739de2c398c4371a9536b6ac2b4666d4df6705062a3132db7724838",
-  "htmlSha256": "ee5458fc64f1fc1be8db608de45fbecff710d7b78dd423967d720d379a4548c3",
+  "htmlSha256": "c2225707264092b5ba1c9835bfef0a950a00969f551cac88ef0308420ed06dfa",
   "cleanBytes": 198934,
   "appBytes": 231807,
   "diagramsBytes": 60680,
@@ -22,27 +22,27 @@
     "count": 21,
     "specs": 33,
     "byUtility": {
-      "dispel": 16,
-      "interrupt": 23,
-      "raidMitigation": 12,
-      "singleMitigation": 33,
+      "dispel": 14,
+      "interrupt": 20,
+      "raidMitigation": 10,
+      "singleMitigation": 32,
       "raidBuff": 17,
       "revive": 10,
-      "mobility": 33,
+      "mobility": 31,
       "special": 22
     },
-    "sha256": "15bd2469bc7f6bf9c3263ea5f3d53ce2576c0cdf32685bbe05525bd7ecbcbde0"
+    "sha256": "8d091a5ea7eff0a9b383e1a9dfaa020f409cf6bc928c735b2f7cc28787f6f4c4"
   },
   "handbook": {
     "chapters": 10,
     "quickStart": 6,
-    "headings": 51,
-    "paragraphs": 36,
-    "bullets": 46,
-    "steps": 51,
+    "headings": 52,
+    "paragraphs": 48,
+    "bullets": 48,
+    "steps": 52,
     "cards": 32,
-    "tables": 16,
-    "sha256": "7acf6502c74457573f25e8b7d1208b46c032098dd3336f2ddd895b4c1435facd"
+    "tables": 17,
+    "sha256": "f96b94fe254c6103572be2569056b8157651537a8a21eb989b1f6cf1ac8c8121"
   },
   "atlas": {
     "totalEntries": 179,
@@ -744,18 +744,18 @@
     },
     {
       "path": "content/pve/handbook.json",
-      "bytes": 45904,
-      "sha256": "7acf6502c74457573f25e8b7d1208b46c032098dd3336f2ddd895b4c1435facd"
+      "bytes": 51542,
+      "sha256": "f96b94fe254c6103572be2569056b8157651537a8a21eb989b1f6cf1ac8c8121"
     },
     {
       "path": "content/sects/index.json",
-      "bytes": 149407,
-      "sha256": "15bd2469bc7f6bf9c3263ea5f3d53ce2576c0cdf32685bbe05525bd7ecbcbde0"
+      "bytes": 146944,
+      "sha256": "8d091a5ea7eff0a9b383e1a9dfaa020f409cf6bc928c735b2f7cc28787f6f4c4"
     },
     {
       "path": "index.html",
       "bytes": 3012,
-      "sha256": "ee5458fc64f1fc1be8db608de45fbecff710d7b78dd423967d720d379a4548c3"
+      "sha256": "c2225707264092b5ba1c9835bfef0a950a00969f551cac88ef0308420ed06dfa"
     }
   ]
 }
