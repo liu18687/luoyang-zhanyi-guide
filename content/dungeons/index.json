@@ -8281,10 +8281,16 @@
       "guideCountAll": 4,
       "latestGuideModifiedAt": "2024-11-05T05:55:37.000Z",
       "latestGuideDate": "2024-11-05",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《天龙寺》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-11-05。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《天龙寺》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-11-05；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-682",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 88401,
@@ -8358,10 +8364,16 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2024-10-22T16:08:14.000Z",
       "latestGuideDate": "2024-10-23",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《冰川宫宝库》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2024-10-23。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《冰川宫宝库》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2024-10-23；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-684",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 87408,
@@ -8428,10 +8440,17 @@
       "guideCountAll": 111,
       "latestGuideModifiedAt": "2025-05-21T18:22:35.000Z",
       "latestGuideDate": "2025-05-22",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《一之窟》是「丝路风语」的130级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录111篇公开攻略，最近更新于2025-05-22。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《一之窟》是「丝路风语」的130级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录111篇公开攻略，最近更新于2025-05-22；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-686",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 86509,
@@ -8537,10 +8556,21 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2024-10-22T16:03:15.000Z",
       "latestGuideDate": "2024-10-23",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《风砂旧垒》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2024-10-23。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《风砂旧垒》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2024-10-23；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-690",
+      "curatedModes": [
+        "5h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5n",
+          "label": "5人普通",
+          "note": "5人普通原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 87407,
@@ -8598,10 +8628,16 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2024-10-22T15:53:16.000Z",
       "latestGuideDate": "2024-10-22",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《不染窟》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2024-10-22。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《不染窟》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2024-10-22；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-693",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 87404,
@@ -8668,10 +8704,17 @@
       "guideCountAll": 79,
       "latestGuideModifiedAt": "2025-10-04T15:22:01.000Z",
       "latestGuideDate": "2025-10-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《太极宫》是「丝路风语」的130级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录79篇公开攻略，最近更新于2025-10-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《太极宫》是「丝路风语」的130级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录79篇公开攻略，最近更新于2025-10-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-706",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 97033,
@@ -8776,10 +8819,16 @@
       "guideCountAll": 28,
       "latestGuideModifiedAt": "2026-09-04T05:34:57.000Z",
       "latestGuideDate": "2026-09-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《空城殿》是「丝路风语」的130级25人团队秘境，共2位首领，可选模式：25人挑战·空城殿·上、25人挑战·空城殿·下。JX3BOX 按作者归类收录28篇公开攻略，最近更新于2026-09-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《空城殿》是「丝路风语」的130级25人团队秘境，共2位首领，可选模式：25人挑战·空城殿·上、25人挑战·空城殿·下。JX3BOX 按作者归类收录28篇公开攻略，最近更新于2026-09-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-710",
+      "curatedModes": [
+        "25人挑战·空城殿·上",
+        "25人挑战·空城殿·下"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 109595,
@@ -8878,10 +8927,15 @@
       "guideCountAll": 16,
       "latestGuideModifiedAt": "2026-03-21T20:00:00.000Z",
       "latestGuideDate": "2026-03-22",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《缚罪之渊》是「丝路风语」的130级25人团队秘境，共2位首领，可选模式：25人挑战。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2026-03-22。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《缚罪之渊》是「丝路风语」的130级25人团队秘境，共2位首领，可选模式：25人挑战。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2026-03-22；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-720",
+      "curatedModes": [
+        "25c"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 105969,
@@ -8995,10 +9049,17 @@
       "guideCountAll": 80,
       "latestGuideModifiedAt": "2026-04-12T03:48:59.000Z",
       "latestGuideDate": "2026-04-12",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《会战弓月城》是「丝路风语」的130级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录80篇公开攻略，最近更新于2026-04-12。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《会战弓月城》是「丝路风语」的130级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录80篇公开攻略，最近更新于2026-04-12；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-722",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 107084,
@@ -9104,10 +9165,21 @@
       "guideCountAll": 1,
       "latestGuideModifiedAt": "2025-11-15T20:00:00.000Z",
       "latestGuideDate": "2025-11-16",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《獭山岛》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2025-11-16。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《獭山岛》是「丝路风语」的130级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2025-11-16；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-725",
+      "curatedModes": [
+        "5h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5n",
+          "label": "5人普通",
+          "note": "5人普通原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 103639,
@@ -9165,10 +9237,17 @@
       "guideCountAll": 76,
       "latestGuideModifiedAt": "2026-11-28T12:58:26.000Z",
       "latestGuideDate": "2026-11-28",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《阆风悬城》是「丝路风语」的130级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录76篇公开攻略，最近更新于2026-11-28。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《阆风悬城》是「丝路风语」的130级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录76篇公开攻略，最近更新于2026-11-28；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-793",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 111723,
@@ -9267,10 +9346,15 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2026-07-18T04:21:43.000Z",
       "latestGuideDate": "2026-07-18",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《阆风悬城·元心殿》是「丝路风语」的130级25人团队秘境，共2位首领，可选模式：25人挑战。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2026-07-18。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《阆风悬城·元心殿》是「丝路风语」的130级25人团队秘境，共2位首领，可选模式：25人挑战。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2026-07-18；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-804",
+      "curatedModes": [
+        "25c"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 109174,
@@ -14150,6 +14234,6 @@
     "缘起荻花圣殿·前厅、荻花圣殿·正殿共享 CMS 分组「荻花圣殿」，两条各显示 38 篇、最近更新时间相同，公开攻略篇数为两子副本共享分组统计，未按子条目拆分，不能按条目相加。",
     "latestGuideModifiedAt 保留接口返回的 UTC ISO 时间；latestGuideDate 是换算为北京时间（UTC+8）后的日期。",
     "只收录目录与公开帖子元数据（标题、作者、时间、链接、推荐标记），不含攻略正文、配图或图标；阅读原文请点外链。",
-    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮为 std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
+    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 17 个：std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
   ]
 }

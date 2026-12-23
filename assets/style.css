@@ -6228,9 +6228,171 @@ body[data-view="dungeon"] .more-trigger {
   padding: clamp(32px, 4.4vw, 56px) 0 6px;
 }
 
+.curated-totals {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+.curated-totals > div {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+  padding: 9px 12px 8px;
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  background: linear-gradient(160deg, rgba(255, 253, 247, 0.86), rgba(244, 238, 226, 0.48));
+}
+
+.curated-totals dt {
+  color: var(--ink-4);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.curated-totals dd {
+  display: flex;
+  align-items: baseline;
+  gap: 3px;
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.curated-totals dd small {
+  color: var(--ink-3);
+  font-family: var(--font-body);
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+.curated-shelfbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0 0 16px;
+  padding: 10px 14px;
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: rgba(255, 253, 247, 0.62);
+}
+
+.curated-shelfbar__row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+.curated-shelfbar__label {
+  color: var(--ink-4);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.curated-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.curated-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-3);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  cursor: pointer;
+  transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.curated-chip i {
+  color: inherit;
+  font-family: var(--font-num);
+  font-size: 10.5px;
+  font-style: normal;
+  opacity: 0.62;
+}
+
+.curated-chip:hover {
+  border-color: var(--rule-strong);
+  color: var(--ink);
+}
+
+.curated-chip[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #f6efe0;
+}
+
+.curated-shelfbar__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  color: var(--ink-4);
+  font-size: 11px;
+}
+
+.curated-shelfbar__sort select {
+  max-width: 100%;
+  padding: 4px 9px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.curated-shelfbar__count {
+  margin: 0;
+  color: var(--ink-3);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.curated-shelfbar__count strong {
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 14px;
+}
+
+.curated-shelf__empty {
+  grid-column: 1 / -1;
+  padding: 28px 16px;
+  border: 1px dashed var(--rule-strong);
+  border-radius: 10px;
+  color: var(--ink-3);
+  font-size: 13px;
+  line-height: 1.8;
+  text-align: center;
+}
+
 .curated-shelf {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
   gap: clamp(12px, 1.5vw, 22px);
   margin: 0;
   padding: 0;
@@ -6968,8 +7130,12 @@ body[data-view="dungeon"] .more-trigger {
 /* 移动端：书架、阅读页与示意图 */
 @media (max-width: 1080px) {
   .curated-shelf {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .curated-shelfbar__sort {
+    margin-left: 0;
   }
 
   .guide-layout {
@@ -7019,26 +7185,52 @@ body[data-view="dungeon"] .more-trigger {
 
 @media (max-width: 700px) {
   .curated-shelf {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
+    grid-template-columns: none;
     gap: 12px;
+    margin-inline: -2px;
+    padding: 4px 2px 14px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .curated-book {
+    flex: 0 0 min(78vw, 320px);
+    scroll-snap-align: start;
   }
 
   .curated-book:first-child {
-    grid-column: span 2;
+    grid-column: auto;
   }
 
   .curated-book:first-child .curated-book__link {
-    flex-direction: row;
-    align-items: center;
-    gap: 12px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
   }
 
   .curated-book:first-child .curated-book__cover {
-    flex: 0 0 46%;
+    flex: none;
   }
 
   .curated-book:first-child .curated-book__body {
-    padding-top: 0;
+    padding-top: 11px;
+  }
+
+  .curated-totals {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .curated-shelfbar {
+    align-items: flex-start;
+    gap: 8px 12px;
+    padding: 10px 12px;
+  }
+
+  .curated-shelfbar__sort {
+    margin-left: 0;
   }
 
   .guide-hero {
@@ -7129,7 +7321,7 @@ body[data-view="dungeon"] .more-trigger {
 
 @media (max-width: 540px) {
   .curated-shelf {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: none;
   }
 
   .curated-book:first-child {

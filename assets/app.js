@@ -28,6 +28,12 @@ const ATLAS_SORT_OPTIONS = [
   { value: "name", label: "名称" },
   { value: "era", label: "版本（新→旧）" },
 ];
+const SHELF_SORT_OPTIONS = [
+  { value: "version", label: "版本（新→旧）" },
+  { value: "name", label: "名称" },
+  { value: "type", label: "类型（团队在前）" },
+  { value: "order", label: "图鉴顺序" },
+];
 
 const state = {
   favorites: new Set(),
@@ -42,6 +48,7 @@ const state = {
     eras: [],
     stats: null,
     filter: { q: "", type: "all", era: "all", fav: false, sort: "recommend" },
+    shelf: { type: "all", era: "all", sort: "version" },
     visible: ATLAS_PAGE_SIZE,
     collectionOnly: false,
   },
@@ -565,7 +572,8 @@ function normalizeCuratedModeRefs(rawList, modeRefs) {
         id = raw;
         label = byId.get(raw);
       } else if (byLabel.has(raw)) {
-        id = byLabel.get(raw);
+        /* 目录用的是「原文难度 id」（如 std-710 的 25人挑战·空城殿·上），不能折回模糊的 25c。 */
+        id = raw;
         label = raw;
       } else {
         id = raw;
@@ -1017,20 +1025,24 @@ function atlasStatCard(label, value, unit, note) {
 }
 
 function atlasHeroHtml(stats) {
+  const totals = stats.curatedTotals;
   const quick = [
-    { key: "all", label: "全部副本", count: stats.total },
-    { key: "team", label: "团队秘境", count: stats.teams },
-    { key: "five", label: "五人秘境", count: stats.fives },
-    { key: "special", label: "特殊活动", count: stats.specials },
-    { key: "curated", label: "原创精编", count: stats.curated },
+    { key: "all", label: "全部副本", count: stats.total, unit: "条" },
+    { key: "team", label: "团队秘境", count: stats.teams, unit: "个" },
+    { key: "five", label: "五人秘境", count: stats.fives, unit: "个" },
+    { key: "special", label: "特殊活动", count: stats.specials, unit: "个" },
+    { key: "curated", label: "已上线原创精编", count: stats.curated, unit: "本" },
   ];
+  const curatedLine = totals
+    ? `其中 ${stats.curated} 本已有原创精编上线，共 ${totals.bosses} 位首领、${totals.modeBlocks} 个首领×难度块、${totals.mechanics} 个机制、${totals.diagrams} 张原创示意图`
+    : `其中 ${stats.curated} 本已有原创精编上线，按已上线难度逐首领、逐技能配机制示意图`;
   return `<section class="atlas-hero" aria-labelledby="atlas-title">
     <div class="wrap atlas-hero__grid">
       <div class="atlas-hero__copy">
         <p class="atlas-eyebrow"><span class="atlas-eyebrow__line" aria-hidden="true"></span>剑网三 · 旗舰服全副本图鉴</p>
         <h1 class="atlas-title" id="atlas-title">副本图鉴<span class="atlas-title__seal" aria-hidden="true">鉴</span></h1>
         <p class="atlas-lead">山河入卷，秘境成图。<br />从风起稻香到苍生铸世，每一卷都翻得到。</p>
-        <p class="atlas-sub">旗舰服 ${stats.total} 本副本按版本与类型翻阅；其中 ${stats.curated} 本已有原创精编上线，按已上线难度逐首领、逐技能配机制示意图，制作中的模式会单独标出。</p>
+        <p class="atlas-sub">旗舰服 ${stats.total} 本副本按版本与类型翻阅；${curatedLine}，制作中的模式会单独标出。</p>
         <form class="atlas-hero__search" role="search" data-atlas-search-form>
           <label class="sr-only" for="atlas-hero-search">搜索副本名、别名、首领或版本</label>
           <span class="atlas-search__icon" aria-hidden="true">${icon("search", 21)}</span>
@@ -1041,7 +1053,7 @@ function atlasHeroHtml(stats) {
           ${quick
             .map(
               (item) =>
-                `<button class="atlas-quick__item${item.key === "curated" ? " atlas-quick__item--featured" : ""}" type="button" data-quick="${item.key}"><span class="atlas-quick__text"><strong>${esc(item.label)}</strong><small>${item.count} 条</small></span>${item.key === "curated" ? icon("arrow", 16) : ""}</button>`,
+                `<button class="atlas-quick__item${item.key === "curated" ? " atlas-quick__item--featured" : ""}" type="button" data-quick="${item.key}"><span class="atlas-quick__text"><strong>${esc(item.label)}</strong><small>${item.count} ${item.unit}</small></span>${item.key === "curated" ? icon("arrow", 16) : ""}</button>`,
             )
             .join("")}
         </div>
@@ -1054,14 +1066,119 @@ function atlasHeroHtml(stats) {
         ${atlasStatCard("团队秘境", stats.teams, "个", "10 / 25 人团队副本")}
         ${atlasStatCard("五人秘境", stats.fives, "个", "五人小队副本")}
         ${atlasStatCard("特殊活动", stats.specials, "个", "活动玩法与限时副本")}
-        ${atlasStatCard("原创精编", stats.curated, "本", "按已上线难度配示意图")}
+        ${atlasStatCard("已上线原创精编", stats.curated, "本", totals ? `${totals.bosses} 位首领 · ${totals.mechanics} 个机制` : "按已上线难度配示意图")}
       </dl>
     </div>
   </section>`;
 }
 
+function curatedShelfItems() {
+  return state.atlas.items.filter((item) => item.curated);
+}
+
+function curatedShelfMatches(item, shelf) {
+  if (shelf.type !== "all" && item.type !== shelf.type) return false;
+  if (shelf.era !== "all" && item.era !== shelf.era) return false;
+  return true;
+}
+
+function curatedShelfCountFor(dimension, value) {
+  const probe = { ...state.atlas.shelf, [dimension]: value };
+  return curatedShelfItems().filter((item) => curatedShelfMatches(item, probe)).length;
+}
+
+function curatedShelfList() {
+  const shelf = state.atlas.shelf;
+  const typeRank = { team: 0, five: 1, special: 2 };
+  const list = curatedShelfItems().filter((item) => curatedShelfMatches(item, shelf));
+  const byIndex = (a, b) => a.index - b.index;
+  if (shelf.sort === "name") {
+    list.sort((a, b) => a.name.localeCompare(b.name, "zh-Hans-CN") || byIndex(a, b));
+  } else if (shelf.sort === "type") {
+    list.sort((a, b) => (typeRank[a.type] ?? 9) - (typeRank[b.type] ?? 9) || byIndex(a, b));
+  } else if (shelf.sort === "order") {
+    list.sort(byIndex);
+  } else {
+    list.sort((a, b) => atlasEraRank(b) - atlasEraRank(a) || byIndex(a, b));
+  }
+  return list;
+}
+
+function curatedShelfListHtml() {
+  const list = curatedShelfList();
+  if (!list.length) {
+    return `<li class="curated-shelf__empty">这个版本与类型的组合还没有已上线的原创精编，换个条件再翻翻。</li>`;
+  }
+  return list
+    .map(
+      (dungeon, index) => `<li class="curated-book${index === 0 ? " curated-book--lead" : ""}">
+          <a class="curated-book__link" href="#/guide/${encodeURIComponent(dungeon.id)}">
+            <span class="curated-book__cover">${coverArt(dungeon)}<span class="curated-book__ribbon">${icon("spark", 13)}原创精编</span></span>
+            <span class="curated-book__body">
+              <span class="curated-book__kicker">${esc(dungeon.era)} · ${esc(dungeon.typeLabel)}</span>
+              <strong class="curated-book__name">${esc(dungeon.name)}</strong>
+              <span class="curated-book__meta">${dungeon.bosses.length} 位首领 · ${dungeon.curatedModes.length} 档 · ${esc(curatedScope(dungeon).text || dungeon.modeLabels.join(" / "))}</span>
+              <span class="curated-book__cta">阅读原创精编${icon("arrow", 15)}</span>
+            </span>
+          </a>
+        </li>`,
+    )
+    .join("");
+}
+
+function curatedShelfControlsHtml() {
+  const shelf = state.atlas.shelf;
+  const allCurated = curatedShelfItems();
+  const typeOptions = [
+    ["all", "全部"],
+    ["team", "团队秘境"],
+    ["five", "五人秘境"],
+    ["special", "特殊活动"],
+  ].filter(([value]) => value === "all" || allCurated.some((item) => item.type === value));
+  const eraOptions = state.atlas.eras.filter((era) => allCurated.some((item) => item.era === era.name));
+  const chip = (attr, value, label, active, count) =>
+    `<button class="curated-chip" type="button" data-${attr}="${esc(value)}" aria-pressed="${active}">${esc(label)}<i>${count}</i></button>`;
+  return `<div class="curated-shelfbar__row" role="group" aria-label="精编类型"><span class="curated-shelfbar__label">类型</span><div class="curated-chips">${typeOptions
+    .map(([value, label]) => chip("shelf-type", value, label, shelf.type === value, curatedShelfCountFor("type", value)))
+    .join("")}</div></div>
+    <div class="curated-shelfbar__row" role="group" aria-label="精编版本"><span class="curated-shelfbar__label">版本</span><div class="curated-chips">${chip("shelf-era", "all", "全部", shelf.era === "all", curatedShelfCountFor("era", "all"))}${eraOptions
+      .map((era) => chip("shelf-era", era.name, era.name, shelf.era === era.name, curatedShelfCountFor("era", era.name)))
+      .join("")}</div></div>
+    <label class="curated-shelfbar__sort" for="atlas-shelf-sort"><span>排序</span><select id="atlas-shelf-sort">${SHELF_SORT_OPTIONS.map((option) => `<option value="${option.value}"${option.value === shelf.sort ? " selected" : ""}>${esc(option.label)}</option>`).join("")}</select></label>
+    <p class="curated-shelfbar__count" id="atlas-curated-count" role="status">显示 <strong>${curatedShelfList().length}</strong> / ${allCurated.length} 本</p>`;
+}
+
+function curatedTotalsHtml(stats) {
+  const totals = stats.curatedTotals;
+  if (!totals) return "";
+  const rows = [
+    ["已上线精编", totals.books, "本"],
+    ["首领", totals.bosses, "位"],
+    ["首领×难度块", totals.modeBlocks, "块"],
+    ["已上线难度", totals.difficulties, "档"],
+    ["机制实例", totals.mechanics, "个"],
+    ["原创示意图", totals.diagrams, "张"],
+    ["团长速查公告", totals.announcements, "条"],
+  ];
+  if (totals.pending > 0) rows.push(["制作中模式", totals.pending, "档"]);
+  return `<dl class="curated-totals" aria-label="原创精编数据统计">${rows
+    .map(
+      ([label, value, unit]) =>
+        `<div><dt>${esc(label)}</dt><dd><span>${Number(value).toLocaleString("en-US")}</span><small>${esc(unit)}</small></dd></div>`,
+    )
+    .join("")}</dl>`;
+}
+
+function refreshCuratedShelf(focusSelector = "") {
+  const bar = document.getElementById("atlas-shelfbar");
+  if (bar) bar.innerHTML = curatedShelfControlsHtml();
+  const grid = document.getElementById("atlas-curated-grid");
+  if (grid) grid.innerHTML = curatedShelfListHtml();
+  if (focusSelector) requestAnimationFrame(() => document.querySelector(focusSelector)?.focus({ preventScroll: true }));
+}
+
 function curatedShelfHtml(stats) {
-  const curated = state.atlas.items.filter((item) => item.curated).sort((a, b) => a.index - b.index);
+  const curated = curatedShelfItems();
   if (!curated.length) return "";
   return `<section class="atlas-feature atlas-feature--curated" id="atlas-curated" aria-labelledby="atlas-feature-title">
     <div class="wrap">
@@ -1072,23 +1189,9 @@ function curatedShelfHtml(stats) {
         </div>
         <p class="atlas-sec-head__side">已上线难度逐首领、逐阶段、逐技能写到「怎么做、注意什么」，每个机制配一张原创示意图；还没上线的模式单独标「制作中」，不拿别的难度顶替。</p>
       </header>
-      <ol class="curated-shelf">
-        ${curated
-          .map(
-            (dungeon, index) => `<li class="curated-book${index === 0 ? " curated-book--lead" : ""}">
-          <a class="curated-book__link" href="#/guide/${encodeURIComponent(dungeon.id)}">
-            <span class="curated-book__cover">${coverArt(dungeon)}<span class="curated-book__ribbon">${icon("spark", 13)}原创精编</span></span>
-            <span class="curated-book__body">
-              <span class="curated-book__kicker">${esc(dungeon.era)} · ${esc(dungeon.typeLabel)}</span>
-              <strong class="curated-book__name">${esc(dungeon.name)}</strong>
-              <span class="curated-book__meta">${dungeon.bosses.length} 位首领 · ${esc(curatedScope(dungeon).text || dungeon.modeLabels.join(" / "))}</span>
-              <span class="curated-book__cta">阅读原创精编${icon("arrow", 15)}</span>
-            </span>
-          </a>
-        </li>`,
-          )
-          .join("")}
-      </ol>
+      ${curatedTotalsHtml(stats)}
+      <div class="curated-shelfbar" id="atlas-shelfbar" aria-label="原创精编书架筛选与排序">${curatedShelfControlsHtml()}</div>
+      <ol class="curated-shelf" id="atlas-curated-grid">${curatedShelfListHtml()}</ol>
     </div>
   </section>`;
 }
@@ -1338,7 +1441,7 @@ async function loadAtlasData() {
     if (!response.ok) throw new Error(`atlas ${response.status}`);
     const normalized = normalizeAtlas(await response.json());
     if (!normalized.items.length) throw new Error("atlas empty");
-    await hydrateAtlasScope(normalized);
+    await Promise.all([hydrateAtlasScope(normalized), hydrateCuratedTotals(normalized)]);
     state.atlas.items = normalized.items;
     state.atlas.byId = normalized.byId;
     state.atlas.eras = normalized.eras;
@@ -1350,6 +1453,64 @@ async function loadAtlasData() {
     state.atlas.error = true;
   } finally {
     state.atlas.loading = false;
+  }
+}
+
+/* 首页的机制 / 示意图 / 公告总量只从已上线的精编稿汇总，不在前端写死。 */
+function summarizeCuratedDocs(docs) {
+  const totals = {
+    books: 0,
+    bosses: 0,
+    difficulties: 0,
+    modeBlocks: 0,
+    phases: 0,
+    mechanics: 0,
+    diagrams: 0,
+    announcements: 0,
+    checklists: 0,
+    pending: 0,
+  };
+  for (const doc of docs) {
+    if (!doc || doc.schema !== CURATED_SCHEMA) return null;
+    totals.books += 1;
+    totals.difficulties += Array.isArray(doc.difficulties) ? doc.difficulties.length : 0;
+    totals.pending += Array.isArray(doc.pendingModes) ? doc.pendingModes.length : 0;
+    for (const boss of Array.isArray(doc.bosses) ? doc.bosses : []) {
+      totals.bosses += 1;
+      const diffs = boss && boss.difficulties && typeof boss.difficulties === "object" ? boss.difficulties : {};
+      for (const dd of Object.values(diffs)) {
+        if (!dd || typeof dd !== "object") continue;
+        totals.modeBlocks += 1;
+        totals.announcements += Array.isArray(dd.announcement) ? dd.announcement.length : 0;
+        totals.checklists += Array.isArray(dd.checklist) ? dd.checklist.length : 0;
+        for (const phase of Array.isArray(dd.phases) ? dd.phases : []) {
+          totals.phases += 1;
+          for (const mechanic of Array.isArray(phase && phase.mechanics) ? phase.mechanics : []) {
+            totals.mechanics += 1;
+            if (mechanic && mechanic.diagram) totals.diagrams += 1;
+          }
+        }
+      }
+    }
+  }
+  return totals;
+}
+
+async function hydrateCuratedTotals(normalized) {
+  const curatedItems = normalized.items.filter((item) => item.curated);
+  if (!curatedItems.length) return;
+  try {
+    const docs = await Promise.all(
+      curatedItems.map(async (item) => {
+        const response = await fetch(new URL(`${encodeURIComponent(item.id)}.json`, CURATED_BASE), { cache: "no-cache" });
+        if (!response.ok) throw new Error(`curated ${response.status}`);
+        return response.json();
+      }),
+    );
+    normalized.stats.curatedTotals = summarizeCuratedDocs(docs);
+  } catch {
+    /* 汇总读取失败时只省略总额，不影响图鉴与精编阅读页。 */
+    normalized.stats.curatedTotals = null;
   }
 }
 
@@ -1440,13 +1601,13 @@ function curatedFeatureCardHtml(dungeon) {
         ${quickList
           .map(
             ([label, key]) =>
-              `<a class="dungeon-quickdiff" href="#/guide/${encodeURIComponent(dungeon.id)}?d=${key}"><span class="dungeon-quickdiff__badge">${esc(key.toUpperCase())}</span>${esc(label)}${icon("arrow", 14)}</a>`,
+              `<a class="dungeon-quickdiff" href="#/guide/${encodeURIComponent(dungeon.id)}?d=${encodeURIComponent(key)}"><span class="dungeon-quickdiff__badge">${esc(guideBadge(key))}</span>${esc(label)}${icon("arrow", 14)}</a>`,
           )
           .join("")}
         ${pendingList
           .map(
             (mode) =>
-              `<span class="dungeon-quickdiff dungeon-quickdiff--pending" aria-disabled="true" title="${esc(mode.note || `${mode.label}原创精编制作中`)}"><span class="dungeon-quickdiff__badge">${esc(String(mode.id || "").toUpperCase())}</span>${esc(mode.label)}<span class="dungeon-quickdiff__state">制作中</span></span>`,
+              `<span class="dungeon-quickdiff dungeon-quickdiff--pending" aria-disabled="true" title="${esc(mode.note || `${mode.label}原创精编制作中`)}"><span class="dungeon-quickdiff__badge">${esc(guideBadge(mode.id))}</span>${esc(mode.label)}<span class="dungeon-quickdiff__state">制作中</span></span>`,
           )
           .join("")}
       </div>`
@@ -1633,7 +1794,13 @@ function guideDiffFor(g, requested) {
 }
 
 function guideBadge(diffId) {
-  return String(diffId || "").toUpperCase();
+  const id = String(diffId || "");
+  if (/^\d+人/.test(id)) {
+    const players = (/^(\d+)人/.exec(id) || [])[1] || "";
+    const side = id.endsWith("上") ? "上" : id.endsWith("下") ? "下" : "";
+    return side ? `${players}C·${side}` : id;
+  }
+  return id.toUpperCase();
 }
 
 function guidePhaseCount(g, diff) {
@@ -2559,6 +2726,24 @@ function bindGlobalEvents() {
       return;
     }
 
+    const shelfTypeButton = target.closest("[data-shelf-type]");
+    if (shelfTypeButton) {
+      event.preventDefault();
+      const typeValue = shelfTypeButton.getAttribute("data-shelf-type") || "all";
+      state.atlas.shelf.type = typeValue;
+      refreshCuratedShelf(`[data-shelf-type="${cssEscape(typeValue)}"]`);
+      return;
+    }
+
+    const shelfEraButton = target.closest("[data-shelf-era]");
+    if (shelfEraButton) {
+      event.preventDefault();
+      const eraValue = shelfEraButton.getAttribute("data-shelf-era") || "all";
+      state.atlas.shelf.era = eraValue;
+      refreshCuratedShelf(`[data-shelf-era="${cssEscape(eraValue)}"]`);
+      return;
+    }
+
     const eraFilterButton = target.closest("[data-filter-era]");
     if (eraFilterButton) {
       event.preventDefault();
@@ -2706,6 +2891,9 @@ function bindGlobalEvents() {
       state.atlas.filter.sort = target.value;
       state.atlas.visible = ATLAS_PAGE_SIZE;
       applyAtlasFilterChange();
+    } else if (target instanceof HTMLSelectElement && target.id === "atlas-shelf-sort") {
+      state.atlas.shelf.sort = target.value;
+      refreshCuratedShelf("#atlas-shelf-sort");
     }
   });
 

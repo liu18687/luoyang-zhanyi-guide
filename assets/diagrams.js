@@ -229,11 +229,14 @@ function arcPath(cx, cy, r, a0, a1) {
 
 /* 扇形半径随数据角度收缩，保证任意 1–360° 的扇区都完整落在场地框内。 */
 function coneRadius(bossX, deg) {
-  const half = Math.min(180, Math.max(1, Number(deg) || 90)) / 2;
+  const half = Math.max(1, Math.min(360, Number(deg) || 90)) / 2;
   const sinMax = Math.sin((Math.min(half, 90) * Math.PI) / 180);
   const rVertical = sinMax > 0.0001 ? (CY - (AY + 10)) / sinMax : 400;
   const rHorizontal = AX + AW - 10 - bossX;
-  return Math.max(24, Math.min(232, rVertical, rHorizontal));
+  /* 超过 180° 的扇区会向左伸出，弧线两端是离首领最远的左侧点；按左侧余量再收一次。 */
+  const cosAbs = Math.abs(Math.cos((half * Math.PI) / 180));
+  const rLeft = half > 90 && cosAbs > 0.0001 ? (bossX - (AX + 10)) / cosAbs : 400;
+  return Math.max(24, Math.min(232, rVertical, rHorizontal, rLeft));
 }
 
 function arrow(x1, y1, x2, y2, color, options = {}) {
@@ -571,6 +574,12 @@ function drawCone(labels, count, co, angle) {
     parts.push(playerDots(zoneX, zoneY, 4, 13, T.teal, 3));
   }
   if (deg >= 359.5) {
+    parts.push(co(0, 210, 104));
+    parts.push(co(1, 220, 154));
+    parts.push(co(2, 220, 204));
+    parts.push(co(3, 210, 254));
+  } else if (deg > 180) {
+    /* 大角度扇区把有效范围压在首领右侧与上下方，编号放到半径外、仍留在场地框内。 */
     parts.push(co(0, 210, 104));
     parts.push(co(1, 220, 154));
     parts.push(co(2, 220, 204));
