@@ -5301,10 +5301,16 @@
       "guideCountAll": 1,
       "latestGuideModifiedAt": "2021-10-01T12:15:28.000Z",
       "latestGuideDate": "2021-10-01",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《泥兰洞天》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-01。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《泥兰洞天》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-01；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-337",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 30880,
@@ -5354,10 +5360,16 @@
       "guideCountAll": 1,
       "latestGuideModifiedAt": "2021-10-04T10:58:56.000Z",
       "latestGuideDate": "2021-10-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《大衍盘丝洞》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《大衍盘丝洞》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-339",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 30879,
@@ -5407,10 +5419,16 @@
       "guideCountAll": 1,
       "latestGuideModifiedAt": "2021-10-05T17:30:37.000Z",
       "latestGuideDate": "2021-10-06",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《镜泊湖》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-06。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《镜泊湖》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-06；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-340",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 30878,
@@ -5474,10 +5492,18 @@
       "guideCountAll": 6,
       "latestGuideModifiedAt": "2026-11-28T09:03:22.000Z",
       "latestGuideDate": "2026-11-28",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《冰火岛·荒血路》是「世外蓬莱」的100级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄、25人挑战、试炼秘境。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2026-11-28。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《冰火岛·荒血路》是「世外蓬莱」的100级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄、25人挑战、试炼秘境。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2026-11-28；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-341",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25c",
+        "试炼秘境"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 7237,
@@ -5567,10 +5593,16 @@
       "guideCountAll": 1,
       "latestGuideModifiedAt": "2021-10-04T11:22:16.000Z",
       "latestGuideDate": "2021-10-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《九辩馆》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《九辩馆》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-342",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 30877,
@@ -5620,10 +5652,16 @@
       "guideCountAll": 1,
       "latestGuideModifiedAt": "2021-09-22T10:47:41.000Z",
       "latestGuideDate": "2021-09-22",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《迷渊岛》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人英雄、5人普通。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-09-22。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《迷渊岛》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人英雄、5人普通。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-09-22；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-343",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 30876,
@@ -5683,10 +5721,23 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2024-08-27T17:00:00.000Z",
       "latestGuideDate": "2024-08-28",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《冰火岛·青莲狱》是「世外蓬莱」的100级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄、25人挑战、试炼秘境。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2024-08-28。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《冰火岛·青莲狱》是「世外蓬莱」的100级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄、25人挑战、试炼秘境。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2024-08-28；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-347",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25c"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "试炼秘境",
+          "label": "试炼秘境",
+          "note": "试炼秘境原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 7238,
@@ -5761,10 +5812,17 @@
       "guideCountAll": 4,
       "latestGuideModifiedAt": "2025-12-23T13:19:15.000Z",
       "latestGuideDate": "2025-12-23",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《尘归海·巨冥湾》是「世外蓬莱」的100级10/25人团队秘境，共6位首领，可选模式：10人普通、25人英雄、25人挑战。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2025-12-23。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《尘归海·巨冥湾》是「世外蓬莱」的100级10/25人团队秘境，共6位首领，可选模式：10人普通、25人英雄、25人挑战。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2025-12-23；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-364",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25c"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 105529,
@@ -5842,10 +5900,17 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2021-11-23T14:49:15.000Z",
       "latestGuideDate": "2021-11-23",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《尘归海·饕餮洞》是「世外蓬莱」的100级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄、25人挑战。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-11-23。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《尘归海·饕餮洞》是「世外蓬莱」的100级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄、25人挑战。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-11-23；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-368",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25c"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 301,
@@ -5911,10 +5976,21 @@
       "guideCountAll": 1,
       "latestGuideModifiedAt": "2021-10-04T10:28:28.000Z",
       "latestGuideDate": "2021-10-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《周天屿》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《周天屿》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2021-10-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-406",
+      "curatedModes": [
+        "5h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5c",
+          "label": "5人挑战",
+          "note": "5人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 30875,
@@ -5973,10 +6049,17 @@
       "guideCountAll": 27,
       "latestGuideModifiedAt": "2026-01-05T08:26:52.000Z",
       "latestGuideDate": "2026-01-05",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《敖龙岛》是「世外蓬莱」的100级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录27篇公开攻略，最近更新于2026-01-05。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《敖龙岛》是「世外蓬莱」的100级10/25人团队秘境，共6位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录27篇公开攻略，最近更新于2026-01-05；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-426",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 627,
@@ -6082,10 +6165,16 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2021-10-05T15:55:44.000Z",
       "latestGuideDate": "2021-10-05",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《玄鹤别院》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-10-05。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《玄鹤别院》是「世外蓬莱」的100级5人秘境，共3位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-10-05；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-431",
+      "curatedModes": [
+        "5n",
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 30921,
@@ -6159,10 +6248,17 @@
       "guideCountAll": 32,
       "latestGuideModifiedAt": "2026-01-21T13:35:12.000Z",
       "latestGuideDate": "2026-01-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《范阳夜变》是「世外蓬莱」的100级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录32篇公开攻略，最近更新于2026-01-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《范阳夜变》是「世外蓬莱」的100级10/25人团队秘境，共5位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录32篇公开攻略，最近更新于2026-01-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-452",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 12474,
@@ -14383,6 +14479,6 @@
     "缘起荻花圣殿·前厅、荻花圣殿·正殿共享 CMS 分组「荻花圣殿」，两条各显示 38 篇、最近更新时间相同，公开攻略篇数为两子副本共享分组统计，未按子条目拆分，不能按条目相加。",
     "latestGuideModifiedAt 保留接口返回的 UTC ISO 时间；latestGuideDate 是换算为北京时间（UTC+8）后的日期。",
     "只收录目录与公开帖子元数据（标题、作者、时间、链接、推荐标记），不含攻略正文、配图或图标；阅读原文请点外链。",
-    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 39 个：std-468、std-476、std-477、std-479、std-482、std-489、std-517、std-518、std-521、std-559、std-563、std-573、std-586、std-596、std-598、std-606、std-622、std-636、std-639、std-648、std-658、std-668、std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
+    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 52 个：std-337、std-339、std-340、std-341、std-342、std-343、std-347、std-364、std-368、std-406、std-426、std-431、std-452、std-468、std-476、std-477、std-479、std-482、std-489、std-517、std-518、std-521、std-559、std-563、std-573、std-586、std-596、std-598、std-606、std-622、std-636、std-639、std-648、std-658、std-668、std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
   ]
 }

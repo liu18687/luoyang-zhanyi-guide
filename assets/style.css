@@ -6975,6 +6975,12 @@ body[data-view="dungeon"] .more-trigger {
   line-height: 1.8;
 }
 
+/* 机制示意图 · 手绘战术图谱：流边 / 脉冲（尊重 prefers-reduced-motion） */
+.diagram-svg .dg-flow { stroke-dasharray: 10 6; animation: dg-flow 16s linear infinite; }
+.diagram-svg .dg-pulse { transform-box: fill-box; transform-origin: center; animation: dg-pulse 3.8s ease-in-out infinite; }
+@keyframes dg-flow { to { stroke-dashoffset: -64; } }
+@keyframes dg-pulse { 0%, 100% { opacity: .32; transform: scale(.95); } 50% { opacity: .8; transform: scale(1.05); } }
+
 /* 逐技能原创示意图 */
 .mech-figure {
   margin: 20px 0 6px;
@@ -7369,6 +7375,10 @@ body[data-view="dungeon"] .more-trigger {
   .mech-figure,
   .mech-figure__zoom-hint {
     transition: none;
+  }
+  .diagram-svg .dg-flow,
+  .diagram-svg .dg-pulse {
+    animation: none !important;
   }
 }
 
