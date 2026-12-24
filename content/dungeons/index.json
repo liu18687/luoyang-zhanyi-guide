@@ -559,10 +559,21 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2024-07-04T08:18:45.000Z",
       "latestGuideDate": "2024-07-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《荻花宫前山》是「风起稻香」的70级5人秘境，共5位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2024-07-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《荻花宫前山》是「风起稻香」的70级5人秘境，共5位首领，可选模式：5人普通、5人英雄。JX3BOX 按作者归类收录1篇公开攻略，最近更新于2024-07-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-26",
+      "curatedModes": [
+        "5n"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5h",
+          "label": "5人英雄",
+          "note": "5人英雄原创精编制作中：英雄档的掉落和普通不同，逐招和机关差异还没有分开整理。先把普通讲透。"
+        }
+      ],
       "posts": [
         {
           "id": 82780,
@@ -667,10 +678,16 @@
       "guideCountAll": 16,
       "latestGuideModifiedAt": "2024-10-21T06:37:40.000Z",
       "latestGuideDate": "2024-10-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《战宝迦兰》是「风起稻香」的70级10/25人团队秘境，共7位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2024-10-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《战宝迦兰》是「风起稻香」的70级10/25人团队秘境，共7位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2024-10-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-32",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 87358,
@@ -953,10 +970,17 @@
       "guideCountAll": 17,
       "latestGuideModifiedAt": "2024-10-28T00:40:21.000Z",
       "latestGuideDate": "2024-10-28",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《持国天王殿》是「风起稻香」的70级10/25人团队秘境，共1位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2024-10-28。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《持国天王殿》是「风起稻香」的70级10/25人团队秘境，共1位首领，可选模式：10人普通、25人普通、25人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2024-10-28；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-60",
+      "curatedModes": [
+        "10n",
+        "25n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 87360,
@@ -1058,10 +1082,22 @@
       "guideCountAll": 7,
       "latestGuideModifiedAt": "2024-10-28T00:42:17.000Z",
       "latestGuideDate": "2024-10-28",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《宫中神武遗迹》是「风起稻香」的70级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄、25人普通。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2024-10-28。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《宫中神武遗迹》是「风起稻香」的70级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄、25人普通。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2024-10-28；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-61",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "25n",
+          "label": "25人普通",
+          "note": "25人普通原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 87359,
@@ -1340,10 +1376,18 @@
       "guideCountAll": 10,
       "latestGuideModifiedAt": "2024-04-06T18:13:24.000Z",
       "latestGuideDate": "2024-04-07",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《龙渊泽》是「巴蜀风云」的80级10/25人团队秘境，共2位首领，可选模式：10人普通、25人英雄、25人普通、10人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-04-07。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《龙渊泽》是「巴蜀风云」的80级10/25人团队秘境，共2位首领，可选模式：10人普通、25人英雄、25人普通、10人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-04-07；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-109",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25n",
+        "10h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 76927,
@@ -1468,10 +1512,16 @@
       "guideCountAll": 4,
       "latestGuideModifiedAt": "2024-10-24T03:00:05.000Z",
       "latestGuideDate": "2024-10-24",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《荻花洞窟》是「巴蜀风云」的80级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-10-24。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《荻花洞窟》是「巴蜀风云」的80级10/25人团队秘境，共1位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-10-24；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-120",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 87444,
@@ -1634,10 +1684,16 @@
       "guideCountAll": 8,
       "latestGuideModifiedAt": "2025-03-12T13:10:54.000Z",
       "latestGuideDate": "2025-03-12",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《持国天王回忆录》是「巴蜀风云」的80级10/25人团队秘境，共2位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录8篇公开攻略，最近更新于2025-03-12。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《持国天王回忆录》是「巴蜀风云」的80级10/25人团队秘境，共2位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录8篇公开攻略，最近更新于2025-03-12；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-131",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 96844,
@@ -1747,10 +1803,21 @@
       "guideCountAll": 32,
       "latestGuideModifiedAt": "2024-11-08T17:00:00.000Z",
       "latestGuideDate": "2024-11-09",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《烛龙殿》是「巴蜀风云」的80级10/25人团队秘境，共7位首领，可选模式：25人英雄、10人普通。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-11-09。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《烛龙殿》是「巴蜀风云」的80级10/25人团队秘境，共7位首领，可选模式：25人英雄、10人普通。JX3BOX 按作者归类收录4篇公开攻略，最近更新于2024-11-09；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-133",
+      "curatedModes": [
+        "10n"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "25h",
+          "label": "25人英雄",
+          "note": "25人英雄原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 87255,
@@ -1823,10 +1890,16 @@
       "guideCountAll": 7,
       "latestGuideModifiedAt": "2022-03-30T11:14:18.000Z",
       "latestGuideDate": "2022-03-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《会战唐门》是「巴蜀风云」的80级10/25人团队秘境，共2位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2022-03-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《会战唐门》是「巴蜀风云」的80级10/25人团队秘境，共2位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2022-03-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-136",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 10355,
@@ -1911,10 +1984,21 @@
       "guideCountAll": 20,
       "latestGuideModifiedAt": "2025-07-26T11:58:17.000Z",
       "latestGuideDate": "2025-07-26",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《南诏皇宫》是「巴蜀风云」的80级10/25人团队秘境，共6位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录10篇公开攻略，最近更新于2025-07-26。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《南诏皇宫》是「巴蜀风云」的80级10/25人团队秘境，共6位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录10篇公开攻略，最近更新于2025-07-26；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-140",
+      "curatedModes": [
+        "10n"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "25h",
+          "label": "25人英雄",
+          "note": "25人英雄原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 101823,
@@ -2093,10 +2177,27 @@
       "guideCountAll": 45,
       "latestGuideModifiedAt": "2025-12-04T03:56:15.000Z",
       "latestGuideDate": "2025-12-04",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《荻花圣殿》是「巴蜀风云」的80级10/25人团队秘境，共10位首领，可选模式：10人普通、10人英雄、25人普通、25人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2025-12-04。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《荻花圣殿》是「巴蜀风云」的80级10/25人团队秘境，共10位首领，可选模式：10人普通、10人英雄、25人普通、25人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2025-12-04；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-68",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "10h",
+          "label": "10人英雄",
+          "note": "10人英雄原创精编制作中"
+        },
+        {
+          "id": "25n",
+          "label": "25人普通",
+          "note": "25人普通原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 19813,
@@ -2369,10 +2470,21 @@
       "guideCountAll": 9,
       "latestGuideModifiedAt": "2024-10-22T04:42:01.000Z",
       "latestGuideDate": "2024-10-22",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《战宝军械库》是「安史之乱」的90级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2024-10-22。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《战宝军械库》是「安史之乱」的90级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2024-10-22；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-160",
+      "curatedModes": [
+        "10n"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "25h",
+          "label": "25人英雄",
+          "note": "25人英雄原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 86045,
@@ -2566,10 +2678,21 @@
       "guideCountAll": 20,
       "latestGuideModifiedAt": "2024-02-13T02:51:43.000Z",
       "latestGuideDate": "2024-02-13",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《大明宫》是「安史之乱」的90级10/25人团队秘境，共7位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2024-02-13。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《大明宫》是「安史之乱」的90级10/25人团队秘境，共7位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2024-02-13；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-164",
+      "curatedModes": [
+        "10n"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "25h",
+          "label": "25人英雄",
+          "note": "25人英雄原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 74990,
@@ -2694,10 +2817,16 @@
       "guideCountAll": 25,
       "latestGuideModifiedAt": "2026-11-10T14:12:42.000Z",
       "latestGuideDate": "2026-11-10",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《血战天策》是「安史之乱」的90级10/25人团队秘境，共9位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录25篇公开攻略，最近更新于2026-11-10。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《血战天策》是「安史之乱」的90级10/25人团队秘境，共9位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录25篇公开攻略，最近更新于2026-11-10；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-175",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 106205,
@@ -2804,10 +2933,16 @@
       "guideCountAll": 22,
       "latestGuideModifiedAt": "2024-05-29T11:09:48.000Z",
       "latestGuideDate": "2024-05-29",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《风雪稻香村》是「安史之乱」的90级10/25人团队秘境，共4位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2024-05-29。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《风雪稻香村》是「安史之乱」的90级10/25人团队秘境，共4位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2024-05-29；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-177",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 80420,
@@ -2963,10 +3098,21 @@
       "guideCountAll": 32,
       "latestGuideModifiedAt": "2024-07-16T14:02:31.000Z",
       "latestGuideDate": "2024-07-16",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《秦皇陵》是「安史之乱」的90级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录25篇公开攻略，最近更新于2024-07-16。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《秦皇陵》是「安史之乱」的90级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录25篇公开攻略，最近更新于2024-07-16；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-182",
+      "curatedModes": [
+        "10n"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "25h",
+          "label": "25人英雄",
+          "note": "25人英雄原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 84105,
@@ -3137,10 +3283,15 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2021-09-30T08:59:10.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《春明门》是「安史之乱」的90级5人秘境，共3位首领，可选模式：5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《春明门》是「安史之乱」的90级5人秘境，共3位首领，可选模式：5人英雄。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-187",
+      "curatedModes": [
+        "5h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31118,
@@ -3210,10 +3361,23 @@
       "guideCountAll": 17,
       "latestGuideModifiedAt": "2020-06-09T17:22:02.000Z",
       "latestGuideDate": "2020-06-10",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《太原之战·夜守孤城》是「安史之乱」的90级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄、25人挑战、10人挑战。JX3BOX 按作者归类收录14篇公开攻略，最近更新于2020-06-10。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《太原之战·夜守孤城》是「安史之乱」的90级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄、25人挑战、10人挑战。JX3BOX 按作者归类收录14篇公开攻略，最近更新于2020-06-10；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-191",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25c"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "10c",
+          "label": "10人挑战",
+          "note": "10人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 7209,
@@ -3332,10 +3496,27 @@
       "guideCountAll": 15,
       "latestGuideModifiedAt": "2024-07-16T13:58:46.000Z",
       "latestGuideDate": "2024-07-16",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《太原之战·逐虎驱狼》是「安史之乱」的90级10/25人团队秘境，共4位首领，可选模式：10人普通、25人英雄、25人挑战、10人挑战。JX3BOX 按作者归类收录11篇公开攻略，最近更新于2024-07-16。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《太原之战·逐虎驱狼》是「安史之乱」的90级10/25人团队秘境，共4位首领，可选模式：10人普通、25人英雄、25人挑战、10人挑战。JX3BOX 按作者归类收录11篇公开攻略，最近更新于2024-07-16；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-192",
+      "curatedModes": [
+        "25h",
+        "25c"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "10n",
+          "label": "10人普通",
+          "note": "10人普通原创精编制作中"
+        },
+        {
+          "id": "10c",
+          "label": "10人挑战",
+          "note": "10人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 84104,
@@ -3874,10 +4055,23 @@
       "guideCountAll": 30,
       "latestGuideModifiedAt": "2024-10-27T16:40:01.000Z",
       "latestGuideDate": "2024-10-28",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《永王行宫·仙侣庭园》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄、10人挑战、25人挑战。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2024-10-28。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《永王行宫·仙侣庭园》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄、10人挑战、25人挑战。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2024-10-28；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-220",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25c"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "10c",
+          "label": "10人挑战",
+          "note": "10人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 87262,
@@ -3995,10 +4189,23 @@
       "guideCountAll": 22,
       "latestGuideModifiedAt": "2024-10-21T07:24:53.000Z",
       "latestGuideDate": "2024-10-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《永王行宫·花月别院》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄、10人挑战、25人挑战。JX3BOX 按作者归类收录13篇公开攻略，最近更新于2024-10-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《永王行宫·花月别院》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄、10人挑战、25人挑战。JX3BOX 按作者归类收录13篇公开攻略，最近更新于2024-10-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-221",
+      "curatedModes": [
+        "10n",
+        "25h",
+        "25c"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "10c",
+          "label": "10人挑战",
+          "note": "10人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 87263,
@@ -4106,10 +4313,16 @@
       "guideCountAll": 17,
       "latestGuideModifiedAt": "2024-10-21T05:31:19.000Z",
       "latestGuideDate": "2024-10-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《上阳宫·观风殿》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录15篇公开攻略，最近更新于2024-10-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《上阳宫·观风殿》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录15篇公开攻略，最近更新于2024-10-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-240",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 87354,
@@ -4215,10 +4428,16 @@
       "guideCountAll": 17,
       "latestGuideModifiedAt": "2024-10-21T05:26:13.000Z",
       "latestGuideDate": "2024-10-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《上阳宫·双曜亭》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录14篇公开攻略，最近更新于2024-10-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《上阳宫·双曜亭》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录14篇公开攻略，最近更新于2024-10-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-241",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 87357,
@@ -4324,10 +4543,16 @@
       "guideCountAll": 3,
       "latestGuideModifiedAt": "2021-09-30T08:28:32.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《白帝水宫》是「剑胆琴心」的95级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《白帝水宫》是「剑胆琴心」的95级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录3篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-242",
+      "curatedModes": [
+        "5h",
+        "5c"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 31229,
@@ -4460,10 +4685,21 @@
       "guideCountAll": 5,
       "latestGuideModifiedAt": "2021-09-30T08:46:05.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《刀轮海厅》是「剑胆琴心」的95级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《刀轮海厅》是「剑胆琴心」的95级5人秘境，共3位首领，可选模式：5人英雄、5人挑战。JX3BOX 按作者归类收录5篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-262",
+      "curatedModes": [
+        "5c"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5h",
+          "label": "5人英雄",
+          "note": "5人英雄原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 31291,
@@ -4547,10 +4783,16 @@
       "guideCountAll": 8,
       "latestGuideModifiedAt": "2024-07-16T14:08:57.000Z",
       "latestGuideDate": "2024-07-16",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《风雷刀谷·锻刀厅》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2024-07-16。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《风雷刀谷·锻刀厅》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录6篇公开攻略，最近更新于2024-07-16；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-263",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 84106,
@@ -4640,10 +4882,16 @@
       "guideCountAll": 9,
       "latestGuideModifiedAt": "2024-07-16T14:11:43.000Z",
       "latestGuideDate": "2024-07-16",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《风雷刀谷·千雷殿》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录8篇公开攻略，最近更新于2024-07-16。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《风雷刀谷·千雷殿》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录8篇公开攻略，最近更新于2024-07-16；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-264",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 84107,
@@ -4751,10 +4999,16 @@
       "guideCountAll": 10,
       "latestGuideModifiedAt": "2024-06-03T08:59:25.000Z",
       "latestGuideDate": "2024-06-03",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《狼牙堡·战兽山》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录10篇公开攻略，最近更新于2024-06-03。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《狼牙堡·战兽山》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录10篇公开攻略，最近更新于2024-06-03；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-283",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 80935,
@@ -4860,10 +5114,16 @@
       "guideCountAll": 7,
       "latestGuideModifiedAt": "2024-08-19T06:40:02.000Z",
       "latestGuideDate": "2024-08-19",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《狼牙堡·燕然峰》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2024-08-19。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《狼牙堡·燕然峰》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录7篇公开攻略，最近更新于2024-08-19；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-284",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 66894,
@@ -5020,10 +5280,26 @@
       "guideCountAll": 2,
       "latestGuideModifiedAt": "2021-09-30T08:35:31.000Z",
       "latestGuideDate": "2021-09-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《稻香秘事》是「剑胆琴心」的95级5人秘境，共3位首领，可选模式：5人普通、5人英雄、5人挑战。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《稻香秘事》是「剑胆琴心」的95级5人秘境，共3位首领，可选模式：5人普通、5人英雄、5人挑战。JX3BOX 按作者归类收录2篇公开攻略，最近更新于2021-09-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-291",
+      "curatedModes": [
+        "5h"
+      ],
+      "curatedPendingModes": [
+        {
+          "id": "5n",
+          "label": "5人普通",
+          "note": "5人普通原创精编制作中"
+        },
+        {
+          "id": "5c",
+          "label": "5人挑战",
+          "note": "5人挑战原创精编制作中"
+        }
+      ],
       "posts": [
         {
           "id": 31290,
@@ -5083,10 +5359,16 @@
       "guideCountAll": 16,
       "latestGuideModifiedAt": "2025-12-30T11:16:17.000Z",
       "latestGuideDate": "2025-12-30",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《狼牙堡·辉天堑》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2025-12-30。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《狼牙堡·辉天堑》是「剑胆琴心」的95级10/25人团队秘境，共5位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录16篇公开攻略，最近更新于2025-12-30；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-298",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 105657,
@@ -5192,10 +5474,16 @@
       "guideCountAll": 12,
       "latestGuideModifiedAt": "2025-12-10T11:13:03.000Z",
       "latestGuideDate": "2025-12-10",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《狼牙堡·狼神殿》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录12篇公开攻略，最近更新于2025-12-10。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《狼牙堡·狼神殿》是「剑胆琴心」的95级10/25人团队秘境，共3位首领，可选模式：10人普通、25人英雄。JX3BOX 按作者归类收录12篇公开攻略，最近更新于2025-12-10；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-299",
+      "curatedModes": [
+        "10n",
+        "25h"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 105248,
@@ -10004,10 +10292,15 @@
       "guideCountAll": 15,
       "latestGuideModifiedAt": "2026-12-22T06:38:54.000Z",
       "latestGuideDate": "2026-12-22",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《试炼之地》属于「特殊活动」类别的玩法，共4位首领，可选模式：1人普通。JX3BOX 按作者归类收录15篇公开攻略，最近更新于2026-12-22。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《试炼之地》属于「特殊活动」类别的玩法，共4位首领，可选模式：1人普通。JX3BOX 按作者归类收录15篇公开攻略，最近更新于2026-12-22；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-143",
+      "curatedModes": [
+        "1n"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 112284,
@@ -10127,10 +10420,15 @@
       "guideCountAll": 394,
       "latestGuideModifiedAt": "2026-12-21T12:11:14.000Z",
       "latestGuideDate": "2026-12-21",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《百战异闻录》属于「特殊活动」类别的玩法，共23位首领，可选模式：10人普通。JX3BOX 按作者归类收录394篇公开攻略，最近更新于2026-12-21。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《百战异闻录》属于「特殊活动」类别的玩法，共23位首领，可选模式：10人普通。JX3BOX 按作者归类收录394篇公开攻略，最近更新于2026-12-21；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-562",
+      "curatedModes": [
+        "10n"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 62265,
@@ -10233,10 +10531,15 @@
       "guideCountAll": 47,
       "latestGuideModifiedAt": "2026-03-11T12:38:23.000Z",
       "latestGuideDate": "2026-03-11",
-      "tier": "catalog",
-      "tierLabel": "目录已收录 · 精编进行中",
-      "summary": "《八荒衡鉴》属于「特殊活动」类别的玩法，共6位首领，可选模式：3人普通。JX3BOX 按作者归类收录13篇公开攻略，最近更新于2026-03-11。",
-      "curated": false,
+      "tier": "curated",
+      "tierLabel": "原创精编攻略",
+      "summary": "《八荒衡鉴》属于「特殊活动」类别的玩法，共6位首领，可选模式：3人普通。JX3BOX 按作者归类收录13篇公开攻略，最近更新于2026-03-11；本站另提供原创精编图文攻略，可按难度切换阅读。",
+      "curated": true,
+      "guideRoute": "#/guide/std-995",
+      "curatedModes": [
+        "3n"
+      ],
+      "curatedPendingModes": [],
       "posts": [
         {
           "id": 106533,
@@ -14479,6 +14782,6 @@
     "缘起荻花圣殿·前厅、荻花圣殿·正殿共享 CMS 分组「荻花圣殿」，两条各显示 38 篇、最近更新时间相同，公开攻略篇数为两子副本共享分组统计，未按子条目拆分，不能按条目相加。",
     "latestGuideModifiedAt 保留接口返回的 UTC ISO 时间；latestGuideDate 是换算为北京时间（UTC+8）后的日期。",
     "只收录目录与公开帖子元数据（标题、作者、时间、链接、推荐标记），不含攻略正文、配图或图标；阅读原文请点外链。",
-    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 52 个：std-337、std-339、std-340、std-341、std-342、std-343、std-347、std-364、std-368、std-406、std-426、std-431、std-452、std-468、std-476、std-477、std-479、std-482、std-489、std-517、std-518、std-521、std-559、std-563、std-573、std-586、std-596、std-598、std-606、std-622、std-636、std-639、std-648、std-658、std-668、std-682、std-684、std-686、std-690、std-693、std-706、std-710、std-720、std-722、std-725、std-793、std-804、std-828、std-832、std-842、std-843、std-844；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
+    "「原创精编攻略」只标给旗舰服中已产出 content/curated/std-*.json 的条目，本轮共 87 个（如 std-26、std-426、std-995，完整名单以 content/curated 目录与构建输出为准）；其余条目为「目录已收录 · 精编进行中」，仅提供目录与公开帖子索引，不宣传为攻略。"
   ]
 }

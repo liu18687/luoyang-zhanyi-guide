@@ -2267,10 +2267,17 @@ function guideMechanics(g, diff) {
   return list;
 }
 
+function guideDiagramDescription(dg) {
+  const labels = (Array.isArray(dg.labels) ? dg.labels : []).map((value) => String(value ?? "").trim()).filter(Boolean);
+  const notes = Array.isArray(dg.notes) ? dg.notes.join("") : String(dg.notes ?? "");
+  return `${labels.length ? `按编号：${labels.map((label, i) => `${i + 1}、${label}`).join("；")}。` : ""}${notes.trim()}`;
+}
+
 function guideMechHtml(g, boss, diff, mechanic, phaseIndex, mechIndex) {
   const key = `${boss.id}~${phaseIndex}~${mechIndex}`;
   const anchor = `mech-${boss.id}-${phaseIndex}-${mechIndex}`;
   const dg = mechanic.diagram;
+  const dgDescId = `dg-desc-${anchor}`;
   return `<article class="mech guide-mech" id="${esc(anchor)}" data-spy>
     <h3 class="mech-name">${esc(mechanic.name)}</h3>
     ${mechanic.oneLiner ? `<p class="mech-lead">${esc(mechanic.oneLiner)}</p>` : ""}
@@ -2288,8 +2295,9 @@ function guideMechHtml(g, boss, diff, mechanic, phaseIndex, mechIndex) {
     ${
       dg
         ? `<figure class="mech-figure" data-diagram-kind="${esc(dg.kind || "other")}">
-      <button class="mech-figure__open" type="button" data-guide-diagram="${esc(key)}" aria-label="放大查看示意图：${esc(dg.title || mechanic.name)}">
+      <button class="mech-figure__open" type="button" data-guide-diagram="${esc(key)}" aria-label="放大查看示意图：${esc(dg.title || mechanic.name)}" aria-describedby="${esc(dgDescId)}">
         ${renderDiagram(dg)}
+        <span class="sr-only" id="${esc(dgDescId)}">${esc(guideDiagramDescription(dg))}</span>
         <span class="mech-figure__zoom-hint" aria-hidden="true">${icon("zoom", 14)}点击放大</span>
       </button>
       <figcaption class="mech-figure__cap">
