@@ -76,7 +76,18 @@
                       "三处营地出现"
                     ],
                     "notes": "任意一人都能和阎明对话开剧情。等所有人都进本再开，开完就不能等还在过图的人。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进本先等队友到齐：五个人都站在副本里再开",
+                          "任意一人和阎明对话开启剧情；开完就不能再等还在过图的人",
+                          "开剧情后右侧出现林间、河畔、农庄三处营地的进度条，跟着提示走"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -108,7 +119,36 @@
                       "归零全队中易伤"
                     ],
                     "notes": "没怪且营地有人，每秒涨 5%；有怪且没人，每秒掉 5%；进战后进度不变。占下一处营地，三条进度条都加 10%。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "营地没人又有小怪",
+                            "then": "每秒掉 5%"
+                          },
+                          {
+                            "when": "营地有人且没有小怪",
+                            "then": "每秒涨 5%"
+                          },
+                          {
+                            "when": "单条进度到 100%",
+                            "then": "给全队一个增益"
+                          },
+                          {
+                            "when": "单条进度掉到 0%",
+                            "then": "给全队挂上易伤"
+                          },
+                          {
+                            "when": "占下一处营地",
+                            "then": "三条进度条都加 10%"
+                          }
+                        ],
+                        "default": "三条进度条初始都是 50%；进战后进度不变"
+                      }
+                    }
                   }
                 },
                 {
@@ -137,7 +177,19 @@
                       "一轮不重复"
                     ],
                     "notes": "每轮三个营地先后遇袭，不会重复。前两处各清一波小怪，最后一处出首领；这样的轮次一共三轮。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "每轮三处营地按随机顺序先后被袭击，一轮里不会重复",
+                          "前两处各清一波小怪",
+                          "第二波清完，这一轮的首领出现在最后剩下的一处营地",
+                          "三处都守完这一轮结束；整场三轮，史孝、曹达干、阎清怀依次在最后一处营地"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -164,7 +216,32 @@
                       "盾兵：打断减伤",
                       "箭雨红圈要走开"
                     ],
-                    "notes": "先处理会治疗的医兵；弓兵血薄但范围大，脚下箭雨圈要躲；骑兵枪兵会推人；盾兵的减伤读条也要断。"
+                    "notes": "先处理会治疗的医兵；弓兵血薄但范围大，脚下箭雨圈要躲；骑兵枪兵会推人；盾兵的减伤读条也要断。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "医兵读条治疗",
+                            "then": "打断；断不了就集火医兵"
+                          },
+                          {
+                            "when": "弓兵出场",
+                            "then": "优先集火；脚下出箭雨红圈就躲开"
+                          },
+                          {
+                            "when": "骑兵或枪兵",
+                            "then": "近战躲开他们的正面推人"
+                          },
+                          {
+                            "when": "盾兵读条给自己减伤",
+                            "then": "能断就断；漏断就慢慢打完"
+                          }
+                        ],
+                        "default": "先处理会治疗的医兵；清完这波就上马，营地有人站住才能止跌"
+                      }
+                    }
                   }
                 },
                 {
@@ -191,7 +268,20 @@
                       "进度条停止下降",
                       "靠近首领才开怪"
                     ],
-                    "notes": "进营地就能把进度条止住；被拉脱也要马上跑回去站住。站在营地里先别贴首领，准备好再开怪。"
+                    "notes": "进营地就能把进度条止住；被拉脱也要马上跑回去站住。站在营地里先别贴首领，准备好再开怪。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "to": "designated",
+                        "destName": "最后剩下的那处营地",
+                        "via": "run"
+                      }
+                    }
                   }
                 }
               ]
@@ -225,7 +315,22 @@
                       "远程可退 20 尺外"
                     ],
                     "notes": "看到矩形预警就横向走到两侧，别顺着每条矩形后退。远程退到 20 尺外可以不吃。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "史孝"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -256,7 +361,19 @@
                       "后跳或蹑云",
                       "扶摇无效"
                     ],
-                    "notes": "红圈范围很大。先往外走；来不及走就在结算前后跳或蹑云，避开击飞。被甩出营地会拉脱。"
+                    "notes": "红圈范围很大。先往外走；来不及走就在结算前后跳或蹑云，避开击飞。被甩出营地会拉脱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "史孝"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -284,7 +401,21 @@
                       "漏断会更慢"
                     ],
                     "notes": "岩盾读完给首领叠减伤，所以每到读条就交打断。打断技能留给它，别随手丢。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "史孝"
+                        },
+                        "by": {
+                          "role": "group"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 },
                 {
@@ -317,7 +448,23 @@
                     ],
                     "notes": "读条时被点名的人开减伤并沿场边拉开，治疗盯血。其他人离开首领正面，也别跟着被点的人跑。",
                     "angle": 180,
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "史孝"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点名的人"
+                        },
+                        "dest": "edge",
+                        "cause": "处决；正面 180° 也会伤人，其他人别站正面"
+                      }
+                    }
                   }
                 }
               ]
@@ -384,7 +531,20 @@
                       "带去营地边缘",
                       "两桶至少隔 5 尺"
                     ],
-                    "notes": "油桶要等燃火才会爆。被点名的人把它带离人群和首领，两个桶分开至少 5 尺，放完回位。"
+                    "notes": "油桶要等燃火才会爆。被点名的人把它带离人群和首领，两个桶分开至少 5 尺，放完回位。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "edge",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 },
                 {
@@ -413,7 +573,15 @@
                       "别踩燃烧残留"
                     ],
                     "notes": "燃火伤害躲不掉，但引爆的油桶能躲。引爆前离开油桶 5 尺，爆炸后别踩燃烧区域；治疗抬好血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读到条就开减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -447,7 +615,26 @@
                     ],
                     "notes": "读到条就往两侧或首领身后走。主坦把面向带向空地，治疗躲好再抬 T 的血。",
                     "angle": 30,
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "曹达干"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 30,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -520,7 +707,23 @@
                       "别站追击线上"
                     ],
                     "notes": "战车会沿直线冲向被点名的人。被点的离开人群沿场边拉，没被点的看清连线，提前让路。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "战车"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点名的人"
+                        },
+                        "dest": "edge",
+                        "cause": "战车·碾压"
+                      }
+                    }
                   }
                 },
                 {
@@ -546,7 +749,22 @@
                       "主坦带面向"
                     ],
                     "notes": "矩形朝战车正面打出来。往两侧走，别顺线后退；主坦把车头带向没有人的方向。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "战车"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -572,7 +790,18 @@
                       "别扎堆"
                     ],
                     "notes": "红圈会落在玩家脚下。看到就走出圈；别扎堆，给彼此留出躲避路线。弩车不移动。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -604,7 +833,20 @@
                       "留好减伤"
                     ],
                     "notes": "P2 首领用红线指出被强化的车。红线连谁，谁下一招就变强化版；看到线就提前准备躲和减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "阎清怀",
+                            "to": "被连的车",
+                            "verb": "用红线标出，下一招强化"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -635,7 +877,23 @@
                       "被贴住交蹑云"
                     ],
                     "notes": "强化碾压的追击路线会留范围伤害。被点的把车拉出人群；其他人绕开整条路径，别站车和目标之间。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "战车"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点名的人"
+                        },
+                        "dest": "edge",
+                        "cause": "强化碾压：追击路径上会留下范围伤害，别从车和被点者之间穿过"
+                      }
+                    }
                   }
                 },
                 {
@@ -664,7 +922,28 @@
                       "减伤留给这一下"
                     ],
                     "notes": "强化龙吟炮不再显示矩形，看到车头转向就离开正面。来不及走就开减伤，治疗盯紧。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "进入 P2，强化战车读条龙吟炮：读条更短、伤害更高",
+                            "then": "没有矩形预警；不要只看脚下，盯住战车车头朝向"
+                          },
+                          {
+                            "when": "看到战车车头转向你这边",
+                            "then": "提前离开车头正面；近战提前绕到侧面，别等预警"
+                          },
+                          {
+                            "when": "来不及离开正面",
+                            "then": "开减伤；治疗盯好被扫到的人"
+                          }
+                        ],
+                        "default": "坦克把车头带向空地；没有矩形预警，看车头提前躲"
+                      }
+                    }
                   }
                 },
                 {
@@ -693,7 +972,20 @@
                       "别扎堆"
                     ],
                     "notes": "强化弩炮连续落三圈，范围更大、读条更短。脚下出第一圈就动，往空地跑，队伍分散别叠在一起。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -727,7 +1019,15 @@
                       "集火"
                     ],
                     "notes": "两轮车清完就进 P3。阎清怀不再放技能并带易伤，把爆发全交掉，直接集火。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "两轮战车和弩车都清掉后，阎清怀进 P3 可以被攻击；他不放技能还带易伤",
+                        "do": "确认两辆车都倒了再停手，把爆发全交掉，集火打掉"
+                      }
+                    }
                   }
                 }
               ]

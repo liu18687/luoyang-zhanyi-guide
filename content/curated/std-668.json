@@ -83,7 +83,15 @@
                       "治疗抬血"
                     ],
                     "notes": "葛木寒条读完条后大家一起掉血，并叠上持续流血。治疗早点铺好抬血，不要等残血再补。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "看到葛木寒读条先把团血抬满，减伤留给斩海和后续流血"
+                      }
+                    }
                   }
                 },
                 {
@@ -109,7 +117,30 @@
                       "读条后侧面穿回"
                     ],
                     "notes": "被点名的近战先把 BOSS 的扇形带到主坦方向，BOSS 一起读条就从侧面穿回。扇形 120 度，不要往人群里带。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "葛木寒"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -142,7 +173,30 @@
                       "治疗驱散经络损伤"
                     ],
                     "notes": "破浪斩只点当前一仇，主坦被击退十尺并叠上经络损伤。治疗马上驱散，剩下的人不要贴着主坦站。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "当前一仇",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "葛木寒"
+                        },
+                        "to": "outward",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -169,7 +223,27 @@
                       "治疗盯住被点者"
                     ],
                     "notes": "被点到的远程被定住后，BOSS 会贴着他连打。六尺圈里每多一人伤害就翻倍，全体出圈，治疗盯紧点名的人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点名的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -200,7 +274,15 @@
                       "没在读条就不会封脉",
                       "落刀后再继续奶"
                     ],
-                    "notes": "被点后头顶会出现提示，先停掉正在读的条，等长刀落下。"
+                    "notes": "被点后头顶会出现提示，先停掉正在读的条，等长刀落下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "刀盾兵点奶妈：看到头顶提示先停读条",
+                        "do": "等长刀落下再继续奶；打中正在读条的目标会封脉"
+                      }
+                    }
                   }
                 }
               ]
@@ -252,7 +334,15 @@
                       "治疗抬血"
                     ],
                     "notes": "葛木寒条读完条后大家一起掉血，并叠上持续流血。治疗早点铺好抬血，不要等残血再补。",
-                    "count": 25
+                    "count": 25,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "看到葛木寒读条先把团血抬满，减伤留给斩海和后续流血"
+                      }
+                    }
                   }
                 },
                 {
@@ -278,7 +368,30 @@
                       "读条后侧面穿回"
                     ],
                     "notes": "被点名的近战先把 BOSS 的扇形带到主坦方向，BOSS 一起读条就从侧面穿回。扇形 120 度，不要往人群里带。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "葛木寒"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -305,7 +418,30 @@
                       "治疗驱散经络损伤"
                     ],
                     "notes": "破浪斩只点当前一仇，主坦被击退十尺并叠上经络损伤。治疗马上驱散，剩下的人不要贴着主坦站。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "当前一仇",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "葛木寒"
+                        },
+                        "to": "outward",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -332,7 +468,27 @@
                       "治疗盯住被点者"
                     ],
                     "notes": "被点到的远程被定住后，BOSS 会贴着他连打。六尺圈里每多一人伤害就翻倍，全体出圈，治疗盯紧点名的人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点名的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -363,7 +519,15 @@
                       "没在读条就不会封脉",
                       "落刀后再继续奶"
                     ],
-                    "notes": "被点后头顶会出现提示，先停掉正在读的条，等长刀落下。"
+                    "notes": "被点后头顶会出现提示，先停掉正在读的条，等长刀落下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "刀盾兵点奶妈：看到头顶提示先停读条",
+                        "do": "等长刀落下再继续奶；打中正在读条的目标会封脉"
+                      }
+                    }
                   }
                 },
                 {
@@ -389,7 +553,27 @@
                       "安排打断",
                       "不要让它开盾"
                     ],
-                    "notes": "刀盾兵读盾牌防御时，安排好的打断马上交。读条断掉，它就拿不到减伤。"
+                    "notes": "刀盾兵读盾牌防御时，安排好的打断马上交。读条断掉，它就拿不到减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "刀盾兵",
+                          "n": {
+                            "n": 1,
+                            "unit": "adds"
+                          }
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条 5 秒内安排打断，别让刀盾兵开盾"
+                      }
+                    }
                   }
                 }
               ]
@@ -423,7 +607,30 @@
                       "侧面安全区"
                     ],
                     "notes": "锁链手会朝最远的人射出一条两尺宽的锁链。副坦站在锁链手与人群之间挡线，读条快结束时后跳、二段跳或小轻功。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "锁链手",
+                          "n": {
+                            "n": 1,
+                            "unit": "adds"
+                          }
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -476,7 +683,15 @@
                       "治疗抬血"
                     ],
                     "notes": "葛木寒条读完条后大家一起掉血，并叠上持续流血。治疗早点铺好抬血，不要等残血再补。",
-                    "count": 25
+                    "count": 25,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "看到葛木寒读条先把团血抬满，减伤留给斩海和后续流血"
+                      }
+                    }
                   }
                 },
                 {
@@ -502,7 +717,30 @@
                       "读条后侧面穿回"
                     ],
                     "notes": "被点名的近战先把 BOSS 的扇形带到主坦方向，BOSS 一起读条就从侧面穿回。扇形 120 度，不要往人群里带。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "葛木寒"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -529,7 +767,30 @@
                       "治疗驱散经络损伤"
                     ],
                     "notes": "破浪斩只点当前一仇，主坦被击退十尺并叠上经络损伤。治疗马上驱散，剩下的人不要贴着主坦站。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "当前一仇",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "葛木寒"
+                        },
+                        "to": "outward",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -556,7 +817,27 @@
                       "治疗盯住被点者"
                     ],
                     "notes": "被点到的远程被定住后，BOSS 会贴着他连打。六尺圈里每多一人伤害就翻倍，全体出圈，治疗盯紧点名的人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点名的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -587,7 +868,15 @@
                       "没在读条就不会封脉",
                       "落刀后再继续奶"
                     ],
-                    "notes": "被点后头顶会出现提示，先停掉正在读的条，等长刀落下。"
+                    "notes": "被点后头顶会出现提示，先停掉正在读的条，等长刀落下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "刀盾兵点奶妈：看到头顶提示先停读条",
+                        "do": "等长刀落下再继续奶；打中正在读条的目标会封脉"
+                      }
+                    }
                   }
                 },
                 {
@@ -613,7 +902,27 @@
                       "安排打断",
                       "不要让它开盾"
                     ],
-                    "notes": "刀盾兵读盾牌防御时，安排好的打断马上交。读条断掉，它就拿不到减伤。"
+                    "notes": "刀盾兵读盾牌防御时，安排好的打断马上交。读条断掉，它就拿不到减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "刀盾兵",
+                          "n": {
+                            "n": 1,
+                            "unit": "adds"
+                          }
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条 5 秒内安排打断，别让刀盾兵开盾"
+                      }
+                    }
                   }
                 },
                 {
@@ -639,7 +948,23 @@
                       "3 层护盾",
                       "挡穿透射击"
                     ],
-                    "notes": "刀盾兵倒地会掉盾，捡起来有 3 层护盾。每层挡 1 次穿透射击，持续 2 分钟。"
+                    "notes": "刀盾兵倒地会掉盾，捡起来有 3 层护盾。每层挡 1 次穿透射击，持续 2 分钟。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "护盾",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "action": "刀盾兵倒地捡盾，每层挡 1 次穿透射击，持续 2 分钟"
+                      }
+                    }
                   }
                 },
                 {
@@ -666,7 +991,24 @@
                       "不要站人群"
                     ],
                     "notes": "最近的九名弓箭手会一起放箭，随机九个人脚下出现五尺红圈。被点名的人走到空位，不要把圈叠给队友。",
-                    "count": 9
+                    "count": 9,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 9,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -694,7 +1036,42 @@
                       "两侧安全区"
                     ],
                     "notes": "场边的三支穿透箭会先射向被锁魂的人，矩形宽四尺。其余人离开矩形，有护盾的人能挡下一次。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "弓箭手",
+                          "n": {
+                            "n": 3,
+                            "unit": "adds"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 3,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被锁魂的人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -728,7 +1105,38 @@
                       "侧面安全区"
                     ],
                     "notes": "这一档会一起出两名锁链手，各自锁定离自己最远的人。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "锁链手",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "最远的人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -799,7 +1207,30 @@
                       "毒圈不要踩"
                     ],
                     "notes": "迷雾朝当前一仇方向射出，碰到人就会挂迷香并留下毒圈。主坦把矩形带离人群，其余人绕开毒雾和残留。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 6,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -826,7 +1257,27 @@
                       "自身驱散迷香"
                     ],
                     "notes": "香风先点十二尺以外的人，打中会挂迷香。安排奶妈站出去引导，被点后离开人群并自己驱散，其余人留在十二尺以内。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点名的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "marked",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -857,7 +1308,27 @@
                       "沿场上移动",
                       "不要停原地"
                     ],
-                    "notes": "雨轻红会在中场持续放出朝人飞来的圆环。大家贴在一起朝同一侧走，圆环近了就挂扶摇起跳。"
+                    "notes": "雨轻红会在中场持续放出朝人飞来的圆环。大家贴在一起朝同一侧走，圆环近了就挂扶摇起跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "蝶雨圆环"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        },
+                        "duration": {
+                          "n": 10,
+                          "unit": "seconds"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -889,7 +1360,24 @@
                       "六尺以内安全",
                       "大家抱团"
                     ],
-                    "notes": "归潮按与 BOSS 的距离决定伤害，越远越疼。全员在六尺以内抱团，等伤害落地再散开。"
+                    "notes": "归潮按与 BOSS 的距离决定伤害，越远越疼。全员在六尺以内抱团，等伤害落地再散开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "六尺以内抱团",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -941,7 +1429,30 @@
                       "毒圈不要踩"
                     ],
                     "notes": "迷雾朝当前一仇方向射出，碰到人就会挂迷香并留下毒圈。主坦把矩形带离人群，其余人绕开毒雾和残留。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 6,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -968,7 +1479,24 @@
                       "驱散迷香"
                     ],
                     "notes": "25 人普通香风一次点四个人，先点十二尺以外的远程。被点名的人各自散开，站在圈外，打中后自己驱散迷香。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -995,7 +1523,32 @@
                       "12 尺以外 1 层",
                       "归潮不要出十二尺"
                     ],
-                    "notes": "香风打中后会按距离叠风起潮涌。带层的人归潮时站在十二尺以外会被直接击倒，早点回到十二尺以内，归潮结束会清层。"
+                    "notes": "香风打中后会按距离叠风起潮涌。带层的人归潮时站在十二尺以外会被直接击倒，早点回到十二尺以内，归潮结束会清层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "香风打中后，距 BOSS 0-6 尺",
+                            "then": "风起潮涌叠 3 层"
+                          },
+                          {
+                            "when": "距 BOSS 6-12 尺",
+                            "then": "风起潮涌叠 2 层"
+                          },
+                          {
+                            "when": "距 BOSS 12 尺以外",
+                            "then": "风起潮涌叠 1 层"
+                          },
+                          {
+                            "when": "归潮时仍在 12 尺以外",
+                            "then": "带风起潮涌的人会被直接击倒"
+                          }
+                        ],
+                        "default": "归潮前回到 12 尺以内；归潮结算后清掉层数"
+                      }
+                    }
                   }
                 }
               ]
@@ -1028,7 +1581,27 @@
                       "沿场上移动",
                       "不要停原地"
                     ],
-                    "notes": "雨轻红会在中场持续二十秒放出朝人飞来的圆环。全员贴在一起朝同一侧走，圆环近了就挂扶摇起跳；被命中会叠精神匮乏。"
+                    "notes": "雨轻红会在中场持续二十秒放出朝人飞来的圆环。全员贴在一起朝同一侧走，圆环近了就挂扶摇起跳；被命中会叠精神匮乏。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "蝶雨圆环"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        },
+                        "duration": {
+                          "n": 20,
+                          "unit": "seconds"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1054,7 +1627,24 @@
                       "六尺以内安全",
                       "带层不要出十二尺"
                     ],
-                    "notes": "归潮按与 BOSS 的距离决定伤害。带风起潮涌的人站在十二尺以外会直接被击倒，所以全员早点回到六尺以内，落地后清层再散。"
+                    "notes": "归潮按与 BOSS 的距离决定伤害。带风起潮涌的人站在十二尺以外会直接被击倒，所以全员早点回到六尺以内，落地后清层再散。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "全员回六尺内；带风起潮涌的别留十二尺外",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1108,7 +1698,30 @@
                       "迷香一定得驱散"
                     ],
                     "notes": "迷雾朝当前一仇方向射出，打中会挂迷香；这一档迷香自然结束会直接重伤，治疗要立刻驱散。迷香结束时会在脚下留下四尺毒圈，剩下的人绕开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 6,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1135,7 +1748,24 @@
                       "驱散迷香"
                     ],
                     "notes": "香风一次点四个人，先点十二尺以外的远程。被点到的各自散开，打中后马上驱散迷香；这一档迷香自然结束会直接重伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1162,7 +1792,32 @@
                       "12 尺以外 1 层",
                       "归潮不要出十二尺"
                     ],
-                    "notes": "香风打中后会按距离叠风起潮涌。带层的人归潮时站在十二尺以外会被直接击倒，早点回到十二尺以内，归潮结束会清层。"
+                    "notes": "香风打中后会按距离叠风起潮涌。带层的人归潮时站在十二尺以外会被直接击倒，早点回到十二尺以内，归潮结束会清层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "香风打中后，距 BOSS 0-6 尺",
+                            "then": "风起潮涌叠 3 层"
+                          },
+                          {
+                            "when": "距 BOSS 6-12 尺",
+                            "then": "风起潮涌叠 2 层"
+                          },
+                          {
+                            "when": "距 BOSS 12 尺以外",
+                            "then": "风起潮涌叠 1 层"
+                          },
+                          {
+                            "when": "归潮时仍在 12 尺以外",
+                            "then": "带风起潮涌的人会被直接击倒"
+                          }
+                        ],
+                        "default": "归潮前回到 12 尺以内；归潮结算后清掉层数"
+                      }
+                    }
                   }
                 },
                 {
@@ -1189,7 +1844,27 @@
                       "沿场上移动",
                       "不要停原地"
                     ],
-                    "notes": "雨轻红会在中场持续二十秒放出朝人飞来的圆环。全员贴在一起朝同一侧走，圆环近了就挂扶摇起跳；被命中会叠六层精神匮乏。"
+                    "notes": "雨轻红会在中场持续二十秒放出朝人飞来的圆环。全员贴在一起朝同一侧走，圆环近了就挂扶摇起跳；被命中会叠六层精神匮乏。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "蝶雨圆环"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        },
+                        "duration": {
+                          "n": 20,
+                          "unit": "seconds"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1221,7 +1896,24 @@
                       "六尺以内安全",
                       "带层不要出十二尺"
                     ],
-                    "notes": "归潮按与 BOSS 的距离决定伤害。带风起潮涌的人站在十二尺以外会直接被击倒，所以全员早点回到六尺以内，落地后清层再散。"
+                    "notes": "归潮按与 BOSS 的距离决定伤害。带风起潮涌的人站在十二尺以外会直接被击倒，所以全员早点回到六尺以内，落地后清层再散。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "全员回六尺内；带风起潮涌的别留十二尺外",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1256,7 +1948,30 @@
                       "治疗驱迷香"
                     ],
                     "notes": "柔梦的扇形会跟着被点到的人移动，范围是半径二十尺的半圆。被点到的人离开大团，把扇形带向空场；打中挂迷香，治疗马上驱散。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1283,7 +1998,15 @@
                       "赶紧打掉梦蝶"
                     ],
                     "notes": "柔梦开始后全员会不断被梦魇掉血，而且伤害越叠越高。赶紧把三只梦蝶在同一轮唤醒里打掉，不要让队伍被慢慢拖垮。",
-                    "count": 25
+                    "count": 25,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "柔梦期间持续掉血，越拖越疼；治疗顶住团血，尽快打掉梦蝶"
+                      }
+                    }
                   }
                 },
                 {
@@ -1311,7 +2034,26 @@
                       "一轮全清掉"
                     ],
                     "notes": "三只梦蝶全都要在唤醒读条里被打掉；只打掉一只，它会回满血。早点分组，把血线压平再一起收。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "梦蝶",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "唤醒读条 8 秒内三只同轮打掉",
+                        "note": "三组各一只，先把血线压平再一起收；打不掉的会回满血"
+                      }
+                    }
                   }
                 }
               ]
@@ -1384,7 +2126,23 @@
                       "留下同色宝石"
                     ],
                     "notes": "指弹打中会在被点者脚下留下同色宝石。点名的人先去指定位置，再让宝石落下，好让同色宝石凑到一起。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被点者",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "to": "designated",
+                        "destName": "团长标点"
+                      }
+                    }
                   }
                 },
                 {
@@ -1411,7 +2169,19 @@
                       "炸裂半径四尺"
                     ],
                     "notes": "三枚同色宝石相距四尺以内会连成线，延迟后炸开。炸裂圈里的人拿到对应增益；两种颜色混放会打乱次序。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "同色宝石彼此相距不超过 4 尺就会两两连线",
+                          "三枚同色连成线后延迟炸开，炸裂半径 4 尺",
+                          "炸开时站进炸裂圈，拿到对应颜色的增益：红给力量、蓝给灵动、绿给守护",
+                          "身上只能留一种增益，后拿到的会盖掉前面的"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1443,7 +2213,23 @@
                       "打空护盾",
                       "没力量不要打"
                     ],
-                    "notes": "红宝石炸裂给的「力量」能免掉炽烈的反噬。带着力量的人集火护盾，在读条结束之前打空即可打断，否则全员吃结算并叠狂躁。"
+                    "notes": "红宝石炸裂给的「力量」能免掉炽烈的反噬。带着力量的人集火护盾，在读条结束之前打空即可打断，否则全员吃结算并叠狂躁。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "喜雅"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "带着力量的人"
+                        },
+                        "action": "interrupt",
+                        "requires": "先吃红圈拿到力量，再在 10 秒读条结束前打空炽烈护盾"
+                      }
+                    }
                   }
                 },
                 {
@@ -1470,7 +2256,15 @@
                       "放完虚弱"
                     ],
                     "notes": "璀璨会把三枚宝石抛向天空，四秒之后每隔半秒落下一枚，共三波全员伤害。全员抱团交减伤，三波过后 BOSS 虚弱二十秒。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "蓝宝石三消后全员抱团吃三波落地；三波结束 BOSS 虚弱 20 秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1497,7 +2291,19 @@
                       "守护挡一次"
                     ],
                     "notes": "星驰读条结束先点五个人，一秒之后再点剩下五个人。大家保持四尺以上间距，守护能挡下一次。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "星驰读条时全体先散开，4 尺以内别站第二个人",
+                          "读条结束先点 5 个人：被点的人带 4 尺圈出人群",
+                          "1 秒之后再点剩下 5 个人：同样各自出圈，不要靠近大团",
+                          "被星驰命中叠 1 层狂躁；叠到 3 层后再吃一次结算会倒"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1529,7 +2335,23 @@
                       "再吃结算就倒"
                     ],
                     "notes": "炽烈或星驰打中会叠一层狂躁。叠到三层后再被结算命中会直接重伤，下一次结算前先自保。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "狂躁",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "action": "被炽烈结算或星驰命中叠 1 层；叠到三层前，下一次结算先远离或交保命"
+                      }
+                    }
                   }
                 }
               ]
@@ -1583,7 +2405,15 @@
                       "按标点排"
                     ],
                     "notes": "开场固定点已经摆好宝石。先认清颜色和位置，再按团长报的次序，把被指弹点到的宝石放到同色旁边凑三消。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "开场固定点已有宝石，25 人普通有两种摆法",
+                        "do": "先看清颜色和位置，再按团长报的次序把新落宝石放到同色旁"
+                      }
+                    }
                   }
                 }
               ]
@@ -1616,7 +2446,23 @@
                       "打中叠内伤"
                     ],
                     "notes": "指弹打中会在被点者脚下留下同色宝石，并叠一层内伤。被点到的先去指定位置，让宝石落到同色旁边。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被点者",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "to": "designated",
+                        "destName": "团长标点"
+                      }
+                    }
                   }
                 },
                 {
@@ -1643,7 +2489,19 @@
                       "单圈吃增益"
                     ],
                     "notes": "三枚同色相距四尺以内会连成线，延迟后炸开。炸裂还会把四尺以内的异色宝石拉向中心，排布时要把拉拽算进去。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "同色宝石相距不超过 4 尺就连线",
+                          "三枚同色连成线后延迟炸开，炸裂半径 4 尺",
+                          "炸开会把 4 尺以内其余颜色的宝石拉向爆炸中心",
+                          "站进炸裂圈拿这组颜色的增益：红给力量、蓝给灵动、绿给守护，只能留一种"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1675,7 +2533,23 @@
                       "打空护盾",
                       "没力量不要打"
                     ],
-                    "notes": "红宝石炸裂给的「力量」能免掉炽烈的反噬。带着力量的人集火护盾，在读条结束之前打空即可打断，否则全员吃结算并叠狂躁。"
+                    "notes": "红宝石炸裂给的「力量」能免掉炽烈的反噬。带着力量的人集火护盾，在读条结束之前打空即可打断，否则全员吃结算并叠狂躁。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "喜雅"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "带着力量的人"
+                        },
+                        "action": "interrupt",
+                        "requires": "先吃红圈拿到力量，再在 10 秒读条结束前打空炽烈护盾"
+                      }
+                    }
                   }
                 },
                 {
@@ -1704,7 +2578,15 @@
                       "结算叠内伤"
                     ],
                     "notes": "璀璨会把三枚宝石抛向天空，四秒之后每隔半秒落下一枚，共三波全员伤害。结算还会叠内伤，BOSS 吸的宝石越多叠得越多；三波过后虚弱二十秒。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "蓝宝石三消后全员抱团吃三波落地；BOSS 吸的宝石越多，结算叠的内伤越多；三波后 BOSS 虚弱 20 秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1731,7 +2613,19 @@
                       "守护挡一次"
                     ],
                     "notes": "星驰读条结束先点五个人，一秒之后再点剩下五个人。大家保持四尺以上间距，守护能挡下一次。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "星驰读条时全体先散开，4 尺以内别站第二个人",
+                          "读条结束先点 5 个人：被点的人带 4 尺圈出人群",
+                          "1 秒之后再点剩下 5 个人：同样各自出圈，不要靠近大团",
+                          "被星驰命中叠 1 层狂躁；叠到 3 层后再吃一次结算会倒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1757,7 +2651,23 @@
                       "再吃结算就倒"
                     ],
                     "notes": "炽烈或星驰打中会叠一层狂躁。叠到三层后再被结算命中会直接重伤，下一次结算前先自保。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "狂躁",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "action": "被炽烈结算或星驰命中叠 1 层；叠到三层前，下一次结算先远离或交保命"
+                      }
+                    }
                   }
                 },
                 {
@@ -1784,7 +2694,23 @@
                       "最多 50 层"
                     ],
                     "notes": "被指弹打中或吃到璀璨结算会叠内伤，每两秒掉一次血，持续到战斗结束。层数越高越疼，最多五十层。",
-                    "count": 50
+                    "count": 50,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "内伤",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 50,
+                          "unit": "stacks"
+                        },
+                        "action": "被指弹打中或吃到璀璨结算叠层；BOSS 吸的宝石越多叠得越多，每 2 秒掉一次血，持续到战斗结束"
+                      }
+                    }
                   }
                 }
               ]
@@ -1838,7 +2764,15 @@
                       "按团长标点"
                     ],
                     "notes": "英雄开场固定点已经摆好宝石，共有四种摆法。先认清颜色和位置，再按团长报的次序，把被指弹点到的宝石放到同色旁边。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "英雄开场固定点已有宝石，共 4 种摆法",
+                        "do": "听团长报颜色和点位，把新落宝石放到同色旁凑三消"
+                      }
+                    }
                   }
                 }
               ]
@@ -1871,7 +2805,23 @@
                       "打中叠内伤"
                     ],
                     "notes": "指弹打中会在被点者脚下留下同色宝石，并叠一层内伤。被点到的先去指定位置，让宝石落到同色旁边。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被点者",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "to": "designated",
+                        "destName": "团长标点"
+                      }
+                    }
                   }
                 },
                 {
@@ -1898,7 +2848,19 @@
                       "单圈吃增益"
                     ],
                     "notes": "三枚同色相距四尺以内会连成线，延迟后炸开。炸裂还会把四尺以内的异色宝石拉向中心，排布时要把拉拽算进去。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "同色宝石相距不超过 4 尺就连线",
+                          "三枚同色连成线后延迟炸开，炸裂半径 4 尺",
+                          "炸开会把 4 尺以内其余颜色的宝石拉向爆炸中心",
+                          "站进炸裂圈拿这组颜色的增益：红给力量、蓝给灵动、绿给守护，只能留一种"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1930,7 +2892,23 @@
                       "打空护盾",
                       "没力量不要打"
                     ],
-                    "notes": "红宝石炸裂给的「力量」能免掉炽烈的反噬。带着力量的人集火护盾，在读条结束之前打空即可打断，否则全员吃结算并叠一层狂躁。"
+                    "notes": "红宝石炸裂给的「力量」能免掉炽烈的反噬。带着力量的人集火护盾，在读条结束之前打空即可打断，否则全员吃结算并叠一层狂躁。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "喜雅"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "带着力量的人"
+                        },
+                        "action": "interrupt",
+                        "requires": "先吃红圈拿到力量，再在 10 秒读条结束前打空炽烈护盾"
+                      }
+                    }
                   }
                 },
                 {
@@ -1959,7 +2937,15 @@
                       "结算叠内伤"
                     ],
                     "notes": "璀璨会把三枚宝石抛向天空，四秒之后每隔半秒落下一枚，共三波大家伤害。BOSS 吸的宝石越多，结算给大家叠的内伤越多；三波过后虚弱二十秒。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "蓝宝石三消后全员抱团吃三波落地；每层璀璨结算再叠一层内伤；三波后 BOSS 虚弱 20 秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1986,7 +2972,19 @@
                       "守护挡一次"
                     ],
                     "notes": "星驰读条结束先点五个人，一秒之后再点剩下五个人。全体保持四尺以上间距；这一档被命中一次，再吃结算就会倒。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "星驰读条时全体先散开，4 尺以内别站第二个人",
+                          "读条结束先点 5 个人：被点的人带 4 尺圈出人群",
+                          "1 秒之后再点剩下 5 个人：同样各自出圈，不要靠近大团",
+                          "这一档被星驰命中叠 1 层狂躁，再吃一次炽烈或星驰就会倒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2012,7 +3010,23 @@
                       "再吃结算就倒"
                     ],
                     "notes": "炽烈或星驰打中会叠一层狂躁。这一档只容一层：再吃一次炽烈或星驰会直接重伤，下一次结算前一定先自保。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "狂躁",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "action": "这一档只容一层：再吃一次炽烈或星驰会直接重伤，下一次结算前先远离或交保命"
+                      }
+                    }
                   }
                 },
                 {
@@ -2039,7 +3053,23 @@
                       "最多 50 层"
                     ],
                     "notes": "被指弹打中或吃到璀璨结算会叠内伤，每两秒掉一次血，持续到战斗结束。这一档璀璨还会让全员多叠内伤，层数越高越疼。",
-                    "count": 50
+                    "count": 50,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "内伤",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 50,
+                          "unit": "stacks"
+                        },
+                        "action": "被指弹打中或吃到璀璨结算叠层，每 2 秒掉一次血，持续到战斗结束；这一档每层璀璨结算还会多叠内伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -2111,7 +3141,30 @@
                       "躲到两侧"
                     ],
                     "notes": "挑风会朝一个方向放出三条爪痕，打中的会被击退。看到三条爪子就避开，被击退的人往场边落。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "鹰眼客"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2139,7 +3192,20 @@
                       "解控离开"
                     ],
                     "notes": "落冰会在四个位置出现红圈，炸开后留下冰面。踩到会滑倒四秒，能解控；滑倒时再吃挑风会额外挨一刀。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 }
               ]
@@ -2172,7 +3238,33 @@
                       "带离人群"
                     ],
                     "notes": "毒刀会点离 BOSS 最远的两个人，朝他们当前方向射出两条长方形。点名的两人各自把矩形带向场边，剩下的人避开直线。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 1,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2200,7 +3292,27 @@
                       "承伤后躲毒刀"
                     ],
                     "notes": "狩命会点奶妈，结算时圈内要有至少两名不吃点名的队友分担。承伤的人随后会被毒刀点，把矩形带开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "不吃点名的队友"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "被点名的奶妈脚下"
+                      }
+                    }
                   }
                 }
               ]
@@ -2232,7 +3344,15 @@
                       "治疗抬团血"
                     ],
                     "notes": "鹰击长空对全员打出伤害并叠上十秒流血。治疗早点抬满，抬血不要断，后面还有挑风和狩命。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "全员掉血并叠十秒流血；提前抬满、交减伤，流血期间别断奶"
+                      }
+                    }
                   }
                 }
               ]
@@ -2286,7 +3406,30 @@
                       "躲到两侧"
                     ],
                     "notes": "挑风会朝一个方向放出三条爪痕，打中的会被击退。看到三条爪子就避开，被击退的人往场边落。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "鹰眼客"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2314,7 +3457,20 @@
                       "解控离开"
                     ],
                     "notes": "落冰会在四个位置出现红圈，炸开后留下冰面。踩到会滑倒四秒，能解控；滑倒时再吃碎心利爪会倒。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 },
                 {
@@ -2340,7 +3496,15 @@
                       "治疗抬团血"
                     ],
                     "notes": "鹰击长空对全员打出伤害并叠上十秒流血。治疗早点抬满，抬血不要断，后面还有挑风和狩命。",
-                    "count": 25
+                    "count": 25,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "全员掉血并叠十秒流血；提前抬满、交减伤，流血期间别断奶"
+                      }
+                    }
                   }
                 }
               ]
@@ -2373,7 +3537,33 @@
                       "带离人群"
                     ],
                     "notes": "毒刀会点离 BOSS 最远的三人，朝他们当前方向射出宽一尺、长六十尺的矩形。被点名的人各自把矩形带向场边，其余人避开直线。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 3,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 1,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2401,7 +3591,27 @@
                       "承伤后躲毒刀"
                     ],
                     "notes": "狩命会点奶妈，结算时圈内要有至少两名不吃点名的队友分担。承伤的人随后会被毒刀点，把矩形带开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "不吃点名的队友"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "被点名的奶妈脚下"
+                      }
+                    }
                   }
                 }
               ]
@@ -2434,7 +3644,17 @@
                       "被推后立刻回位"
                     ],
                     "notes": "碎心利爪会把当前一仇连推三次。主坦接第一刀，副坦接后两刀；被推走后用突进或聂云回位，滑倒时不要硬接。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "主坦",
+                        "to": "副坦",
+                        "trigger": "碎心利爪连续读三次：主坦接第一刀，副坦接后两刀",
+                        "limit": "被推走后立刻用突进或聂云回位；滑倒时不要硬接"
+                      }
+                    }
                   }
                 },
                 {
@@ -2461,7 +3681,29 @@
                       "四层就倒"
                     ],
                     "notes": "四尺以内的同伴少于两个就会开始叠悚然，四层后会被定住并穿心致死。全程和两名队友抱紧，站位也不要散开。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "group",
+                          "name": "三人一组"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "两名队友",
+                            "n": {
+                              "n": 2,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          }
+                        ],
+                        "rule": "四尺以内至少站三个人，不要单独站位；散开每 2.5 秒叠 1 层悚然，四层会倒"
+                      }
+                    }
                   }
                 }
               ]
@@ -2515,7 +3757,30 @@
                       "躲到两侧"
                     ],
                     "notes": "挑风会朝一个方向放出三条爪痕，打中的会被击退。看到三条爪子就避开，被击退的人往场边落。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "鹰眼客"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2543,7 +3808,20 @@
                       "解控离开"
                     ],
                     "notes": "落冰会在四个位置出现红圈，炸开后留下冰面。这一档冰面留四十五秒，踩到会滑倒四秒，能解控；滑倒时再吃挑风会倒。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 },
                 {
@@ -2570,7 +3848,33 @@
                       "带离人群"
                     ],
                     "notes": "毒刀会点离 BOSS 最远的三人，朝他们当前方向射出宽一尺、长六十尺的矩形。被点名的人各自把矩形带向场边，其余人避开直线。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 3,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 1,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2598,7 +3902,27 @@
                       "承伤后躲毒刀"
                     ],
                     "notes": "狩命会点奶妈，结算时圈内要有至少两名不吃点名的队友分担。承伤的人随后会被毒刀点，把矩形带开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "不吃点名的队友"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "被点名的奶妈脚下"
+                      }
+                    }
                   }
                 },
                 {
@@ -2626,7 +3950,15 @@
                       "治疗抬满减伤"
                     ],
                     "notes": "鹰击长空对大家打出伤害并挂十秒流血。BOSS 带着深暗之血时，这一击和流血会变成穿透伤害；囚笼里的人不要倒，治疗早点抬满。",
-                    "count": 25
+                    "count": 25,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "全员伤害并叠十秒流血；带深暗之血时更疼，提前抬满并交减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -2659,7 +3991,29 @@
                       "四层就倒"
                     ],
                     "notes": "四尺以内的同伴少于两个就会开始叠悚然，这一档每一点五秒叠一层，四层后会被定住并穿心致死。全程和两名队友抱紧。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "group",
+                          "name": "三人一组"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "两名队友",
+                            "n": {
+                              "n": 2,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          }
+                        ],
+                        "rule": "四尺以内至少站三个人，不要单独站位；这一档散开每 1.5 秒叠 1 层悚然，四层会倒"
+                      }
+                    }
                   }
                 },
                 {
@@ -2686,7 +4040,17 @@
                       "被推后立刻回位"
                     ],
                     "notes": "碎心利爪会把当前一仇连推三次。主坦接第一刀，副坦接后两刀；被推走后用突进或聂云回位，滑倒时不要硬接。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "主坦",
+                        "to": "副坦",
+                        "trigger": "碎心利爪连续读三次：主坦接第一刀，副坦接后两刀",
+                        "limit": "被推走后立刻用突进或聂云回位；滑倒时不要硬接"
+                      }
+                    }
                   }
                 }
               ]
@@ -2719,7 +4083,19 @@
                       "束缚清完",
                       "按 3 出来"
                     ],
-                    "notes": "被点到的被拉进囚笼后，先按 1 或 2 挣扎十下清掉束缚，再按 3 冲破。出来马上回大团；不要让被点到的倒下。"
+                    "notes": "被点到的被拉进囚笼后，先按 1 或 2 挣扎十下清掉束缚，再按 3 冲破。出来马上回大团；不要让被点到的倒下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "囚笼随机点 3 个人，短暂延迟后拉进地下；前几秒招数栏被锁，QTE 按不了",
+                          "能动以后按 1 或 2 挣扎，合计按十下把束缚按掉",
+                          "束缚清完再按 3 冲破，回到地面，马上回大团",
+                          "被点的人不要倒；倒下会给 BOSS 叠一层深暗之血"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2746,7 +4122,26 @@
                       "立刻看肃杀"
                     ],
                     "notes": "鹰眼客闪回中场，对全员打出伤害并击退四尺。被推走后马上归位，下一秒就是肃杀，先看扇形朝哪边。",
-                    "count": 25
+                    "count": 25,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "鹰眼客"
+                        },
+                        "to": "outward",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2773,7 +4168,30 @@
                       "离开扇形"
                     ],
                     "notes": "肃杀会选场上人数最多的方向，扇形半径三十尺、九十度。看到扇形就离开，不要等人多的一侧变成死角。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "鹰眼客"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2807,7 +4225,26 @@
                       "不要踩残留"
                     ],
                     "notes": "翔影乱舞会持续四十五秒，每 1.5 秒放一次双刀气，共三十次。全员被沉默，跟着大团沿一个方向走；踩到刀气残留会减速并叠精神匮乏。",
-                    "count": 30
+                    "count": 30,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "刀气",
+                          "n": {
+                            "n": 2,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "boss",
+                          "name": "鹰眼客"
+                        },
+                        "dir": "unspecified"
+                      }
+                    }
                   }
                 }
               ]
@@ -2879,7 +4316,30 @@
                       "治疗驱散烈火"
                     ],
                     "notes": "熔铁利刃朝当前一仇方向劈出一百八十度的半圆，打中的会挂燃烧。主坦把面向带离大团，治疗驱散 BOSS 的烈火。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "赤幽明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 10,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2906,7 +4366,30 @@
                       "十秒内不要再受伤"
                     ],
                     "notes": "赤厄明出现在被点到的远程背后，三秒之后朝其面向劈出一百二十度扇形。点名的人不能移动，其余人离开扇形；中诅咒的人十秒内再受其余伤害会直接倒。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "赤厄明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 6,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2937,7 +4420,24 @@
                       "面向会被晕二十秒",
                       "条读完再转回"
                     ],
-                    "notes": "真神光耀对面向 BOSS 的人打出伤害并眩晕二十秒。读条时全体转身背对，条读完再转回；站在哪里全都要背对。"
+                    "notes": "真神光耀对面向 BOSS 的人打出伤害并眩晕二十秒。读条时全体转身背对，条读完再转回；站在哪里全都要背对。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "真神光耀读条时面向赤幽明",
+                            "then": "受伤并挂光耀夺目，眩晕 20 秒"
+                          },
+                          {
+                            "when": "读条时转身背对赤幽明",
+                            "then": "不会中；条读完再转回来"
+                          }
+                        ],
+                        "default": "面向判定不看距离，站在哪里都要背对"
+                      }
+                    }
                   }
                 },
                 {
@@ -2964,7 +4464,25 @@
                       "排到空场"
                     ],
                     "notes": "初窥灵光会点一名远程，脚下出现跟随的六尺圈，五秒之后结算。被点到的马上把圈带出人群，往空场走。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点名的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2997,7 +4515,24 @@
                       "转火倒影"
                     ],
                     "notes": "赤厄明会在随机一名近战背后立起一面血凝黑镜，并生成那个人的倒影。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "倒影渐浓",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "onMax": "倒影",
+                        "action": "远离镜子就不会叠；镜内每秒叠 1 层；出了倒影坦克拉住，其余人转火"
+                      }
+                    }
                   }
                 }
               ]
@@ -3051,7 +4586,30 @@
                       "治疗驱散烈火"
                     ],
                     "notes": "熔铁利刃朝当前一仇方向劈出一百八十度的半圆，打中的会挂燃烧。主坦把面向带离大团，治疗驱散 BOSS 的烈火。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "赤幽明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 10,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3078,7 +4636,30 @@
                       "十秒内不要再受伤"
                     ],
                     "notes": "赤厄明出现在被点到的远程背后，三秒之后朝其面向劈出一百二十度扇形。点名的人不能移动，其余人离开扇形；中诅咒的人十秒内再受其余伤害会直接倒。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "赤厄明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 6,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3103,7 +4684,24 @@
                       "面向会被晕二十秒",
                       "条读完再转回"
                     ],
-                    "notes": "真神光耀对面向 BOSS 的人打出伤害并眩晕二十秒。读条时全体转身背对，条读完再转回；站在哪里全都要背对。"
+                    "notes": "真神光耀对面向 BOSS 的人打出伤害并眩晕二十秒。读条时全体转身背对，条读完再转回；站在哪里全都要背对。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "真神光耀读条时面向赤幽明",
+                            "then": "受伤并挂光耀夺目，眩晕 20 秒"
+                          },
+                          {
+                            "when": "读条时转身背对赤幽明",
+                            "then": "不会中；条读完再转回来"
+                          }
+                        ],
+                        "default": "面向判定不看距离，站在哪里都要背对"
+                      }
+                    }
                   }
                 },
                 {
@@ -3130,7 +4728,24 @@
                       "盖住就消黑泥"
                     ],
                     "notes": "初窥灵光会点三名远程，脚下出现跟随的六尺圈。被点到的把圈带到空场，或者放到黑泥边上，让圈盖住泥沼把它消掉。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3157,7 +4772,24 @@
                       "转火倒影"
                     ],
                     "notes": "赤厄明会在随机一名近战背后立起一面血凝黑镜，并生成那个人的倒影。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "倒影渐浓",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "onMax": "倒影",
+                        "action": "远离镜子就不会叠；镜内每秒叠 1 层；出了倒影坦克拉住，其余人转火"
+                      }
+                    }
                   }
                 }
               ]
@@ -3191,7 +4823,27 @@
                       "读条末跳出"
                     ],
                     "notes": "赤厄明会在奶妈脚下放一个五尺黑泥圈，站在里面会减速、沉默、治疗降低并持续掉血。早点挂扶摇，读条快结束时跳出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "点名的奶妈",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "marked",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3219,7 +4871,27 @@
                       "剩下的人躲火球"
                     ],
                     "notes": "点名的远程拉着赤幽明绕场走二十秒。BOSS 追人时免疫伤害，身边的四尺范围会致死；剩下的人避开它一路射出的火球。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "赤幽明"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点名的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "edge",
+                        "cause": "旋转火刀：点名后开始追人，持续 20 秒；贴身 4 尺内致死，其余人躲沿途火球"
+                      }
+                    }
                   }
                 }
               ]
@@ -3253,7 +4925,27 @@
                       "剩下的人集火黑影"
                     ],
                     "notes": "游荡黑影会追一名 DPS。被追的人把它拉在六到十一尺之间，太近或太远全都会被定住并打死；其余人先转火黑影。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "游荡黑影"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被追的 DPS",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "被追的人把黑影拉在六到十一尺之间；太近或太远会倒，其余人集火黑影"
+                      }
+                    }
                   }
                 }
               ]
@@ -3308,7 +5000,30 @@
                       "治疗驱散烈火"
                     ],
                     "notes": "熔铁利刃朝当前一仇方向劈出一百八十度的半圆，打中的会挂燃烧。主坦把面向带离大团，治疗驱散 BOSS 的烈火。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "赤幽明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 10,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3336,7 +5051,30 @@
                       "十秒内不要再受伤"
                     ],
                     "notes": "赤厄明出现在被点到的远程背后，三秒之后朝其面向劈出一百二十度扇形。点名的人不能移动，其余人离开扇形；中诅咒的人十秒内再受其余伤害会直接倒。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "赤厄明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 6,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3362,7 +5100,24 @@
                       "面向会被晕二十秒",
                       "条读完再转回"
                     ],
-                    "notes": "真神光耀对面向 BOSS 的人打出伤害并眩晕二十秒。读条时全体转身背对，条读完再转回；站在哪里全都要背对。"
+                    "notes": "真神光耀对面向 BOSS 的人打出伤害并眩晕二十秒。读条时全体转身背对，条读完再转回；站在哪里全都要背对。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "真神光耀读条时面向赤幽明",
+                            "then": "受伤并挂光耀夺目，眩晕 20 秒"
+                          },
+                          {
+                            "when": "读条时转身背对赤幽明",
+                            "then": "不会中；条读完再转回来"
+                          }
+                        ],
+                        "default": "面向判定不看距离，站在哪里都要背对"
+                      }
+                    }
                   }
                 },
                 {
@@ -3389,7 +5144,24 @@
                       "盖住就消黑泥"
                     ],
                     "notes": "初窥灵光会点六名远程，脚下出现跟随的六尺圈。被点到的把圈带到空场，或者放到黑泥边上，让圈盖住泥沼把它消掉。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3416,7 +5188,24 @@
                       "转火倒影"
                     ],
                     "notes": "赤厄明会在随机一名近战背后立起一面血凝黑镜，并生成那个人的倒影。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "倒影渐浓",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "onMax": "倒影",
+                        "action": "远离镜子就不会叠；镜内每秒叠 1 层；出了倒影坦克拉住，其余人转火"
+                      }
+                    }
                   }
                 },
                 {
@@ -3444,7 +5233,27 @@
                       "读条末跳出"
                     ],
                     "notes": "赤厄明会在奶妈脚下放五尺黑泥圈，P2 一次点两名奶妈。站在里面会减速、沉默、治疗降低并持续掉血；早点挂扶摇，读条快结束时跳出去。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "点名的奶妈",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "marked",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3472,7 +5281,27 @@
                       "剩下的人躲火球"
                     ],
                     "notes": "被点到的远程拉着赤幽明绕场走二十秒。BOSS 追人时免疫伤害，身边的四尺范围会致死；其余人避开它一路射出的火弹与阴火弹。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "赤幽明"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点名的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "edge",
+                        "cause": "旋转火刀：追人 20 秒，贴身 4 尺致死；P2 火弹与阴火弹交替，其余人避开"
+                      }
+                    }
                   }
                 },
                 {
@@ -3500,7 +5329,27 @@
                       "剩下的人集火黑影"
                     ],
                     "notes": "游荡黑影会追一名 DPS。被追的人把它拉在六到十一尺之间，太近或太远全都会被定住并打死；P2 先追身上有光耀夺目的人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "游荡黑影"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被追的 DPS",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "把黑影拉在 6 到 11 尺之间；太近或太远会倒；P2 先追身上有光耀夺目的人"
+                      }
+                    }
                   }
                 }
               ]
@@ -3532,7 +5381,18 @@
                       "内力传输",
                       "回满进P2"
                     ],
-                    "notes": "赤幽明第一次空血后会清掉场上黑泥，接受内力传输后回满血。趁这段时间归位，回满后就是更难的P2。"
+                    "notes": "赤幽明第一次空血后会清掉场上黑泥，接受内力传输后回满血。趁这段时间归位，回满后就是更难的P2。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第一次把赤幽明打到空血，他会清掉场上全部漆黑泥沼残留",
+                          "过一会儿他开始接受赤厄明的内力传输，回满血并进入 P2",
+                          "利用这段空档归位、等人起来；回满后按 P2 打法重新开"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3565,7 +5425,28 @@
                       "副坦换仇"
                     ],
                     "notes": "P2 普攻会给主坦叠恶意，满五层变成恶毒诅咒。带着诅咒再受任何伤害全都会倒，所以满层前换副坦接刀。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "恶意",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "onMax": "恶毒诅咒",
+                        "action": "主坦在满 5 层前把仇恨交给副坦；带着恶毒诅咒的人不能再接任何伤害",
+                        "subject": {
+                          "role": "player",
+                          "name": "当前一仇"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3591,7 +5472,28 @@
                       "背对 BOSS",
                       "也背对镜子"
                     ],
-                    "notes": "P2 真神光耀会把赤幽明传到中场，并随机生成两面血凝黑镜。读条时背对 BOSS 和镜子；面向任何一个全都会被晕二十秒。"
+                    "notes": "P2 真神光耀会把赤幽明传到中场，并随机生成两面血凝黑镜。读条时背对 BOSS 和镜子；面向任何一个全都会被晕二十秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "P2 真神光耀前，赤幽明跳到场中心",
+                            "then": "四个固定点中随机出现两面血凝黑镜，并连线提示位置"
+                          },
+                          {
+                            "when": "面向赤幽明或任一面镜子",
+                            "then": "受伤并眩晕 20 秒"
+                          },
+                          {
+                            "when": "背对赤幽明和两面镜子",
+                            "then": "不会中；条读完再转回"
+                          }
+                        ],
+                        "default": "先找镜子和连线，再转身"
+                      }
+                    }
                   }
                 },
                 {
@@ -3618,7 +5520,17 @@
                       "副坦接刀"
                     ],
                     "notes": "P2 恶毒利刃会朝当前一仇劈出扇形，一仇离得太远 BOSS 会冲过去并晕人。主坦满层前把仇恨交给副坦，由副坦接这一刀和熔铁利刃。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "主坦",
+                        "to": "副坦",
+                        "trigger": "P2 恶毒利刃改由赤幽明对当前一仇释放；主坦叠满恶意前把仇恨交给副坦",
+                        "limit": "副坦接这一刀和熔铁利刃，两口吃完再换回主坦；一仇离得太远会被冲过来晕住"
+                      }
+                    }
                   }
                 }
               ]

@@ -62,7 +62,22 @@
                       "别沿长边后退"
                     ],
                     "notes": "狂澜三棍只扫石固勇面向的一小块矩形；看见矩形预警，就朝它的左右两侧离开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "石固勇"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -91,7 +106,19 @@
                       "别围在落点旁"
                     ],
                     "notes": "劈头先标记目标，再跳到点名位置释放圆形范围伤害；被点的马上用蹑云离开，其余人也别靠近落点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -125,7 +152,19 @@
                     ],
                     "notes": "左右绝尘会连放两次，每轮覆盖 270°，只留一块 90° 空地；预警出来先站进缺口，第二段再重新确认。",
                     "count": 2,
-                    "angle": 270
+                    "angle": 270,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "左右绝尘第一段：270° 大范围预警里找 90° 缺口，赶紧挪进去",
+                          "第一段结束后别放松，第二段还要重新看一眼缺口",
+                          "站在缺口里也别贴边，给下一次挪动留半步",
+                          "两段都没吃到伤害再回位"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -180,7 +219,21 @@
                       "连续红圈",
                       "别踩红圈"
                     ],
-                    "notes": "震地扬沙任意点人，被点的要一直走动，身后会连续落红圈；其余人别踩进红圈。"
+                    "notes": "震地扬沙任意点人，被点的要一直走动，身后会连续落红圈；其余人别踩进红圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones",
+                          "op": "gte"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -208,7 +261,22 @@
                       "优先转火",
                       "清完再打首领"
                     ],
-                    "notes": "汪佑召唤海寇后自身带减伤；海寇出来先集火清掉，再转回首领。"
+                    "notes": "汪佑召唤海寇后自身带减伤；海寇出来先集火清掉，再转回首领。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "海寇"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "海寇清完再打汪佑",
+                        "note": "海寇出来先集火清掉；海寇在场时汪佑带减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -237,7 +305,15 @@
                       "出伤时起跳"
                     ],
                     "notes": "怒地锤击对全场打出伤害；读条前先挂好扶摇，在出伤的那一刻起跳躲开。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条时先挂扶摇，出伤一刻起跳"
+                      }
+                    }
                   }
                 }
               ]
@@ -293,7 +369,15 @@
                       "先躲招",
                       "治疗盯血线"
                     ],
-                    "notes": "瓦赫拉每一招打中人都会点燃并一直掉血；先躲开技能，被点燃后把血线交给治疗一起盯。"
+                    "notes": "瓦赫拉每一招打中人都会点燃并一直掉血；先躲开技能，被点燃后把血线交给治疗一起盯。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被瓦赫拉任一招命中就会点燃，一直掉血",
+                        "do": "先躲开技能；被点燃的人盯住血线，治疗多照看"
+                      }
+                    }
                   }
                 }
               ]
@@ -322,7 +406,18 @@
                       "挂扶摇规避"
                     ],
                     "notes": "旋转火刀点名一名玩家，被点的要离开大团并一直走位；挂好扶摇，在出伤时起跳躲开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "to": "outside"
+                      }
+                    }
                   }
                 }
               ]
@@ -356,7 +451,26 @@
                     ],
                     "notes": "烈火斩点名一名玩家并朝他释放 45° 扇形伤害；读条时能打断就先打断，没断掉就马上离开扇形范围。",
                     "count": 1,
-                    "angle": 45
+                    "angle": 45,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "瓦赫拉"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 45,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -385,7 +499,30 @@
                       "别沿长边后退"
                     ],
                     "notes": "火河会对目标玩家放出一段矩形伤害；看见长条预警，马上朝矩形的两侧横移出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "瓦赫拉"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的目标",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]

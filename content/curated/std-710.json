@@ -90,7 +90,34 @@
                       "全场分成阴、阳两色"
                     ],
                     "notes": "两条蛟的血量都压在 20% 附近。 一条到线，两条一起离场。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "白蛟",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "黑蛟",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "任意一条到 20% 一起离场",
+                        "note": "先打白蛟，再打黑蛟；别把另一条打过头"
+                      }
+                    }
                   }
                 },
                 {
@@ -117,7 +144,24 @@
                       "连炸 5 次别回位"
                     ],
                     "notes": "被点的先撤出大团，再往不同方向走。 圈还在炸时别回去。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -142,7 +186,30 @@
                       "横着走出直线",
                       "这一轮炸完再回位"
                     ],
-                    "notes": "矩形只冒出在蛟自己那一半场地。 看见预警先横移，别顺着线跑。"
+                    "notes": "矩形只冒出在蛟自己那一半场地。 看见预警先横移，别顺着线跑。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "白蛟或黑蛟"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 7,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 40,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -168,7 +235,26 @@
                       "每秒叠一层"
                     ],
                     "notes": "看见起水立刻换边。 水域留到下一次怒涛，别回去站。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "白蛟或黑蛟"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -194,7 +280,24 @@
                       "没点名的人让开"
                     ],
                     "notes": "被点的先出大团，再往不同方向散。 九个圈别叠在一起。",
-                    "count": 9
+                    "count": 9,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 9,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -221,7 +324,27 @@
                       "进圈把阴阳翻面"
                     ],
                     "notes": "黄色箭头是容量，红色箭头是超出。 站够人数就好，多一个也不行。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 4,
+                          "unit": "people"
+                        },
+                        "at": "排成三角"
+                      }
+                    }
                   }
                 },
                 {
@@ -246,7 +369,21 @@
                       "最后两色人数差",
                       "差超过 3 团灭"
                     ],
-                    "notes": "两轮漩涡翻完色，只数最后两色各剩多少人。 差 3 以内安全。"
+                    "notes": "两轮漩涡翻完色，只数最后两色各剩多少人。 差 3 以内安全。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "阴",
+                            "to": "阳",
+                            "verb": "成对抵消",
+                            "after": "两色人数差压到 3 以内才安全"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -279,7 +416,26 @@
                       "全员转火，五秒清完"
                     ],
                     "notes": "分身带气劲迸发时，打中目标那一圈就是致死。 被点的先出大团，其余人集火分身。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "分身",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "5 秒内全部打掉",
+                        "note": "每个分身盯一名被点的；被点的互相远离，其余人转火分身"
+                      }
+                    }
                   }
                 },
                 {
@@ -304,7 +460,24 @@
                       "跨到对面翻色重算",
                       "15 层再叠就死"
                     ],
-                    "notes": "层数快到 15 就走，别等到满。 换边会多一层渊缚命锁。"
+                    "notes": "层数快到 15 就走，别等到满。 换边会多一层渊缚命锁。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "阴/阳龙霆",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 15,
+                          "unit": "stacks"
+                        },
+                        "onMax": "15 层再叠就死",
+                        "action": "快到 15 层就走到对面半场，翻色并从 1 层重新算"
+                      }
+                    }
                   }
                 },
                 {
@@ -330,7 +503,26 @@
                       "带阳的人被命中会死"
                     ],
                     "notes": "被点的先走，圈留在原地。 带着阳龙霆时更不能被炸到。",
-                    "count": 12
+                    "count": 12,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "远程",
+                          "n": {
+                            "n": 12,
+                            "unit": "people",
+                            "op": "lte"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -357,7 +549,23 @@
                       "人越多越安全"
                     ],
                     "notes": "被点的留在原地，别把圈带走。 全团进圈，一起分摊。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "at": "被点的两人脚底"
+                      }
+                    }
                   }
                 },
                 {
@@ -386,7 +594,28 @@
                       "4 尺内减速，至多两层"
                     ],
                     "notes": "两只小白蛟靠近会回血，分开拉。 别让带阴龙霆的人被它咬到。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "小白蛟",
+                          "n": {
+                            "n": 4,
+                            "unit": "adds"
+                          }
+                        },
+                        "target": {
+                          "role": "group",
+                          "name": "被追的人"
+                        },
+                        "dest": "designated",
+                        "destName": "阴界",
+                        "cause": "每只追最近的人，分开拉别靠一起"
+                      }
+                    }
                   }
                 },
                 {
@@ -413,7 +642,26 @@
                       "至多叠四层"
                     ],
                     "notes": "读条一结束，场上还活着的全会被吸走。 四只全清才不给他减伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "小白蛟",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "读条 1.5 秒结束前全部清掉",
+                        "note": "每吸一只给池清川一层减伤，至多 4 层；读条前把四只都打掉"
+                      }
+                    }
                   }
                 }
               ]
@@ -443,7 +691,22 @@
                       "全团击退",
                       "落地回场"
                     ],
-                    "notes": "转阶段先开减伤。 被击退后马上回场，黑白蛟立刻出。"
+                    "notes": "转阶段先开减伤。 被击退后马上回场，黑白蛟立刻出。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "池清川"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 },
                 {
@@ -468,7 +731,23 @@
                       "打断者按顺序交",
                       "漏断倒坦"
                     ],
-                    "notes": "每个打断者都盯读条。 轮到自己就交，别等到第二秒。"
+                    "notes": "每个打断者都盯读条。 轮到自己就交，别等到第二秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "池清川"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "排好打断顺序，盯池清川的读条秒断"
+                      }
+                    }
                   }
                 },
                 {
@@ -495,7 +774,25 @@
                       "往不同方向走"
                     ],
                     "notes": "远程站在远处，更容易被点到。 被点就出大团，别把圈带给队友。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "最远的六人",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -522,7 +819,15 @@
                       "驱散手立刻解"
                     ],
                     "notes": "盯团队面板，中招的人第一时间驱。 也能自己吃化攻散解。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "六人中招伤害和治疗都减半，要第一时间驱散",
+                        "do": "盯紧团队面板，中招的一冒出就驱散；中招的人也能用化攻散解"
+                      }
+                    }
                   }
                 },
                 {
@@ -547,7 +852,15 @@
                       "每层伤害 +30%",
                       "减伤别省"
                     ],
-                    "notes": "白蛟在场就一直涨。 治疗从它冒出就开始排减伤。"
+                    "notes": "白蛟在场就一直涨。 治疗从它冒出就开始排减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "每秒一次，越拖越高"
+                      }
+                    }
                   }
                 },
                 {
@@ -574,7 +887,28 @@
                       "至多出 6 个"
                     ],
                     "notes": "别和风赛跑，提早绕开。 第 6 个出完就不再出了。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "水龙卷",
+                          "n": {
+                            "n": 6,
+                            "unit": "objects",
+                            "op": "lte"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -662,7 +996,33 @@
                       "白色点名往右折",
                       "镜后的人别站直线上"
                     ],
-                    "notes": "只看两件事：颜色决定左右，角度得是锐角。 同一个人不能连着开两次镜。"
+                    "notes": "只看两件事：颜色决定左右，角度得是锐角。 同一个人不能连着开两次镜。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "李倓"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -690,7 +1050,34 @@
                       "8 尺内才打得到"
                     ],
                     "notes": "龙只吃 8 尺内的伤害，得近身。 先打明金龙，暗金龙不用管。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "明金龙",
+                            "n": {
+                              "n": 6,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "暗金龙",
+                            "n": {
+                              "n": 6,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "8 尺内才打得到",
+                        "note": "每名被点者身边一明一暗；先打明金龙，两条一起退场，先打暗的会让明金龙无敌"
+                      }
+                    }
                   }
                 },
                 {
@@ -717,7 +1104,19 @@
                       "30 尺外才安全"
                     ],
                     "notes": "金盾分身的效果是致死。 选一个没金盾的角落躲好。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "to": "designated",
+                        "destName": "没金盾的分身背后"
+                      }
+                    }
                   }
                 },
                 {
@@ -743,7 +1142,24 @@
                       "第三次前打进 80%",
                       "减伤提早开"
                     ],
-                    "notes": "每层威压让下一次多受 120% 伤害。 第三次金龙斩前得把血打到 80% 以下。"
+                    "notes": "每层威压让下一次多受 120% 伤害。 第三次金龙斩前得把血打到 80% 以下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "威压",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "叠到 3 层致死",
+                        "action": "治疗提早排减伤；第三次金龙斩前把首领血量打到 80% 以下"
+                      }
+                    }
                   }
                 },
                 {
@@ -771,7 +1187,27 @@
                       "最后挂扶摇滞空"
                     ],
                     "notes": "踩圈的人要二段跳躲向外扩散的余波。 八把结束，全团挂扶摇等读条快结束再跳。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "八组"
+                        },
+                        "zones": {
+                          "n": 8,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "场边八点"
+                      }
+                    }
                   }
                 }
               ]
@@ -804,7 +1240,27 @@
                       "站对人数才传场"
                     ],
                     "notes": "两边各 8 人，少一个就是团灭。 人数对上后分别被白龙、黑龙载进场。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "rect",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 8,
+                          "unit": "people"
+                        },
+                        "at": "左右两块矩形"
+                      }
+                    }
                   }
                 },
                 {
@@ -832,7 +1288,23 @@
                       "两边人数要对等"
                     ],
                     "notes": "折满 4 次才会传送，少一次还是重伤。 两边被命中的人一样多才行。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "swapPositions",
+                      "facts": {
+                        "a": {
+                          "role": "player",
+                          "name": "被命中的人"
+                        },
+                        "b": {
+                          "role": "player",
+                          "name": "被命中的人"
+                        },
+                        "order": "parallel",
+                        "rule": "一道剑气折 4 次后，路径两头被命中的人交换位置；两边人数要相等"
+                      }
+                    }
                   }
                 }
               ]
@@ -865,7 +1337,28 @@
                       "开镜把温澜折偏",
                       "或折进白门给外场护盾"
                     ],
-                    "notes": "前几次别让温澜碰到花，先把花打掉。 要护盾时把光折进白门。"
+                    "notes": "前几次别让温澜碰到花，先把花打掉。 要护盾时把光折进白门。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "温澜打到金花",
+                            "then": "花回血：先在首领和花之间开镜，用锐角把温澜折偏，同时集火打掉金花"
+                          },
+                          {
+                            "when": "外场要应对龙威",
+                            "then": "把温澜折进白门，外场的人吃那道护盾"
+                          },
+                          {
+                            "when": "金花被打掉",
+                            "then": "马上再放一次温澜，继续按原办法折开"
+                          }
+                        ],
+                        "default": "前几次先别让温澜碰到花，先把金花打掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -891,7 +1384,20 @@
                       "可抱团吃无敌"
                     ],
                     "notes": "不能扶摇。 要么提早抱团让气纯开山河，要么顺着扩散方向离开。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "地面先冒出 S 形排列的 3 尺红圈",
+                          "延迟 4 秒炸第一下",
+                          "之后每秒向左右各扩展 3 尺继续炸，一共 8 次",
+                          "顺着扩散方向走，别站在两条扩散线中间；不能扶摇躲",
+                          "也可全团抱团进镇山河"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -916,7 +1422,23 @@
                       "4 秒后炸",
                       "站进缝隙"
                     ],
-                    "notes": "只炸圈里。 找最宽的缝，别贴着圈边站。"
+                    "notes": "只炸圈里。 找最宽的缝，别贴着圈边站。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "红圈"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -942,7 +1464,27 @@
                       "两个内场都打完只要 4 人"
                     ],
                     "notes": "人少了是团灭，不是少掉一点血。 两边内场首领都打完，人数降到 4。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 8,
+                          "unit": "people"
+                        },
+                        "at": "4 尺黄圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -967,7 +1509,22 @@
                       "白门口等星移",
                       "能被换走才安全"
                     ],
-                    "notes": "第 8 秒就定身了，得提早站到门边。 带着赤龙火牢也能扛过这一下。"
+                    "notes": "第 8 秒就定身了，得提早站到门边。 带着赤龙火牢也能扛过这一下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "钧天君"
+                        },
+                        "to": "toCenter"
+                      }
+                    }
                   }
                 },
                 {
@@ -993,7 +1550,19 @@
                       "吃掉场边的球",
                       "别让线穿过首领"
                     ],
-                    "notes": "龙每冲一次都朝连线方向。 玩家别站在这条直线上，首领更不能被撞到。"
+                    "notes": "龙每冲一次都朝连线方向。 玩家别站在这条直线上，首领更不能被撞到。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "add",
+                          "name": "影龙"
+                        },
+                        "follow": "nearest",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -1018,7 +1587,22 @@
                       "30 秒内打掉",
                       "躲开两轮红圈"
                     ],
-                    "notes": "没打掉就是自己死。 被点的一边拉开一边输出。"
+                    "notes": "没打掉就是自己死。 被点的一边拉开一边输出。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "泛影"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "30 秒内打掉",
+                        "note": "泛影追被点的输出；被点的一边拉开一边打，别和它贴在一起"
+                      }
+                    }
                   }
                 }
               ]
@@ -1052,7 +1636,33 @@
                       "被点的站花后",
                       "开镜折向花和首领"
                     ],
-                    "notes": "被点的要和花、首领站成一条线。 光折到花上才会打断读条。"
+                    "notes": "被点的要和花、首领站成一条线。 光折到花上才会打断读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "钧天君（霸道）"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1079,7 +1689,28 @@
                       "自然结束变火牢",
                       "火牢能免疫九鼎倾漩"
                     ],
-                    "notes": "第一轮散开拉断，别波及队友。 第二轮别动，等链子自己结束。"
+                    "notes": "第一轮散开拉断，别波及队友。 第二轮别动，等链子自己结束。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一轮赤龙血链",
+                            "then": "两两散开把链子拉断，断链会炸各自脚底 4 尺，别波及队友"
+                          },
+                          {
+                            "when": "第二轮赤龙血链",
+                            "then": "抱团在门口别拉断，等链子自然结束拿火牢"
+                          },
+                          {
+                            "when": "链子自然结束",
+                            "then": "原地被火牢锁住，能免疫九鼎倾漩"
+                          }
+                        ],
+                        "default": "听指挥：该断的一轮立刻拉开，该留的一轮别乱动"
+                      }
+                    }
                   }
                 },
                 {
@@ -1106,7 +1737,31 @@
                       "回大团吃治疗"
                     ],
                     "notes": "别让球碰到首领，它也会加血上限。 八个人吃完马上回中。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "血球"
+                        },
+                        "verb": "intercept",
+                        "by": {
+                          "role": "group",
+                          "name": "八个人",
+                          "n": {
+                            "n": 8,
+                            "unit": "people"
+                          }
+                        },
+                        "at": "edge",
+                        "need": {
+                          "n": 8,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1131,7 +1786,27 @@
                       "贴场边一直走",
                       "别把火带进大团"
                     ],
-                    "notes": "走过的位置都会留下一片火。 往场边带，别停脚。"
+                    "notes": "走过的位置都会留下一片火。 往场边带，别停脚。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "钧天君"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "edge",
+                        "cause": "追着吐火，停留处留火圈；贴边别停"
+                      }
+                    }
                   }
                 },
                 {
@@ -1156,7 +1831,23 @@
                       "一直 30 秒",
                       "跑位时绕开"
                     ],
-                    "notes": "火圈一直在。 拉火的人别把它带到龙鳞上。"
+                    "notes": "火圈一直在。 拉火的人别把它带到龙鳞上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "龙鳞掉落点"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1187,7 +1878,19 @@
                       "白门射出的温澜",
                       "站在光线上吃护盾"
                     ],
-                    "notes": "护盾来自白内场折射出的温澜。 没吃到护盾的人血线掉得最快。"
+                    "notes": "护盾来自白内场折射出的温澜。 没吃到护盾的人血线掉得最快。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "外场的人"
+                        },
+                        "to": "designated",
+                        "destName": "白门口那条线"
+                      }
+                    }
                   }
                 },
                 {
@@ -1213,7 +1916,23 @@
                       "外场李倓",
                       "光束命中打断读条"
                     ],
-                    "notes": "光要从黑内场一路折出来。 打中李倓才会打断。"
+                    "notes": "光要从黑内场一路折出来。 打中李倓才会打断。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "李倓"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "黑内场被点的"
+                        },
+                        "action": "interrupt",
+                        "requires": "让夺天一路折进紫门，命中李倓"
+                      }
+                    }
                   }
                 },
                 {
@@ -1239,7 +1958,28 @@
                       "白 buff 去踩红剑",
                       "最后挂扶摇滞空"
                     ],
-                    "notes": "颜色不互消会死。 八把结束记得起跳。"
+                    "notes": "颜色不互消会死。 八把结束记得起跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "身上带红",
+                            "then": "去踩白剑，把颜色中和掉"
+                          },
+                          {
+                            "when": "身上带白",
+                            "then": "去踩红剑，把颜色中和掉"
+                          },
+                          {
+                            "when": "八把剑结束",
+                            "then": "全团挂扶摇，读条快结束时起跳，空中二段跳加小轻功滞空"
+                          }
+                        ],
+                        "default": "颜色超过 10 秒不消会直接死；结束后不跳也是死"
+                      }
+                    }
                   }
                 },
                 {
@@ -1264,7 +2004,19 @@
                       "地上多条 4×80 矩形",
                       "找空档站"
                     ],
-                    "notes": "射线按你读完时的面向出。 矩形 3 秒后炸，别扎堆。"
+                    "notes": "射线按你读完时的面向出。 矩形 3 秒后炸，别扎堆。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "李倓读条 3 秒：朝原场地大家当前的面向各射一条直线，读条时把面向转开",
+                          "地上按人数生成多条 4 尺宽、80 尺长的矩形",
+                          "矩形 3 秒后炸：出来找空档站",
+                          "躲不开一条就开减伤硬吃，别为了躲矩形跑进另一条线"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1297,7 +2049,17 @@
                       "4 层换仇",
                       "5 层定身且受伤 +500%"
                     ],
-                    "notes": "坦克别舍不得换。 定身后扛不住下一刀。"
+                    "notes": "坦克别舍不得换。 定身后扛不住下一刀。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前坦克",
+                        "to": "接手的 T",
+                        "trigger": "主 T 叠到 4 层龙气就换仇",
+                        "limit": "叠满 5 层会定身，受到的伤害提高 500%"
+                      }
+                    }
                   }
                 },
                 {
@@ -1322,7 +2084,23 @@
                       "4 尺火圈",
                       "踩到叠龙气"
                     ],
-                    "notes": "落点会一直冒出。 起跳也要选没火鳞的位置。"
+                    "notes": "落点会一直冒出。 起跳也要选没火鳞的位置。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "火圈"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1347,7 +2125,15 @@
                       "读条快结束起跳",
                       "落地太低会死"
                     ],
-                    "notes": "别跳早。 空中别乱翻，保持滞空。"
+                    "notes": "别跳早。 空中别乱翻，保持滞空。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条快结束再起跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -1372,7 +2158,24 @@
                       "横劈 = 横向矩形",
                       "看动作再蹑云"
                     ],
-                    "notes": "横劈和竖劈是两条不同的矩形。 先看清动作再交位移。"
+                    "notes": "横劈和竖劈是两条不同的矩形。 先看清动作再交位移。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "竖劈",
+                            "then": "纵向 22×100 尺矩形：往左右两侧跑，团队约定竖右横左就向右"
+                          },
+                          {
+                            "when": "横劈",
+                            "then": "横向一整条矩形：往上下方向跑，团队约定竖右横左就向左"
+                          }
+                        ],
+                        "default": "看挥剑动作再交位移，不能扶摇，别提早交"
+                      }
+                    }
                   }
                 },
                 {
@@ -1397,7 +2200,15 @@
                       "接着引导 15 秒",
                       "打不掉就团灭"
                     ],
-                    "notes": "斩杀窗口只有这一轮。 爆发、增伤、减伤都留在这里。"
+                    "notes": "斩杀窗口只有这一轮。 爆发、增伤、减伤都留在这里。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "15 秒引导，每秒全场伤害"
+                      }
+                    }
                   }
                 }
               ]

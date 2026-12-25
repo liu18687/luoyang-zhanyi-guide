@@ -68,7 +68,30 @@
                       "两侧击飞区"
                     ],
                     "notes": "分沙斩任意点一人放出矩形，矩形两侧还有大范围击飞。被点的离开矩形，往对面半场走，别贴着两侧闪。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "刘重"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点者",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -101,7 +124,26 @@
                       "向外击飞"
                     ],
                     "notes": "大刀横扫朝被点的放出90°扇形，结算后把人向外击飞。离开扇形，躲到两侧或首领身后。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "刘重"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -134,7 +176,19 @@
                       "向外击飞"
                     ],
                     "notes": "撼天震地是绕刘重一圈的360°红圈，结算后向外击飞。先撤出红圈，再用二段跳、扶摇或后跳防止被击飞。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "刘重"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -193,7 +247,15 @@
                       "结算前起跳",
                       "被击倒可解控"
                     ],
-                    "notes": "刃之舞铺满全场，看见读条先挂好扶摇，在结算前起跳。被击中会倒地，能用解控起身。"
+                    "notes": "刃之舞铺满全场，看见读条先挂好扶摇，在结算前起跳。被击中会倒地，能用解控起身。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "看见读条先挂扶摇，结算前起跳"
+                      }
+                    }
                   }
                 }
               ]
@@ -223,7 +285,19 @@
                       "别只躲面前"
                     ],
                     "notes": "影之刃从首领面前伸出三条爪形条带：正中一条朝前，左右各一条。往三条之间的斜角空地躲，别只躲面前。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "看见野希密面前伸出三条爪形条带：正中一条朝前，左右还各一条。",
+                          "先撤出自己脚底的矩形，别只躲面前；往三条之间的斜角空地走。",
+                          "别贴着左右两条的外沿躲，先走斜角空地再回身输出。",
+                          "主坦把野希密的面向带向空地，别让爪形扫到人堆。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -258,7 +332,48 @@
                     ],
                     "notes": "舞之影对当前一仇连续放四次30°扇形。一仇把面向带向场边空地，其余人离开面前；四连放完再回位。",
                     "count": 4,
-                    "angle": 30
+                    "angle": 30,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "野希密"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 30,
+                              "unit": "deg"
+                            }
+                          },
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 30,
+                              "unit": "deg"
+                            }
+                          },
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 30,
+                              "unit": "deg"
+                            }
+                          },
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 30,
+                              "unit": "deg"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 }
               ]
@@ -320,7 +435,20 @@
                       "队友别跟"
                     ],
                     "notes": "毒牙任意点名一人，在其脚底连续放五次红圈。被点的离开大团，把红圈带去场边空地，边跑边躲。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -358,7 +486,30 @@
                       "治疗及时驱散"
                     ],
                     "notes": "毒咬点名一仇，脚底冒出金色承伤圈。圈里人越多，每人噬心层数越少：1人10层、2人5层、3人3层、4人2层、5人1层；承完由治疗驱散。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "一仇脚底"
+                      }
+                    }
                   }
                 }
               ]
@@ -388,7 +539,30 @@
                       "别顺矩形后退"
                     ],
                     "notes": "毒刺点名一仇，朝其面向放出矩形。被点的把面向带离大团，其余人离开矩形范围，往两边横移。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "玛兰"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "一仇",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]

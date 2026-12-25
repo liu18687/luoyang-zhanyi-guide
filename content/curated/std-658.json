@@ -73,7 +73,23 @@
                       "第3层立刻转骨裂"
                     ],
                     "notes": "巽风横扫、棍舞风擎、蜚瓦拔木命中都叠一层撕裂，每层持续30秒。叠到第3层立刻受伤并转骨裂。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "撕裂",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "骨裂"
+                      }
+                    }
                   }
                 },
                 {
@@ -98,7 +114,28 @@
                       "能和撕裂同时存在",
                       "点你就接扇形"
                     ],
-                    "notes": "骨裂持续30秒并降低移速。风随予动点到带骨裂的人，首领会闪到他身后放蜚瓦拔木。"
+                    "notes": "骨裂持续30秒并降低移速。风随予动点到带骨裂的人，首领会闪到他身后放蜚瓦拔木。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点的人带骨裂",
+                            "then": "首领闪到他身后放蜚瓦拔木"
+                          },
+                          {
+                            "when": "被点的人没骨裂",
+                            "then": "首领回场地中心放棍舞风擎"
+                          },
+                          {
+                            "when": "刚转骨裂又中招",
+                            "then": "重新从撕裂叠起"
+                          }
+                        ],
+                        "default": "骨裂持续30秒，移速降低30%"
+                      }
+                    }
                   }
                 }
               ]
@@ -129,7 +166,23 @@
                       "命中就叠一层撕裂"
                     ],
                     "notes": "读条2秒后，对首领自身5尺内所有人造成伤害并叠一层撕裂。近战读条时先退出5尺，读完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "辛仕徽"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -161,7 +214,28 @@
                       "读完再走出圈"
                     ],
                     "notes": "首领先回场地中心，再读条3秒，结束时对4到30尺内所有人造成伤害、击退并叠一层撕裂。看到回中就走到首领4尺内。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "辛仕徽"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "inside",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        },
+                        "inner": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -193,7 +267,30 @@
                     ],
                     "notes": "首领朝被点的人读条3秒，对90度、30尺扇形内所有人造成伤害并叠一层撕裂。被点的人把扇形带到空处，其他人绕到两侧。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "辛仕徽"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -225,7 +322,28 @@
                       "读完马上接下一招"
                     ],
                     "notes": "风随予动随机点一人，4秒后造成伤害并击退，再看被点的人有没有骨裂。没骨裂就回中心放棍舞风擎，有骨裂就闪到身后放蜚瓦拔木。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点的人没骨裂",
+                            "then": "首领回场地中心放棍舞风擎；所有人马上往首领4尺内靠"
+                          },
+                          {
+                            "when": "被点的人带骨裂",
+                            "then": "首领闪到他身后放蜚瓦拔木；其他人先离开他的正面"
+                          },
+                          {
+                            "when": "锁定4秒结束",
+                            "then": "造成伤害并击退，马上接下一招"
+                          }
+                        ],
+                        "default": "先看被点的人身上有没有骨裂"
+                      }
+                    }
                   }
                 }
               ]
@@ -278,7 +396,23 @@
                       "第3层立刻转骨裂"
                     ],
                     "notes": "巽风横扫、棍舞风擎、蜚瓦拔木命中都叠一层撕裂，每层持续30秒。叠到第3层立刻受伤并转骨裂。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "撕裂",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "骨裂"
+                      }
+                    }
                   }
                 },
                 {
@@ -303,7 +437,28 @@
                       "能和撕裂同时存在",
                       "点你就接扇形"
                     ],
-                    "notes": "骨裂持续30秒并降低移速。风随予动点到带骨裂的人，首领会闪到他身后放蜚瓦拔木。"
+                    "notes": "骨裂持续30秒并降低移速。风随予动点到带骨裂的人，首领会闪到他身后放蜚瓦拔木。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点的人带骨裂",
+                            "then": "首领闪到他身后放蜚瓦拔木"
+                          },
+                          {
+                            "when": "被点的人没骨裂",
+                            "then": "首领回场地中心放棍舞风擎"
+                          },
+                          {
+                            "when": "刚转骨裂又中招",
+                            "then": "重新从撕裂叠起"
+                          }
+                        ],
+                        "default": "骨裂持续30秒，移速降低30%"
+                      }
+                    }
                   }
                 }
               ]
@@ -334,7 +489,23 @@
                       "命中就叠一层撕裂"
                     ],
                     "notes": "读条2秒后，对首领自身5尺内所有人造成伤害并叠一层撕裂。近战读条时先退出5尺，读完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "辛仕徽"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -366,7 +537,28 @@
                       "读完再走出圈"
                     ],
                     "notes": "首领先回场地中心，再读条3秒，结束时对4到30尺内所有人造成伤害、击退并叠一层撕裂。看到回中就走到首领4尺内。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "辛仕徽"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "inside",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        },
+                        "inner": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -398,7 +590,30 @@
                     ],
                     "notes": "首领朝被点的人读条3秒，对90度、30尺扇形内所有人造成伤害并叠一层撕裂。被点的人把扇形带到空处，其他人绕到两侧。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "辛仕徽"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -430,7 +645,28 @@
                       "读完马上接下一招"
                     ],
                     "notes": "风随予动随机点一人，4秒后造成伤害并击退，再看被点的人有没有骨裂。没骨裂就回中心放棍舞风擎，有骨裂就闪到身后放蜚瓦拔木。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点的人没骨裂",
+                            "then": "首领回场地中心放棍舞风擎；所有人马上往首领4尺内靠"
+                          },
+                          {
+                            "when": "被点的人带骨裂",
+                            "then": "首领闪到他身后放蜚瓦拔木；其他人先离开他的正面"
+                          },
+                          {
+                            "when": "锁定4秒结束",
+                            "then": "造成伤害并击退，马上接下一招"
+                          }
+                        ],
+                        "default": "先看被点的人身上有没有骨裂"
+                      }
+                    }
                   }
                 }
               ]
@@ -492,7 +728,24 @@
                       "箭雨最多点3人"
                     ],
                     "notes": "开场场外有3名弓箭手，颂少风会陆续打掉一些。箭雨点几个人，取决于场上还剩几名弓箭手。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "场边有3名弓箭手",
+                            "then": "箭雨点3人"
+                          },
+                          {
+                            "when": "场上少一名弓箭手",
+                            "then": "箭雨就少点一人"
+                          }
+                        ],
+                        "default": "每次箭雨前先看场边还剩几名弓箭手"
+                      }
+                    }
                   }
                 }
               ]
@@ -523,7 +776,37 @@
                       "往两边横移"
                     ],
                     "notes": "首领朝随机点名的玩家读条2秒，然后对3尺宽、20尺长的矩形范围造成伤害。被点的人把矩形带离人群，其他人往两侧横移。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宣骄"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 3,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -554,7 +837,23 @@
                       "读完再回来"
                     ],
                     "notes": "首领读完条对自身10尺内所有人造成伤害。看到读条先退出10尺，读完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "宣骄"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -585,7 +884,21 @@
                       "别跟队友叠在一起"
                     ],
                     "notes": "首领点名最多3名玩家，读条2秒后在各人脚下落下圆形伤害范围。被点的人往空处散开，别把圈带进人群。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people",
+                            "op": "lte"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -617,7 +930,23 @@
                       "爆炸范围10尺"
                     ],
                     "notes": "狼牙死囚追向被点名的人，双方距离到4尺以内就自爆，对10尺内所有人造成伤害并叠爆裂。被追的人把它带离人群；也可以集火打死它，打死后不会自爆。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "狼牙死囚"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点者"
+                        },
+                        "dest": "open",
+                        "cause": "靠近4尺就自爆"
+                      }
+                    }
                   }
                 }
               ]
@@ -647,7 +976,15 @@
                       "一直持续到战斗结束",
                       "打死死囚不会自爆"
                     ],
-                    "notes": "狼牙死囚自爆命中的人会获得爆裂，受到的阳性伤害提高20%，持续到战斗结束。提前把死囚打死可以避免自爆。"
+                    "notes": "狼牙死囚自爆命中的人会获得爆裂，受到的阳性伤害提高20%，持续到战斗结束。提前把死囚打死可以避免自爆。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被自爆炸到挂爆裂，受到的阳性伤害提高20%，持续到战斗结束",
+                        "do": "能躲开自爆就别碰；提前打死死囚不会自爆"
+                      }
+                    }
                   }
                 }
               ]
@@ -698,7 +1035,24 @@
                       "箭雨最多点3人"
                     ],
                     "notes": "开场场外有3名弓箭手，颂少风会陆续打掉一些。箭雨点几个人，取决于场上还剩几名弓箭手。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "场边有3名弓箭手",
+                            "then": "箭雨点3人"
+                          },
+                          {
+                            "when": "场上少一名弓箭手",
+                            "then": "箭雨就少点一人"
+                          }
+                        ],
+                        "default": "每次箭雨前先看场边还剩几名弓箭手"
+                      }
+                    }
                   }
                 }
               ]
@@ -729,7 +1083,37 @@
                       "往两边横移"
                     ],
                     "notes": "首领朝随机点名的玩家读条2秒，然后对3尺宽、20尺长的矩形范围造成伤害。被点的人把矩形带离人群，其他人往两侧横移。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宣骄"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 3,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -760,7 +1144,23 @@
                       "读完再回来"
                     ],
                     "notes": "首领读完条对自身10尺内所有人造成伤害。看到读条先退出10尺，读完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "宣骄"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -791,7 +1191,21 @@
                       "别跟队友叠在一起"
                     ],
                     "notes": "首领点名最多3名玩家，读条2秒后在各人脚下落下圆形伤害范围。被点的人往空处散开，别把圈带进人群。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people",
+                            "op": "lte"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -823,7 +1237,23 @@
                       "爆炸范围10尺"
                     ],
                     "notes": "狼牙死囚追向被点名的人，双方距离到4尺以内就自爆，对10尺内所有人造成伤害并叠爆裂。被追的人把它带离人群；也可以集火打死它，打死后不会自爆。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "狼牙死囚"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点者"
+                        },
+                        "dest": "open",
+                        "cause": "靠近4尺就自爆"
+                      }
+                    }
                   }
                 }
               ]
@@ -853,7 +1283,15 @@
                       "一直持续到战斗结束",
                       "打死死囚不会自爆"
                     ],
-                    "notes": "狼牙死囚自爆命中的人会获得爆裂，受到的阳性伤害提高20%，持续到战斗结束。提前把死囚打死可以避免自爆。"
+                    "notes": "狼牙死囚自爆命中的人会获得爆裂，受到的阳性伤害提高20%，持续到战斗结束。提前把死囚打死可以避免自爆。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被自爆炸到挂爆裂，受到的阳性伤害提高20%，持续到战斗结束",
+                        "do": "能躲开自爆就别碰；提前打死死囚不会自爆"
+                      }
+                    }
                   }
                 }
               ]
@@ -915,7 +1353,27 @@
                       "2层清空转孤狼"
                     ],
                     "notes": "魏鑫开场带2层头狼，每层让他受到的伤害降低40%。让狼牙战狼撞到首领，每撞一次去掉一层。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "头狼",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 2,
+                          "unit": "stacks"
+                        },
+                        "action": "每层让魏鑫受到的伤害降低40%；让狼牙战狼撞到魏鑫，每撞一次去掉一层",
+                        "subject": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -939,7 +1397,15 @@
                       "受到的伤害提高25%",
                       "紧接孤狼之怒"
                     ],
-                    "notes": "2层头狼都被战狼撞掉后，魏鑫获得孤狼，受到的伤害提高25%，并开始释放孤狼之怒。"
+                    "notes": "2层头狼都被战狼撞掉后，魏鑫获得孤狼，受到的伤害提高25%，并开始释放孤狼之怒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "2层头狼都被撞掉后，魏鑫获得孤狼，受到的伤害提高25%",
+                        "do": "紧接孤狼之怒，先处理跳跃，再继续输出"
+                      }
+                    }
                   }
                 }
               ]
@@ -970,7 +1436,19 @@
                       "远程拉开距离"
                     ],
                     "notes": "魏鑫读条3秒后，对自身周围圆形范围内所有人造成伤害。近战看到读条先退开，读完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -1002,7 +1480,30 @@
                     ],
                     "notes": "魏鑫朝被点名的人读条，然后对120度、30尺扇形范围造成伤害。被点的人把正面带到空处，其他人绕到两侧。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1036,7 +1537,23 @@
                       "狼撞首领：剥一层还打断"
                     ],
                     "notes": "群狼之首读条时，战狼点名一人并向他冲锋。被点的人站到魏鑫对面，让冲锋路线穿过首领；撞到就剥一层头狼并打断读条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "被点的人"
+                        },
+                        "action": "interrupt",
+                        "requires": "被点的人站到魏鑫另一侧，让战狼冲锋撞到魏鑫"
+                      }
+                    }
                   }
                 }
               ]
@@ -1068,7 +1585,15 @@
                       "定2秒不能动",
                       "撞到后流血30秒"
                     ],
-                    "notes": "战狼冲锋前，被点名的人会被胆寒定住2秒，不能移动也不能放技能。被战狼撞到会受伤并挂流血，持续30秒。"
+                    "notes": "战狼冲锋前，被点名的人会被胆寒定住2秒，不能移动也不能放技能。被战狼撞到会受伤并挂流血，持续30秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被战狼点名的人中胆寒，定住2秒不能移动也不能放技能",
+                        "do": "提前把位置摆好；被狼撞到会受伤并挂30秒流血"
+                      }
+                    }
                   }
                 }
               ]
@@ -1101,7 +1626,15 @@
                       "落地还会被打"
                     ],
                     "notes": "孤狼之怒持续对30尺内、低于扶摇高度的玩家造成多段伤害。首领读条时全团先挂好扶摇，读完条起跳，躲到这轮结束。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读完条马上起跳，躲到这轮结束再落地"
+                      }
+                    }
                   }
                 }
               ]
@@ -1152,7 +1685,27 @@
                       "2层清空转孤狼"
                     ],
                     "notes": "魏鑫开场带2层头狼，每层让他受到的伤害降低40%。让狼牙战狼撞到首领，每撞一次去掉一层。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "头狼",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 2,
+                          "unit": "stacks"
+                        },
+                        "action": "每层让魏鑫受到的伤害降低40%；让狼牙战狼撞到魏鑫，每撞一次去掉一层",
+                        "subject": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1176,7 +1729,15 @@
                       "受到的伤害提高25%",
                       "紧接孤狼之怒"
                     ],
-                    "notes": "2层头狼都被战狼撞掉后，魏鑫获得孤狼，受到的伤害提高25%，并开始释放孤狼之怒。"
+                    "notes": "2层头狼都被战狼撞掉后，魏鑫获得孤狼，受到的伤害提高25%，并开始释放孤狼之怒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "2层头狼都被撞掉后，魏鑫获得孤狼，受到的伤害提高25%",
+                        "do": "紧接孤狼之怒，先处理跳跃，再继续输出"
+                      }
+                    }
                   }
                 }
               ]
@@ -1207,7 +1768,19 @@
                       "远程拉开距离"
                     ],
                     "notes": "魏鑫读条3秒后，对自身周围圆形范围内所有人造成伤害。近战看到读条先退开，读完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -1239,7 +1812,30 @@
                     ],
                     "notes": "魏鑫朝被点名的人读条，然后对120度、30尺扇形范围造成伤害。被点的人把正面带到空处，其他人绕到两侧。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1273,7 +1869,23 @@
                       "狼撞首领：剥一层还打断"
                     ],
                     "notes": "群狼之首读条时，战狼点名一人并向他冲锋。被点的人站到魏鑫对面，让冲锋路线穿过首领；撞到就剥一层头狼并打断读条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "魏鑫"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "被点的人"
+                        },
+                        "action": "interrupt",
+                        "requires": "被点的人站到魏鑫另一侧，让战狼冲锋撞到魏鑫"
+                      }
+                    }
                   }
                 }
               ]
@@ -1305,7 +1917,15 @@
                       "定2秒不能动",
                       "撞到后流血30秒"
                     ],
-                    "notes": "战狼冲锋前，被点名的人会被胆寒定住2秒，不能移动也不能放技能。被战狼撞到会受伤并挂流血，持续30秒。"
+                    "notes": "战狼冲锋前，被点名的人会被胆寒定住2秒，不能移动也不能放技能。被战狼撞到会受伤并挂流血，持续30秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被战狼点名的人中胆寒，定住2秒不能移动也不能放技能",
+                        "do": "提前把位置摆好；被狼撞到会受伤并挂30秒流血"
+                      }
+                    }
                   }
                 }
               ]
@@ -1338,7 +1958,15 @@
                       "落地还会被打"
                     ],
                     "notes": "孤狼之怒持续对30尺内、低于扶摇高度的玩家造成多段伤害。首领读条时全团先挂好扶摇，读完条起跳，躲到这轮结束。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读完条马上起跳，躲到这轮结束再落地"
+                      }
+                    }
                   }
                 }
               ]

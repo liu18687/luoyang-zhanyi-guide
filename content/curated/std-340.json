@@ -78,7 +78,19 @@
                       "首领别拉远拉脱"
                     ],
                     "notes": "三姐妹各有一条血条，打空任意一个就过关。主T拉住哈尔芙林和哈尔吉艾尔，其他人集火没仇恨、四处跳着放箭雨的哈尔纳莲音。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开打前定集火目标：哈尔纳莲音",
+                          "主T把哈尔芙林和哈尔吉艾尔拉到同一侧，别拉太远脱战",
+                          "其他人跟紧哈尔纳莲音输出，她跳哪打到哪",
+                          "任意一人倒下就过关"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -110,7 +122,22 @@
                     ],
                     "notes": "哈尔芙林打前方扇形内的所有目标。看到正面扇形预警，主T向左右挪开，其他人也别站她正前。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "哈尔芙林"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -136,7 +163,22 @@
                       "向两侧横移"
                     ],
                     "notes": "寒刃烈风朝前放一条长矩形直线，命中造成伤害并眩晕。看到矩形预警往左右横移，别顺着直线后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "哈尔芙林"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -162,7 +204,19 @@
                     ],
                     "notes": "哈尔吉艾尔随机点一人冲锋，落定后朝正面打扇形多段伤害。被点的人立刻离开原位，其他人也躲开落点正面。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "哈尔吉艾尔随机点一人冲锋",
+                          "被点的人立刻离开原位，沿侧面走，别把人引到人群里",
+                          "冲锋落定后，她朝正面打扇形多段伤害，所有人躲开正面",
+                          "其他人也别站冲锋路线上"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -187,7 +241,18 @@
                       "出圈再回来"
                     ],
                     "notes": "哈尔纳莲音随机点一人，在他脚下落圆形箭雨，圈里持续造成伤害。看到脚下出圈立刻走开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -238,7 +303,19 @@
                       "别把首领拉远拉脱"
                     ],
                     "notes": "三姐妹三条血条，打空任意一条就过关。主T拉住哈尔芙林和哈尔吉艾尔，其他人集中打没有仇恨、爱跳着放箭雨的哈尔纳莲音；别把人拉脱。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开打前定好目标：哈尔纳莲音",
+                          "主T把哈尔芙林和哈尔吉艾尔拉到同一侧，留出治疗距离，别拉脱",
+                          "其他人集火哈尔纳莲音；主T同时扛两位，减伤和单加先给上",
+                          "任意一位倒下就过关"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -270,7 +347,22 @@
                     ],
                     "notes": "哈尔芙林对前方扇形内所有目标造成伤害。看到预警，主T向左右挪开，其他人也别站她正前。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "哈尔芙林"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -296,7 +388,22 @@
                       "向两侧横移"
                     ],
                     "notes": "寒刃烈风朝前放出一条长矩形直线，命中造成伤害并眩晕。看到矩形就向左右横移。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "哈尔芙林"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -322,7 +429,19 @@
                     ],
                     "notes": "哈尔吉艾尔随机点人冲锋，落定后朝正面打多段扇形。被点的人立刻离开原位。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "哈尔吉艾尔随机点人冲锋",
+                          "被点的人立刻离开原位，沿侧面走，别把人引到人群里",
+                          "冲锋落定后，她朝正面打扇形多段伤害，所有人躲开正面",
+                          "其他人也别站冲锋路线上"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -347,7 +466,18 @@
                       "出圈再回来"
                     ],
                     "notes": "哈尔纳莲音随机点人，在脚下落圆形箭雨，圈内持续伤害。脚下出圈立刻走开，圈消再回。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -414,7 +544,28 @@
                       "背后也能站",
                       "站正前或背后"
                     ],
-                    "notes": "骨刃罡风打前方 V 字形短范围，正前方反而打不到。站正前或背后即可，别把人带进身侧范围。"
+                    "notes": "骨刃罡风打前方 V 字形短范围，正前方反而打不到。站正前或背后即可，别把人带进身侧范围。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "站在正前方缺口",
+                            "then": "打不到，可以站"
+                          },
+                          {
+                            "when": "站在背后",
+                            "then": "也打不到，可以站"
+                          },
+                          {
+                            "when": "站在他身侧 V 字",
+                            "then": "会吃伤害，别站"
+                          }
+                        ],
+                        "default": "不用刻意躲，别把人群带进身侧"
+                      }
+                    }
                   }
                 },
                 {
@@ -440,7 +591,19 @@
                       "奶妈盯紧血线"
                     ],
                     "notes": "黄泉鬼步快速移到当前一仇背后，造成大量伤害，没有读条和喊话。主T提前开减伤，其他人别站主T背后。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "黄泉鬼步没有读条和喊话",
+                          "首领直接穿到当前一仇背后造成大量伤害",
+                          "主T看到首领贴上来就提前开减伤",
+                          "奶妈盯紧血线，其他人别贴在主T背后"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -465,7 +628,17 @@
                       "把面向带回人群外"
                     ],
                     "notes": "恶鬼噬心随机点一人，冲到他背后造成伤害，并让他变成第一仇。被点的人开减伤，主T马上强仇把首领拉回来。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "被点的人",
+                        "to": "主T",
+                        "trigger": "恶鬼噬心随机点一人，冲到他背后并让他变成第一仇",
+                        "limit": "被点的人开减伤；主T马上强仇把首领接回、带好面向"
+                      }
+                    }
                   }
                 },
                 {
@@ -491,7 +664,27 @@
                       "落地离开冲锋线"
                     ],
                     "notes": "森罗万刃喊话后，首领会向周围每个玩家冲锋，路径上的人受伤。提前挂好扶摇，喊话就起跳并二段接轻功；也可以一直站在 16 尺外。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "听到森罗万刃喊话",
+                            "then": "提前挂好扶摇，喊话立刻起跳，二段接轻功"
+                          },
+                          {
+                            "when": "不会扶摇或不想跳",
+                            "then": "站在离首领 16 尺外输出"
+                          },
+                          {
+                            "when": "落地后",
+                            "then": "先离开冲锋线，等下一轮再贴"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -541,7 +734,28 @@
                       "背后也能站",
                       "不用刻意绕开"
                     ],
-                    "notes": "骨刃罡风打前方 V 字形短范围，正前方反而打不到。站正前或背后都行，别把人带进身侧范围。"
+                    "notes": "骨刃罡风打前方 V 字形短范围，正前方反而打不到。站正前或背后都行，别把人带进身侧范围。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "站在正前方缺口",
+                            "then": "打不到，可以站"
+                          },
+                          {
+                            "when": "站在背后",
+                            "then": "也打不到，可以站"
+                          },
+                          {
+                            "when": "站在他身侧 V 字",
+                            "then": "会吃伤害，别站"
+                          }
+                        ],
+                        "default": "不用刻意躲，别把人群带进身侧"
+                      }
+                    }
                   }
                 },
                 {
@@ -567,7 +781,19 @@
                       "奶妈盯紧血线"
                     ],
                     "notes": "黄泉鬼步迅速移到当前一仇背后造成大量伤害，没读条没喊话。主T提前开减伤，奶妈盯紧血线，其他人别站主T背后。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "黄泉鬼步没读条没喊话",
+                          "首领直接穿到当前一仇背后造成大量伤害",
+                          "主T提前开减伤，被穿背后先让奶妈抬血",
+                          "其他人别贴在主T背后，给穿背让位置"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -592,7 +818,17 @@
                       "把面向带回人群外"
                     ],
                     "notes": "恶鬼噬心随机点一人冲到他背后造成伤害，并让他变成第一仇。被点的人开减伤，主T马上强仇接回。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "被点的人",
+                        "to": "主T",
+                        "trigger": "恶鬼噬心随机点一人，冲到他背后并让他变成第一仇",
+                        "limit": "被点的人开减伤；主T立刻强仇把首领接回、带好面向"
+                      }
+                    }
                   }
                 },
                 {
@@ -618,7 +854,27 @@
                       "落地离开冲锋线"
                     ],
                     "notes": "森罗万刃喊话后，首领会朝周围每个玩家冲锋，路径上的人受伤。提前挂扶摇，喊话就起跳，二段接轻功；不会跳就站 16 尺外。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "听到森罗万刃喊话",
+                            "then": "提前挂好扶摇，喊话立刻起跳，二段接轻功"
+                          },
+                          {
+                            "when": "不会扶摇或不想跳",
+                            "then": "站在离首领 16 尺外输出"
+                          },
+                          {
+                            "when": "落地后",
+                            "then": "先离开冲锋线，等下一轮再贴"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -686,7 +942,22 @@
                     ],
                     "notes": "月影对前方扇形内所有目标造成伤害，起手快、没明显读条。主T把面向拉离人群，其他人绕到背后。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "端木珩"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -711,7 +982,19 @@
                       "出圈再回来"
                     ],
                     "notes": "落日会在指定区域落一把剑，对圆形区域内目标造成伤害。看到红圈就出圈，别在圈里读条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -743,7 +1026,22 @@
                       "别让人质倒下"
                     ],
                     "notes": "长虹抓一名人质运功吸内力，读条时首领持续回血；读完人质倒下，全团被沉默。看到读条马上打断。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "端木珩"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 },
                 {
@@ -769,7 +1067,19 @@
                       "挡完马上抬满血"
                     ],
                     "notes": "端木珩抓人质丢向墙，地面出现绿色长矩形。血健康的队友站进矩形挡在人质和墙之间；挡的人掉血很多，奶妈马上抬满。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "rect",
+                        "who": {
+                          "role": "group",
+                          "name": "血健康的队友"
+                        },
+                        "at": "人质和墙之间"
+                      }
+                    }
                   }
                 },
                 {
@@ -794,7 +1104,15 @@
                       "长虹飞流都要接"
                     ],
                     "notes": "长虹没打断或飞流没人挡，人质会倒下，全团被沉默，期间无法施展招式。打断和挡人质都要提前分到人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "人质倒下，全团被沉默，期间放不出任何招式",
+                        "do": "长虹要打断，飞流要有人挡；两件事都提前分到人"
+                      }
+                    }
                   }
                 }
               ]
@@ -845,7 +1163,22 @@
                     ],
                     "notes": "月影打前方扇形内所有目标，起手快、没明显读条。主T把面向拉离人群，其他人绕到背后。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "端木珩"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -870,7 +1203,19 @@
                       "出圈再回来"
                     ],
                     "notes": "落日会在指定区域落剑，对圆形区域内目标造成伤害。红圈一出现就出圈，别在圈里读条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -902,7 +1247,22 @@
                       "别让人质倒下"
                     ],
                     "notes": "长虹抓人质运功吸内力，读条时首领持续回血；读完人质倒下，全团被沉默。看到读条马上打断。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "端木珩"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 },
                 {
@@ -928,7 +1288,19 @@
                       "挡完马上抬满血"
                     ],
                     "notes": "端木珩抓人质丢向墙，地上出现绿色长矩形。血健康的队友进矩形挡在人质与墙之间；挡的人掉血很多，奶妈马上抬满。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "rect",
+                        "who": {
+                          "role": "group",
+                          "name": "血健康的队友"
+                        },
+                        "at": "人质和墙之间"
+                      }
+                    }
                   }
                 },
                 {
@@ -953,7 +1325,15 @@
                       "长虹飞流都要接"
                     ],
                     "notes": "长虹没打断或飞流没人挡，人质会倒下，全团被沉默，期间无法施展任何招式。两件事都要提前分到人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "人质倒下，全团被沉默，期间放不出任何招式",
+                        "do": "长虹要打断，飞流要有人挡；两件事都提前分到人"
+                      }
+                    }
                   }
                 }
               ]

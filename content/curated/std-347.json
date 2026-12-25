@@ -101,7 +101,20 @@
                       "到 100 防御瓦解 5 秒"
                     ],
                     "notes": "实际温度 = 环境温度 + 热度层数×10 − 寒意层数×10。环境温度最高只到炎热，极热多半是自己叠的。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "温度",
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "防御瓦解：外防和其他防御归零，持续掉血 5 秒",
+                        "action": "37-66 适中才不掉血不减速；热了吃寒意，冷了站永燃之火外圈叠热度"
+                      }
+                    }
                   }
                 },
                 {
@@ -133,7 +146,27 @@
                       "30 秒后刷新"
                     ],
                     "notes": "每层寒意降 10 度、持续 30 秒。接寒意会附带冻疮，最多叠 3 层，第 3 层再得皲裂。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "pillar",
+                          "name": "寒玉结晶",
+                          "n": {
+                            "n": 2,
+                            "unit": "pillars"
+                          }
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 },
                 {
@@ -166,7 +199,28 @@
                       "少了会永燃余火"
                     ],
                     "notes": "带寒意进内圈站满 3 秒结算；多出或不足的层数都会让全团吃伤害并叠永久易伤。10 人两团火相距 5 尺内会变大。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "寒意合计刚好等于火的能量",
+                            "then": "火消失"
+                          },
+                          {
+                            "when": "寒意合计多了",
+                            "then": "全团吃寒玉入髓，并叠寒骨之痕"
+                          },
+                          {
+                            "when": "寒意合计少了",
+                            "then": "火缩成小火，全团吃永燃余火并叠永燃创裂，补够剩余层数再消"
+                          }
+                        ],
+                        "default": "带寒意的人在内圈站满 3 秒结算，所有内圈人的寒意合计对消能量；站外圈叠热度"
+                      }
+                    }
                   }
                 },
                 {
@@ -195,7 +249,30 @@
                     ],
                     "notes": "命中会挂断火余温，每秒掉血并把温度抬高；坦克把首领正面拉离人群。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "伊玛目"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -226,7 +303,18 @@
                       "第一道落点起火"
                     ],
                     "notes": "3 道冲击沿首领到第一仇恨的方向依次落；坦克把方向带离人群，其他人别站这条线上。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条 5 秒，朝第一仇恨方向依次落 3 道火焰冲击",
+                          "每道 5 尺范围大量外功伤害；第一道落在伊玛目 10 尺处",
+                          "第一刀落点生成永燃之火；坦克把方向带离人群，其他人离开这条直线"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -257,7 +345,20 @@
                       "爆炸点起火"
                     ],
                     "notes": "被点的人马上离开人群，把火球带向场边空场；其他人离火球和爆炸点 15 尺以上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "火球"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight",
+                        "boundaryFail": true
+                      }
+                    }
                   }
                 },
                 {
@@ -286,7 +387,15 @@
                       "治疗提前留大加"
                     ],
                     "notes": "按当前气血百分比扣，减伤、护盾都挡不住；主坦交免死或回血，治疗盯紧血条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "摧形元火只点第一仇恨：每秒扣当前气血 30%，持续 10 秒",
+                        "do": "减伤挡不住；主坦交免死或回血，治疗提前留大加"
+                      }
+                    }
                   }
                 },
                 {
@@ -314,7 +423,18 @@
                       "随机技能三"
                     ],
                     "notes": "开场先来一次断火斩，之后按这五招循环；随机技能是刀火断河或火流星陨。10 人没有囚火灭尽；别在读条中把血压过 30%。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开场先放一次断火斩",
+                          "之后五招循环：随机技能 → 摧形元火 → 随机技能 → 断火斩 → 随机技能",
+                          "随机技能是刀火断河或火流星陨；10 人没有囚火灭尽"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -348,7 +468,18 @@
                       "无敌结束再开爆发"
                     ],
                     "notes": "转阶段清掉永燃之火、永燃气劲、寒玉结晶与寒意；落地后别追，首领就在正中。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "伊玛目气血低于 30%：无敌几秒，清空永燃之火、永燃气劲、寒玉结晶和寒意",
+                          "随后跳回场地正中；动画结束前别交爆发",
+                          "等他落地、无敌消失后再打"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -377,7 +508,25 @@
                       "别追首领"
                     ],
                     "notes": "初始喷火方向固定从进门方向右侧开始，整组同向转；被打中会叠游刃流火，最多 5 层。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "火球",
+                          "n": {
+                            "n": 1,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "point"
+                        },
+                        "dir": "unspecified"
+                      }
+                    }
                   }
                 },
                 {
@@ -406,7 +555,28 @@
                       "两团间隔约 3 秒"
                     ],
                     "notes": "每轮火球初始喷火方向相同，整组一起顺或逆时针转；第三轮第 46 秒的补火最容易漏。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一轮",
+                            "then": "场地正中 1 团，持续 28 秒"
+                          },
+                          {
+                            "when": "第二轮",
+                            "then": "正中两个位置依次放 2 团，间隔约 3 秒，各持续 53 秒"
+                          },
+                          {
+                            "when": "第三轮",
+                            "then": "先放 2 团，第 46 秒再补第 3 团，前两团也是 53 秒"
+                          }
+                        ],
+                        "default": "每轮两团初始喷火方向相同，整组同向转；别只盯一团火"
+                      }
+                    }
                   }
                 }
               ]
@@ -474,7 +644,20 @@
                       "到 100 防御瓦解 5 秒"
                     ],
                     "notes": "实际温度 = 环境温度 + 热度层数×10 − 寒意层数×10。环境最高只到炎热；英雄档降温最低到 16 层。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "温度",
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "防御瓦解：外防和其他防御归零，持续掉血 5 秒",
+                        "action": "37-66 适中才不掉血不减速；热了吃寒意，冷了站永燃之火外圈叠热度"
+                      }
+                    }
                   }
                 },
                 {
@@ -506,7 +689,27 @@
                       "60 秒后刷新"
                     ],
                     "notes": "每层寒意降 10 度、持续 30 秒；接寒意带冻疮，最多 3 层，3 层再得皲裂。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "pillar",
+                          "name": "寒玉结晶",
+                          "n": {
+                            "n": 4,
+                            "unit": "pillars"
+                          }
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 },
                 {
@@ -538,7 +741,28 @@
                       "少了会永燃余火"
                     ],
                     "notes": "带寒意进内圈站满 3 秒结算；多出或不足的层数都会让全团吃伤害并叠永久易伤。25 人 5 尺内超过 8 人才起火。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "寒意合计刚好等于火的能量",
+                            "then": "火消失"
+                          },
+                          {
+                            "when": "寒意合计多了",
+                            "then": "全团吃寒玉入髓，并叠寒骨之痕"
+                          },
+                          {
+                            "when": "寒意合计少了",
+                            "then": "火缩成小火，全团吃永燃余火并叠永燃创裂，补够剩余层数再消"
+                          }
+                        ],
+                        "default": "带寒意的人在内圈站满 3 秒结算，所有内圈人的寒意合计对消能量；站外圈叠热度"
+                      }
+                    }
                   }
                 },
                 {
@@ -567,7 +791,30 @@
                     ],
                     "notes": "命中挂断火余温，每秒掉血并抬高温度；坦克把首领正面拉离人群。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "伊玛目"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -598,7 +845,18 @@
                       "第一道落点起火"
                     ],
                     "notes": "3 道冲击沿首领到第一仇恨的方向依次落；坦克把方向带离人群。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条 5 秒，朝第一仇恨方向依次落 3 道火焰冲击",
+                          "每道 5 尺范围大量外功伤害；第一道落在伊玛目 10 尺处",
+                          "第一刀落点生成永燃之火；坦克把方向带离人群，其他人离开这条直线"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -629,7 +887,20 @@
                       "爆炸点起火"
                     ],
                     "notes": "被点的人马上离开人群，把火球带向场边空场；其他人离它和爆炸点 15 尺以上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "火球"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight",
+                        "boundaryFail": true
+                      }
+                    }
                   }
                 },
                 {
@@ -658,7 +929,15 @@
                       "治疗提前留大加"
                     ],
                     "notes": "按当前气血百分比扣，减伤、护盾都挡不住；主坦交免死或回血，治疗盯紧血条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "摧形元火只点第一仇恨：每秒扣当前气血 50%，持续 10 秒",
+                        "do": "减伤挡不住；主坦交免死或回血，治疗提前留大加"
+                      }
+                    }
                   }
                 },
                 {
@@ -688,7 +967,15 @@
                       "读完首领回满内力"
                     ],
                     "notes": "0 或 1 团火只打一次，2 团打两次，3 团打三次；读条开始时火数就定好，提前清火。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "读条 5 秒；按读条开始时的火数结算：0 或 1 团只打一次，2 团打两次，3 团打三次"
+                      }
+                    }
                   }
                 },
                 {
@@ -717,7 +1004,18 @@
                       "囚火灭尽"
                     ],
                     "notes": "开场先来一次断火斩，之后按这六招循环；随机技能是刀火断河或火流星陨。别在读条中把血压过 30%。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开场先放一次断火斩",
+                          "之后六招一轮：随机技能 → 摧形元火 → 随机技能 → 断火斩 → 随机技能 → 囚火灭尽",
+                          "随机技能是刀火断河或火流星陨"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -754,7 +1052,24 @@
                       "100 防御瓦解"
                     ],
                     "notes": "坦克把首领放在朴令秀 7 尺光环里，圣火增长会停 1 秒。转阶段后地上的火已经清空。",
-                    "count": 50
+                    "count": 50,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "圣火",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "防御瓦解",
+                        "action": "初始 50 层，每 6 秒加 1 层，层数就是全团温度；朴令秀 7 尺内压住圣火增长 1 秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -784,7 +1099,30 @@
                       "石心只撑 3 分钟"
                     ],
                     "notes": "被跟随的治疗就是她的车头；要停就停，要跑就带她一起。她还会被囚火冲击点名。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "add",
+                          "name": "朴令秀"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "玩家",
+                            "at": "withCenter"
+                          }
+                        ],
+                        "gap": {
+                          "min": 0,
+                          "max": 7,
+                          "unit": "ft"
+                        },
+                        "rule": "7 尺内玩家持续获得寒意：温度降 20 度，持续 4 秒；伊玛目也在 7 尺内时，圣火增长被压 1 秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -816,7 +1154,21 @@
                       "刀痕永久留场"
                     ],
                     "notes": "带线的人把刀痕放到场边或角落，别铺在人群和朴令秀要走的位置。高温区会把她的寒意抵消。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条 2 秒，朝人最多的方向劈出一道刀气，永久留在地面。",
+                          "内带 5 尺宽、20 尺长：每秒中等阳性伤害。",
+                          "外带 9 尺宽、24 尺长：是高温区，站里面每秒加 20 点温度。",
+                          "带线的人把刀痕方向带到场边或没人走的角落，别铺在必经之路。",
+                          "别铺在朴令秀要跟的位置上；刀痕永久存在，放错地方后面每一轮都要绕。",
+                          "高温区增益会被朴令秀的寒意抵消，别站刀痕里等她降温。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -844,7 +1196,23 @@
                       "读条中别回到 15 尺内"
                     ],
                     "notes": "看到首领转向朴令秀读条，跟随她的治疗立刻带她跑到 15 尺外；她死了就没人压圣火。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "伊玛目"
+                        },
+                        "act": "leave",
+                        "who": "朴令秀和跟随她的治疗",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -873,7 +1241,25 @@
                       "别追首领"
                     ],
                     "notes": "初始喷火方向固定从进门方向右侧开始，整组同向转；被打中叠游刃流火，最多 5 层。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "火球",
+                          "n": {
+                            "n": 1,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "point"
+                        },
+                        "dir": "unspecified"
+                      }
+                    }
                   }
                 },
                 {
@@ -902,7 +1288,28 @@
                       "两团间隔约 3 秒"
                     ],
                     "notes": "每轮火球初始喷火方向相同，整组一起顺或逆时针转；第三轮第 46 秒的补火最容易漏。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一轮",
+                            "then": "场地正中 1 团，持续 28 秒"
+                          },
+                          {
+                            "when": "第二轮",
+                            "then": "正中两个位置依次放 2 团，间隔约 3 秒，各持续 53 秒"
+                          },
+                          {
+                            "when": "第三轮",
+                            "then": "先放 2 团，第 46 秒再补第 3 团，前两团也是 53 秒"
+                          }
+                        ],
+                        "default": "每轮两团初始喷火方向相同，整组同向转；别只盯一团火"
+                      }
+                    }
                   }
                 }
               ]
@@ -973,7 +1380,20 @@
                       "到 100 防御瓦解 5 秒"
                     ],
                     "notes": "实际温度 = 环境温度 + 热度层数×10 − 寒意层数×10。挑战的降温最低能掉到 1 到 16 层。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "温度",
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "防御瓦解：外防和其他防御归零，持续掉血 5 秒",
+                        "action": "37-66 适中才不掉血不减速；热了吃寒意，冷了站永燃之火外圈叠热度"
+                      }
+                    }
                   }
                 },
                 {
@@ -1005,7 +1425,27 @@
                       "120 秒后刷新"
                     ],
                     "notes": "每层寒意降 10 度并持续 30 秒；接寒意带冻疮，最多 3 层，3 层再得皲裂。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "pillar",
+                          "name": "寒玉结晶",
+                          "n": {
+                            "n": 4,
+                            "unit": "pillars"
+                          }
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 },
                 {
@@ -1038,7 +1478,28 @@
                       "少了会永燃余火"
                     ],
                     "notes": "带寒意进内圈站满 3 秒结算；多出或不足的层数都会让全团吃伤害并叠永久易伤。挑战转阶段不清火。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "寒意合计刚好等于火的能量",
+                            "then": "火消失"
+                          },
+                          {
+                            "when": "寒意合计多了",
+                            "then": "全团吃寒玉入髓，并叠寒骨之痕"
+                          },
+                          {
+                            "when": "寒意合计少了",
+                            "then": "火缩成小火，全团吃永燃余火并叠永燃创裂，补够剩余层数再消"
+                          }
+                        ],
+                        "default": "带寒意的人在内圈站满 3 秒结算，所有内圈人的寒意合计对消能量；站外圈叠热度"
+                      }
+                    }
                   }
                 },
                 {
@@ -1067,7 +1528,30 @@
                     ],
                     "notes": "命中挂断火余温，每秒掉血并把温度抬高；坦克把首领正面拉离人群。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "伊玛目"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1098,7 +1582,18 @@
                       "第一道落点起火"
                     ],
                     "notes": "3 道冲击沿首领到第一仇恨方向依次落；坦克把方向带离人群，其他人别站线上。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条 5 秒，朝第一仇恨方向依次落 3 道火焰冲击",
+                          "每道 5 尺范围大量外功伤害；第一道落在伊玛目 10 尺处",
+                          "第一刀落点生成永燃之火；坦克把方向带离人群，其他人离开这条直线"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1129,7 +1624,20 @@
                       "爆炸点起火"
                     ],
                     "notes": "被点的人马上离开人群，把火球带向场边空场；其他人离它和爆炸点 15 尺以上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "火球"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight",
+                        "boundaryFail": true
+                      }
+                    }
                   }
                 },
                 {
@@ -1158,7 +1666,15 @@
                       "治疗提前留大加"
                     ],
                     "notes": "按当前气血百分比扣，减伤、护盾都挡不住；主坦交免死或回血，治疗盯紧血条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "摧形元火只点第一仇恨：每秒扣当前气血 90%，持续 10 秒",
+                        "do": "减伤挡不住；主坦交免死或回血，治疗提前留大加"
+                      }
+                    }
                   }
                 },
                 {
@@ -1188,7 +1704,15 @@
                       "读完首领回满内力"
                     ],
                     "notes": "0 或 1 团火只打一次，2 团打两次，3 团打三次；读条开始时火数就定好，提前清火。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "读条 5 秒；按读条开始时的火数结算：0 或 1 团只打一次，2 团打两次，3 团打三次"
+                      }
+                    }
                   }
                 },
                 {
@@ -1217,7 +1741,18 @@
                       "囚火灭尽"
                     ],
                     "notes": "开场先来一次断火斩，之后按这六招循环；随机技能是刀火断河或火流星陨。别在读条中把血压过 30%。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开场先放一次断火斩",
+                          "之后六招一轮：随机技能 → 摧形元火 → 随机技能 → 断火斩 → 随机技能 → 囚火灭尽",
+                          "随机技能是刀火断河或火流星陨"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1254,7 +1789,24 @@
                       "100 防御瓦解"
                     ],
                     "notes": "坦克把首领放在朴令秀 7 尺光环里，圣火增长停 3 秒。挑战的永燃之火与永燃气劲转阶段不清。",
-                    "count": 70
+                    "count": 70,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "圣火",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "防御瓦解",
+                        "action": "初始 70 层，每 1 秒加 1 层，层数就是全团温度；朴令秀 7 尺内压住圣火增长 3 秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1286,7 +1838,30 @@
                       "3 分钟后多 20 秒光环"
                     ],
                     "notes": "挑战里她会持续掉血，治疗要顺手奶住。石心 3 分钟后若她还活着，会原地休息并多给 20 秒寒玉光环。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "add",
+                          "name": "朴令秀"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "玩家",
+                            "at": "withCenter"
+                          }
+                        ],
+                        "gap": {
+                          "min": 0,
+                          "max": 7,
+                          "unit": "ft"
+                        },
+                        "rule": "7 尺内玩家持续获得寒意：温度降 20 度，持续 4 秒；伊玛目也在 7 尺内时，圣火增长被压 3 秒；她只撑 3 分钟"
+                      }
+                    }
                   }
                 },
                 {
@@ -1318,7 +1893,21 @@
                       "刀痕永久留场"
                     ],
                     "notes": "带线的人把刀痕放到场边或角落，别铺在人群和朴令秀要走的位置。高温区会把她的寒意抵消。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条 2 秒，朝人最多的方向劈出一道刀气，永久留在地面。",
+                          "内带 5 尺宽、20 尺长：每秒中等阳性伤害。",
+                          "外带 9 尺宽、24 尺长：是高温区，站里面每秒加 20 点温度。",
+                          "带线的人把刀痕方向带到场边或没人走的角落，别铺在必经之路。",
+                          "别铺在朴令秀要跟的位置上；刀痕永久存在，放错地方后面每一轮都要绕。",
+                          "高温区减益会和朴令秀的寒意相互抵消，别站刀痕里等她给你降温。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1346,7 +1935,23 @@
                       "读条中别回到 15 尺内"
                     ],
                     "notes": "看到首领转向朴令秀读条，跟随她的治疗立刻带她跑到 15 尺外；她死了就没人压圣火。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "伊玛目"
+                        },
+                        "act": "leave",
+                        "who": "朴令秀和跟随她的治疗",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1376,7 +1981,23 @@
                       "流火结束后也不停"
                     ],
                     "notes": "它会挑人最多的位置单独放；别扎堆，看到头顶火球就离开落点 3 尺。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "落点"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1407,7 +2028,25 @@
                       "旋转顺逆随机"
                     ],
                     "notes": "第一团朝人最多的方向开始喷，第二团和它同一初始方向；整组顺或逆时针随机。看到哪边来就绕到背后。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "火球",
+                          "n": {
+                            "n": 2,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "point"
+                        },
+                        "dir": "unspecified"
+                      }
+                    }
                   }
                 },
                 {
@@ -1437,7 +2076,24 @@
                       "真火流星陨持续到结束"
                     ],
                     "notes": "第一轮两团都出现后，真火流星陨每 2 秒一颗；就算流火化蝠结束也不会停。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一轮",
+                            "then": "中央 2 团火球，相隔约 3 秒，各持续 56 秒"
+                          },
+                          {
+                            "when": "第二轮",
+                            "then": "也是 2 团，各持续 56 秒"
+                          }
+                        ],
+                        "default": "没有第三轮；每团火初始喷火方向一样，整组同向转；真火流星陨持续到结束"
+                      }
+                    }
                   }
                 }
               ]

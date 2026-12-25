@@ -76,7 +76,22 @@
                     ],
                     "notes": "斩击扫首领正面半场。坦克把首领正面拉离人群，输出和治疗绕到首领背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "吴添明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -108,7 +123,31 @@
                       "承完挂刀痕"
                     ],
                     "notes": "叠浪先定住当前一仇，再放出黄色扇形。其余人进扇一起分摊，承伤的人都会挂刀痕，治疗盯住。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "cone",
+                        "who": {
+                          "role": "group",
+                          "name": "全团",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "一仇所在的黄扇"
+                      }
+                    }
                   }
                 }
               ]
@@ -140,7 +179,37 @@
                       "扶摇也躲不掉"
                     ],
                     "notes": "问心朝被点名者的位置放窄长矩形。别顺长边后退，直接往两侧走；扶摇躲不掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "吴添明"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -173,7 +242,17 @@
                       "5秒后坦克接回"
                     ],
                     "notes": "一心先控住当前一仇3秒，再让随机一人的仇恨置顶5秒。被顶到仇恨的人把首领正面带离人群，等5秒结束坦克接回。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前一仇",
+                        "to": "随机被顶到仇恨的人",
+                        "trigger": "一心让随机一人的仇恨置顶5秒",
+                        "limit": "5秒结束原一仇把仇恨接回"
+                      }
+                    }
                   }
                 }
               ]
@@ -225,7 +304,22 @@
                     ],
                     "notes": "斩击扫首领正面半场。坦克把首领正面拉离人群，输出和治疗绕到首领背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "吴添明"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -257,7 +351,31 @@
                       "承完挂刀痕"
                     ],
                     "notes": "叠浪先定住当前一仇，再放出黄色扇形。其余人进扇一起分摊，承伤的人都会挂刀痕，治疗盯住。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "cone",
+                        "who": {
+                          "role": "group",
+                          "name": "全团",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "一仇所在的黄扇"
+                      }
+                    }
                   }
                 }
               ]
@@ -289,7 +407,37 @@
                       "扶摇也躲不掉"
                     ],
                     "notes": "问心朝被点名者的位置放窄长矩形。别顺长边后退，直接往两侧走；扶摇躲不掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "吴添明"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -322,7 +470,17 @@
                       "5秒后坦克接回"
                     ],
                     "notes": "一心先控住当前一仇3秒，再让随机一人的仇恨置顶5秒。被顶到仇恨的人把首领正面带离人群，等5秒结束坦克接回。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前一仇",
+                        "to": "随机被顶到仇恨的人",
+                        "trigger": "一心让随机一人的仇恨置顶5秒",
+                        "limit": "5秒结束原一仇把仇恨接回"
+                      }
+                    }
                   }
                 }
               ]
@@ -390,7 +548,27 @@
                       "别贴近阵心2尺"
                     ],
                     "notes": "场上3个阵眼围着阵心，任意一个倒下就过关。开打前标记一个，全队集火它；别贴到阵心2尺以内。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "阵眼",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 }
               ]
@@ -421,7 +599,19 @@
                       "跟紧标记的阵眼"
                     ],
                     "notes": "阵眼先在地面放出矩形，3秒后冲到矩形末端。所有人离开矩形和它的路径，等阵眼停下再跟过去集火。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "阵眼"
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 }
               ]
@@ -453,7 +643,31 @@
                       "没挡住会叠充能"
                     ],
                     "notes": "3个阵眼各拉一条线到阵心。每条线各站一人挡线，挡住充能；挡线很疼，治疗重点看挡线的人。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "rect",
+                        "who": {
+                          "role": "group",
+                          "name": "挡线的人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "阵眼到阵心的连线"
+                      }
+                    }
                   }
                 }
               ]
@@ -486,7 +700,26 @@
                       "清掉再打阵眼"
                     ],
                     "notes": "阵灵一出就转火。阵灵活着时，阵眼有80%减伤；把它打掉，再回去打标记的阵眼。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "阵灵",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "阵灵存在时，阵眼受到的伤害降低80%",
+                        "note": "先集火阵灵，打掉再回去打标记的阵眼"
+                      }
+                    }
                   }
                 }
               ]
@@ -518,7 +751,23 @@
                       "漏断：阵眼回血"
                     ],
                     "notes": "藤原佑野跳进阵心读真魂解放，必须打断他本人。漏断会让阵眼与阵心增伤并回血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "藤原佑野"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "对藤原佑野本人交打断"
+                      }
+                    }
                   }
                 }
               ]
@@ -571,7 +820,27 @@
                       "别贴近阵心2尺"
                     ],
                     "notes": "场上3个阵眼围着阵心，任意一个倒下就过关。开打前标记一个，全队集火它；别贴到阵心2尺以内。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "阵眼",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 }
               ]
@@ -602,7 +871,19 @@
                       "跟紧标记的阵眼"
                     ],
                     "notes": "阵眼先在地面放出矩形，3秒后冲到矩形末端。所有人离开矩形和它的路径，等阵眼停下再跟过去集火。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "阵眼"
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 }
               ]
@@ -634,7 +915,31 @@
                       "没挡住会叠充能"
                     ],
                     "notes": "3个阵眼各拉一条线到阵心。每条线各站一人挡线，挡住充能；挡线很疼，治疗重点看挡线的人。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "rect",
+                        "who": {
+                          "role": "group",
+                          "name": "挡线的人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "阵眼到阵心的连线"
+                      }
+                    }
                   }
                 }
               ]
@@ -667,7 +972,26 @@
                       "清掉再打阵眼"
                     ],
                     "notes": "阵灵一出就转火。阵灵活着时，阵眼有80%减伤；把它打掉，再回去打标记的阵眼。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "阵灵",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "阵灵存在时，阵眼受到的伤害降低80%",
+                        "note": "先集火阵灵，打掉再回去打标记的阵眼"
+                      }
+                    }
                   }
                 }
               ]
@@ -699,7 +1023,23 @@
                       "漏断：阵眼回血"
                     ],
                     "notes": "藤原佑野跳进阵心读真魂解放，必须打断他本人。漏断会让阵眼与阵心增伤并回血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "藤原佑野"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "对藤原佑野本人交打断"
+                      }
+                    }
                   }
                 }
               ]
@@ -766,7 +1106,20 @@
                       "别在雾里打"
                     ],
                     "notes": "首领脚下会留下绿雾，站在雾里持续回血。坦克第一时间拉出绿雾，其他人也别站进去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "tankKite"
+                      }
+                    }
                   }
                 }
               ]
@@ -798,7 +1151,31 @@
                       "绿雾被消掉"
                     ],
                     "notes": "被点名的两人分别带魂阴和阳烈；两人一起走进绿雾，雾才消掉。只进去一个人不会消雾。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "魂阴和阳烈",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "绿雾"
+                      }
+                    }
                   }
                 }
               ]
@@ -831,7 +1208,32 @@
                       "面向会定身5秒"
                     ],
                     "notes": "灼目之雷读条时，圈里面对首领的人会被伤害并定住5秒。圈内背对首领，圈外不用管。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "在圈里",
+                            "then": "转身背对首领"
+                          },
+                          {
+                            "when": "在圈外",
+                            "then": "照常输出，不用转身"
+                          },
+                          {
+                            "when": "面向首领",
+                            "then": "受伤并被定住5秒"
+                          },
+                          {
+                            "when": "背对首领",
+                            "then": "不受影响"
+                          }
+                        ],
+                        "default": "读条时先看自己是不是在圈里"
+                      }
+                    }
                   }
                 }
               ]
@@ -863,7 +1265,19 @@
                       "再走出风圈"
                     ],
                     "notes": "不息之风在被点名者脚下留下风场。带风圈出人群，然后走出风圈，别让队友一起站进去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点名的人"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -895,7 +1309,23 @@
                       "回满直接脱战"
                     ],
                     "notes": "化血为功期间首领一边掉血一边回内力。输出够就继续打，内力条快满时必须打断，别拖成脱战重打。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "藤原广嗣"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "内力快满前"
+                      }
+                    }
                   }
                 }
               ]
@@ -927,7 +1357,20 @@
                       "剧情走完再捡"
                     ],
                     "notes": "首领气血降到一半以下，场边出现谢云流。全队停手站到他身后，等山河挡下收尾；剧情走完再拾取。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "to": "designated",
+                        "destName": "谢云流身后",
+                        "via": "run"
+                      }
+                    }
                   }
                 }
               ]
@@ -980,7 +1423,20 @@
                       "别在雾里打"
                     ],
                     "notes": "首领脚下会留下绿雾，站在雾里持续回血。坦克第一时间拉出绿雾，其他人也别站进去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "tankKite"
+                      }
+                    }
                   }
                 }
               ]
@@ -1012,7 +1468,31 @@
                       "绿雾被消掉"
                     ],
                     "notes": "被点名的两人分别带魂阴和阳烈；两人一起走进绿雾，雾才消掉。只进去一个人不会消雾。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "魂阴和阳烈",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "绿雾"
+                      }
+                    }
                   }
                 }
               ]
@@ -1045,7 +1525,32 @@
                       "面向会定身5秒"
                     ],
                     "notes": "灼目之雷读条时，圈里面对首领的人会被伤害并定住5秒。圈内背对首领，圈外不用管。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "在圈里",
+                            "then": "转身背对首领"
+                          },
+                          {
+                            "when": "在圈外",
+                            "then": "照常输出，不用转身"
+                          },
+                          {
+                            "when": "面向首领",
+                            "then": "受伤并被定住5秒"
+                          },
+                          {
+                            "when": "背对首领",
+                            "then": "不受影响"
+                          }
+                        ],
+                        "default": "读条时先看自己是不是在圈里"
+                      }
+                    }
                   }
                 }
               ]
@@ -1077,7 +1582,19 @@
                       "再走出风圈"
                     ],
                     "notes": "不息之风在被点名者脚下留下风场。带风圈出人群，然后走出风圈，别让队友一起站进去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点名的人"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -1109,7 +1626,23 @@
                       "回满直接脱战"
                     ],
                     "notes": "化血为功期间首领一边掉血一边回内力。输出够就继续打，内力条快满时必须打断，别拖成脱战重打。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "藤原广嗣"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "内力快满前"
+                      }
+                    }
                   }
                 }
               ]
@@ -1141,7 +1674,20 @@
                       "剧情走完再捡"
                     ],
                     "notes": "首领气血降到一半以下，场边出现谢云流。全队停手站到他身后，等山河挡下收尾；剧情走完再拾取。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "to": "designated",
+                        "destName": "谢云流身后",
+                        "via": "run"
+                      }
+                    }
                   }
                 }
               ]

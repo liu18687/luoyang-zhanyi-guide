@@ -69,7 +69,21 @@
                       "清完小怪",
                       "再开曹庆司"
                     ],
-                    "notes": "进本沿左侧沙滩绕到首领区域。打一只小怪会把场地上的小怪一起引来，全部清掉再开打。"
+                    "notes": "进本沿左侧沙滩绕到首领区域。打一只小怪会把场地上的小怪一起引来，全部清掉再开打。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "沙滩小怪"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "沿左侧沙滩绕进场，先别冲到曹庆司脚下；打一只会把场上小怪全引来，全部清完再开首领"
+                      }
+                    }
                   }
                 }
               ]
@@ -97,7 +111,22 @@
                       "正面上别站人"
                     ],
                     "notes": "辟水斩对曹庆司当前面向的扇形范围造成伤害。看到扇形往两侧或背后走，平时站他背后打。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "曹庆司"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -125,7 +154,15 @@
                       "减伤治疗一起顶"
                     ],
                     "notes": "碎骨刃只打当前目标，伤害很重。主坦提前开减伤，治疗同步抬血；其他人别抢一仇。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "碎骨刃只砸当前目标（主坦）",
+                        "do": "主坦提前开减伤，治疗同步抬血；其他人别抢一仇"
+                      }
+                    }
                   }
                 }
               ]
@@ -153,7 +190,19 @@
                       "圈消再回位"
                     ],
                     "notes": "穿石弩在指定位置落下圆形预警，站圈里会受伤。看到圈就离开，等它消失再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "穿石弩圆圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -185,7 +234,22 @@
                       "全队站被抓者脚下"
                     ],
                     "notes": "破军阵抓一名队友到中间，在他前方、右方各出一列士兵。每列打掉挡路的那一个，全队再站到被抓者脚下：两列的安全位置交汇在这一点上。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "marked",
+                          "name": "被抓者"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "exceptions": "每列先打掉堵在面前的那一个兵"
+                      }
+                    }
                   }
                 }
               ]
@@ -241,7 +305,20 @@
                       "贴近白沫"
                     ],
                     "notes": "繁姿打白沫外围远距离的玩家，站在她身边的内圈不中招。看到就贴近，别跑远。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "白沫"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "白沫身边的内圈"
+                      }
+                    }
                   }
                 }
               ]
@@ -273,7 +350,20 @@
                       "两下炸完再回位"
                     ],
                     "notes": "扶云对白沫周围造成两次伤害，第二次范围比第一次大。看到读条就往外走，两下都结束再回来。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "白沫"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "outside"
+                      }
+                    }
                   }
                 }
               ]
@@ -301,7 +391,22 @@
                       "别沿线后退"
                     ],
                     "notes": "惊鸿舞·游龙从白沫正面扫出一条直线矩形，伤害很高。看到矩形先离开这条线，往两侧走。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "白沫"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -329,7 +434,15 @@
                       "全队提前开减伤"
                     ],
                     "notes": "白沫连续跳到玩家周围释放毒针，这一招躲不开。全队提前开减伤，治疗把团血抬住。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "白沫连跳到玩家身边释放毒针，躲不掉，全队提前开减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -390,7 +503,28 @@
                       "第 8 下可落镇山河"
                     ],
                     "notes": "噬生血蛊追着一名玩家咬，每咬一次叠一层，叠到第 8 层立刻死亡。8 层前击杀首领，或在第 8 次攻击落下镇山河，可以挡住这一下。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "噬生血蛊",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 8,
+                          "unit": "stacks"
+                        },
+                        "onMax": "立刻倒下",
+                        "action": "8 层前打掉首领；第 8 次攻击落下时交镇山河",
+                        "subject": {
+                          "role": "marked",
+                          "name": "被蛊虫盯上的玩家"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -422,7 +556,20 @@
                       "提前往外绕"
                     ],
                     "notes": "毒烟喷射从当前面向放出三圈毒，持续扩大并往外围移动，站圈里会持续受伤。三圈走得很慢，看到就往外绕。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "悉达罗摩"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "outside"
+                      }
+                    }
                   }
                 }
               ]
@@ -453,7 +600,19 @@
                       "能躲就先躲",
                       "硬扛只踩一个圈"
                     ],
-                    "notes": "厄毒爆发在场上生成多个大红圈，重叠处吃多倍伤害。能躲就躲；实在躲不开，开 60% 以上大减伤并且只踩一个圈。"
+                    "notes": "厄毒爆发在场上生成多个大红圈，重叠处吃多倍伤害。能躲就躲；实在躲不开，开 60% 以上大减伤并且只踩一个圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "厄毒爆发大红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -483,7 +642,15 @@
                       "首领回复至多 10%",
                       "全队趁早集火"
                     ],
-                    "notes": "噬血画魂在首领血线到线并拖了一段时间后出现：他对当前目标运功吸血，每次至多回复 10% 气血。看到运功就集火压低血线，别拖到反复吸血。"
+                    "notes": "噬血画魂在首领血线到线并拖了一段时间后出现：他对当前目标运功吸血，每次至多回复 10% 气血。看到运功就集火压低血线，别拖到反复吸血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "悉达罗摩运功吸血，每次最多回复 10% 气血",
+                        "do": "看到运功就集火，趁早把首领打掉，别拖到反复吸血"
+                      }
+                    }
                   }
                 }
               ]

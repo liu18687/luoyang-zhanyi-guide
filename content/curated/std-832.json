@@ -60,7 +60,22 @@
                       "别沿戟路后退"
                     ],
                     "notes": "一条矩形预警从卢敬恒面前直伸出去，覆盖的就是这条戟路；站在路上的人往左右两侧离开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "卢敬恒"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -88,7 +103,22 @@
                       "沿弧线绕后",
                       "背后安全点"
                     ],
-                    "notes": "扇形覆盖卢敬恒面前的一侧，沿着扇形外沿绕到背后就行。"
+                    "notes": "扇形覆盖卢敬恒面前的一侧，沿着扇形外沿绕到背后就行。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "卢敬恒"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -117,7 +147,23 @@
                       "中央留空"
                     ],
                     "count": 4,
-                    "notes": "四匹奔马会从场外固定入口任意冲入场内，连续两波；站在奔马路线上会被撞到，提早让开马道。"
+                    "notes": "四匹奔马会从场外固定入口任意冲入场内，连续两波；站在奔马路线上会被撞到，提早让开马道。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "奔马",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   },
                   "thresholds": [
                     "连续两波"
@@ -174,7 +220,22 @@
                       "沿弧线绕后",
                       "背后安全点"
                     ],
-                    "notes": "顺势斩覆盖阿孜娅面前的扇形，站进扇形的人要沿外侧弧线绕到背后。"
+                    "notes": "顺势斩覆盖阿孜娅面前的扇形，站进扇形的人要沿外侧弧线绕到背后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "阿孜娅"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -203,7 +264,19 @@
                       "队友避开"
                     ],
                     "notes": "被点的先撤出大团，阿孜娅随后跃到其所在处砸下范围伤害；其余人远离落点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -231,7 +304,20 @@
                       "环内全部吃伤害",
                       "退到环外"
                     ],
-                    "notes": "预警从阿孜娅脚底向外扩散，结算时从首领脚底到环边的整片区域都会打出伤害。"
+                    "notes": "预警从阿孜娅脚底向外扩散，结算时从首领脚底到环边的整片区域都会打出伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "阿孜娅"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "outside"
+                      }
+                    }
                   }
                 }
               ]
@@ -286,7 +372,22 @@
                       "附带残留效果",
                       "队友让开"
                     ],
-                    "notes": "被点的把扇形带向场边空地；这一招附带残留伤害效果，躲开后先挪一步，别急着站定。"
+                    "notes": "被点的把扇形带向场边空地；这一招附带残留伤害效果，躲开后先挪一步，别急着站定。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "宓萱"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -315,7 +416,19 @@
                       "附带残留效果",
                       "队友避开"
                     ],
-                    "notes": "被点的离开大团，毒瓶从记录的位置上空落下，砸出范围伤害，并附带残留伤害效果。"
+                    "notes": "被点的离开大团，毒瓶从记录的位置上空落下，砸出范围伤害，并附带残留伤害效果。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -345,7 +458,30 @@
                       "两侧撤离"
                     ],
                     "notes": "被点的离开大团，朝矩形两侧横移；命中后附带残留伤害效果，躲完先挪一步，别急着站定。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宓萱"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]

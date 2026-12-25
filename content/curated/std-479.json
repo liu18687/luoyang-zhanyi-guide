@@ -71,7 +71,21 @@
                       "一只只点掉或群掉",
                       "清完再开首领"
                     ],
-                    "notes": "开打前先清宓果身边女巫：一只只点掉，或拉到一起群掉。先碰宓果会激活全部女巫；没清完就开怪，女巫会追仇恨最高的人打。"
+                    "notes": "开打前先清宓果身边女巫：一只只点掉，或拉到一起群掉。先碰宓果会激活全部女巫；没清完就开怪，女巫会追仇恨最高的人打。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "女巫"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先清完身边的女巫再开宓果；先碰宓果会激活全部女巫，没清完就开怪女巫会追仇恨最高的人打"
+                      }
+                    }
                   }
                 }
               ]
@@ -102,7 +116,22 @@
                       "往两侧横移"
                     ],
                     "notes": "长条矩形从宓果正面向当前目标铺出去。看到预警往左或往右横移，别顺着矩形后退；被扫中会眩晕。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宓果"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -133,7 +162,19 @@
                       "击倒后先看预警"
                     ],
                     "notes": "地上出现圆形红圈，站圈里会被击倒。看到圈就离开原地，其他人也别站进去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "圆形红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -165,7 +206,22 @@
                     ],
                     "notes": "宓果先瞬移到人背后，再朝正面挥扇形。看她消失就挪位置，站正面的人往两侧绕开；被扫中吃伤害。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "宓果"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -215,7 +271,21 @@
                       "一只只点掉或群掉",
                       "清完再开首领"
                     ],
-                    "notes": "开打前先清宓果身边女巫：一只只点掉，或拉到一起群掉。先碰宓果会激活全部女巫；没清完就开怪，女巫会追仇恨最高的人打。"
+                    "notes": "开打前先清宓果身边女巫：一只只点掉，或拉到一起群掉。先碰宓果会激活全部女巫；没清完就开怪，女巫会追仇恨最高的人打。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "女巫"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先清完身边的女巫再开宓果；先碰宓果会激活全部女巫，没清完就开怪女巫会追仇恨最高的人打"
+                      }
+                    }
                   }
                 }
               ]
@@ -246,7 +316,22 @@
                       "往两侧横移"
                     ],
                     "notes": "长条矩形从宓果正面向当前目标铺出去。看到预警往左或往右横移，别顺着矩形后退；被扫中会眩晕。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宓果"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -277,7 +362,19 @@
                       "击倒后先看预警"
                     ],
                     "notes": "地上出现圆形红圈，站圈里会被击倒。看到圈就离开原地，其他人也别站进去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "圆形红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -309,7 +406,22 @@
                     ],
                     "notes": "宓果先瞬移到人背后，再朝正面挥扇形。看她消失就挪位置，站正面的人往两侧绕开；被扫中吃伤害。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "宓果"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -376,7 +488,22 @@
                       "漏断会被缴械",
                       "其他人离开正面"
                     ],
-                    "notes": "刘细对一仇读条卸你兵刃。看到读条就交打断，或穿过首领让这一下落空；漏断会被缴械，短时间内不能出招。"
+                    "notes": "刘细对一仇读条卸你兵刃。看到读条就交打断，或穿过首领让这一下落空；漏断会被缴械，短时间内不能出招。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "刘细"
+                        },
+                        "by": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -408,7 +535,22 @@
                       "往两侧躲开"
                     ],
                     "notes": "刘细朝正面连刺五下：前四下很快，稍停后刺第五下，第五下伤害最高。吃到任何一下都会被减速；看到预警往两侧横移，别沿矩形后退。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "刘细"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -439,7 +581,23 @@
                       "开减伤抱团找治疗",
                       "或提前退到 25 尺外"
                     ],
-                    "notes": "华贵刃舞是首领周围 25 尺的大圈，圈内所有人受伤并持续掉血。提前开减伤，全队抱团让治疗刷血；撑不住就退到 25 尺外。"
+                    "notes": "华贵刃舞是首领周围 25 尺的大圈，圈内所有人受伤并持续掉血。提前开减伤，全队抱团让治疗刷血；撑不住就退到 25 尺外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "刘细"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -494,7 +652,22 @@
                       "漏断会被缴械",
                       "其他人离开正面"
                     ],
-                    "notes": "刘细对一仇读条卸你兵刃。看到读条就交打断，或穿过首领让这一下落空；漏断会被缴械，短时间内不能出招。"
+                    "notes": "刘细对一仇读条卸你兵刃。看到读条就交打断，或穿过首领让这一下落空；漏断会被缴械，短时间内不能出招。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "刘细"
+                        },
+                        "by": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -526,7 +699,22 @@
                       "往两侧躲开"
                     ],
                     "notes": "刘细朝正面连刺五下：前四下很快，稍停后刺第五下，第五下伤害最高。吃到任何一下都会被减速；看到预警往两侧横移，别沿矩形后退。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "刘细"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -557,7 +745,23 @@
                       "开减伤抱团找治疗",
                       "或提前退到 25 尺外"
                     ],
-                    "notes": "华贵刃舞是首领周围 25 尺的大圈，圈内所有人受伤并持续掉血。提前开减伤，全队抱团让治疗刷血；撑不住就退到 25 尺外。"
+                    "notes": "华贵刃舞是首领周围 25 尺的大圈，圈内所有人受伤并持续掉血。提前开减伤，全队抱团让治疗刷血；撑不住就退到 25 尺外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "刘细"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -624,7 +828,19 @@
                       "离开红圈"
                     ],
                     "notes": "郝大雪朝当前目标的方向砸下圆形红圈，被砸中会击倒。看到红圈就离开，别站首领正面。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "圆形红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -655,7 +871,26 @@
                       "被砸中会眩晕"
                     ],
                     "notes": "郝大雪依次跳向三名被点名的人，每个落点都是圆形红圈，砸中会眩晕。看她起跳就看落点，别站圈里，也别把落点带进队友中间。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -686,7 +921,23 @@
                       "或跑到约 30 尺外"
                     ],
                     "notes": "郝大雪跳回场中，连续锤地三次，把范围内的人击飞，一次比一次高。红圈过半时二段跳或扶摇躲开，也可以跑到约 30 尺外；三次都要躲，被击飞就往首领方向走回来。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "郝大雪"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -741,7 +992,19 @@
                       "离开红圈"
                     ],
                     "notes": "郝大雪朝当前目标的方向砸下圆形红圈，被砸中会击倒。看到红圈就离开，别站首领正面。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "圆形红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -772,7 +1035,26 @@
                       "被砸中会眩晕"
                     ],
                     "notes": "郝大雪依次跳向三名被点名的人，每个落点都是圆形红圈，砸中会眩晕。看她起跳就看落点，别站圈里，也别把落点带进队友中间。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -803,7 +1085,23 @@
                       "或跑到约 30 尺外"
                     ],
                     "notes": "郝大雪跳回场中，连续锤地三次，把范围内的人击飞，一次比一次高。红圈过半时二段跳或扶摇躲开，也可以跑到约 30 尺外；三次都要躲，被击飞就往首领方向走回来。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "郝大雪"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]

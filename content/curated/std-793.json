@@ -82,7 +82,18 @@
                       "残留5秒"
                     ],
                     "notes": "5 秒后沿被点者当前面向亮出 60° 扇形，再过 2 秒结算；被点的提早离开大团站到侧边。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点的立刻离开大团，站到场地侧边",
+                          "沿当前面向亮出 60° 扇形，看见扇形向侧面走一步",
+                          "扇形在地上残留 5 秒，结算完也别踩回去"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -113,7 +124,18 @@
                       "躲完再回"
                     ],
                     "notes": "首领跳起后连放两道矩形，按预警先后躲开；别在两道之间回到原来的位置。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领跳起后看落点周围的红色矩形预警",
+                          "第一道亮起先让开，第二道冒出再往另一边挪",
+                          "两道都结算完再回输出位，别贴着柱子站"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -165,7 +187,18 @@
                       "残留5秒"
                     ],
                     "notes": "5 秒后沿被点者当前面向放出 25 尺、90° 扇形，并在地上残留 5 秒；被点的提早离开大团。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点后离开大团，站到场地侧边，让当前面向指向空场",
+                          "5 秒后沿这个方向放出 25 尺、90° 的扇形，看见就侧移出去",
+                          "扇形在地上残留 5 秒，别回身踩进去"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -190,7 +223,18 @@
                       "躲完再回"
                     ],
                     "notes": "首领跳起后连放两道矩形；第一道结束先看清第二道的位置，再决定往哪边走。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领跳起后地上先后亮出两道红色矩形",
+                          "按预警先后躲开，第一道结束别踩回第二道里",
+                          "两道都躲完再回输出位"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -224,7 +268,24 @@
                       "二段跳躲",
                       "远程安全点"
                     ],
-                    "notes": "首领飞到一根没倒的立柱旁读条，读完后向外放音波；音波碰到其余立柱会再扩散，要用二段跳躲开。"
+                    "notes": "首领飞到一根没倒的立柱旁读条，读完后向外放音波；音波碰到其余立柱会再扩散，要用二段跳躲开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "立柱"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -276,7 +337,18 @@
                       "别踩残留"
                     ],
                     "notes": "被点的离开大团，把 90° 扇形带到空场；其余人和被点者的面向错开。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点后立刻离开大团，把面向调到空场",
+                          "沿这个方向亮出 90° 扇形并留下残留，红色扇形冒出就侧移出去",
+                          "结算完也别回残留里贪输出"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -301,7 +373,18 @@
                       "躲完再回"
                     ],
                     "notes": "首领位移后连续放出两道矩形，按预警先后躲开。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领位移到固定位置，连续放出两道矩形地面伤害",
+                          "按预警先后依次躲开第一道和第二道",
+                          "两道都结算完再回输出位，别马上回到原来的位置"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -327,7 +410,20 @@
                       "二段跳躲",
                       "别站两柱之间"
                     ],
-                    "notes": "升起的立柱会向外放出音波；碰到其余立柱会继续扩散，大家用二段跳躲。"
+                    "notes": "升起的立柱会向外放出音波；碰到其余立柱会继续扩散，大家用二段跳躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "立柱"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none"
+                      }
+                    }
                   }
                 }
               ]
@@ -360,7 +456,23 @@
                       "带到空场"
                     ],
                     "notes": "被点的把 20 尺圈带离立柱；圈里还升起的立柱会被激活并释放悲音恸潮。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点者"
+                        },
+                        "act": "leave",
+                        "who": "others",
+                        "r": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -387,7 +499,27 @@
                       "第一波2个"
                     ],
                     "notes": "三波阵盘依次为 2、3、4 个，每个都要站满 5 人；全部踩满才会让立柱下降。图中画的是第三波的 4 个阵盘。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "黄色阵盘"
+                      }
+                    }
                   }
                 },
                 {
@@ -412,7 +544,20 @@
                       "二段跳",
                       "别贴柱子"
                     ],
-                    "notes": "所有还升起的立柱同时向外放出一次音波；这一下不再触发回响，二段跳躲开。"
+                    "notes": "所有还升起的立柱同时向外放出一次音波；这一下不再触发回响，二段跳躲开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "升起的立柱"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none"
+                      }
+                    }
                   }
                 }
               ]
@@ -479,7 +624,15 @@
                       "奶妈补盾"
                     ],
                     "notes": "唐醉读完条后对当前主 T 连打三下穿刺；主 T 提早开减伤，奶妈给好减伤或护盾。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "主 T 开减伤吃三下穿刺",
+                        "do": "读条一出来主 T 就开减伤，奶妈给好减伤或护盾；三次打完再补血"
+                      }
+                    }
                   }
                 },
                 {
@@ -507,7 +660,23 @@
                       "相距40尺"
                     ],
                     "notes": "每对连线的人以圆心为参照，朝完全相反的方向走；两人相距 40 尺，链子就断。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tether",
+                      "facts": {
+                        "pairs": {
+                          "n": 4,
+                          "unit": "pairs"
+                        },
+                        "minApart": {
+                          "n": 40,
+                          "unit": "ft",
+                          "op": "gte"
+                        },
+                        "action": "separate"
+                      }
+                    }
                   }
                 }
               ]
@@ -539,7 +708,31 @@
                       "漏圈炸全团"
                     ],
                     "notes": "场地任意出 3 个承伤圈，每个圈最少站 1 人；漏掉的圈会对全团打出高额伤害并叠易伤。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "三个人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "场地内圈边缘"
+                      }
+                    }
                   }
                 }
               ]
@@ -591,7 +784,15 @@
                       "奶妈补盾"
                     ],
                     "notes": "条读完后对当前 T 连打三下穿刺；主 T 提早开减伤，奶妈补好护盾和减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "主 T 提早开减伤吃三下穿刺",
+                        "do": "奶妈给好护盾或减伤，三次打完再补血"
+                      }
+                    }
                   }
                 },
                 {
@@ -619,7 +820,27 @@
                       "有标记别进"
                     ],
                     "notes": "被点的把黄圈带回承伤组，圈里最少站 5 人；承伤成功会带致命标记，下一轮不能再进圈。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "承伤黄圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -646,7 +867,23 @@
                       "相距40尺"
                     ],
                     "notes": "每对连线的人以圆心为参照，朝完全相反的方向走；人到 40 尺外链子就断。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tether",
+                      "facts": {
+                        "pairs": {
+                          "n": 4,
+                          "unit": "pairs"
+                        },
+                        "minApart": {
+                          "n": 40,
+                          "unit": "ft",
+                          "op": "gte"
+                        },
+                        "action": "separate"
+                      }
+                    }
                   }
                 }
               ]
@@ -680,7 +917,27 @@
                       "别漏圈"
                     ],
                     "notes": "场地任意出 7 个承伤圈，其中两个高亮圈要 T 去踩；其余圈由输出和治疗分散踩，漏圈会炸全团。",
-                    "count": 7
+                    "count": 7,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 7,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "场地任意位置，两个高亮圈留给 T"
+                      }
+                    }
                   }
                 },
                 {
@@ -708,7 +965,26 @@
                       "毒圈留中场"
                     ],
                     "notes": "被点的远程到 场中间 抱团等治疗驱散，驱散后在脚底留下毒圈；毒圈在风场里会被风吹散，落在边区会扩散。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "场中间"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "exceptions": "没被点的散开，别贴近；驱散后大家立刻离开中间"
+                      }
+                    }
                   }
                 },
                 {
@@ -735,7 +1011,24 @@
                       "往场内走"
                     ],
                     "notes": "人站进中间风区会被吹起并拿到乘风，点按朝面向突进；站在边区会被慢慢吹向场外，要往场内走。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "人在中间风区",
+                            "then": "被吹起后按乘风，朝当前面向突进"
+                          },
+                          {
+                            "when": "人在风区外的边区",
+                            "then": "被吹向场外，按住方向键往场内走"
+                          }
+                        ],
+                        "default": "风区里不能扶摇、不能跳，要躲技能就用乘风"
+                      }
+                    }
                   }
                 }
               ]
@@ -787,7 +1080,15 @@
                       "奶妈补盾"
                     ],
                     "notes": "条读完后对当前 T 连打三下递增穿刺，主 T 提早覆盖减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "主 T 提早开减伤吃三下穿刺",
+                        "do": "伤害一次比一次高，奶妈给好护盾或减伤"
+                      }
+                    }
                   }
                 },
                 {
@@ -814,7 +1115,27 @@
                       "有标记别进"
                     ],
                     "notes": "被点的把黄圈带回承伤组；圈里最少 5 人，承伤成功会带致命标记。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "承伤黄圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -841,7 +1162,27 @@
                       "别漏圈"
                     ],
                     "notes": "碎星任意出 7 个机关圈，两个高亮圈让 T 踩；风场阶段机关只出在首领所在半场。",
-                    "count": 7
+                    "count": 7,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 7,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "首领所在半场，两个高亮圈留给 T"
+                      }
+                    }
                   }
                 },
                 {
@@ -868,7 +1209,19 @@
                       "拉到20尺"
                     ],
                     "notes": "每对连线的人朝完全相反的方向走；地面阶段相距 40 尺断，风场阶段缩到 20 尺。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "魂锁牵把玩家两两连线。地面阶段：两人相距 40 尺就断，倒计时内拉开就行。",
+                          "进入风场后，距离要求缩短到 20 尺；两人朝相反方向不停按乘风，直到链子拉断。",
+                          "两人方向相反，别朝同一边按；风场里位移靠乘风。",
+                          "没拉断的人血量掉到 1 点并叠易伤。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -894,7 +1247,22 @@
                       "治疗驱散",
                       "毒圈留场中"
                     ],
-                    "notes": "被点的远程到中间抱团等驱散，驱散后的毒圈留在风场里会被吹散，落在边区则会扩散。"
+                    "notes": "被点的远程到中间抱团等驱散，驱散后的毒圈留在风场里会被吹散，落在边区则会扩散。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "中间"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "被点的远程"
+                        },
+                        "exceptions": "驱散后立刻离开毒圈，别留在边场"
+                      }
+                    }
                   }
                 }
               ]
@@ -926,7 +1294,20 @@
                       "按乘风突进",
                       "别落地"
                     ],
-                    "notes": "中间风场会把玩家吹起并拿到乘风；风场以外的地面全是毒气，落地即倒。"
+                    "notes": "中间风场会把玩家吹起并拿到乘风；风场以外的地面全是毒气，落地即倒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "中间风场"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "中间风场"
+                      }
+                    }
                   }
                 },
                 {
@@ -952,7 +1333,23 @@
                       "出圈",
                       "别停原地"
                     ],
-                    "notes": "星火在玩家当前高度放 10 尺红圈；被点的连按乘风离开圈，不在同一高度就吃不到伤害。"
+                    "notes": "星火在玩家当前高度放 10 尺红圈；被点的连按乘风离开圈，不在同一高度就吃不到伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点者"
+                        },
+                        "act": "leave",
+                        "who": "marked",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -979,7 +1376,19 @@
                       "按乘风冲出",
                       "空中聂云回场"
                     ],
-                    "notes": "大红圈会覆盖整个风场，条读完结算；先贴边，快结束时冲出去，落地前聂云回场。"
+                    "notes": "大红圈会覆盖整个风场，条读完结算；先贴边，快结束时冲出去，落地前聂云回场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "风场"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -1047,7 +1456,19 @@
                       "变蓝再撞"
                     ],
                     "notes": "螺旋扇先呈金色，追上目标会炸 20 尺；被点的把它带去角落，等变蓝后再让它撞上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "金色旋扇"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -1073,7 +1494,24 @@
                       "金币不到2砖",
                       "原地不动"
                     ],
-                    "notes": "第二下的方向由被点者包里的金币决定：多于 2 砖打向当前面向的 60°，不到 2 砖扫背后 270°。"
+                    "notes": "第二下的方向由被点者包里的金币决定：多于 2 砖打向当前面向的 60°，不到 2 砖扫背后 270°。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "金币多于 2 砖",
+                            "then": "第二下朝当前面向扫，被点的马上向侧面挪一步"
+                          },
+                          {
+                            "when": "金币不到 2 砖",
+                            "then": "第二下扫背后 270°，被点的原地不动，其余人躲开背后的方向"
+                          }
+                        ],
+                        "default": "首领闪到身后先打一下扇形，再按包里金币数打第二下"
+                      }
+                    }
                   }
                 },
                 {
@@ -1099,7 +1537,18 @@
                       "侧边安全"
                     ],
                     "notes": "聚锋点名后朝目标放扇，命中后扫出 120° 扇形；被点的去侧边，别让连线和扇形对着大团。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "聚锋点名一人，5 秒后从首领位置向这名玩家放一道扇子",
+                          "被别人挡住也会命中并继续结算，命中后在目标位置或身后扫 120° 扇形",
+                          "被点的马上出大团去侧边，其余人别去挡线"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1152,7 +1601,17 @@
                       "6到8层换仇"
                     ],
                     "notes": "扇韵体态要两个 T 都站面向；藏锋体态叠伤口，6 到 8 层就换仇。体态随扇或剑切换。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前主 T",
+                        "to": "副 T",
+                        "trigger": "藏锋体态叠伤口，6 到 8 层就换仇",
+                        "limit": "扇韵体态两个 T 都站面向，别让主 T 被推走"
+                      }
+                    }
                   }
                 }
               ]
@@ -1185,7 +1644,18 @@
                       "躲开扇骨球"
                     ],
                     "notes": "第一把旋扇变色后撞掉，原地散出扇骨球，并再生出第二把追最近的人；两把都按变色后再撞。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点的立刻离开大团去角落，等金色旋扇变蓝再停步让它撞",
+                          "撞扇位置向四周散出 16 颗扇骨球，大家躲开球路",
+                          "撞完原地生出第二把旋扇追最近的人，安排离撞点近的人接，沿边溜到变色"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1211,7 +1681,24 @@
                       "金币不到2砖",
                       "原地不动"
                     ],
-                    "notes": "第二下由包里金币数决定：多于 2 砖朝当前面向扫，不到 2 砖扫背后 270°。"
+                    "notes": "第二下由包里金币数决定：多于 2 砖朝当前面向扫，不到 2 砖扫背后 270°。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "金币多于 2 砖",
+                            "then": "第二下朝当前面向扫，被点的马上向侧面挪一步"
+                          },
+                          {
+                            "when": "金币不到 2 砖",
+                            "then": "第二下扫背后 270°，被点的原地不动，其余人躲开背后的方向"
+                          }
+                        ],
+                        "default": "首领闪到身后先打一下扇形，再按包里金币数打第二下"
+                      }
+                    }
                   }
                 },
                 {
@@ -1238,7 +1725,18 @@
                       "侧边安全"
                     ],
                     "notes": "被点的出大团去侧面，别让连线和扇形对着大团；其余人也别挡住连线。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "聚锋点名一人，5 秒后朝被点者方向放一道气劲",
+                          "命中后扫出 120° 扇形，被点的马上出大团去侧面",
+                          "其余人别去挡线，放完这道气劲首领体态会切换"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1265,7 +1763,24 @@
                       "按报点出大团"
                     ],
                     "notes": "三叠扇会连点三人，按当前体态放扇或剑；扇韵起手是扇剑扇，藏锋起手是剑扇剑。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "扇韵起手",
+                            "then": "顺序是扇—剑—扇，被点的按报点出大团"
+                          },
+                          {
+                            "when": "藏锋起手",
+                            "then": "顺序是剑—扇—剑，被点的按报点出大团"
+                          }
+                        ],
+                        "default": "扇去角落或侧边，剑去侧面或背后；没被点的站住别挡线"
+                      }
+                    }
                   }
                 }
               ]
@@ -1317,7 +1832,17 @@
                       "层数高就换"
                     ],
                     "notes": "英雄伤口伤害更高，安排最少三个 T 轮换；当前 T 层数高了就换下一个接仇。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前 T",
+                        "to": "下一个 T",
+                        "trigger": "伤口层数高了就换下一个接仇",
+                        "limit": "最少三个 T 按顺序轮换；读条放技能时不叠伤口"
+                      }
+                    }
                   }
                 },
                 {
@@ -1343,7 +1868,18 @@
                       "避开柱子"
                     ],
                     "notes": "被点的带旋扇去角落，变色后再撞；80% 后场地有柱子，扇子碰到柱子会马上引爆。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点的出大团带旋扇去角落，等变蓝再撞",
+                          "80% 后场上有柱子，旋扇飞行路径碰到柱子会马上引爆，溜扇绕开柱子",
+                          "第二把扇追最近的人，接扇的人别让扇子穿过大团"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1369,7 +1905,18 @@
                       "别回大团"
                     ],
                     "notes": "妙手空空点人后先打 90° 扇形，再吸取并叠易伤；被点的去首领侧面，别站在大团里。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "妙手空空点名一人，先打一下 90° 小范围伤害，再朝这人吸取并叠易伤",
+                          "被点的立刻去首领侧面，别回大团",
+                          "其余人别站在被点的和首领之间，两段结算完再回大团"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1395,7 +1942,18 @@
                       "侧边安全"
                     ],
                     "notes": "聚锋点名后朝被点者放扇，命中后扫出 120° 扇形；被点的离开大团去侧面。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "聚锋点名一人，5 秒后朝被点者方向放一道气劲，命中后扫出 120° 扇形",
+                          "被点的马上出大团去侧面，别把连线和扇形对着大团",
+                          "其余人别去挡线，别把聚锋带进大团"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1421,7 +1979,18 @@
                       "别扫大团"
                     ],
                     "notes": "P3 后三叠扇顺序固定，按 P2 最后一把的体态延续；被点的先下柱子再出大团处理。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "三叠扇连续点三人，按首领当前体态放扇或剑",
+                          "进入 P3 后体态不再切换，沿用 P2 最后一个三叠扇的顺序",
+                          "被点的先下柱子再出大团，按团长报的点位处理"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1457,7 +2026,32 @@
                       "点内放T"
                     ],
                     "notes": "首领缴走哪一路武器，就用克制它的那一路去神秘装置放武器；最少两人传功 8 秒，成功后取回武器。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "点 T",
+                            "then": "放外功武器，等首领减伤出来再放"
+                          },
+                          {
+                            "when": "点奶",
+                            "then": "放内功武器"
+                          },
+                          {
+                            "when": "点外功",
+                            "then": "放奶妈武器"
+                          },
+                          {
+                            "when": "点内功",
+                            "then": "放 T 武器"
+                          }
+                        ],
+                        "default": "被缴械的人去神秘装置取回武器；最少两人在装置旁读条传功 8 秒"
+                      }
+                    }
                   }
                 }
               ]
@@ -1492,7 +2086,26 @@
                       "踩另一端抬高",
                       "高度23尺以上"
                     ],
-                    "notes": "沾衣哨点名后要上柱子；其余人踩与这根柱子连通的另一根柱子的另一端，把被点者抬到 23 尺以上，爆炸才会落在地面上方。"
+                    "notes": "沾衣哨点名后要上柱子；其余人踩与这根柱子连通的另一根柱子的另一端，把被点者抬到 23 尺以上，爆炸才会落在地面上方。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsSafe",
+                      "facts": {
+                        "pillars": {
+                          "n": 8,
+                          "unit": "pillars"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "center": {
+                          "role": "boss",
+                          "name": "柳公子"
+                        },
+                        "active": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -1561,7 +2174,18 @@
                       "朝外避开大团"
                     ],
                     "notes": "尘点名两人，6 秒后沿脚底箭头方向打 60° 扇形；被点的把箭头朝外，别对着队友。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "尘点名两人，脚底出箭头",
+                          "被点的把箭头转向格子外或无人区，再站到安全格边缘",
+                          "6 秒后沿箭头方向打 60° 扇形；箭头消失后才往后走"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1586,7 +2210,24 @@
                       "找安全格",
                       "别站交界"
                     ],
-                    "notes": "九宫格中任意五个格子亮起矩形预警，3 秒后炸；站在安全格上并让被尘点名的箭头朝外。"
+                    "notes": "九宫格中任意五个格子亮起矩形预警，3 秒后炸；站在安全格上并让被尘点名的箭头朝外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "九宫格中任意五个格子亮起矩形预警",
+                            "then": "看清红格，第一时间换到没有预警的安全格"
+                          },
+                          {
+                            "when": "站在预警格和相邻格的边缘",
+                            "then": "也会被扫到，别在交界处停留"
+                          }
+                        ],
+                        "default": "被尘点名的仍要让箭头朝外，别把人引到安全格上"
+                      }
+                    }
                   }
                 }
               ]
@@ -1620,7 +2261,24 @@
                       "别抢跳"
                     ],
                     "notes": "首领连续亮五次头顶红光或脚底黄光：红光原地站定，黄光起跳，按顺序处理。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "红光在首领头顶",
+                            "then": "原地站着不动"
+                          },
+                          {
+                            "when": "黄光在首领脚底",
+                            "then": "起跳，一段跳就够"
+                          }
+                        ],
+                        "default": "连看五次，按先后顺序处理，别提早预判"
+                      }
+                    }
                   }
                 },
                 {
@@ -1647,7 +2305,18 @@
                       "记好安全格"
                     ],
                     "notes": "破会任意亮起六个紫格，连续两轮、三轮时先显示全部预警，再按顺序结算；记住每轮的安全格。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "每轮在场地任意亮起六个紫格，2 秒后对格内打出伤害",
+                          "连续两轮、三轮时先依次显示全部预警，再按顺序结算",
+                          "记住每轮安全格的位置，按结算顺序走，别提早离开当前安全格"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1681,7 +2350,18 @@
                       "主T躲三连"
                     ],
                     "notes": "首领逆时针放出三片 120° 扇形，每片约 2 秒后炸；大团绕场后停在第一片，主 T 在三片后躲三下矩形。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领以当前面向为第一片，逆时针依次放出三片 120° 扇形，每片约 2 秒后炸",
+                          "大团跟着逆时针走，最后停在第一片扇形原来的位置",
+                          "三片结束后主 T 连吃三下矩形，在第二、第三片之间左右挪"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1733,7 +2413,31 @@
                       "等约1秒消掉",
                       "别走紫格"
                     ],
-                    "notes": "开局除中间格外都是紫色魂火，被点唤醒的两人分别进格站约 1 秒，把该格消掉；没被点的别踩紫格。"
+                    "notes": "开局除中间格外都是紫色魂火，被点唤醒的两人分别进格站约 1 秒，把该格消掉；没被点的别踩紫格。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "紫格"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "被点唤醒者",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "at": "scattered",
+                        "need": {
+                          "n": 2,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1759,7 +2463,18 @@
                       "朝外避开大团"
                     ],
                     "notes": "尘点名三人，6 秒后沿脚底箭头方向打 60° 扇形；被点的把箭头朝外或朝安全方向。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "尘任意点三人，脚底冒出箭头",
+                          "被点的把箭头转向格子外或没人的方向，再站到安全格边缘",
+                          "6 秒后沿箭头方向打 60° 扇形；箭头消失后再后退"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1787,7 +2502,24 @@
                       "别抢跳"
                     ],
                     "notes": "首领连续亮五次头顶红光或脚底黄光：红光原地站定，黄光一段跳，按顺序处理。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "红光在首领头顶",
+                            "then": "原地站定"
+                          },
+                          {
+                            "when": "黄光在首领脚底",
+                            "then": "起跳，一段跳就行"
+                          }
+                        ],
+                        "default": "连看五次，只看当前这一下，别按上一下的颜色预判"
+                      }
+                    }
                   }
                 },
                 {
@@ -1814,7 +2546,18 @@
                       "记好安全格"
                     ],
                     "notes": "破每轮任意亮六个紫格；先显示全部预警，再按顺序结算，记住每轮的安全格。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "破在场地任意亮起六个紫格，2 秒后对格内打出伤害",
+                          "头一次只亮一轮，第二次亮两轮，第三次亮三轮；先显示全部预警再按顺序结算",
+                          "记住每轮的安全格，按结算顺序走"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1841,7 +2584,31 @@
                       "最少2人"
                     ],
                     "notes": "处决点当前主 T 将其击飞并出黄圈；副 T 扶摇起跳进圈，最少两人一起承伤。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "两人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "主 T 落点黄圈"
+                      }
+                    }
                   }
                 }
               ]
@@ -1873,7 +2640,18 @@
                       "按格挡"
                     ],
                     "notes": "首领连放三个黄圈，T 进圈看扩散过半按格挡；格挡成功只烧 T 自己，漏掉全团吃伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "转阶段后首领会在面向连放三个黄圈，速度不同",
+                          "P1 主 T 的搏命会转成格挡层数；有层数的 T 进黄圈",
+                          "看圈扩散过半就按格挡；三个圈都要挡，别只挡第一个"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1901,7 +2679,18 @@
                       "第三下前换仇"
                     ],
                     "notes": "三片 120° 扇形逆时针结算；大团在后一片里等前一片炸完再小挪，主 T 吃前两下黄泉破、第三下前换仇。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "黄泉斩是三片 120° 扇形逆时针结算，每片预警 2 秒后炸",
+                          "大团站在后释放的扇形里，等先释放的炸完再回第一片的位置，原地左右小挪",
+                          "三片后主 T 吃下前两下黄泉破，第三下前换副 T 接仇"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1933,7 +2722,19 @@
                       "鬼头滚直线",
                       "站格角躲"
                     ],
-                    "notes": "血量 50% 和 25% 时鬼头沿格子直线滚过；碰到亮着的魂火格会引爆整行整列，先清格子，再站格子角上躲。"
+                    "notes": "血量 50% 和 25% 时鬼头沿格子直线滚过；碰到亮着的魂火格会引爆整行整列，先清格子，再站格子角上躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "紫色鬼头"
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 }
               ]
@@ -1987,7 +2788,25 @@
                       "治疗驱散减伤"
                     ],
                     "notes": "唤醒点两人，走到紫格上把格子消掉，同时各出一只死侍；T 拉住、治疗驱散减伤、集火打掉。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "死侍",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "唤醒点两人各踩紫格各出一只死侍；T 第一时间拉住并带离大团，治疗驱散减伤，其余人集火打掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -2014,7 +2833,23 @@
                       "绿圈续增伤"
                     ],
                     "notes": "死侍死后掉出鬼火球飞向首领；在球和首领之间挡住，球会变成绿色增伤圈，全团踩圈续层。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "鬼火球"
+                        },
+                        "verb": "intercept",
+                        "by": {
+                          "role": "group",
+                          "name": "安排人"
+                        },
+                        "at": "air"
+                      }
+                    }
                   }
                 },
                 {
@@ -2041,7 +2876,18 @@
                       "朝外避开大团"
                     ],
                     "notes": "归尘点四名远程，6 秒后沿箭头方向打 20 尺、90° 扇形；被点的把箭头转向格子外或空场。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "归尘会点四名远程，脚底出箭头",
+                          "被点的把箭头转向格子外或空场，再站到安全格边缘",
+                          "6 秒后沿箭头方向打 20 尺、90° 扇形；箭头消失后再往后退"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2069,7 +2915,31 @@
                       "最少2人"
                     ],
                     "notes": "处决击飞当前 T 到 10 尺高空，5.75 秒后炸；副 T 扶摇起跳贴到他身边，最少两人一起承伤。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "两人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "主 T 身边，上下 4 尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -2095,7 +2965,24 @@
                       "斩：黄光二段跳",
                       "边躲边看"
                     ],
-                    "notes": "英雄的破会连放多轮，同时叠着斩的五连特效：红光站定，黄光二段跳，边躲格子边看。"
+                    "notes": "英雄的破会连放多轮，同时叠着斩的五连特效：红光站定，黄光二段跳，边躲格子边看。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "斩亮红光在头顶",
+                            "then": "站定不动，同时继续找安全格"
+                          },
+                          {
+                            "when": "斩亮黄光在脚底",
+                            "then": "二段跳，同时看破的安全格"
+                          }
+                        ],
+                        "default": "破连放多轮，边找安全格边看五连斩；只能吃一次就吃前面的"
+                      }
+                    }
                   }
                 }
               ]
@@ -2127,7 +3014,18 @@
                       "按格挡"
                     ],
                     "notes": "转阶段后 T 身上的搏命转成格挡层数；黄圈扩散过半时按格挡，漏掉全团吃伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "转阶段时主 T 的搏命按比例变成格挡层数",
+                          "首领放三个黄圈，有层数的 T 进圈，看圈扩散过半按格挡",
+                          "成功只烧 T 自己，没挡住全团吃穿刺伤害并叠易伤"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2154,7 +3052,22 @@
                       "输出踩紫圈",
                       "长按QTE黄松手"
                     ],
-                    "notes": "首领读汲取时带 200 层减伤；把留好的死侍拉进大团打掉，输出踩紫圈变傀儡，靠近首领长按 QTE 在黄区间松手消层。"
+                    "notes": "首领读汲取时带 200 层减伤；把留好的死侍拉进大团打掉，输出踩紫圈变傀儡，靠近首领长按 QTE 在黄区间松手消层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "紫圈"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "输出"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2180,7 +3093,19 @@
                       "鬼手沿格滚",
                       "站格角躲"
                     ],
-                    "notes": "血量 50% 和 25% 出鬼手沿格子直线滚过；碰到还亮着的魂火格会引爆整行整列，先清格子再站格子角上。"
+                    "notes": "血量 50% 和 25% 出鬼手沿格子直线滚过；碰到还亮着的魂火格会引爆整行整列，先清格子再站格子角上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "鬼狼头"
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 }
               ]
@@ -2249,7 +3174,20 @@
                       "移转换位置"
                     ],
                     "notes": "和入口旁的破旧的替厄铜犴对话领机器人，拿到部署和移转；部署在脚底放机器人，移转与机器人换位置。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "player",
+                          "name": "本人"
+                        },
+                        "to": "designated",
+                        "via": "teleport",
+                        "destName": "机器人"
+                      }
+                    }
                   }
                 },
                 {
@@ -2276,7 +3214,19 @@
                       "机甲放第二个"
                     ],
                     "notes": "两个绿圈先后刷新并结算：在第二个圈放机器人，人先站第一个圈，结算后移转到第二个圈。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "场上东西南北四个位置会先后刷出两个绿圈；第一个先结算，第二个后结算。",
+                          "看见两个绿圈，先去第二个刷新的圈里放机器人，再走到第一个绿圈里站好。",
+                          "第一个绿圈结算完马上按移转，回到第二个绿圈里躲第二下。",
+                          "绿圈结算时人在圈外会被高额伤害打到；两个圈都要踩，顺序别放反。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2300,7 +3250,15 @@
                       "站桩输出",
                       "打出50%转阶段"
                     ],
-                    "notes": "磁震是全团一直伤害，奶妈抬好团血；其余人站桩输出，把首领血线压到 50% 以下转 P2。"
+                    "notes": "磁震是全团一直伤害，奶妈抬好团血；其余人站桩输出，把首领血线压到 50% 以下转 P2。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "多段全屏伤害，全团一直掉血，奶妈抬好团血"
+                      }
+                    }
                   }
                 },
                 {
@@ -2324,7 +3282,22 @@
                       "大团站侧后",
                       "别站面前"
                     ],
-                    "notes": "连弩朝主 T 面向放一条矩形；主 T 把面向带向空场，大团站首领侧后。"
+                    "notes": "连弩朝主 T 面向放一条矩形；主 T 把面向带向空场，大团站首领侧后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "唐怀仁"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2355,7 +3328,22 @@
                       "T带好面向"
                     ],
                     "notes": "大蜘蛛朝当前面向劈扇形；T 把面向带向场边，大团绕到背后躲开扇形。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "大蜘蛛"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2381,7 +3369,18 @@
                       "顺着再走两步"
                     ],
                     "notes": "大蜘蛛从当前面向扫一整圈；等它扫过原位，按移转到已经扫过的地方，再顺着方向走几步。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "大蜘蛛从当前面向开始，任意顺时针或逆时针扫一整圈，命中即倒",
+                          "先看清转向，等它扫过原位的一两秒，按移转换到已经扫过的方向",
+                          "移转的机器人要提早放在扫射路径上，移转后顺着方向再走两步"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2407,7 +3406,15 @@
                       "落地补扶摇"
                     ],
                     "notes": "大蜘蛛放两条对向刀墙，看见靠近就挂扶摇起跳，浮空躲过；落地记得补扶摇。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "两道刀墙对向扫过，看见靠近就挂扶摇起跳，落地补扶摇"
+                      }
+                    }
                   }
                 }
               ]
@@ -2438,7 +3445,15 @@
                       "全团开爆发",
                       "条读完团灭"
                     ],
-                    "notes": "转 P3 后首领读毁灭，只有 20 秒输出时间；全团开爆发，在毁灭读完前打掉。"
+                    "notes": "转 P3 后首领读毁灭，只有 20 秒输出时间；全团开爆发，在毁灭读完前打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "转 P3 后只有 20 秒输出时间，毁灭读完前打掉首领"
+                      }
+                    }
                   }
                 }
               ]
@@ -2491,7 +3506,20 @@
                       "移转换位置"
                     ],
                     "notes": "和入口旁破旧的替厄铜犴对话领机器人；部署在脚底放机甲，移转与机甲换位置。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "player",
+                          "name": "本人"
+                        },
+                        "to": "designated",
+                        "via": "teleport",
+                        "destName": "机甲"
+                      }
+                    }
                   }
                 },
                 {
@@ -2516,7 +3544,15 @@
                       "站桩输出",
                       "移转冷却变长"
                     ],
-                    "notes": "磁震是全团一直伤害，奶妈抬好团血；这段时间移转的调息会长一些。"
+                    "notes": "磁震是全团一直伤害，奶妈抬好团血；这段时间移转的调息会长一些。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "多段全屏伤害，全团一直掉血，移转调息变长"
+                      }
+                    }
                   }
                 },
                 {
@@ -2542,7 +3578,26 @@
                       "移转回场"
                     ],
                     "notes": "被点的三名远程跑到场边，脚底红圈露头就按移转回场，后立刻重新部署机甲。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -2568,7 +3623,21 @@
                       "群掉"
                     ],
                     "notes": "副 T 接住陷阵机卒，拉到首领脚底让大家群掉；小怪死亡会炸一下全团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "陷阵机卒"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "副 T 接住带到首领脚底群掉；小怪死亡会炸全团，别和牵引同时打掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -2593,7 +3662,20 @@
                       "先远离",
                       "过了机甲再移转"
                     ],
-                    "notes": "中心光球落地后光幕向外扩散；先远离中间，等光幕越过机甲，再按移转回中心。"
+                    "notes": "中心光球落地后光幕向外扩散；先远离中间，等光幕越过机甲，再按移转回中心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "中心光球"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none"
+                      }
+                    }
                   }
                 },
                 {
@@ -2620,7 +3702,19 @@
                       "机甲放第二个"
                     ],
                     "notes": "两个绿圈先后冒出在相邻位置；先去第二个圈放机甲，人站第一个圈，结算后移转到第二个圈。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "毒刹在场边四个圈里先后放两个绿圈；第二个固定刷在第一个的相邻位置。",
+                          "看清顺序：先去第二个绿圈放机甲，再站进第一个绿圈。",
+                          "第一个绿圈结算完马上移转到第二个圈，等第二次结算。",
+                          "两个圈离得近，别站错顺序；机甲在第二个圈。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2645,7 +3739,31 @@
                       "读条就断",
                       "转火打掉"
                     ],
-                    "notes": "两只蕴雷机瓮各只能打断一次；安排人各断一次，然后集火打掉。"
+                    "notes": "两只蕴雷机瓮各只能打断一次；安排人各断一次，然后集火打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "蕴雷机瓮",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断的人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "action": "interrupt",
+                        "requires": "每只只能打断一次，各安排一人盯一只；打断后集火打掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -2670,7 +3788,26 @@
                       "大团站侧后",
                       "别站面前"
                     ],
-                    "notes": "连弩读条 3 秒后朝主 T 面向放一条 6 尺宽矩形；T 把面向带向空场，大团站侧后。"
+                    "notes": "连弩读条 3 秒后朝主 T 面向放一条 6 尺宽矩形；T 把面向带向空场，大团站侧后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "唐怀仁"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2700,7 +3837,22 @@
                       "T带好面向"
                     ],
                     "notes": "大蜘蛛朝当前面向劈扇形；T 带好面向，大团站背后并躲开扇形。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "大蜘蛛"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2726,7 +3878,23 @@
                       "奶妈抬血"
                     ],
                     "notes": "玄阴霹雳弹先打一下再挂 5 秒倒计时，倒计时结束以主 T 为中心炸 15 尺；主 T 远离大团，奶妈抬血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "主 T"
+                        },
+                        "act": "leave",
+                        "who": "others",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2753,7 +3921,26 @@
                       "别踩残留"
                     ],
                     "notes": "落星·炙炎覆盖半个场地并留下一直 10 秒的火区；大家躲到没火的半场，别踩残留。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "唐怀仁"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2779,7 +3966,18 @@
                       "顺着走几步"
                     ],
                     "notes": "首领读条 7 秒后从当前面向扫一整圈；全团绕背，等它扫过原位就移转到已扫过的一侧。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领读条 7 秒后从当前面向开始，任意向顺时针或逆时针扫一整圈，碰到即倒",
+                          "读条时全团绕到首领背后，提早在首领背面放好机甲",
+                          "扫射一开始，看清转向后按移转回已经扫过的一侧，再顺着方向走几步"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2805,7 +4003,15 @@
                       "落地补扶摇"
                     ],
                     "notes": "两排飞镖从外围横扫过来，提早挂扶摇，飞镖到面前起跳滞空；后面还会连出两波。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "两排飞镖从外围横扫过来，提早挂扶摇，飞镖到面前起跳滞空"
+                      }
+                    }
                   }
                 },
                 {
@@ -2830,7 +4036,19 @@
                       "留住扶摇",
                       "接两波飞镖"
                     ],
-                    "notes": "落星·磁震在场地任意落几个蓝色伤害圈，躲开；结束后接两波飞镖。"
+                    "notes": "落星·磁震在场地任意落几个蓝色伤害圈，躲开；结束后接两波飞镖。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "蓝色伤害圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -2862,7 +4080,15 @@
                       "首领叠易伤",
                       "全力输出"
                     ],
-                    "notes": "转 P3 后首领读毁灭 30 秒，全团一直掉血同时首领叠易伤；奶妈抬血，输出在读完前打掉。"
+                    "notes": "转 P3 后首领读毁灭 30 秒，全团一直掉血同时首领叠易伤；奶妈抬血，输出在读完前打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "毁灭读条 30 秒，全团一直掉血，条读完前打掉"
+                      }
+                    }
                   }
                 }
               ]
@@ -2915,7 +4141,21 @@
                       "效果也随之交换"
                     ],
                     "notes": "和入口旁的破旧的替厄铜犴对话领机器人；移转与机甲换位置，同时交换身上的瞬杀箭、天机雷印、残响等效果。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "本人",
+                            "to": "机甲",
+                            "verb": "移转，交换位置并交换身上的效果",
+                            "after": "瞬杀箭、天机雷印、残响等一起交过去"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2940,7 +4180,15 @@
                       "站桩输出",
                       "移转冷却变长"
                     ],
-                    "notes": "磁震是全团一直伤害并叠一直伤害，奶妈抬好团血；这段时间移转调息会变长。"
+                    "notes": "磁震是全团一直伤害并叠一直伤害，奶妈抬好团血；这段时间移转调息会变长。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "多段全屏伤害并叠一直伤害，全团一直掉血，移转调息变长"
+                      }
+                    }
                   }
                 },
                 {
@@ -2965,7 +4213,19 @@
                       "红圈落下",
                       "移转回场"
                     ],
-                    "notes": "被点的远程跑出大团，脚底红圈露头就按移转回场；回来后马上重新部署机甲。"
+                    "notes": "被点的远程跑出大团，脚底红圈露头就按移转回场；回来后马上重新部署机甲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的远程"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 },
                 {
@@ -2992,7 +4252,20 @@
                       "光幕过机甲移转回中",
                       "两圈依次结算"
                     ],
-                    "notes": "第一个绿圈冒出后往对面跑，等充能光幕越过中间的机甲就移转回中心，再走到第一个绿圈；结算后移转到对面第二个圈，等收束光幕越过机甲再移转回中。"
+                    "notes": "第一个绿圈冒出后往对面跑，等充能光幕越过中间的机甲就移转回中心，再走到第一个绿圈；结算后移转到对面第二个圈，等收束光幕越过机甲再移转回中。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先在场地正中放好机甲；看见第一个绿圈就马上往对边第二个绿圈的落点跑",
+                          "充能余波的光幕从中间向外扩，等光幕越过中间的机甲，马上移转回中间，再走到第一个绿圈等它结算",
+                          "第一个圈结算后马上移转到对面第二个圈",
+                          "第二个圈结算后往前走，避从外向内收的光幕",
+                          "光幕越过机甲时再移转回中间"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3018,7 +4291,21 @@
                       "群掉"
                     ],
                     "notes": "T 接住陷阵机卒，带到首领脚底群掉；小怪死亡会炸全团，别和牵引同时打掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "陷阵机卒"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "T 接住并拉离大团，带到首领脚底让大家群掉；小怪死亡会炸全团，别和牵引同时打掉"
+                      }
+                    }
                   }
                 }
               ]
@@ -3051,7 +4338,34 @@
                       "30°安全"
                     ],
                     "notes": "大蜘蛛先劈 60° 面前扇形，再放 330° 回旋；先躲面前，斩完马上贴回它背面的 30° 空档。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "大蜘蛛"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 60,
+                              "unit": "deg"
+                            }
+                          },
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 330,
+                              "unit": "deg"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -3077,7 +4391,23 @@
                       "奶妈抬血"
                     ],
                     "notes": "玄阴霹雳弹两段伤害；第一下后主 T 远离大团，倒计时结束以主 T 为中心炸 15 尺。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "主 T"
+                        },
+                        "act": "leave",
+                        "who": "others",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3104,7 +4434,26 @@
                       "别踩残留"
                     ],
                     "notes": "落星·炙炎覆盖半个场地并留下 10 秒火焰区；大家躲到没火的半场，别踩残留。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "唐怀仁"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3130,7 +4479,18 @@
                       "顺着走几步"
                     ],
                     "notes": "大蜘蛛从当前面向扫一整圈；全团绕背，等它扫过原位就移转到已经扫过的一侧。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "大蜘蛛从当前面向开始，任意顺时针或逆时针扫一整圈，命中即倒",
+                          "读条时全团绕到首领背后，提早在背面放好机甲",
+                          "扫射一开始，看清转向就按移转回已经扫过的一侧，再顺着方向走几步"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3156,7 +4516,15 @@
                       "落地补扶摇"
                     ],
                     "notes": "两排飞镖从外围横穿场地，提早挂扶摇起跳滞空；后面还会连出两波。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "两排飞镖从场外围横扫过来，提早挂扶摇，飞镖到面前起跳滞空"
+                      }
+                    }
                   }
                 },
                 {
@@ -3181,7 +4549,19 @@
                       "留住扶摇",
                       "接两波飞镖"
                     ],
-                    "notes": "落星·磁震在场地任意落几个蓝色伤害圈，躲开；技能结束后接两波飞镖。"
+                    "notes": "落星·磁震在场地任意落几个蓝色伤害圈，躲开；技能结束后接两波飞镖。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "蓝色伤害圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -3207,7 +4587,25 @@
                       "雷印要拉断"
                     ],
                     "notes": "被瞬杀箭或天机雷印点中的人，在倒计时结束前按移转，把致死效果交给机甲；雷印还要跳出场外再移转，拉断链子。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被点者",
+                            "to": "机甲",
+                            "verb": "按移转，把瞬杀箭或天机雷印交给机甲"
+                          },
+                          {
+                            "from": "天机雷印",
+                            "to": "机甲",
+                            "verb": "跳到场外再移转，丢出机甲拉断链子"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3234,7 +4632,20 @@
                       "随台过雷障换边",
                       "吃完面向移转回"
                     ],
-                    "notes": "先打雷晷·炙阳拿赤阳残响，跳上载炸弹的圆台打断读条，再移转回安全位；等圆台自己过了雷障，再移转上去跳到另一半；吃完落星·炙炎后移转回原来的半场。"
+                    "notes": "先打雷晷·炙阳拿赤阳残响，跳上载炸弹的圆台打断读条，再移转回安全位；等圆台自己过了雷障，再移转上去跳到另一半；吃完落星·炙炎后移转回原来的半场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "全团先去一边，转火雷晷·炙阳，打掉后互动残骸拿赤阳残响",
+                          "场边冒出载着炸弹的移动圆台，跳上圆台（一段跳），打断炸弹读条",
+                          "等圆台自己穿过雷障到了另一半，再移转到圆台上，跳到对面半场",
+                          "身上有红色残响才能免疫那一侧的落星·炙炎",
+                          "吃完面向伤害后按移转回原来的半场"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3262,7 +4673,24 @@
                       "看龙珠颜色换位"
                     ],
                     "notes": "打掉红蓝两只小怪各拿一次残响，两次拿取错开最少 2 秒；看巨龙头顶珠子的颜色，同色硬吃，异色用移转交换残响；最后剩约 2 秒时把残响交给机甲。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "龙珠与身上残响同色",
+                            "then": "硬吃"
+                          },
+                          {
+                            "when": "龙珠与身上残响异色",
+                            "then": "按移转和机甲交换残响"
+                          }
+                        ],
+                        "default": "红蓝两只小怪各拿一次残响，两次拿取错开最少 2 秒；最后剩约 2 秒时把残响交给机甲"
+                      }
+                    }
                   }
                 }
               ]
@@ -3294,7 +4722,21 @@
                       "T、奶先献祭",
                       "增伤给输出"
                     ],
-                    "notes": "P3 首领读毁灭 30 秒，天机雷印·终把玩家两两相连；T 和治疗先按易命献祭自己，为相连的输出提供增伤，在毁灭读完前打掉首领。"
+                    "notes": "P3 首领读毁灭 30 秒，天机雷印·终把玩家两两相连；T 和治疗先按易命献祭自己，为相连的输出提供增伤，在毁灭读完前打掉首领。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "T 和治疗",
+                            "to": "相连的输出",
+                            "verb": "先按易命献祭自己，把增伤和血上限给出去",
+                            "after": "活着的输出在毁灭读完前打掉首领"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]

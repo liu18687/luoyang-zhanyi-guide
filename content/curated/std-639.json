@@ -73,7 +73,23 @@
                       "层数高先保命"
                     ],
                     "notes": "骨面天君技能命中叠一层流血，最多3层，持续掉血。别抢输出硬吃扇形，层数高了先保命。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "流血",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "action": "技能命中叠一层，最多3层；层数高先保命"
+                      }
+                    }
                   }
                 }
               ]
@@ -107,7 +123,30 @@
                     ],
                     "notes": "扇形从骨面天君正面伸出，覆盖120度、30尺。站里面的人马上往左右两侧离开，别沿正面后退。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "骨面天君"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -142,7 +181,19 @@
                     ],
                     "notes": "烟罗清风掌盯离首领最近的人，连扫6次15度、30尺小扇形。被盯的人侧身绕着首领走，其他人别贴在一起。",
                     "count": 6,
-                    "angle": 15
+                    "angle": 15,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "烟罗清风掌盯住离首领最近的人",
+                          "连扫6次15度、30尺小扇形",
+                          "被盯的人贴着首领侧身绕，让每道小扇形都扫空",
+                          "6连期间一直动，其他近战别和引导目标挤一起"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -176,7 +227,19 @@
                       "先拉开10尺"
                     ],
                     "notes": "被凝视的人头顶有5秒倒计时。倒计时结束，首领瞬移到他身后并击退8尺；提前远离首领，给两颗手印留出距离。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被凝视的人"
+                        },
+                        "to": "outside",
+                        "via": "run"
+                      }
+                    }
                   }
                 }
               ]
@@ -210,7 +273,23 @@
                       "别站两颗印连线"
                     ],
                     "notes": "两颗手印分别从首领原位和瞬移后的位置出现，朝点名位置靠拢。碰到人会叠流血；两颗相撞时，碰撞点周围10尺内受伤并眩晕10秒。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "碰撞点"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -271,7 +350,23 @@
                       "层数高先保命"
                     ],
                     "notes": "曹毅的技能命中叠一层易伤，持续30秒，最多3层。层数越高吃伤害越重，躲招比硬顶读条重要。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "易伤",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "action": "曹毅技能命中叠一层，最多3层；层数越高吃伤害越重"
+                      }
+                    }
                   }
                 }
               ]
@@ -303,7 +398,23 @@
                     ],
                     "notes": "横扫千军以曹毅自己为中心，覆盖10尺圆。近战提前退开；中招会掉血并叠一层易伤。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "曹毅"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -336,7 +447,30 @@
                     ],
                     "notes": "破阵式·散阵是120度、15尺正面扇形，结束立刻接破阵式·疾刺。躲完扇形别回正面。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "曹毅"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -368,7 +502,30 @@
                       "别沿长条退"
                     ],
                     "notes": "破阵式·疾刺在散阵后放出，范围4尺宽、30尺长。站预警里就往两侧横移，别沿长条后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "曹毅"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -401,7 +558,26 @@
                     ],
                     "notes": "曹毅随机点一人，朝他方向放120度扇形。被盯的人先走出扇形，再往场边跑，准备下一段追击。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "曹毅"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -435,7 +611,23 @@
                       "其他人避开正面"
                     ],
                     "notes": "乱舞持续10秒，曹毅追着被凝视的人，正面120度、8尺内持续造成伤害。被追的人沿场边把正面带开，其他人别追在他身后。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "曹毅"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被凝视的人"
+                        },
+                        "dest": "edge",
+                        "cause": "乱舞"
+                      }
+                    }
                   }
                 }
               ]
@@ -467,7 +659,18 @@
                       "立刻往侧面走"
                     ],
                     "notes": "乱舞结束后，曹毅回头对身后放一块约7×5尺小矩形。刚才绕背输出的人先退出背后；被打中掉血并叠易伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "乱舞结束，曹毅停下读条",
+                          "立刻退出他身后那块7×5尺小矩形",
+                          "别贪背身输出，被打中掉血并叠易伤"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -531,7 +734,19 @@
                       "最后破三号门锁"
                     ],
                     "notes": "开战后按一号、二号、三号门锁的顺序推进。前两关破锁，第三关要击败辛万时并打破三号门锁；每关都限时。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第一关：打一号门锁，追兵一刀一枪一弓",
+                          "第二关：破二号门锁，中途再补一刀一枪一弓",
+                          "第三关：先清3只刀兵，再打辛万时；补兵先杀弓箭手",
+                          "最后打破三号门锁；每关都限时"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -556,7 +771,15 @@
                       "别抢着冲门"
                     ],
                     "notes": "开战后离开战斗区域会中瞄准。3秒内没回到场地就直接重伤，所以跟大团走，门锁破了再穿门。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "离开战斗区域会中瞄准，3秒内没回来直接重伤",
+                        "do": "跟大团走，门锁破了再穿门"
+                      }
+                    }
                   }
                 }
               ]
@@ -588,7 +811,41 @@
                       "带到门锁旁群"
                     ],
                     "notes": "第一关追兵一刀、一枪、一弓。弓箭手会封内，优先打断击杀；刀兵、枪兵带到门锁旁一起群，锁破立刻穿门。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "刀兵",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "枪兵",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "弓箭手",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先杀弓箭手，再把刀兵、枪兵带到门锁旁群掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -616,7 +873,30 @@
                     ],
                     "notes": "箭雨点场上所有人，每人脚下生成半径3尺的圈，3秒后结算。5个人的圈要分开站，别挤成一团。",
                     "count": 5,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -642,7 +922,22 @@
                       "断不掉会封喉"
                     ],
                     "notes": "弓箭手点名一人读条；不打断，被点的人就中封喉：放不出技能，还持续吃外功伤害。看到读条先打断。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "弓箭手"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 },
                 {
@@ -668,7 +963,22 @@
                       "往两边横移"
                     ],
                     "notes": "枪兵对当前一仇读条，随后打出矩形范围伤害，命中附带足伤减速。长条里的人往两侧横移，主T别把它带进近战堆。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "枪兵"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -695,7 +1005,26 @@
                     ],
                     "notes": "刀兵对当前一仇放正面120度扇形重击，命中附带眩晕。扇形里的人往两侧走；被眩晕后尽快解控，免得接着吃箭雨。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "刀兵"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -729,7 +1058,65 @@
                       "增援：一弓一刀一枪"
                     ],
                     "notes": "第二关开场2名刀兵、2名枪兵、2名弓箭手，之后还会补一刀一枪一弓。弓箭手优先打断击杀，其余带到二号门锁旁群。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "刀兵",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "枪兵",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "弓箭手",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "刀兵",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "枪兵",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "弓箭手",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先集火二号门锁；先杀弓箭手，刀兵、枪兵带到门锁旁群掉"
+                      }
+                    }
                   }
                 }
               ]
@@ -762,7 +1149,30 @@
                     ],
                     "notes": "辛万时的横扫是正面120度、30尺扇形，命中造成外功伤害。往两侧离开扇形，同时留意脚下还在落的箭雨。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "辛万时"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -789,7 +1199,49 @@
                       "补兵先杀弓手"
                     ],
                     "notes": "第三关开场是辛万时加3只刀兵，中途还会补一刀一枪一弓。先清刀兵再集火首领，补兵先处理弓箭手；辛万时倒下后打破三号门锁。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "刀兵",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "刀兵",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "枪",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "弓箭手",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先清3只刀兵，再集火辛万时；补兵先杀弓箭手，首领倒下再破三号门锁"
+                      }
+                    }
                   }
                 }
               ]

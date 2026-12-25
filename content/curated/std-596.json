@@ -69,7 +69,22 @@
                       "别原地后跳"
                     ],
                     "notes": "利刃斩风朝一名玩家放扇形，读条结束才结算并击退。被点的人往两侧走，其他人绕到侧面。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "孟承"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -95,7 +110,29 @@
                       "或穿到他背后"
                     ],
                     "notes": "寒刃游身先瞬移到一名玩家身后，再朝他放矩形。被点的人横移或穿背，挨到会被击退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "孟承"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -127,7 +164,22 @@
                       "位移别往台外放"
                     ],
                     "notes": "不羁荒流：首领跳到场边读条，随后放出罩住大半圆台的矩形，命中把人远远推出去。往两侧空当走，位移别往台外放。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "孟承"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -159,7 +211,23 @@
                       "别站黄区外"
                     ],
                     "notes": "大道荒吐会定住一名玩家，在他脚下放出黄色承伤区。读条结束，区里所有人一起受伤并被击退，人越少推得越远。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "被定的人脚下"
+                      }
+                    }
                   }
                 }
               ]
@@ -210,7 +278,22 @@
                       "其余人绕去侧面"
                     ],
                     "notes": "利刃斩风朝一名玩家放扇形，读条结束造成伤害并击退。被点的人往两侧走，其他人绕开正面。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "孟承"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -236,7 +319,29 @@
                       "或穿到他背后"
                     ],
                     "notes": "寒刃游身会闪到一名玩家身后，再朝他放出矩形。被点的人横移或穿背，命中会被击退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "孟承"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -268,7 +373,22 @@
                       "位移别放向台外"
                     ],
                     "notes": "不羁荒流在场边读条，然后放出几乎铺满圆台的大矩形。命中会被远远推出去，往两侧空当走，位移别往台外放。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "孟承"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -300,7 +420,31 @@
                       "结算完回场心"
                     ],
                     "notes": "大道荒吐会定住一名玩家，在他脚下生成黄色承伤区。其余人全部走进去承伤，人越少被推得越远。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "全团",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "被定的人脚下"
+                      }
+                    }
                   }
                 }
               ]
@@ -360,7 +504,26 @@
                       "白圈起了就跳"
                     ],
                     "notes": "沉重锤击点一名玩家，读条结束后吕一平跳到他的位置，留下地裂。被点的人先出人群，落锤后离开地裂，再从白圈上跳过去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -385,7 +548,20 @@
                       "小轻功也被封住",
                       "跳圈前绕开它"
                     ],
-                    "notes": "沉重锤击的落点会留下地裂。踩进去会挂站立不稳，移动变慢，也无法用小轻功；跳圈前别踩在火圈里。"
+                    "notes": "沉重锤击的落点会留下地裂。踩进去会挂站立不稳，移动变慢，也无法用小轻功；跳圈前别踩在火圈里。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 }
               ]
@@ -416,7 +592,20 @@
                       "读条将尽先起跳",
                       "落地补二段，别早站"
                     ],
-                    "notes": "锤音轰鸣读条结束后，首领和场上的地裂一起向外放震荡圈。提前挂扶摇，读条将尽时起跳，二段跳躲开。"
+                    "notes": "锤音轰鸣读条结束后，首领和场上的地裂一起向外放震荡圈。提前挂扶摇，读条将尽时起跳，二段跳躲开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "吕一平"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none"
+                      }
+                    }
                   }
                 }
               ]
@@ -448,7 +637,22 @@
                       "别贴着边线站"
                     ],
                     "notes": "震山锤风是首领正面的扇形，读条结束后造成伤害并击退。看到自己站正面就往两侧或背后绕，别贴着圆台边缘。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "吕一平"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -499,7 +703,26 @@
                       "白圈起了就跳"
                     ],
                     "notes": "沉重锤击点一名玩家，读条结束后吕一平跳到落点并留下地裂。被点的人先出人群，落锤后从地裂上走开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -524,7 +747,20 @@
                       "小轻功也被封住",
                       "跳圈前绕开它"
                     ],
-                    "notes": "沉重锤击的落点会留下地裂。踩进去会挂上站立不稳，移动变慢，也用不了小轻功；跳圈前先看脚下。"
+                    "notes": "沉重锤击的落点会留下地裂。踩进去会挂上站立不稳，移动变慢，也用不了小轻功；跳圈前先看脚下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 }
               ]
@@ -555,7 +791,20 @@
                       "读条将尽先起跳",
                       "落地补二段，别早站"
                     ],
-                    "notes": "锤音轰鸣读条结束后，首领和场上的地裂一起向外放震荡圈。提前挂扶摇，读条将尽时起跳，二段跳躲开。"
+                    "notes": "锤音轰鸣读条结束后，首领和场上的地裂一起向外放震荡圈。提前挂扶摇，读条将尽时起跳，二段跳躲开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "吕一平"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none"
+                      }
+                    }
                   }
                 }
               ]
@@ -587,7 +836,22 @@
                       "别贴着边线站"
                     ],
                     "notes": "震山锤风是首领正面的扇形，读条结束后造成伤害并击退。看到自己站正面就往两侧或背后绕，别贴着圆台边缘。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "吕一平"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -651,7 +915,27 @@
                       "兴致归零就过关",
                       "压到两成也能过"
                     ],
-                    "notes": "时风开场3层耐心、100层兴致。每把血压到八成，掉一层耐心并回血；耐心掉完后兴致归零就过，把血压到两成以下也能过。"
+                    "notes": "时风开场3层耐心、100层兴致。每把血压到八成，掉一层耐心并回血；耐心掉完后兴致归零就过，把血压到两成以下也能过。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "耐心",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "action": "每把血压到八成掉一层并回血；耐心掉完后等兴致归零，压到两成以下也能过关",
+                        "subject": {
+                          "role": "boss",
+                          "name": "时风"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -683,7 +967,20 @@
                       "带血迹挨打就回兴致",
                       "首领短暂变疼"
                     ],
-                    "notes": "时风的技能命中会挂流血和血迹；流血还会继续叠血迹。带着血迹挨打，首领会回复兴致，短时间内伤害更高。"
+                    "notes": "时风的技能命中会挂流血和血迹；流血还会继续叠血迹。带着血迹挨打，首领会回复兴致，短时间内伤害更高。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "带血迹的人",
+                            "to": "时风",
+                            "verb": "挨打会让首领回复兴致并变疼"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -716,7 +1013,29 @@
                       "别顺着矩形后退"
                     ],
                     "notes": "绽血锋刃会朝5名玩家各放一道矩形。看到自己脚下有矩形马上往两侧走，命中会挂流血和血迹。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "时风"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 5,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -742,7 +1061,15 @@
                       "扶摇二段接小轻功"
                     ],
                     "notes": "猩红镰舞读条结束后，全场持续4秒伤害地面上的人。提前挂扶摇，读条结束时起跳，接二段和小轻功。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条结束起跳，扶摇二段接小轻功"
+                      }
+                    }
                   }
                 },
                 {
@@ -768,7 +1095,19 @@
                       "炸完就跟着空位挪"
                     ],
                     "notes": "血魔斩首把场地分成8片扇形，按亮起顺序一片片爆炸。先站到最后亮的那片，第一片炸完后走进刚炸过的位置。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "时风把场地分成8片扇形，从第一片开始按顺序爆炸",
+                          "先站到最后一片的位置，等第一片炸完",
+                          "第一片炸过就走进去；第二片炸完，再跟到第二片",
+                          "别站还没炸的扇形，也别抢跑"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -802,7 +1141,22 @@
                       "结算后清掉流血血迹"
                     ],
                     "notes": "鲜血绽放按血迹层数从高到低依次点名，被点的人定身，3秒后在自身和周围5尺范围结算伤害。被点的人提前离开人群；结算后会清掉他的流血和血迹。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -857,7 +1211,27 @@
                       "兴致归零就过关",
                       "压到两成也能过"
                     ],
-                    "notes": "时风开场3层耐心、100层兴致。把血压到八成，耐心掉一层并回血；耐心掉完后兴致归零就过，把血压到两成以下也能过。"
+                    "notes": "时风开场3层耐心、100层兴致。把血压到八成，耐心掉一层并回血；耐心掉完后兴致归零就过，把血压到两成以下也能过。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "耐心",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "action": "每把血压到八成掉一层并回血；3层掉完停手等兴致归零，或压到两成以下过关",
+                        "subject": {
+                          "role": "boss",
+                          "name": "时风"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -889,7 +1263,21 @@
                       "带血迹挨打就回兴致",
                       "首领身上获得浴血"
                     ],
-                    "notes": "时风的技能命中挂流血和血迹，流血还会继续叠血迹。带血迹被首领打中，首领会回复兴致，并获得浴血，短时间内伤害更高。"
+                    "notes": "时风的技能命中挂流血和血迹，流血还会继续叠血迹。带血迹被首领打中，首领会回复兴致，并获得浴血，短时间内伤害更高。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "带血迹的人",
+                            "to": "时风",
+                            "verb": "挨打会让首领回复兴致并获得浴血",
+                            "after": "带血迹的人别站正面"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -922,7 +1310,29 @@
                       "别顺着矩形后退"
                     ],
                     "notes": "绽血锋刃会朝5名玩家各放一道矩形。看到自己脚下有矩形马上往两侧移动，命中会挂流血和血迹。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "时风"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 5,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -948,7 +1358,15 @@
                       "扶摇二段接小轻功"
                     ],
                     "notes": "猩红镰舞读条结束后，全场持续4秒伤害地面上的人。提前挂好扶摇，读条结束时起跳，接二段和小轻功。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条结束起跳，扶摇二段接小轻功"
+                      }
+                    }
                   }
                 },
                 {
@@ -974,7 +1392,19 @@
                       "炸完就跟着空位挪"
                     ],
                     "notes": "血魔斩首把场地分成8片扇形，按亮起顺序一片片爆炸。先站到最后亮的那片，第一片炸完后走进刚炸过的位置。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "场地先亮起8片扇形，再从第一片开始依次爆炸",
+                          "先站到最后亮起的那片，等第一片先炸",
+                          "炸过的位置就是安全位：第一片炸完走进去，第二片炸完跟到第二片",
+                          "别站还没炸的扇形，也别抢在爆炸前挪进去"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1008,7 +1438,22 @@
                       "结算后清掉流血血迹"
                     ],
                     "notes": "鲜血绽放按血迹层数从高到低依次点名，被点的人定身，3秒后在自身和周围5尺范围结算伤害。被点的人提前离开人群，结算后会清掉他的流血和血迹。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]

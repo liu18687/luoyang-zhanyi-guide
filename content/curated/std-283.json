@@ -73,7 +73,15 @@
                       "层数越高毒伤越重",
                       "叠高了二段跳消掉"
                     ],
-                    "notes": "化羽和化仙都挂在玩家身上；看自己头顶的状态决定是继续打还是上岸。"
+                    "notes": "化羽和化仙都挂在玩家身上；看自己头顶的状态决定是继续打还是上岸。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "站在水面靠化羽，化羽断了就落水叠化仙",
+                        "do": "化羽到期前到蝴蝶旁踩蝶粉续上；落水叠高了二段跳上岸消掉"
+                      }
+                    }
                   },
                   "thresholds": [
                     "化羽到期前续上"
@@ -98,7 +106,25 @@
                       "大团贴 boss 站",
                       "蝴蝶到了再集火"
                     ],
-                    "notes": "报九枫不吃仇恨；T 拉的是蝴蝶，大团不追着蝴蝶满场跑。"
+                    "notes": "报九枫不吃仇恨；T 拉的是蝴蝶，大团不追着蝴蝶满场跑。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "T",
+                            "to": "化羽蝶",
+                            "verb": "接住并带到 boss 旁边"
+                          },
+                          {
+                            "from": "大团",
+                            "to": "boss",
+                            "verb": "贴 boss 站，等蝴蝶到位再集火"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -121,7 +147,31 @@
                       "炸到会叠化仙"
                     ],
                     "notes": "圈是落在人脚下的，先散开再输出。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -143,7 +193,19 @@
                       "看到呼吸条才是进水",
                       "唱完再空格上浮"
                     ],
-                    "notes": "boss 唱的时候在水面就会挨打；下潜到出现呼吸条，等伤害跳完再上来。"
+                    "notes": "boss 唱的时候在水面就会挨打；下潜到出现呼吸条，等伤害跳完再上来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条开始就准备下潜，不要等它唱完",
+                          "视角朝下，鼠标左右键一起按，看到呼吸条才是真进水",
+                          "下潜后多往下游一点，别手滑按空格浮回水面",
+                          "等 boss 唱完、伤害跳完再按空格上浮"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "看到呼吸条才算下水"
@@ -169,7 +231,21 @@
                       "8 尺内踩蝶粉"
                     ],
                     "notes": "蝴蝶要在 boss 附近死；蝶粉只覆盖 8 尺，站远了吃不到化羽。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "化羽蝶"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "T 接到 boss 旁；大团集火，蝴蝶倒地后 8 尺内踩蝶粉续化羽"
+                      }
+                    }
                   }
                 },
                 {
@@ -192,7 +268,23 @@
                       "吃到就散开打 boss"
                     ],
                     "notes": "蝶粉是地上的持续区域；以蝴蝶倒下的位置为圆心，8 尺内结算拿到化羽。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "蝶粉"
+                        },
+                        "act": "enter",
+                        "inside": "踩蝶粉的人（最多 10 人）",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -214,7 +306,19 @@
                       "看到呼吸条再停",
                       "伤害跳完空格上浮"
                     ],
-                    "notes": "下水不是按 S 键直走；视角朝下、左右键同按最稳。"
+                    "notes": "下水不是按 S 键直走；视角朝下、左右键同按最稳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "视角朝地面压下去，鼠标左右键一起按，角色往水里钻",
+                          "下潜后继续往下游一点，呼吸条没出来就还在地表",
+                          "伤害跳到后半段再按空格上浮",
+                          "上浮后尽快回 boss 脚下，别漂在水面等下一轮圈"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -265,7 +369,19 @@
                       "层数越高毒伤越重",
                       "叠高了二段跳消掉"
                     ],
-                    "notes": "化羽和化仙都挂在玩家身上；看自己头顶的状态决定是继续打还是上岸。"
+                    "notes": "化羽和化仙都挂在玩家身上；看自己头顶的状态决定是继续打还是上岸。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "化仙",
+                        "max": {
+                          "n": 50,
+                          "unit": "stacks"
+                        },
+                        "action": "落水叠层、每层加受到的毒性伤害；层数叠高了就二段跳上岸消掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -287,7 +403,25 @@
                       "大团贴 boss 站",
                       "蝴蝶到了再集火"
                     ],
-                    "notes": "报九枫不吃仇恨；T 拉的是蝴蝶，大团不追着蝴蝶满场跑。"
+                    "notes": "报九枫不吃仇恨；T 拉的是蝴蝶，大团不追着蝴蝶满场跑。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "T",
+                            "to": "化羽蝶",
+                            "verb": "接住并带到 boss 旁边"
+                          },
+                          {
+                            "from": "大团",
+                            "to": "boss",
+                            "verb": "贴 boss 站，等蝴蝶到位再集火"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -310,7 +444,31 @@
                       "被炸叠多层化仙"
                     ],
                     "notes": "圈落在人脚下，先散开再输出。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 8,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 8,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -332,7 +490,19 @@
                       "看到呼吸条才是进水",
                       "唱完再空格上浮"
                     ],
-                    "notes": "boss 唱的时候在水面就会挨打；下潜到出现呼吸条，等伤害跳完再上来。"
+                    "notes": "boss 唱的时候在水面就会挨打；下潜到出现呼吸条，等伤害跳完再上来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条开始就准备下潜，不要等它唱完",
+                          "视角朝下，鼠标左右键一起按，看到呼吸条才是真进水",
+                          "下潜后多往下游一点，别手滑按空格浮回水面",
+                          "等 boss 唱完、伤害跳完再按空格上浮"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -354,7 +524,28 @@
                       "羽蝶：治疗把它奶满",
                       "杀完或奶满都落蝶粉"
                     ],
-                    "notes": "三只蝴蝶同时刷，先认清楚哪只是哪只，再分输出和治疗。"
+                    "notes": "三只蝴蝶同时刷，先认清楚哪只是哪只，再分输出和治疗。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "刷出幻蝶",
+                            "then": "少打内功，用外功职业处理"
+                          },
+                          {
+                            "when": "刷出梦蝶",
+                            "then": "少打外功，用内功职业处理"
+                          },
+                          {
+                            "when": "刷出羽蝶",
+                            "then": "没有攻击、血量很低，让治疗把它奶满就消失"
+                          }
+                        ],
+                        "default": "三只蝴蝶同时刷，先认清楚再分输出和治疗；杀完或奶满都在原地落蝶粉"
+                      }
+                    }
                   }
                 },
                 {
@@ -377,7 +568,23 @@
                       "吃到就散开打 boss"
                     ],
                     "notes": "蝶粉是地上的持续区域；以蝴蝶倒下的位置为圆心，8 尺内结算拿到化羽。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "蝶粉"
+                        },
+                        "act": "enter",
+                        "inside": "踩蝶粉的人（最多 10 人）",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -399,7 +606,15 @@
                       "镇山河等无敌挡掉判定",
                       "等拿到化羽再开无敌"
                     ],
-                    "notes": "蝶粉靠一次零伤害判定发化羽；无敌会把判定挡掉。"
+                    "notes": "蝶粉靠一次零伤害判定发化羽；无敌会把判定挡掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "蝶粉靠一次零伤害判定给化羽，镇山河等无敌会把判定挡掉",
+                        "do": "等拿到化羽再开无敌；刚开过无敌就看身上有没有化羽，没有再找下一团"
+                      }
+                    }
                   }
                 },
                 {
@@ -421,7 +636,24 @@
                       "专人看羽蝶奶满",
                       "大团照样下潜躲唱"
                     ],
-                    "notes": "前几轮蝴蝶在唱后动，4 分钟这轮在唱前动；治疗要先分好谁看谁。"
+                    "notes": "前几轮蝴蝶在唱后动，4 分钟这轮在唱前动；治疗要先分好谁看谁。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "4 分钟之前",
+                            "then": "化羽蝶在靡靡之音结束后才进战"
+                          },
+                          {
+                            "when": "4 分钟这一轮",
+                            "then": "化羽蝶在靡靡之音前就进战，提前排好两个 T 的治疗和看蝴蝶的治疗"
+                          }
+                        ],
+                        "default": "大团照旧在靡靡之音时下潜；输出别把蝴蝶血线拖进靡靡之音"
+                      }
+                    }
                   }
                 },
                 {
@@ -443,7 +675,15 @@
                       "治疗提前抬一口",
                       "别离开大团乱跑"
                     ],
-                    "notes": "笛音不看仇恨，随机点 5 个人；治疗把被点的人血线抬起来。"
+                    "notes": "笛音不看仇恨，随机点 5 个人；治疗把被点的人血线抬起来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "笛音随机点 5 个人，不看仇恨，不是范围伤害",
+                        "do": "治疗提前抬被点的人；先下水躲靡靡之音，别为了躲笛音离开大团"
+                      }
+                    }
                   }
                 },
                 {
@@ -465,7 +705,19 @@
                       "看到呼吸条再停",
                       "伤害跳完空格上浮"
                     ],
-                    "notes": "下水不是按 S 键直走；视角朝下、左右键同按最稳。"
+                    "notes": "下水不是按 S 键直走；视角朝下、左右键同按最稳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "视角朝地面压下去，鼠标左右键一起按，角色往水里钻",
+                          "下潜后继续往下游一点，呼吸条没出来就还在地表",
+                          "伤害跳到后半段再按空格上浮",
+                          "上浮后尽快回 boss 脚下，别漂在水面等下一轮圈"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -528,7 +780,31 @@
                       "被点的走开再回来"
                     ],
                     "notes": "boss 起跳就动；落点以被点的人当时的位置为中心，3 尺内会被击倒。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -550,7 +826,22 @@
                       "持续引导 3 秒",
                       "中了叠持续掉血"
                     ],
-                    "notes": "毒针沿一条窄线打出，侧移离开线最稳。"
+                    "notes": "毒针沿一条窄线打出，侧移离开线最稳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "无支祁"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -573,7 +864,23 @@
                       "近战听到就出圈"
                     ],
                     "notes": "危险的是贴着 boss 的一圈；听到怒吼先出 6 尺。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "无支祁"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -595,7 +902,19 @@
                       "读条 4 秒",
                       "矩形宽 12 尺，离开中线"
                     ],
-                    "notes": "滑行沿着两点连线冲过去，站在路边就行，不要站在线上。"
+                    "notes": "滑行沿着两点连线冲过去，站在路边就行，不要站在线上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "boss",
+                          "name": "无支祁"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -618,7 +937,18 @@
                       "打到停止生长就停手"
                     ],
                     "notes": "巨牙从场边开始回血，长满后朝场中心生新生巨牙；两只的 6 尺内都会持续掉血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsHazard",
+                      "facts": {
+                        "pillars": {
+                          "n": 2,
+                          "unit": "pillars"
+                        },
+                        "danger": "body"
+                      }
+                    }
                   }
                 }
               ]
@@ -646,7 +976,18 @@
                       "收掉持续技能",
                       "散开准备找真身"
                     ],
-                    "notes": "进林阶段一直在跑位和试错；留在地上的持续技能可能碰到假气息。"
+                    "notes": "进林阶段一直在跑位和试错；留在地上的持续技能可能碰到假气息。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "血量到两成，boss 跳进密林",
+                          "先把风车、地毯、灯魂、剑泽这类持续技能收掉",
+                          "进林后不要抱团，散开准备找真身"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -668,7 +1009,19 @@
                       "哪团有心跳打哪团",
                       "报方向再动手"
                     ],
-                    "notes": "真身附近能听到心跳声，越近越明显；先听再打，打一次就出结果。"
+                    "notes": "真身附近能听到心跳声，越近越明显；先听再打，打一次就出结果。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进林后先散开，每人挑一团气息听",
+                          "靠近听心跳：真身附近有沉稳的心跳声，越近越明显",
+                          "听清后先报方向，再让人上去打一下",
+                          "没心跳的不用说，换下一团"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -690,7 +1043,19 @@
                       "趁晕眩全员集火",
                       "晕完会再藏起来"
                     ],
-                    "notes": "打中真身才会现形；晕眩时间有限，提前把爆发留好。"
+                    "notes": "打中真身才会现形；晕眩时间有限，提前把爆发留好。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "确认真身以后，让一个人先出手打出来",
+                          "无支祁原地现形并被晕住",
+                          "趁晕眩全团把爆发倒下去",
+                          "晕完它会消失，重新刷气息"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -713,7 +1078,19 @@
                       "这一轮气息清空"
                     ],
                     "notes": "陷阱以出手的人为中心；其他人看谁先出手就离他远一点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "出手的人"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -735,7 +1112,15 @@
                       "派一个人去试",
                       "其他人先散开"
                     ],
-                    "notes": "拖到时限，陷阱会对全团放毒；找不到也要派人去碰一团。"
+                    "notes": "拖到时限，陷阱会对全团放毒；找不到也要派人去碰一团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "拖到时限没人碰，全团吃一次亡骨突袭；治疗提前抬团血，别让全团等着一个人找"
+                      }
+                    }
                   }
                 },
                 {
@@ -757,7 +1142,19 @@
                       "补刷一轮气息",
                       "收掉技能再找真身"
                     ],
-                    "notes": "血量到 12% 会强制消失并补刷气息；提前停手，别让持续技能误触假气息。"
+                    "notes": "血量到 12% 会强制消失并补刷气息；提前停手，别让持续技能误触假气息。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "血量快碰到 12%，所有人提前停手，等 boss 自己消失",
+                          "它消失后会补刷一轮气息，先收掉持续技能再找",
+                          "别在快消失时铺地毯、放风车，容易误触假气息",
+                          "找出来打完后正常收尾"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -809,7 +1206,31 @@
                       "命中挂骨刺，治疗降低"
                     ],
                     "notes": "落点以被点的人当时的位置为中心；3 尺内会被击倒，还会挂着骨刺。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -831,7 +1252,22 @@
                       "持续引导 3 秒",
                       "命中叠骨髓血毒"
                     ],
-                    "notes": "毒针沿一条窄线打出，侧移离开线最稳；最多能叠 3 层。"
+                    "notes": "毒针沿一条窄线打出，侧移离开线最稳；最多能叠 3 层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "无支祁"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -854,7 +1290,23 @@
                       "近战听到就出圈"
                     ],
                     "notes": "危险的是贴着 boss 的一圈；听到怒吼先出 6 尺。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "无支祁"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -876,7 +1328,19 @@
                       "读条 4 秒",
                       "矩形宽 12 尺，离开中线"
                     ],
-                    "notes": "滑行沿着两点连线冲过去，站在路边就行，不要站在线上。"
+                    "notes": "滑行沿着两点连线冲过去，站在路边就行，不要站在线上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "boss",
+                          "name": "无支祁"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -899,7 +1363,18 @@
                       "打低血会停止生长"
                     ],
                     "notes": "荼骨巨牙按固定位置和顺序刷新；长满后在朝场中心的方向生成新生巨牙，两只的 6 尺内都会持续掉血。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsHazard",
+                      "facts": {
+                        "pillars": {
+                          "n": 2,
+                          "unit": "pillars"
+                        },
+                        "danger": "body"
+                      }
+                    }
                   }
                 }
               ]
@@ -927,7 +1402,18 @@
                       "收掉持续技能",
                       "散开准备找真身"
                     ],
-                    "notes": "进林阶段一直在跑位和试错；留在地上的持续技能可能碰到假气息。"
+                    "notes": "进林阶段一直在跑位和试错；留在地上的持续技能可能碰到假气息。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "血量到两成，boss 跳进密林",
+                          "先把风车、地毯、灯魂、剑泽这类持续技能收掉",
+                          "进林后不要抱团，散开准备找真身"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -949,7 +1435,19 @@
                       "哪团有心跳打哪团",
                       "报方向再动手"
                     ],
-                    "notes": "真身附近能听到心跳声，越近越明显；先听再打，打一次就出结果。"
+                    "notes": "真身附近能听到心跳声，越近越明显；先听再打，打一次就出结果。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进林后先散开，每人挑一团气息听",
+                          "靠近听心跳：真身附近有沉稳的心跳声，越近越明显",
+                          "听清后先报方向，再让人上去打一下",
+                          "没心跳的不用说，换下一团"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -972,7 +1470,19 @@
                       "这一轮气息清空"
                     ],
                     "notes": "陷阱以出手的人为中心；旁边的人先退开，再看是什么陷阱再动。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "出手的人"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -995,7 +1505,25 @@
                       "死了离人群 6 尺，会自爆"
                     ],
                     "notes": "血毒狂尸会一直咬第一仇恨；它死亡时对 6 尺内自爆并叠一层狂尸血毒。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "血毒狂尸",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "T 先拉住带到人群外；死了对 6 尺内自爆并叠狂尸血毒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1017,7 +1545,15 @@
                       "派一个人去试",
                       "其他人先散开"
                     ],
-                    "notes": "拖到时限，陷阱会对全团放毒；找不到也要派人去碰一团。"
+                    "notes": "拖到时限，陷阱会对全团放毒；找不到也要派人去碰一团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "拖到时限没人碰，全团吃一次亡骨突袭；治疗提前抬团血，别让全团等着一个人找"
+                      }
+                    }
                   }
                 },
                 {
@@ -1039,7 +1575,19 @@
                       "每次补刷更多气息",
                       "收技能再找真身"
                     ],
-                    "notes": "两次血线都会强制消失并补刷气息；提前停手，别让持续技能误触假气息。"
+                    "notes": "两次血线都会强制消失并补刷气息；提前停手，别让持续技能误触假气息。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "血量到 12% 前，把群攻和持续技能停掉，等它强制消失",
+                          "消失后会补刷更多气息，等人到位再让一个人出手",
+                          "第二次是 6%，同样提前停手",
+                          "两次强制消失都要停，别只记第一次"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1061,7 +1609,20 @@
                       "其他人离 6 尺",
                       "现形后再集合"
                     ],
-                    "notes": "打错时陷阱落在出手者脚下；其他人离出手的人远一点。"
+                    "notes": "打错时陷阱落在出手者脚下；其他人离出手的人远一点。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "spreadOut",
+                      "facts": {
+                        "who": {
+                          "role": "group"
+                        },
+                        "gap": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1124,7 +1685,17 @@
                       "凑满 9 层准备爆裂"
                     ],
                     "notes": "寄生浓疮叠在挨打的人身上；两个 T 轮流接，分成 4 层和 5 层最稳。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前一仇",
+                        "to": "另一个 T",
+                        "trigger": "当前 T 吃到 4 层就换仇",
+                        "limit": "另一个 T 接过去吃到 5 层，别让一个人叠到 6 层"
+                      }
+                    }
                   }
                 },
                 {
@@ -1146,7 +1717,15 @@
                       "读条 2 秒后逐人引爆",
                       "爆前抬满血、交减伤"
                     ],
-                    "notes": "爆裂引爆的是全场每个人身上的寄生浓疮，按各自层数结算伤害；4+5 分法的总伤害最低。"
+                    "notes": "爆裂引爆的是全场每个人身上的寄生浓疮，按各自层数结算伤害；4+5 分法的总伤害最低。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "数到第 9 次浓疮猛击就准备；读条 2 秒后逐人引爆，爆前抬满团血、交减伤"
+                      }
+                    }
                   }
                 },
                 {
@@ -1168,7 +1747,15 @@
                       "一轮两下，通常叠两层",
                       "越叠越疼，治疗别停"
                     ],
-                    "notes": "附骨之疮的层数全团共用；每引爆一次叠一层，4+5 分法一轮会引爆两下，通常叠两层。"
+                    "notes": "附骨之疮的层数全团共用；每引爆一次叠一层，4+5 分法一轮会引爆两下，通常叠两层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "附骨之疮是全团共享的层数，每引爆一次叠一层，一轮通常叠两层",
+                        "do": "不是点名，走位躲不掉；层数越叠越疼，治疗别停"
+                      }
+                    }
                   }
                 },
                 {
@@ -1191,7 +1778,26 @@
                       "全团转火打掉巨木"
                     ],
                     "notes": "被钉住的人不能动；巨木被打掉后才会放下来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "pillar",
+                          "name": "巨木",
+                          "n": {
+                            "n": 1,
+                            "unit": "pillars"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1214,7 +1820,19 @@
                       "每 3 秒一下，共 4 下"
                     ],
                     "notes": "环从 boss 脚下往外扩，每 3 秒一道；第一下 0–8，第二下 8–16，第三下 16–24，第四下 0–8 与 24–32。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第一下：0–8 尺，走到 8 尺以外（也可以扶摇跳过去）",
+                          "第二下：8–16 尺，回到 boss 脚下 8 尺内",
+                          "第三下：16–24 尺，继续留在 8 尺内",
+                          "第四下：0–8 尺加 24–32 尺同时扫，站在 8 到 24 尺之间"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1236,7 +1854,15 @@
                       "每秒吸血又抽蓝",
                       "治疗别停手，回蓝提前交"
                     ],
-                    "notes": "被缠住时不能移动但还能放技能；每秒吸当前气血和内力，治疗不要停。"
+                    "notes": "被缠住时不能移动但还能放技能；每秒吸当前气血和内力，治疗不要停。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "boss 跳空把全团缠住，读条十秒每秒吸血抽蓝；不能走但能放技能，治疗别停，法系提前回蓝"
+                      }
+                    }
                   }
                 },
                 {
@@ -1258,7 +1884,19 @@
                       "落点 5 尺范围伤害",
                       "看到圈就走开"
                     ],
-                    "notes": "第一下是全场落地，第二下是随机落点的 5 尺范围；别回刚炸过的位置。"
+                    "notes": "第一下是全场落地，第二下是随机落点的 5 尺范围；别回刚炸过的位置。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "boss 飞空后先等落地这一下，会击倒全场一秒",
+                          "落地后还有五秒施法，中间点一个随机落点",
+                          "扑向落点砸 5 尺范围，看到圈往外走",
+                          "别站在刚炸过的地方，也别马上贴回去"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1308,7 +1946,17 @@
                       "凑满 9 层准备爆裂"
                     ],
                     "notes": "寄生浓疮叠在挨打的人身上；两个 T 轮流接，分成 4 层和 5 层最稳。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前一仇",
+                        "to": "另一个 T",
+                        "trigger": "当前 T 吃到 4 层就换仇",
+                        "limit": "另一个 T 接过去吃到 5 层，别让一个人叠到 6 层"
+                      }
+                    }
                   }
                 },
                 {
@@ -1330,7 +1978,15 @@
                       "读条 2 秒后逐人引爆",
                       "爆前抬满血、开减伤"
                     ],
-                    "notes": "爆裂引爆的是全场每个人身上的寄生浓疮，按各自层数结算伤害；4+5 分法的总伤害最低。"
+                    "notes": "爆裂引爆的是全场每个人身上的寄生浓疮，按各自层数结算伤害；4+5 分法的总伤害最低。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "数到第 9 次浓疮猛击就准备；读条 2 秒后逐人引爆，爆前抬满团血、交减伤"
+                      }
+                    }
                   }
                 },
                 {
@@ -1352,7 +2008,15 @@
                       "一轮两下，通常叠两层",
                       "越叠越疼，治疗别停"
                     ],
-                    "notes": "附骨之疮的层数全团共用；每引爆一次叠一层，4+5 分法一轮会引爆两下，通常叠两层。"
+                    "notes": "附骨之疮的层数全团共用；每引爆一次叠一层，4+5 分法一轮会引爆两下，通常叠两层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "附骨之疮是全团共享的层数，每引爆一次叠一层，一轮通常叠两层",
+                        "do": "不是点名，走位躲不掉；层数越叠越疼，治疗别停"
+                      }
+                    }
                   }
                 },
                 {
@@ -1375,7 +2039,26 @@
                       "全团转火打掉 3 根"
                     ],
                     "notes": "被钉住的人不能动；三根巨木被打掉后才会分别放下来。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "pillar",
+                          "name": "巨木",
+                          "n": {
+                            "n": 3,
+                            "unit": "pillars"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1398,7 +2081,19 @@
                       "每 3 秒一下，共 4 下"
                     ],
                     "notes": "环从 boss 脚下往外扩，每 3 秒一道；第一下 0–8，第二下 8–16，第三下 16–24，第四下 0–8 与 24–32。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第一下：0–8 尺，走到 8 尺以外（也可以扶摇跳过去）",
+                          "第二下：8–16 尺，回到 boss 脚下 8 尺内",
+                          "第三下：16–24 尺，继续留在 8 尺内",
+                          "第四下：0–8 尺加 24–32 尺同时扫，站在 8 到 24 尺之间"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1420,7 +2115,15 @@
                       "每秒吸血又抽蓝",
                       "治疗别停手，回蓝提前交"
                     ],
-                    "notes": "被缠住时不能移动但还能放技能；每秒吸当前气血和内力，治疗不要停。"
+                    "notes": "被缠住时不能移动但还能放技能；每秒吸当前气血和内力，治疗不要停。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "boss 跳空把全团缠住，读条十秒每秒吸血抽蓝；不能走但能放技能，治疗别停，法系提前回蓝"
+                      }
+                    }
                   }
                 },
                 {
@@ -1442,7 +2145,19 @@
                       "落点 5 尺范围伤害",
                       "看到圈就走开"
                     ],
-                    "notes": "第一下是全场落地，第二下是随机落点的 5 尺范围；别回刚炸过的位置。"
+                    "notes": "第一下是全场落地，第二下是随机落点的 5 尺范围；别回刚炸过的位置。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "boss 飞空后先等落地这一下，会击倒全场一秒",
+                          "落地后还有五秒施法，中间点一个随机落点",
+                          "扑向落点砸 5 尺范围，看到圈往外走",
+                          "别站在刚炸过的地方，也别马上贴回去"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1464,7 +2179,19 @@
                       "吸血 10 秒治疗别停",
                       "结束后先抬团血"
                     ],
-                    "notes": "附骨之疮层数越高，吸血的危险越大；治疗在吸血前就该把蓝和技能准备好。"
+                    "notes": "附骨之疮层数越高，吸血的危险越大；治疗在吸血前就该把蓝和技能准备好。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "越到后面附骨之疮层数越高，持续掉血越疼",
+                          "吸血前先把鼎、回蓝和大加放好",
+                          "吸血十秒里治疗不要断，靠内力的 T 要留内力",
+                          "吸血结束后先把团血抬稳，再接下一轮巨木之环"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1526,7 +2253,24 @@
                       "6 层：定身、封技能",
                       "动一下或跳一下消层"
                     ],
-                    "notes": "荆棘之地挂在每个人身上；站定就叠，动一动就消，6 层会变成荆棘裹身。"
+                    "notes": "荆棘之地挂在每个人身上；站定就叠，动一动就消，6 层会变成荆棘裹身。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "荆棘之地",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 6,
+                          "unit": "stacks"
+                        },
+                        "onMax": "荆棘裹身",
+                        "action": "原地站五秒叠一层；移动或起跳能消层。6 层会被定身、封技能还持续掉血"
+                      }
+                    }
                   }
                 }
               ]
@@ -1555,7 +2299,19 @@
                       "T 带出人群再回来"
                     ],
                     "notes": "种子在点名的人身上倒数；爆发以他当时的位置为圆心，离得越远越轻。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "当前一仇"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 },
                 {
@@ -1577,7 +2333,25 @@
                       "被点的出大团单站",
                       "状态结束变潜伏之种"
                     ],
-                    "notes": "带荆棘之种的人会在自身周围 5 尺持续炸；他离开人群，别人也别凑过去。"
+                    "notes": "带荆棘之种的人会在自身周围 5 尺持续炸；他离开人群，别人也别凑过去。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1600,7 +2374,25 @@
                       "死后留一滩毒液"
                     ],
                     "notes": "巨蜂从场地边缘的固定位置里随机一处刷出；击杀后原地留下毒液。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "巨蜂",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "T 先接住拉离人群，DPS 先集火；死后原地留毒液，留给带潜伏之种的人踩"
+                      }
+                    }
                   }
                 },
                 {
@@ -1622,7 +2414,19 @@
                       "一滩毒液只给一个人",
                       "25 秒内没消会再变回来"
                     ],
-                    "notes": "带潜伏之种的人踩巨蜂毒液，连续吸收 5 次可以消掉；一滩毒液只算一个人。"
+                    "notes": "带潜伏之种的人踩巨蜂毒液，连续吸收 5 次可以消掉；一滩毒液只算一个人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "荆棘之种一结束变成潜伏之种，马上去踩巨蜂留下的毒液。",
+                          "一个人认一滩，站进自己那滩毒液里连续吸五次；一滩只算一个人。",
+                          "毒液伤害会叠在你身上，治疗盯紧踩圈的人。",
+                          "二十五秒内没吸完五次，会重新变成荆棘之种。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1650,7 +2454,19 @@
                       "定身结束按住 W",
                       "跑出十尺伤害圈"
                     ],
-                    "notes": "被拉到藤蔓落点后先定身几秒，定身结束再给两三秒离开；十尺内会被致死伤害打中。"
+                    "notes": "被拉到藤蔓落点后先定身几秒，定身结束再给两三秒离开；十尺内会被致死伤害打中。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "boss 喊话马上停手，准备被拉",
+                          "被拉到一点并定身几秒，技能也放不出来",
+                          "定身结束按住 W 一直往圈外跑",
+                          "跑出十尺范围；定身结束到伤害落下还有两三秒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1672,7 +2488,28 @@
                       "没有免拉就交减伤",
                       "被拉走仍可吃山河"
                     ],
-                    "notes": "免拉技能卡在喊话之后、拉人发生之前开；被拉走的人只能靠减伤和跑位。"
+                    "notes": "免拉技能卡在喊话之后、拉人发生之前开；被拉走的人只能靠减伤和跑位。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "听得到拉人喊话",
+                            "then": "千蝶、上将、微妙风能让你不被拉走，卡在喊话后开"
+                          },
+                          {
+                            "when": "没有免拉",
+                            "then": "拉人前交减伤，减少被拉走时荆棘之种那一下"
+                          },
+                          {
+                            "when": "已经被拉走",
+                            "then": "镇山河能挡掉落点的致死伤害，人还是会被拉走"
+                          }
+                        ],
+                        "default": "免拉开早了就浪费，留在拉人最密的那几轮"
+                      }
+                    }
                   }
                 }
               ]
@@ -1723,7 +2560,24 @@
                       "6 层：定身、封技能",
                       "动一下或跳一下消层"
                     ],
-                    "notes": "荆棘之地挂在每个人身上；站定就叠，动一动就消，6 层会变成荆棘裹身。"
+                    "notes": "荆棘之地挂在每个人身上；站定就叠，动一动就消，6 层会变成荆棘裹身。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "荆棘之地",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 6,
+                          "unit": "stacks"
+                        },
+                        "onMax": "荆棘裹身",
+                        "action": "原地站五秒叠一层；移动或起跳能消层。6 层会被定身、封技能还持续掉血"
+                      }
+                    }
                   }
                 }
               ]
@@ -1752,7 +2606,19 @@
                       "拉人撞上时躲障碍后"
                     ],
                     "notes": "种子在点名的人身上倒数；爆发以他当时的位置为圆心，离得越远越轻。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "当前一仇"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 },
                 {
@@ -1774,7 +2640,25 @@
                       "被点的出大团单站",
                       "状态结束变潜伏之种"
                     ],
-                    "notes": "带荆棘之种的人会在自身周围 5 尺持续炸；他离开人群，别人也别凑过去。"
+                    "notes": "带荆棘之种的人会在自身周围 5 尺持续炸；他离开人群，别人也别凑过去。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1797,7 +2681,25 @@
                       "死后留一滩毒液"
                     ],
                     "notes": "巨蜂从场地边缘的固定位置里随机一处刷出；击杀后原地留下毒液。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "巨蜂",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "T 先接住拉离人群，DPS 先集火；死后原地留毒液，留给带潜伏之种的人踩"
+                      }
+                    }
                   }
                 },
                 {
@@ -1819,7 +2721,19 @@
                       "带潜伏之种的人连吸 5 次",
                       "没种子乱踩会叠汲毒"
                     ],
-                    "notes": "毒液是巨蜂死亡后留下的圆形区域；带潜伏之种的人踩 5 次能消掉种子，没种子的人会叠汲毒。"
+                    "notes": "毒液是巨蜂死亡后留下的圆形区域；带潜伏之种的人踩 5 次能消掉种子，没种子的人会叠汲毒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "巨蜂倒下会留一滩毒液，先别一窝蜂踩上去。",
+                          "带潜伏之种的人一人认一滩，站进去连续吸收五次；一滩只算一个人。",
+                          "没有种子的别踩：连踩五次会叠汲毒，之后毒伤越来越疼，最多二十层。",
+                          "毒液刚出现先等它稳定几秒再踩，别站在边上急着吸。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1842,7 +2756,25 @@
                       "别让蜂吃到毒液"
                     ],
                     "notes": "后半段每次刷两只；击杀越慢，留下的毒液越多。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "巨蜂",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "两个 T 分别拉住；DPS 先集火秒一只再秒另一只；别让蜂吃到地上的毒液"
+                      }
+                    }
                   }
                 }
               ]
@@ -1870,7 +2802,19 @@
                       "定身结束按住 W",
                       "跑出十尺伤害圈"
                     ],
-                    "notes": "被拉到藤蔓落点后先定身几秒，定身结束再给两三秒离开；十尺内会被致死伤害打中。"
+                    "notes": "被拉到藤蔓落点后先定身几秒，定身结束再给两三秒离开；十尺内会被致死伤害打中。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "boss 喊话马上停手，准备被拉",
+                          "被拉到一点并定身几秒，技能也放不出来",
+                          "定身结束按住 W 一直往圈外跑",
+                          "跑出十尺范围；定身结束到伤害落下还有两三秒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1892,7 +2836,28 @@
                       "或开千蝶、上将、青霄等免拉",
                       "被拉走则定身结束就跑"
                     ],
-                    "notes": "障碍后面能挡住拉人；免拉技能要在喊话之后、拉人之前开。"
+                    "notes": "障碍后面能挡住拉人；免拉技能要在喊话之后、拉人之前开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "听到拉人喊话",
+                            "then": "贴到场边石头或障碍后面卡掉视线"
+                          },
+                          {
+                            "when": "有免拉技能",
+                            "then": "千蝶、上将、青霄飞羽、锻骨、无相、笑醉狂能在喊话后、拉人前开"
+                          },
+                          {
+                            "when": "已经被拉走",
+                            "then": "定身结束按住 W 跑，镇山河可挡掉落点的致死伤害"
+                          }
+                        ],
+                        "default": "障碍后面要贴紧，露半个身子还是会被拉走"
+                      }
+                    }
                   }
                 },
                 {
@@ -1914,7 +2879,28 @@
                       "大团提前开减伤或山河",
                       "拉完先出圈再管蜂"
                     ],
-                    "notes": "拉人可能和寄生之种、荆棘之种、巨蜂同时发生；先处理最容易减员的那一项。"
+                    "notes": "拉人可能和寄生之种、荆棘之种、巨蜂同时发生；先处理最容易减员的那一项。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点的是带寄生之种的 T",
+                            "then": "提前到障碍后面，别被拉回人群炸"
+                          },
+                          {
+                            "when": "大团身上有多个荆棘之种",
+                            "then": "提前开减伤或镇山河"
+                          },
+                          {
+                            "when": "巨蜂常在拉人后马上刷新",
+                            "then": "治疗提前给群减，T 留群拉"
+                          }
+                        ],
+                        "default": "被拉走后先离开十尺伤害圈，再去管巨蜂"
+                      }
+                    }
                   }
                 }
               ]
@@ -1977,7 +2963,28 @@
                       "对队友用：清一层",
                       "对尸变者用：直接重伤"
                     ],
-                    "notes": "入场先拿药，每次拉脱重拿；药对 boss、玩家和已经尸变的人效果不同。"
+                    "notes": "入场先拿药，每次拉脱重拿；药对 boss、玩家和已经尸变的人效果不同。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "boss 身上尸毒叠到五六层",
+                            "then": "按小队轮流对 boss 用解药，清一层"
+                          },
+                          {
+                            "when": "玩家自己尸毒高了",
+                            "then": "点自己或点队友用解药，消掉一层"
+                          },
+                          {
+                            "when": "有人到九层尸变，开始打自己人",
+                            "then": "直接用解药把他重伤止损"
+                          }
+                        ],
+                        "default": "开场先找曲云拿血毒盅解散，每次拉脱重来都要重拿"
+                      }
+                    }
                   }
                 },
                 {
@@ -1999,7 +3006,15 @@
                       "每层持续掉血",
                       "T 交减伤，治疗盯紧"
                     ],
-                    "notes": "荆棘毒刺叠在 T 身上，层数越高持续掉血越疼；远程普攻拉不开距离。"
+                    "notes": "荆棘毒刺叠在 T 身上，层数越高持续掉血越疼；远程普攻拉不开距离。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "唐书雁的普攻对当前 T 叠荆棘毒刺，每层持续掉血",
+                        "do": "T 交减伤，治疗盯紧；层数越高掉血越快，别等血线见底才交"
+                      }
+                    }
                   }
                 },
                 {
@@ -2021,7 +3036,28 @@
                       "连弩：点掉离它近的",
                       "毒刹：近就群，远就带开"
                     ],
-                    "notes": "千机变落点决定能不能群；重弩伤害最高，够不到就先把它点掉。"
+                    "notes": "千机变落点决定能不能群；重弩伤害最高，够不到就先把它点掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "千机变落地变成重弩",
+                            "then": "伤害最高会点人，近战够不到就让远程第一时间点掉"
+                          },
+                          {
+                            "when": "变成连弩",
+                            "then": "一直打离它最近的人，安排能打到的人清掉"
+                          },
+                          {
+                            "when": "变成毒刹",
+                            "then": "近点就一起群掉；刷新在远处就先带 boss 挪开"
+                          }
+                        ],
+                        "default": "千机变没变形时打不了，先别动手，等它变"
+                      }
+                    }
                   }
                 },
                 {
@@ -2043,7 +3079,15 @@
                       "每 3 秒持续掉血",
                       "带状态的人会被追命箭瞄"
                     ],
-                    "notes": "凝定追命挂在被夺魄箭点中的人身上；之后追命箭会优先找带状态的人。"
+                    "notes": "凝定追命挂在被夺魄箭点中的人身上；之后追命箭会优先找带状态的人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "夺魄箭命中挂凝定追命，每 3 秒掉血，带状态的人会被追命箭瞄",
+                        "do": "被点的人分散别站成一条线；带状态的人往大团方向站，追命箭要有人帮挡"
+                      }
+                    }
                   }
                 },
                 {
@@ -2065,7 +3109,26 @@
                       "被点的人前面要有人挡",
                       "没人挡就吃巨额伤害"
                     ],
-                    "notes": "追命箭沿着被点玩家的正面方向射出；前面有队友就能帮他接下这一箭。"
+                    "notes": "追命箭沿着被点玩家的正面方向射出；前面有队友就能帮他接下这一箭。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被追命箭点到的人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 3,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2088,7 +3151,19 @@
                       "连转 3 次，共 4 下"
                     ],
                     "notes": "每一下从上一下的扇形转向约 60 度；站在扇形侧面，跟着它转的方向绕。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条 3 秒后，正面第一下暴雨梨花针",
+                          "先离开正面，可以趁读条从正面穿到背后",
+                          "每一下从上一下顺时针或逆时针转约 60 度，连转 3 次",
+                          "一共 4 下，别只躲第一下就回正面"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2110,7 +3185,23 @@
                       "读条结束立刻出 6 尺",
                       "中招叠 3 层尸毒"
                     ],
-                    "notes": "读条期间会被子母爪往 boss 身边拉；十人在读条结束的瞬间就结算六尺范围伤害。"
+                    "notes": "读条期间会被子母爪往 boss 身边拉；十人在读条结束的瞬间就结算六尺范围伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "唐书雁"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2138,7 +3229,19 @@
                       "动画结束有硬直",
                       "T 接稳再开输出"
                     ],
-                    "notes": "转阶段会把全团定住；动画结束 boss 有短暂硬直，T 要先把面向和仇恨接稳。"
+                    "notes": "转阶段会把全团定住；动画结束 boss 有短暂硬直，T 要先把面向和仇恨接稳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "转阶段全团被定身，等剧情动画放完",
+                          "T 趁动画结束先把 boss 面向拉到背对人群",
+                          "动画结束 boss 有硬直，DPS 别贴主 T 站",
+                          "转场回来仇恨容易丢，T 用强制嘲讽接稳后再开输出"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2161,7 +3264,30 @@
                       "其他人不站正面"
                     ],
                     "notes": "尸人阶段 boss 的普攻变成正面大扇形；T 把面向拉背对，其他人只站背后。",
-                    "angle": 140
+                    "angle": 140,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "唐书雁"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 140,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2184,7 +3310,23 @@
                       "引到人群外集火"
                     ],
                     "notes": "守卫没有仇恨，沿直线横穿场地；玩家靠近才会被它追，抓到人会定身并可能叠尸毒。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "add",
+                          "name": "灵蛇宫守卫",
+                          "n": {
+                            "n": 3,
+                            "unit": "adds"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -2206,7 +3348,27 @@
                       "周围 5 尺连续炸",
                       "共 3 轮，其他人远离"
                     ],
-                    "notes": "被点名的玩家会被定身，boss 在他周围 5 尺连续造成伤害；一共三轮，每轮都要远离。"
+                    "notes": "被点名的玩家会被定身，boss 在他周围 5 尺连续造成伤害；一共三轮，每轮都要远离。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "others",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2228,7 +3390,19 @@
                       "连打 4 下",
                       "减伤提前交"
                     ],
-                    "notes": "狂尸蔓藤针对当前 T，读条 3 秒后定身并连续攻击 4 下；减伤和治疗要提前到位。"
+                    "notes": "狂尸蔓藤针对当前 T，读条 3 秒后定身并连续攻击 4 下；减伤和治疗要提前到位。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "boss 读条 3 秒，治疗提前把 T 的血抬满并挂减伤",
+                          "T 被定住不能动，硬吃连打 4 下",
+                          "狂尸蔓藤期间别换仇，免得第二个 T 也被点",
+                          "打完后 T 的血线稳定了再接下一轮"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2250,7 +3424,22 @@
                       "命中被击飞",
                       "离开正面，T 重新拉面向"
                     ],
-                    "notes": "这是正面大扇形；被命中会被击飞，T 每次放完都要重新把面向拉背对。"
+                    "notes": "这是正面大扇形；被命中会被击飞，T 每次放完都要重新把面向拉背对。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "唐书雁"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2272,7 +3461,15 @@
                       "解药把层数压住",
                       "别攒到 9 层尸变"
                     ],
-                    "notes": "每次怨气满溢都会给全团各加 2 层尸毒；层数过四层就该用解药压。"
+                    "notes": "每次怨气满溢都会给全团各加 2 层尸毒；层数过四层就该用解药压。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "全场掉血，每人加 2 层尸毒；治疗提前抬满，全团用解药压住层数，别攒到九层尸变"
+                      }
+                    }
                   }
                 }
               ]
@@ -2323,7 +3520,28 @@
                       "对队友用：清一层",
                       "对尸变者用：直接重伤"
                     ],
-                    "notes": "入场先拿药，每次拉脱重拿；药对 boss、玩家和已经尸变的人效果不同。"
+                    "notes": "入场先拿药，每次拉脱重拿；药对 boss、玩家和已经尸变的人效果不同。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "boss 身上尸毒叠到五六层",
+                            "then": "按小队轮流对 boss 用解药，清一层"
+                          },
+                          {
+                            "when": "玩家自己尸毒高了",
+                            "then": "点自己或点队友用解药，消掉一层"
+                          },
+                          {
+                            "when": "有人到九层尸变，开始打自己人",
+                            "then": "直接用解药把他重伤止损"
+                          }
+                        ],
+                        "default": "开场先找曲云拿血毒盅解散，每次拉脱重来都要重拿"
+                      }
+                    }
                   }
                 },
                 {
@@ -2345,7 +3563,15 @@
                       "每层持续掉血",
                       "T 交减伤，治疗盯紧"
                     ],
-                    "notes": "荆棘毒刺叠在 T 身上，层数越高持续掉血越疼；远程普攻拉不开距离。"
+                    "notes": "荆棘毒刺叠在 T 身上，层数越高持续掉血越疼；远程普攻拉不开距离。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "唐书雁的普攻对当前 T 叠荆棘毒刺，每层持续掉血",
+                        "do": "T 交减伤，治疗盯紧；层数越高掉血越快，别等血线见底才交"
+                      }
+                    }
                   }
                 },
                 {
@@ -2367,7 +3593,28 @@
                       "连弩：点掉离它近的",
                       "毒刹：近就群，远就带开"
                     ],
-                    "notes": "千机变落点决定能不能群；重弩伤害最高，够不到就先把它点掉。"
+                    "notes": "千机变落点决定能不能群；重弩伤害最高，够不到就先把它点掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "千机变落地变成重弩",
+                            "then": "伤害最高会点人，近战够不到就让远程第一时间点掉"
+                          },
+                          {
+                            "when": "变成连弩",
+                            "then": "一直打离它最近的人，安排能打到的人清掉"
+                          },
+                          {
+                            "when": "变成毒刹",
+                            "then": "近点就一起群掉；刷新在远处就先带 boss 挪开"
+                          }
+                        ],
+                        "default": "千机变没变形时打不了，先别动手，等它变"
+                      }
+                    }
                   }
                 },
                 {
@@ -2389,7 +3636,15 @@
                       "每 3 秒持续掉血",
                       "带状态的人会被追命箭瞄"
                     ],
-                    "notes": "凝定追命挂在被夺魄箭点中的人身上；之后追命箭会优先找带状态的人。"
+                    "notes": "凝定追命挂在被夺魄箭点中的人身上；之后追命箭会优先找带状态的人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "夺魄箭命中挂凝定追命，每 3 秒掉血，带状态的人会被追命箭瞄",
+                        "do": "被点的人分散别站成一条线；带状态的人往大团方向站，追命箭要有人帮挡"
+                      }
+                    }
                   }
                 },
                 {
@@ -2411,7 +3666,26 @@
                       "被点的人前面要有人挡",
                       "没人挡就吃巨额伤害"
                     ],
-                    "notes": "追命箭沿着被点玩家的正面方向射出；前面有队友就能帮他接下这一箭。"
+                    "notes": "追命箭沿着被点玩家的正面方向射出；前面有队友就能帮他接下这一箭。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被追命箭点到的人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 3,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2434,7 +3708,19 @@
                       "连转 3 次，共 4 下"
                     ],
                     "notes": "每一下从上一下的扇形转向约 60 度；站在扇形侧面，跟着它转的方向绕。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条 3 秒后，正面第一下暴雨梨花针",
+                          "先离开正面，可以趁读条从正面穿到背后",
+                          "每一下从上一下顺时针或逆时针转约 60 度，连转 3 次",
+                          "一共 4 下，别只躲第一下就回正面"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2456,7 +3742,23 @@
                       "读条结束还会多拉一次",
                       "等约 1 秒出 6 尺伤害再回"
                     ],
-                    "notes": "二十五人在施法结束后还会再拉一次，然后约 1 秒才结算 6 尺范围的伤害并叠 3 层尸毒。"
+                    "notes": "二十五人在施法结束后还会再拉一次，然后约 1 秒才结算 6 尺范围的伤害并叠 3 层尸毒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "唐书雁"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2484,7 +3786,19 @@
                       "动画结束有硬直",
                       "T 接稳再开输出"
                     ],
-                    "notes": "转阶段会把全团定住；动画结束 boss 有短暂硬直，T 要先把面向和仇恨接稳。"
+                    "notes": "转阶段会把全团定住；动画结束 boss 有短暂硬直，T 要先把面向和仇恨接稳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "转阶段全团被定身，等剧情动画放完",
+                          "T 趁动画结束先把 boss 面向拉到背对人群",
+                          "动画结束 boss 有硬直，DPS 别贴主 T 站",
+                          "转场回来仇恨容易丢，T 用强制嘲讽接稳后再开输出"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2507,7 +3821,30 @@
                       "其他人不站正面"
                     ],
                     "notes": "尸人阶段 boss 的普攻变成正面大扇形；T 把面向拉背对，其他人只站背后。",
-                    "angle": 140
+                    "angle": 140,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "唐书雁"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 140,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2530,7 +3867,23 @@
                       "引到人群外集火"
                     ],
                     "notes": "守卫没有仇恨，沿直线横穿场地；玩家靠近才会被它追，抓到人会定身并可能叠尸毒。",
-                    "count": 7
+                    "count": 7,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "add",
+                          "name": "灵蛇宫守卫",
+                          "n": {
+                            "n": 7,
+                            "unit": "adds"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -2552,7 +3905,27 @@
                       "周围 5 尺每轮炸 4 下",
                       "共 3 轮，其他人远离"
                     ],
-                    "notes": "被点名的玩家会被定身，boss 在他周围 5 尺每轮连续造成 4 次伤害；一共三轮，每轮都要远离。"
+                    "notes": "被点名的玩家会被定身，boss 在他周围 5 尺每轮连续造成 4 次伤害；一共三轮，每轮都要远离。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "others",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2574,7 +3947,19 @@
                       "连打 5 下",
                       "减伤提前交"
                     ],
-                    "notes": "狂尸蔓藤针对当前 T，读条 3 秒后定身并连续攻击 5 下；减伤和治疗要提前到位。"
+                    "notes": "狂尸蔓藤针对当前 T，读条 3 秒后定身并连续攻击 5 下；减伤和治疗要提前到位。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "boss 读条 3 秒，治疗提前把 T 的血抬满并挂减伤",
+                          "T 被定住不能动，硬吃连打 5 下",
+                          "狂尸蔓藤期间别换仇，免得第二个 T 也被点",
+                          "打完后 T 的血线稳定了再接下一轮"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2596,7 +3981,22 @@
                       "命中被击飞",
                       "离开正面，T 重新拉面向"
                     ],
-                    "notes": "这是正面大扇形；被命中会被击飞，T 每次放完都要重新把面向拉背对。"
+                    "notes": "这是正面大扇形；被命中会被击飞，T 每次放完都要重新把面向拉背对。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "唐书雁"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2618,7 +4018,15 @@
                       "解药把层数压住",
                       "别攒到 9 层尸变"
                     ],
-                    "notes": "每次怨气满溢都会给全团各加 2 层尸毒；层数过四层就该用解药压。"
+                    "notes": "每次怨气满溢都会给全团各加 2 层尸毒；层数过四层就该用解药压。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "全场掉血，每人加 2 层尸毒；治疗提前抬满，全团用解药压住层数，别攒到九层尸变"
+                      }
+                    }
                   }
                 },
                 {
@@ -2640,7 +4048,15 @@
                       "随后全团要立刻分散",
                       "隐身轮次清守卫、解尸毒"
                     ],
-                    "notes": "山河同时挡住伤害和尸毒；第一次隐身前的怨气满溢放完就要分散，治疗最难抬血，山河用在这里最值。"
+                    "notes": "山河同时挡住伤害和尸毒；第一次隐身前的怨气满溢放完就要分散，治疗最难抬血，山河用在这里最值。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "镇山河留给第一次隐身前的怨气满溢，能同时挡掉伤害和尸毒",
+                        "do": "之后全团要立刻分散；第一次到第二次隐身之间清守卫、解尸毒"
+                      }
+                    }
                   }
                 }
               ]

@@ -65,7 +65,19 @@
                       "站在长条覆盖处的人往左右横移，走到相邻长条之间的空档。",
                       "往空档走时别顺着长条的方向退，容易被追着扫。"
                     ],
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "四周符箓亮起时，长条从场地四周的符箓射向场内，三条会交叉在一起。",
+                          "先撤出脚底的长条预警；站在长条覆盖处的人往左右横移，走到相邻长条之间的空档。",
+                          "别顺着长条的方向跑，要往左右两侧挪出去。",
+                          "中招会被晕住，躲开这一轮再回去输出。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -92,7 +104,21 @@
                       "圈落地后会留一段时间，一直打出伤害。",
                       "带圈的人先出大团，把圈放在场边空地。"
                     ],
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones",
+                          "op": "gte"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -122,7 +148,20 @@
                     "notes": [
                       "剑环从场边冒出，一圈圈向中心收拢。",
                       "正中的太极小圈是省事的规避点，提早进去紧贴中心站定。"
-                    ]
+                    ],
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "太极小圈"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "太极小圈"
+                      }
+                    }
                   }
                 }
               ]
@@ -182,7 +221,24 @@
                       "站在长条覆盖处的人往左右两侧横移，离开预警范围。",
                       "中招会被控住；有免控能提早开，但别停在预警里不走。"
                     ],
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "玉在香面前亮起长条预警",
+                            "then": "立刻往左右横移，先撤出长条覆盖的地面"
+                          },
+                          {
+                            "when": "中了长条",
+                            "then": "会被控住；有免控就提早开，别停在预警里不走"
+                          }
+                        ],
+                        "default": "躲完别立刻回她正前方，从侧面绕回去输出"
+                      }
+                    }
                   }
                 },
                 {
@@ -211,7 +267,23 @@
                       "范围里会吃到伤害并被击退。",
                       "近战提早退出十尺，别等红圈亮了才动。"
                     ],
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "玉在香"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -244,7 +316,18 @@
                       "三根木柱在场地内，靠近就会吃到灼烧。",
                       "玉在香闪到身前时，被点的会被踹向木柱，免控也挡不住。",
                       "落到木柱旁马上向外走，别让灼烧层数叠起来。"
-                    ]
+                    ],
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsHazard",
+                      "facts": {
+                        "pillars": {
+                          "n": 3,
+                          "unit": "pillars"
+                        },
+                        "danger": "body"
+                      }
+                    }
                   }
                 }
               ]
@@ -305,7 +388,26 @@
                       "离他越近，绕到背后的路就越短。",
                       "中招会被减速；看见扇形就挪，别原地读条。"
                     ],
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "韦人杰"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -332,7 +434,22 @@
                       "其余人先转火打掉符牢，把队友放出来。",
                       "符牢打掉后，被关的人就能继续走位。"
                     ],
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "符牢"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "队友"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -364,7 +481,18 @@
                       "技能会把玩家推到中线两侧，并一直打出伤害。",
                       "先认清自己落在哪半场，马上走去另一边。",
                       "换好半场后，等奶妈驱散身上的负面状态。"
-                    ]
+                    ],
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "被推的玩家"
+                        },
+                        "to": "oppositeHalf"
+                      }
+                    }
                   }
                 }
               ]

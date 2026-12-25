@@ -76,7 +76,19 @@
                       "落地再回身输出"
                     ],
                     "notes": "青冥曲以首领为中心放出大范围音波。看到读条先挂扶摇，读条过半起跳，躲过去再回身输出。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "苏凤楼"
+                        },
+                        "act": "jump",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -102,7 +114,19 @@
                       "解控可以解掉"
                     ],
                     "notes": "叹月调在每个人脚下落一个圈。看到圈就往外走，别等它炸开；被炸到会眩晕，解控技能可以解掉。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "叹月调让场上每个人脚下都出现一个圈——人人都有，各走各的。",
+                          "圈一出现就立刻往外走，别站原地等它炸开；被炸到会眩晕，手里有解控就及时交。",
+                          "往外走时避开队友，别把圈叠到别人脚下。",
+                          "炸到会眩晕，紧接着的剑法最容易躲不开，先把脚下让开。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -134,7 +158,23 @@
                       "其他人往两侧让"
                     ],
                     "notes": "定风斩会挑一名玩家，首领直接冲到他身前斩击。被点的人先离开原地，其他人往两侧让开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "苏凤楼"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被定风斩点名的人"
+                        },
+                        "dest": "open",
+                        "cause": "定风斩"
+                      }
+                    }
                   }
                 },
                 {
@@ -160,7 +200,22 @@
                       "别站正面输出"
                     ],
                     "notes": "霜寒剑朝首领正面铺开扇形。看到自己站扇形里就往两侧走，等剑气压过去再回身。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "苏凤楼"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -210,7 +265,19 @@
                       "落地再回身输出"
                     ],
                     "notes": "青冥曲以首领为中心放出大范围音波。看到读条先挂扶摇，读条过半起跳，躲过去再回身输出。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "苏凤楼"
+                        },
+                        "act": "jump",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -236,7 +303,20 @@
                       "解控可以解掉"
                     ],
                     "notes": "叹月调在每个人脚下落一个圈。看到圈就往外走，别等它炸开；被炸到会眩晕，解控技能可以解掉。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "叹月调会在每个人脚下落一个圈——人人都有，各走各的。",
+                          "看到圈立刻往外走，别停原地等它炸。",
+                          "被炸到会眩晕；解控技能别捏着，及时交。",
+                          "往外走时绕开队友，别把圈带到人堆里。",
+                          "被炸晕的人动不了，紧接着的剑法就容易吃满。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -268,7 +348,23 @@
                       "其他人往两侧让"
                     ],
                     "notes": "定风斩会挑一名玩家，首领直接冲到他身前斩击。被点的人先离开原地，其他人往两侧让开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "苏凤楼"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被定风斩点名的人"
+                        },
+                        "dest": "open",
+                        "cause": "定风斩"
+                      }
+                    }
                   }
                 },
                 {
@@ -294,7 +390,22 @@
                       "别站正面输出"
                     ],
                     "notes": "霜寒剑朝首领正面铺开扇形。看到自己站扇形里就往两侧走，等剑气压过去再回身。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "苏凤楼"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -361,7 +472,22 @@
                       "别顺着长边跑"
                     ],
                     "notes": "化骨飞刃朝首领正面放出长条矩形。看到预警就往矩形两侧走，别顺长边跑；被打中会叠易伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "韩敬青"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -393,7 +519,25 @@
                       "中蛊的人来踩绿圈"
                     ],
                     "notes": "蛊尸侍从一次召出四只小怪。每打掉一只，原地留下一个解蛊绿圈；先清小怪，绿圈留给中蛊队友。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蛊尸侍从",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每打掉一只原地留一个解蛊绿圈，留给中蛊队友；先转火清小怪"
+                      }
+                    }
                   }
                 },
                 {
@@ -420,7 +564,25 @@
                       "去踩绿圈解蛊"
                     ],
                     "notes": "施蛊厄毒会挑一名玩家种蛊。中蛊后很快就会尸化，期间还会传染给身边的队友；被点的人先离开人群，再去踩蛊尸侍从留下的绿圈。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "中蛊的人",
+                            "to": "身边队友",
+                            "verb": "靠得太近会传染"
+                          },
+                          {
+                            "from": "中蛊的人",
+                            "to": "蛊尸侍从留下的绿圈",
+                            "verb": "踩绿圈解蛊"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -470,7 +632,22 @@
                       "别顺着长边跑"
                     ],
                     "notes": "化骨飞刃朝首领正面放出长条矩形。看到预警就往矩形两侧走，别顺长边跑；被打中会叠易伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "韩敬青"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -502,7 +679,25 @@
                       "中蛊的人来踩绿圈"
                     ],
                     "notes": "蛊尸侍从一次召出四只小怪。每打掉一只，原地留下一个解蛊绿圈；先清小怪，绿圈留给中蛊队友。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蛊尸侍从",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每打掉一只原地留一个解蛊绿圈，留给中蛊队友；先转火清小怪"
+                      }
+                    }
                   }
                 },
                 {
@@ -528,7 +723,25 @@
                       "去踩绿圈解蛊"
                     ],
                     "notes": "施蛊厄毒会挑一名玩家种蛊。中蛊后很快就会尸化，期间还会传染给身边的队友；被点的人先离开人群，再去踩蛊尸侍从留下的绿圈。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "中蛊的人",
+                            "to": "身边队友",
+                            "verb": "靠得太近会传染"
+                          },
+                          {
+                            "from": "中蛊的人",
+                            "to": "蛊尸侍从留下的绿圈",
+                            "verb": "踩绿圈解蛊"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -597,7 +810,35 @@
                       "别碰中间大圈"
                     ],
                     "notes": "外圈四个小圈各引出一条线连向中央阵眼。四条线各站一人挡住；挡线的人靠近中心，但不要碰中间的大圈。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "输送线",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "intercept",
+                        "by": {
+                          "role": "group",
+                          "name": "四个人",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "at": "scattered",
+                        "need": {
+                          "n": 4,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -625,7 +866,25 @@
                       "清完两波她才落地"
                     ],
                     "notes": "挡线后会出蝴蝶式神，专门追挡线的人。先打自己线上的蝴蝶；第一波清完会全场击退，回线后打第二波。两波清完，藤原夕夏落地。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蝴蝶式神",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每条线一只，只追挡线的人；第一波四只打完会全场击退，回线后打第二波，两波共八只清完藤原夕夏落地"
+                      }
+                    }
                   }
                 },
                 {
@@ -651,7 +910,15 @@
                       "治疗盯着血线"
                     ],
                     "notes": "有人挡线就会持续受到伤害。挡线的人尽量靠近中间大圈但不碰它，让治疗能照顾到四个人；不要为了躲伤害离队。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "挡线的人持续掉血，躲不掉",
+                        "do": "靠近中间让治疗刷到；别为了躲伤害离开线"
+                      }
+                    }
                   }
                 },
                 {
@@ -678,7 +945,22 @@
                       "落地立刻回线"
                     ],
                     "notes": "阵眼中心的大圈会把靠近的人推开，还会定时把全场击退一次。被推开的挡线者落地后马上跑回自己的线，别让线空着。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "by": {
+                          "role": "point",
+                          "name": "中央大圈"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 }
               ]
@@ -710,7 +992,25 @@
                       "把困蛹打掉"
                     ],
                     "notes": "幻·困蛹会锁住一名玩家，使其不能移动、不能放技能。其他人先转火打掉困蛹，被锁的人才能出来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "困蛹",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每次困住一名玩家，不能动也放不了技能；其他人先转火打掉困蛹，被锁的是治疗优先"
+                      }
+                    }
                   }
                 },
                 {
@@ -736,7 +1036,20 @@
                       "别和队友站一起"
                     ],
                     "notes": "咒·天启以场上每名玩家为中心造成范围伤害。读到条就散开，不要抱团；提前挂扶摇，读条过半起跳可以躲过。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "咒·天启会以场上每个人为中心，对本人和身边的人造成伤害——每个人自己就是圆心。",
+                          "读到这个条就散开，别和队友站在一起。",
+                          "提前挂好扶摇，读条过半时起跳，空中躲过爆炸。",
+                          "没跳起来的人离队友远一点，别站在别人身边。",
+                          "近战最容易抱团吃天启；读到条就先散开再跳。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -762,7 +1075,19 @@
                       "被击飞等落地"
                     ],
                     "notes": "咒·符烬以藤原夕夏为中心，把大范围内的人击飞。看到脚下的大圈就往外走；来不及时可以后跳，已经被击飞就等落地。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "藤原夕夏"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -814,7 +1139,35 @@
                       "别碰中间大圈"
                     ],
                     "notes": "外圈四个小圈各引出一条线连向中央阵眼。四条线各站一人挡住；挡线的人靠近中心，但不要碰中间的大圈。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "输送线",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "intercept",
+                        "by": {
+                          "role": "group",
+                          "name": "四个人",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "at": "scattered",
+                        "need": {
+                          "n": 4,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -841,7 +1194,25 @@
                       "清完两波她才落地"
                     ],
                     "notes": "挡线后会出蝴蝶式神，专门追挡线的人。先打自己线上的蝴蝶；第一波清完会全场击退，回线后打第二波。两波清完，藤原夕夏落地。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蝴蝶式神",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每条线一只，只追挡线的人；第一波四只打完会全场击退，回线后打第二波，两波共八只清完藤原夕夏落地"
+                      }
+                    }
                   }
                 },
                 {
@@ -867,7 +1238,15 @@
                       "治疗盯着血线"
                     ],
                     "notes": "有人挡线就会持续受到伤害。挡线的人尽量靠近中间大圈但不碰它，让治疗能照顾到四个人；不要为了躲伤害离队。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "挡线的人持续掉血，躲不掉",
+                        "do": "靠近中间让治疗刷到；别为了躲伤害离开线"
+                      }
+                    }
                   }
                 },
                 {
@@ -894,7 +1273,22 @@
                       "落地立刻回线"
                     ],
                     "notes": "阵眼中心的大圈会把靠近的人推开，还会定时把全场击退一次。被推开的挡线者落地后马上跑回自己的线，别让线空着。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "by": {
+                          "role": "point",
+                          "name": "中央大圈"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 }
               ]
@@ -926,7 +1320,25 @@
                       "把困蛹打掉"
                     ],
                     "notes": "幻·困蛹会锁住一名玩家，使其不能移动、不能放技能。其他人先转火打掉困蛹，被锁的人才能出来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "困蛹",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每次困住一名玩家，不能动也放不了技能；其他人先转火打掉困蛹，被锁的是治疗优先"
+                      }
+                    }
                   }
                 },
                 {
@@ -952,7 +1364,20 @@
                       "别和队友站一起"
                     ],
                     "notes": "咒·天启以场上每名玩家为中心造成范围伤害。读到条就散开，不要抱团；提前挂扶摇，读条过半起跳可以躲过。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "咒·天启以场上每个人为中心炸开——每个人自己就是圆心。",
+                          "读到咒·天启，全团先散开，别和一个队友站同一点。",
+                          "提前挂扶摇，读条过半起跳，空中躲过爆炸。",
+                          "被炸到会掉一大截血，治疗在爆炸后把团血抬起来；读完条再聚回来。",
+                          "落地后再集中，别在爆炸前回到人堆里。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -978,7 +1403,19 @@
                       "被击飞等落地"
                     ],
                     "notes": "咒·符烬以藤原夕夏为中心，把大范围内的人击飞。看到脚下的大圈就往外走；来不及时可以后跳，已经被击飞就等落地。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "藤原夕夏"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]

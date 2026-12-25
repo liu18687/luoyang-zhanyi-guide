@@ -72,7 +72,22 @@
                       "绕到背后"
                     ],
                     "notes": "排浪掌法只扫姜仇封面前的扇形，而且瞬发。平时站在他背后，看到他面向转过来就沿弧线绕回去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "姜仇封"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -97,7 +112,15 @@
                       "一仇硬吃"
                     ],
                     "notes": "分水刀法对当前一仇读条造成伤害，这招断不了。一仇交减伤硬吃，治疗提前看好他的血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "分水刀法只打当前一仇，读条断不了",
+                        "do": "一仇交减伤硬吃，治疗提前抬血；别把打断浪费在这招"
+                      }
+                    }
                   }
                 }
               ]
@@ -128,7 +151,20 @@
                       "水里安全"
                     ],
                     "notes": "呼叫支援对陆地上的人造成伤害，并持续灼烧陆地。看到读条就下到水里躲，读完也别急着上岸。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "to": "designated",
+                        "destName": "浅水里",
+                        "via": "run"
+                      }
+                    }
                   }
                 },
                 {
@@ -153,7 +189,20 @@
                       "陆地落脚"
                     ],
                     "notes": "巨浪排空对仍在水里的玩家造成伤害。看到读条就上岸，和呼叫支援的躲法正好相反。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "to": "designated",
+                        "destName": "岸上",
+                        "via": "run"
+                      }
+                    }
                   }
                 }
               ]
@@ -184,7 +233,22 @@
                       "没断会增伤"
                     ],
                     "notes": "痛饮烈酒是读条喝酒，之后姜仇封伤害提高。安排打断，看到读条就交，别让增伤成立。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "姜仇封"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -234,7 +298,22 @@
                       "绕到背后"
                     ],
                     "notes": "排浪掌法只扫姜仇封面前扇形，瞬发。平时站背后，看他面向转过来就沿弧线绕回去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "姜仇封"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -259,7 +338,15 @@
                       "一仇硬吃"
                     ],
                     "notes": "分水刀法对当前一仇读条造成伤害，断不了。一仇交减伤硬吃，治疗提前看住他的血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "分水刀法只打当前一仇，读条断不了",
+                        "do": "一仇交减伤硬吃，治疗提前抬血；别把打断浪费在这招"
+                      }
+                    }
                   }
                 }
               ]
@@ -290,7 +377,20 @@
                       "水里安全"
                     ],
                     "notes": "呼叫支援打陆地上的人并持续灼烧陆地。看到读条就下到水里躲，读完也别急着上岸。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "to": "designated",
+                        "destName": "浅水里",
+                        "via": "run"
+                      }
+                    }
                   }
                 },
                 {
@@ -315,7 +415,20 @@
                       "陆地落脚"
                     ],
                     "notes": "巨浪排空对仍在水里的玩家造成伤害。看到读条就上岸，躲法和呼叫支援相反。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "to": "designated",
+                        "destName": "岸上",
+                        "via": "run"
+                      }
+                    }
                   }
                 }
               ]
@@ -346,7 +459,22 @@
                       "没断会增伤"
                     ],
                     "notes": "痛饮烈酒读条喝酒，之后姜仇封伤害提高。安排打断，看到读条就交，别让增伤成立。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "姜仇封"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -410,7 +538,19 @@
                       "后跳或聂云"
                     ],
                     "notes": "无上剑意是开场技能，以魏宗明为中心，对周围的人造成伤害并击退。看到预警先离开范围，来不及就卡时机后跳或聂云。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -441,7 +581,22 @@
                       "往两侧躲开"
                     ],
                     "notes": "三连突刺朝魏宗明当前面向的矩形范围连刺三剑，命中会被击退。看到预警往两侧横移，别顺矩形后退。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -466,7 +621,23 @@
                       "背对场中"
                     ],
                     "notes": "追魂冲向离魏宗明最远的人，目标是起手瞬间他站的位置。被盯上马上往两侧走开；走不掉就背对场中央，让击退送你回场。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "最远的人"
+                        },
+                        "dest": "open",
+                        "cause": "追魂冲向离魏宗明最远的人，打的是起手瞬间的位置"
+                      }
+                    }
                   }
                 }
               ]
@@ -497,7 +668,19 @@
                       "卡时机后跳"
                     ],
                     "notes": "震心剑意以魏宗明为中心，对周围的人造成伤害并击退。预警亮先离开范围，来不及就卡时机后跳或聂云。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -522,7 +705,19 @@
                       "后跳或聂云"
                     ],
                     "notes": "舍身剑法以场地中间为中心，范围很大。预警亮先往范围外走，实在来不及再用后跳或聂云；被打中会飞出平台。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "场地中间"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -574,7 +769,19 @@
                       "后跳或聂云"
                     ],
                     "notes": "无上剑意开场就放，以魏宗明为中心击退周围。预警亮先离范围，来不及就卡时机后跳或聂云。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -605,7 +812,22 @@
                       "往两侧躲开"
                     ],
                     "notes": "三连突刺朝当前面向的矩形范围连刺三剑，命中会被击退。预警亮往两侧横移，别顺矩形后退。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -630,7 +852,23 @@
                       "背对场中"
                     ],
                     "notes": "追魂冲向离魏宗明最远的人，打的是起手瞬间他站的位置。被盯马上往两侧走开；走不掉就背对场中央接击退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "最远的人"
+                        },
+                        "dest": "open",
+                        "cause": "追魂冲向离魏宗明最远的人，打的是起手瞬间的位置"
+                      }
+                    }
                   }
                 }
               ]
@@ -661,7 +899,19 @@
                       "卡时机后跳"
                     ],
                     "notes": "震心剑意以魏宗明为中心，对周围的人造成伤害并击退。预警亮先离开范围，来不及就卡时机后跳或聂云。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "魏宗明"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -686,7 +936,19 @@
                       "后跳或聂云"
                     ],
                     "notes": "舍身剑法以场地中间为中心，范围很大。预警亮先往范围外走，来不及再用后跳或聂云。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "场地中间"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -749,7 +1011,22 @@
                       "别站正面"
                     ],
                     "notes": "狂龙乱击朝宫傲当前面向快速连打。近战别站正面，绕到他背后输出；被扫到先退开，等这一轮打完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "宫傲"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -774,7 +1051,22 @@
                       "背后落脚"
                     ],
                     "notes": "灭地扫宫傲面前的大片扇形，范围大。看到预警沿弧线绕到他背后，别只往后退半步。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "宫傲"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -805,7 +1097,17 @@
                       "离开脚下范围"
                     ],
                     "notes": "擒龙随机挑一名玩家抓取，造成伤害并击倒。脚下亮起范围先走开，没躲掉就等起身；治疗看好被击倒的人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked"
+                        },
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -830,7 +1132,23 @@
                       "后跳躲开"
                     ],
                     "notes": "乾坤一掷运功后把石头砸向目标，命中会眩晕。看到读条就后跳躲眩晕，伤害可以硬吃；被砸中让治疗补血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "看到宫傲运功",
+                            "then": "准备后跳，躲开眩晕；石头本身的伤害可以硬吃"
+                          },
+                          {
+                            "when": "被石头命中",
+                            "then": "会眩晕，治疗留意被砸中的人"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -861,7 +1179,22 @@
                       "别贴近别站落点"
                     ],
                     "notes": "八荒六合召出八个幻影，先朝八个方向冲一遍；靠近幻影会被蓄力击倒，它们还会一起放乾坤一掷。躲开冲刺路线和石头落点。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宫傲"
+                        },
+                        "shape": "rect",
+                        "n": {
+                          "n": 8,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -913,7 +1246,22 @@
                       "别站正面"
                     ],
                     "notes": "狂龙乱击朝宫傲当前面向快速连打。近战绕到背后输出；被扫到先退开，等这轮打完再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "宫傲"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -938,7 +1286,22 @@
                       "背后落脚"
                     ],
                     "notes": "灭地扫宫傲面前的大片扇形。预警一亮就沿弧线绕到他背后，别只退半步。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "宫傲"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -969,7 +1332,17 @@
                       "离开脚下范围"
                     ],
                     "notes": "擒龙随机挑一名玩家抓取，造成伤害并击倒。脚下亮范围先走，没躲掉就等起身；治疗看好被击倒的人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked"
+                        },
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -994,7 +1367,23 @@
                       "后跳躲开"
                     ],
                     "notes": "乾坤一掷运功后把石头砸向目标，命中会眩晕。看到读条就后跳躲眩晕，伤害可硬吃；被砸中让治疗补血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "看到宫傲运功",
+                            "then": "准备后跳，躲开眩晕；石头本身的伤害可以硬吃"
+                          },
+                          {
+                            "when": "被石头命中",
+                            "then": "会眩晕，治疗留意被砸中的人"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1025,7 +1414,22 @@
                       "别贴近别站落点"
                     ],
                     "notes": "八荒六合召出八个幻影，朝八个方向各冲一遍；靠近会被蓄力击倒，它们还会一起放乾坤一掷。躲开冲刺路线和落点。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宫傲"
+                        },
+                        "shape": "rect",
+                        "n": {
+                          "n": 8,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   }
                 }
               ]

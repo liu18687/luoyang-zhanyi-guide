@@ -65,7 +65,26 @@
                       "背面落脚"
                     ],
                     "notes": "落雪一刀覆盖奚筠面前的180°扇形。站在面前的人沿弧线穿到他背后，别顺着面前往后退。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "奚筠"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "面前180°扇形"
@@ -91,7 +110,30 @@
                       "往两边横移"
                     ],
                     "notes": "风雪两断从奚筠面前朝任意点名的方向铺出一条长矩形；听到「一刀两断」就看脚底，站进长条的人往两边横移。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "奚筠"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点到的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -119,7 +161,22 @@
                       "治疗驱散",
                       "解掉后继续走位"
                     ],
-                    "notes": "含砂指把当前一仇控在原地。治疗看见一仇被晕就马上驱散，其余人别把面向类技能带到一仇脚底。"
+                    "notes": "含砂指把当前一仇控在原地。治疗看见一仇被晕就马上驱散，其余人别把面向类技能带到一仇脚底。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "奚筠"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "治疗"
+                        },
+                        "action": "dispel"
+                      }
+                    }
                   }
                 }
               ]
@@ -166,7 +223,26 @@
                       "背面落脚"
                     ],
                     "notes": "落雪一刀覆盖奚筠面前的180°扇形。站在面前的人沿弧线穿到他背后，别顺着面前往后退。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "奚筠"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "面前180°扇形"
@@ -192,7 +268,30 @@
                       "往两边横移"
                     ],
                     "notes": "风雪两断从奚筠面前朝任意点名的方向铺出一条长矩形；听到「一刀两断」就看脚底，站进长条的人往两边横移。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "奚筠"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点到的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -220,7 +319,22 @@
                       "治疗驱散",
                       "解掉后继续走位"
                     ],
-                    "notes": "含砂指把当前一仇控在原地。治疗看见一仇被晕就马上驱散，其余人别把面向类技能带到一仇脚底。"
+                    "notes": "含砂指把当前一仇控在原地。治疗看见一仇被晕就马上驱散，其余人别把面向类技能带到一仇脚底。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "奚筠"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "治疗"
+                        },
+                        "action": "dispel"
+                      }
+                    }
                   }
                 }
               ]
@@ -276,7 +390,30 @@
                       "往两边横移"
                     ],
                     "notes": "跃首刺任意点一个人，米珊跃到他的身后放出矩形；被点的往矩形两侧走开，其余人别围在落点附近。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "米珊"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点者",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -298,7 +435,22 @@
                       "身边的小扇形",
                       "沿弧线绕出"
                     ],
-                    "notes": "瞬步斩任意点一个人，米珊闪到他身边放出扇形；被点的沿弧线绕到扇面外或米珊背后。"
+                    "notes": "瞬步斩任意点一个人，米珊闪到他身边放出扇形；被点的沿弧线绕到扇面外或米珊背后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "米珊"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -326,7 +478,19 @@
                       "连续落圈",
                       "往空地走"
                     ],
-                    "notes": "飞刃雨会在场上任意连续落下小红圈，看见脚底亮红就走，别站在原地读条。"
+                    "notes": "飞刃雨会在场上任意连续落下小红圈，看见脚底亮红就走，别站在原地读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "小红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -373,7 +537,30 @@
                       "往两边横移"
                     ],
                     "notes": "跃首刺任意点一个人，米珊跃到他的身后放出矩形；被点的往矩形两侧走开，其余人别围在落点附近。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "米珊"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点者",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -395,7 +582,22 @@
                       "身边的小扇形",
                       "沿弧线绕出"
                     ],
-                    "notes": "瞬步斩任意点一个人，米珊闪到他身边放出扇形；被点的沿弧线绕到扇面外或米珊背后。"
+                    "notes": "瞬步斩任意点一个人，米珊闪到他身边放出扇形；被点的沿弧线绕到扇面外或米珊背后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "米珊"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -423,7 +625,19 @@
                       "连续落圈",
                       "往空地走"
                     ],
-                    "notes": "飞刃雨会在场上任意连续落下小红圈，看见脚底亮红就走，别站在原地读条。"
+                    "notes": "飞刃雨会在场上任意连续落下小红圈，看见脚底亮红就走，别站在原地读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "小红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -481,7 +695,19 @@
                       "连续两次"
                     ],
                     "notes": "先躲开雨轻红面前的矩形预警；随后飞出的球会落地变成圆形迷雾，被球撞到就会在原地留下迷雾。整招连续两次，头一次躲完别立刻回原位。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "雨轻红朝点名方向铺出矩形预警，马上往两侧离开",
+                          "矩形后飞出球，别用身体挡，被撞到会在脚底留下迷雾",
+                          "球落地变成圆形迷雾团，立刻远离，别贴着边站",
+                          "整招连续出两次，头一次躲完别回原位，接着处理第二次"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "连续两次"
@@ -512,7 +738,24 @@
                       "离得越远越疼",
                       "全员往首领身边靠"
                     ],
-                    "notes": "归潮结算时全场都会受伤，离雨轻红越远伤害越高；全员站进她6尺内能把伤害降下来。"
+                    "notes": "归潮结算时全场都会受伤，离雨轻红越远伤害越高；全员站进她6尺内能把伤害降下来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "雨轻红身边",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "6尺内伤害降低"
@@ -538,7 +781,26 @@
                       "打掉后出内场"
                     ],
                     "notes": "柔梦把全员拉进内场，雨轻红这期间不受伤害，并召出一只梦蝶；集火打掉梦蝶才能出内场继续打首领。梦蝶在场时全队一直掉血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "梦蝶",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "内场一只梦蝶",
+                        "note": "打掉梦蝶才能出内场；梦蝶在场时全队一直掉血"
+                      }
+                    }
                   },
                   "thresholds": [
                     "内场一只梦蝶"
@@ -590,7 +852,19 @@
                       "连续两次"
                     ],
                     "notes": "先躲开雨轻红面前的矩形预警；随后飞出的球会落地变成圆形迷雾，被球撞到就会在原地留下迷雾。整招连续两次，头一次躲完别立刻回原位。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "雨轻红朝点名方向铺出矩形预警，马上往两侧离开",
+                          "矩形后飞出球，别用身体挡，被撞到会在脚底留下迷雾",
+                          "球落地变成圆形迷雾团，立刻远离，别贴着边站",
+                          "整招连续出两次，头一次躲完别回原位，接着处理第二次"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "连续两次"
@@ -621,7 +895,24 @@
                       "离得越远越疼",
                       "全员往首领身边靠"
                     ],
-                    "notes": "归潮结算时全场都会受伤，离雨轻红越远伤害越高；全员站进她6尺内能把伤害降下来。"
+                    "notes": "归潮结算时全场都会受伤，离雨轻红越远伤害越高；全员站进她6尺内能把伤害降下来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "雨轻红"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "雨轻红身边",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "6尺内伤害降低"
@@ -647,7 +938,26 @@
                       "打掉后出内场"
                     ],
                     "notes": "柔梦把全员拉进内场，雨轻红这期间不受伤害，并召出一只梦蝶；集火打掉梦蝶才能出内场继续打首领。梦蝶在场时全队一直掉血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "梦蝶",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "内场一只梦蝶",
+                        "note": "打掉梦蝶才能出内场；梦蝶在场时全队一直掉血"
+                      }
+                    }
                   },
                   "thresholds": [
                     "内场一只梦蝶"

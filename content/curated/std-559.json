@@ -84,7 +84,27 @@
                       "全团毒刺",
                       "读完前驱散"
                     ],
-                    "notes": "毒雾读完，全团都会挂上一层毒刺，后每秒掉血。奶妈在读完前把毒刺驱散，衣旎也会顺手帮忙。"
+                    "notes": "毒雾读完，全团都会挂上一层毒刺，后每秒掉血。奶妈在读完前把毒刺驱散，衣旎也会顺手帮忙。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "毒刺",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "奶妈在毒雾读完前把团里的毒刺驱散；别攒到下一轮，衣旎也会顺手帮忙",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -109,7 +129,30 @@
                       "随机方向",
                       "不扶摇"
                     ],
-                    "notes": "毒炮会朝随机目标的方向读条，矩形五尺宽二十尺长。看到预警就离开那条直线，不能靠扶摇躲。"
+                    "notes": "毒炮会朝随机目标的方向读条，矩形五尺宽二十尺长。看到预警就离开那条直线，不能靠扶摇躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "巨型尖吻凤"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -142,7 +185,25 @@
                       "救人"
                     ],
                     "notes": "读条结束，被点的人脚下会长出藤蔓并被困住。其他人转火打掉藤蔓，被点的人才恢复行动。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "藤蔓",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "被点的人被定身；其他人转火打掉藤蔓，被点的人才恢复行动"
+                      }
+                    }
                   }
                 },
                 {
@@ -169,7 +230,31 @@
                       "离开落点"
                     ],
                     "notes": "毒雨引导期间，每轮会在两人的位置各落一个五尺圈，一共三轮。站在圈里会吃伤害并叠毒刺，看到脚下出圈就走。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -219,7 +304,27 @@
                       "全团毒刺",
                       "读完前驱散"
                     ],
-                    "notes": "毒雾读完，全团都会挂上一层毒刺，后每秒掉血。奶妈在读完前把毒刺驱散，衣旎也会顺手帮忙。"
+                    "notes": "毒雾读完，全团都会挂上一层毒刺，后每秒掉血。奶妈在读完前把毒刺驱散，衣旎也会顺手帮忙。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "毒刺",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "奶妈在毒雾读完前把团里的毒刺驱散；别攒到下一轮，衣旎也会顺手帮忙",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -244,7 +349,30 @@
                       "随机方向",
                       "不扶摇"
                     ],
-                    "notes": "毒炮会朝随机目标的方向读条，矩形五尺宽二十尺长。看到预警就离开那条直线，不能靠扶摇躲。"
+                    "notes": "毒炮会朝随机目标的方向读条，矩形五尺宽二十尺长。看到预警就离开那条直线，不能靠扶摇躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "巨型尖吻凤"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -277,7 +405,25 @@
                       "救人"
                     ],
                     "notes": "读条结束，被点的人脚下会长出藤蔓并被困住。其他人转火打掉藤蔓，被点的人才恢复行动。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "藤蔓",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "被点的人被定身；其他人转火打掉藤蔓，被点的人才恢复行动"
+                      }
+                    }
                   }
                 },
                 {
@@ -304,7 +450,31 @@
                       "离开落点"
                     ],
                     "notes": "毒雨引导期间，每轮会在两人的位置各落一个五尺圈，一共三轮。站在圈里会吃伤害并叠毒刺，看到脚下出圈就走。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -354,7 +524,27 @@
                       "全团毒刺",
                       "读完前驱散"
                     ],
-                    "notes": "毒雾读完，全团都会挂上一层毒刺，后每秒掉血。奶妈在读完前把毒刺驱散，衣旎也会顺手帮忙。"
+                    "notes": "毒雾读完，全团都会挂上一层毒刺，后每秒掉血。奶妈在读完前把毒刺驱散，衣旎也会顺手帮忙。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "毒刺",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "奶妈在毒雾读完前把团里的毒刺驱散；别攒到下一轮，衣旎也会顺手帮忙",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -379,7 +569,30 @@
                       "随机方向",
                       "不扶摇"
                     ],
-                    "notes": "毒炮会朝随机目标的方向读条，矩形五尺宽二十尺长。看到预警就离开那条直线，不能靠扶摇躲。"
+                    "notes": "毒炮会朝随机目标的方向读条，矩形五尺宽二十尺长。看到预警就离开那条直线，不能靠扶摇躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "巨型尖吻凤"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -412,7 +625,25 @@
                       "救人"
                     ],
                     "notes": "读条结束，被点的人脚下会长出藤蔓并被困住。其他人转火打掉藤蔓，被点的人才恢复行动。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "藤蔓",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "被点的人被定身；其他人转火打掉藤蔓，被点的人才恢复行动"
+                      }
+                    }
                   }
                 },
                 {
@@ -439,7 +670,31 @@
                       "离开落点"
                     ],
                     "notes": "毒雨引导期间，每轮会在两人的位置各落一个五尺圈，一共三轮。站在圈里会吃伤害并叠毒刺，看到脚下出圈就走。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -510,7 +765,30 @@
                       "矩形去回",
                       "离开直线"
                     ],
-                    "notes": "环刃会朝随机玩家方向扫出二十五尺长的矩形，两秒后沿原路扫回来，一共三次。去和回都会打出伤害，站到矩形外。"
+                    "notes": "环刃会朝随机玩家方向扫出二十五尺长的矩形，两秒后沿原路扫回来，一共三次。去和回都会打出伤害，站到矩形外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -536,7 +814,23 @@
                       "低空命中",
                       "扶摇躲开"
                     ],
-                    "notes": "歃血冥刃覆盖桑乔周围三十尺、离地五尺以下的目标。看到读条就扶摇起跳，跳到最高点躲过伤害。"
+                    "notes": "歃血冥刃覆盖桑乔周围三十尺、离地五尺以下的目标。看到读条就扶摇起跳，跳到最高点躲过伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -562,7 +856,28 @@
                       "内圈安全",
                       "扶摇躲小刀"
                     ],
-                    "notes": "环形刀气落在桑乔身前二十到六十尺的范围，站在里面会持续掉血。小刀气会直线飞行并反弹，靠近时扶摇躲开；人应站在内圈。"
+                    "notes": "环形刀气落在桑乔身前二十到六十尺的范围，站在里面会持续掉血。小刀气会直线飞行并反弹，靠近时扶摇躲开；人应站在内圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "inside",
+                        "inner": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "r": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -595,7 +910,30 @@
                       "绕背躲开"
                     ],
                     "notes": "狂影横扫朝一个方向扫出半径三十尺、一百八十度的扇形。看到面向朝自己就绕到背后；它不能扶摇。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -621,7 +959,27 @@
                       "出人群",
                       "扶摇或出 10 尺"
                     ],
-                    "notes": "狂影冲会冲向被点的人，冲撞路径上都会吃伤害。被点的人先出人群，在读条结束前扶摇起跳或跑出十尺，别让惩罚落在人群里。"
+                    "notes": "狂影冲会冲向被点的人，冲撞路径上都会吃伤害。被点的人先出人群，在读条结束前扶摇起跳或跑出十尺，别让惩罚落在人群里。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "狂影冲：被点的人先出人群，读完前扶摇或跑出十尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -647,7 +1005,19 @@
                       "躲开落点"
                     ],
                     "notes": "桑乔隐身后会在随机目标处落下五尺红圈，落地会打出伤害并击飞，一共三次。看到红圈就移开，它不能扶摇。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "桑乔隐去身形",
+                          "三秒后在随机位置落一个五尺红圈，看到脚下出圈就挪开",
+                          "踩进圈会被打飞，红圈不能扶摇",
+                          "再隐再落，一共三次"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -698,7 +1068,30 @@
                       "矩形去回",
                       "离开直线"
                     ],
-                    "notes": "环刃会朝随机玩家方向扫出二十五尺长的矩形，两秒后沿原路扫回来，一共三次。去和回都会打出伤害，站到矩形外。"
+                    "notes": "环刃会朝随机玩家方向扫出二十五尺长的矩形，两秒后沿原路扫回来，一共三次。去和回都会打出伤害，站到矩形外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -724,7 +1117,23 @@
                       "低空命中",
                       "扶摇躲开"
                     ],
-                    "notes": "歃血冥刃覆盖桑乔周围三十尺、离地五尺以下的目标。看到读条就扶摇起跳，跳到最高点躲过伤害。"
+                    "notes": "歃血冥刃覆盖桑乔周围三十尺、离地五尺以下的目标。看到读条就扶摇起跳，跳到最高点躲过伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -750,7 +1159,28 @@
                       "内圈安全",
                       "扶摇躲小刀"
                     ],
-                    "notes": "环形刀气落在桑乔身前二十到六十尺的范围，站在里面会持续掉血。小刀气会直线飞行并反弹，靠近时扶摇躲开；人应站在内圈。"
+                    "notes": "环形刀气落在桑乔身前二十到六十尺的范围，站在里面会持续掉血。小刀气会直线飞行并反弹，靠近时扶摇躲开；人应站在内圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "inside",
+                        "inner": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "r": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -783,7 +1213,30 @@
                       "绕背躲开"
                     ],
                     "notes": "狂影横扫朝一个方向扫出半径三十尺、一百八十度的扇形。看到面向朝自己就绕到背后；它不能扶摇。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -809,7 +1262,27 @@
                       "出人群",
                       "扶摇或出 10 尺"
                     ],
-                    "notes": "狂影冲会冲向被点的人，冲撞路径上都会吃伤害。被点的人先出人群，在读条结束前扶摇起跳或跑出十尺，别让惩罚落在人群里。"
+                    "notes": "狂影冲会冲向被点的人，冲撞路径上都会吃伤害。被点的人先出人群，在读条结束前扶摇起跳或跑出十尺，别让惩罚落在人群里。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "狂影冲：被点的人先出人群，读完前扶摇或跑出十尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -835,7 +1308,19 @@
                       "躲开落点"
                     ],
                     "notes": "桑乔隐身后会在随机目标处落下五尺红圈，落地会打出伤害并击飞，一共三次。看到红圈就移开，它不能扶摇。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "桑乔隐去身形",
+                          "三秒后在随机位置落一个五尺红圈，看到脚下出圈就挪开",
+                          "踩进圈会被打飞，红圈不能扶摇",
+                          "再隐再落，一共三次"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -862,7 +1347,23 @@
                       "T 嘲讽",
                       "打掉蛛丝"
                     ],
-                    "notes": "被点的人出人群；防御心法会拿到缚锁魂断，能在读完前嘲讽，让桑乔跳过去后不放灭。蛛丝被打破也会打断这招。"
+                    "notes": "被点的人出人群；防御心法会拿到缚锁魂断，能在读完前嘲讽，让桑乔跳过去后不放灭。蛛丝被打破也会打断这招。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "所有T"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条期间嘲讽；被点的人先出人群，蛛丝被打掉也能断"
+                      }
+                    }
                   }
                 }
               ]
@@ -913,7 +1414,30 @@
                       "矩形去回",
                       "离开直线"
                     ],
-                    "notes": "环刃会朝随机玩家方向扫出二十五尺长的矩形，两秒后沿原路扫回来，一共三次。去和回都会打出伤害，站到矩形外。"
+                    "notes": "环刃会朝随机玩家方向扫出二十五尺长的矩形，两秒后沿原路扫回来，一共三次。去和回都会打出伤害，站到矩形外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -939,7 +1463,23 @@
                       "低空命中",
                       "扶摇躲开"
                     ],
-                    "notes": "歃血冥刃覆盖桑乔周围三十尺、离地五尺以下的目标。看到读条就扶摇起跳，跳到最高点躲过伤害。"
+                    "notes": "歃血冥刃覆盖桑乔周围三十尺、离地五尺以下的目标。看到读条就扶摇起跳，跳到最高点躲过伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -965,7 +1505,28 @@
                       "内圈安全",
                       "扶摇躲小刀"
                     ],
-                    "notes": "环形刀气落在桑乔身前二十到六十尺的范围，站在里面会持续掉血。小刀气会直线飞行并反弹，靠近时扶摇躲开；人应站在内圈。"
+                    "notes": "环形刀气落在桑乔身前二十到六十尺的范围，站在里面会持续掉血。小刀气会直线飞行并反弹，靠近时扶摇躲开；人应站在内圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "inside",
+                        "inner": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "r": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -998,7 +1559,30 @@
                       "绕背躲开"
                     ],
                     "notes": "狂影横扫朝一个方向扫出半径三十尺、一百八十度的扇形。看到面向朝自己就绕到背后；它不能扶摇。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1024,7 +1608,27 @@
                       "出人群",
                       "扶摇或出 10 尺"
                     ],
-                    "notes": "狂影冲会冲向被点的人，冲撞路径上都会吃伤害。被点的人先出人群，在读条结束前扶摇起跳或跑出十尺，别让惩罚落在人群里。"
+                    "notes": "狂影冲会冲向被点的人，冲撞路径上都会吃伤害。被点的人先出人群，在读条结束前扶摇起跳或跑出十尺，别让惩罚落在人群里。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "狂影冲：被点的人先出人群，读完前扶摇或跑出十尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -1050,7 +1654,19 @@
                       "躲开落点"
                     ],
                     "notes": "桑乔隐身后会在随机目标处落下五尺红圈，落地会打出伤害并击飞，一共三次。看到红圈就移开，它不能扶摇。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "桑乔隐去身形",
+                          "三秒后在随机位置落一个五尺红圈，看到脚下出圈就挪开",
+                          "踩进圈会被打飞，红圈不能扶摇",
+                          "再隐再落，一共三次"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1077,7 +1693,23 @@
                       "T 嘲讽",
                       "打掉蛛丝"
                     ],
-                    "notes": "被点的人出人群；防御心法会拿到缚锁魂断，能在读完前嘲讽，让桑乔跳过去后不放灭。蛛丝被打破也会打断这招。"
+                    "notes": "被点的人出人群；防御心法会拿到缚锁魂断，能在读完前嘲讽，让桑乔跳过去后不放灭。蛛丝被打破也会打断这招。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "桑乔"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "所有T"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条期间嘲讽；被点的人先出人群，蛛丝被打掉也能断"
+                      }
+                    }
                   }
                 },
                 {
@@ -1105,7 +1737,32 @@
                       "别打错"
                     ],
                     "notes": "六个蜘蛛茧里只有三个关着人。被关的人按不同键，茧就会做对应动作；外面的人按动作找出有人的茧打掉，打错会放出小蜘蛛。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "茧在前后挣扎",
+                            "then": "打这个茧，里面关着人"
+                          },
+                          {
+                            "when": "茧在跳跃挣扎",
+                            "then": "打这个茧，里面关着人"
+                          },
+                          {
+                            "when": "茧在四肢撑开",
+                            "then": "打这个茧，里面关着人"
+                          },
+                          {
+                            "when": "茧在旋转摇晃",
+                            "then": "打这个茧，里面关着人"
+                          }
+                        ],
+                        "default": "六个茧里只有三个关着人；看动作找对再打，打错会放出小蜘蛛"
+                      }
+                    }
                   }
                 }
               ]
@@ -1174,7 +1831,23 @@
                       "二段跳",
                       "扶摇躲开"
                     ],
-                    "notes": "厄毒喷涌以悉达罗摩为圆心打十尺内的人。读条结束前二段跳或扶摇，别站在它脚下。"
+                    "notes": "厄毒喷涌以悉达罗摩为圆心打十尺内的人。读条结束前二段跳或扶摇，别站在它脚下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "悉达罗摩"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1201,7 +1874,18 @@
                       "右前矩形"
                     ],
                     "notes": "悉达罗摩会跳到第一仇恨附近，朝左前、正前、右前各放一条矩形。三条都要离开，被打中还会被拉回去补一次厄毒喷涌。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "悉达罗摩跳到第一仇恨五尺内，朝左前、正前、右前三个方向各放一条四尺宽、三十尺长的矩形。",
+                          "三条矩形成扇形排开；看到三条预警就二段跳或扶摇起跳，别站在其中任何一条里。",
+                          "被打中会被拉到首领面前，还会再吃一次厄毒喷涌；站在首领侧面比躲在正面更稳。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1227,7 +1911,23 @@
                       "两尺内踩掉",
                       "毒雾 10 尺"
                     ],
-                    "notes": "蚀骨之花会在每个人附近生成，十秒后变成十尺毒雾。十秒内靠近到两尺内踩破它，别留着毒雾压团血。"
+                    "notes": "蚀骨之花会在每个人附近生成，十秒后变成十尺毒雾。十秒内靠近到两尺内踩破它，别留着毒雾压团血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "蚀骨之花"
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 }
               ]
@@ -1261,7 +1961,26 @@
                       "集火转火"
                     ],
                     "notes": "灵虫出现在场地中间，先打它的人会被追，没人打就追最近的。被盯的人带走，其他人等锁定后再转火，吸血结束前打断生命反哺。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "灵虫",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "五十秒后狂暴",
+                        "note": "先打它的人会被盯；被盯的人带走，吸血结束前打断生命反哺"
+                      }
+                    }
                   }
                 }
               ]
@@ -1311,7 +2030,23 @@
                       "二段跳",
                       "扶摇躲开"
                     ],
-                    "notes": "厄毒喷涌以悉达罗摩为圆心打十尺内的人。读条结束前二段跳或扶摇，别站在它脚下。"
+                    "notes": "厄毒喷涌以悉达罗摩为圆心打十尺内的人。读条结束前二段跳或扶摇，别站在它脚下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "悉达罗摩"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1338,7 +2073,18 @@
                       "右前矩形"
                     ],
                     "notes": "悉达罗摩会跳到第一仇恨附近，朝左前、正前、右前各放一条矩形。三条都要离开，被打中还会被拉回去补一次厄毒喷涌。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "悉达罗摩跳到第一仇恨五尺内，朝左前、正前、右前三个方向各放一条四尺宽、三十尺长的矩形。",
+                          "三条矩形成扇形排开；看到三条预警就二段跳或扶摇起跳，别站在其中任何一条里。",
+                          "被打中会被拉到首领面前，还会再吃一次厄毒喷涌；站在首领侧面比躲在正面更稳。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1364,7 +2110,23 @@
                       "两尺内踩掉",
                       "毒雾 10 尺"
                     ],
-                    "notes": "蚀骨之花会在每个人附近生成，十秒后变成十尺毒雾。十秒内靠近到两尺内踩破它，别留着毒雾压团血。"
+                    "notes": "蚀骨之花会在每个人附近生成，十秒后变成十尺毒雾。十秒内靠近到两尺内踩破它，别留着毒雾压团血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "蚀骨之花"
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 }
               ]
@@ -1398,7 +2160,26 @@
                       "集火转火"
                     ],
                     "notes": "灵虫出现在场地中间，先打它的人会被追，没人打就追最近的。被盯的人带走，其他人等锁定后再转火，吸血结束前打断生命反哺。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "灵虫",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "五十秒后狂暴",
+                        "note": "先打它的人会被盯；被盯的人带走，吸血结束前打断生命反哺"
+                      }
+                    }
                   }
                 },
                 {
@@ -1422,7 +2203,15 @@
                       "先抬团血",
                       "减伤"
                     ],
-                    "notes": "厄毒爆发读条两秒后打全团。奶妈先把团血抬起来，把减伤留在这下或接下来的伤害里。"
+                    "notes": "厄毒爆发读条两秒后打全团。奶妈先把团血抬起来，把减伤留在这下或接下来的伤害里。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条两秒；提前抬团血，减伤留在这下或紧随其后的喷涌"
+                      }
+                    }
                   }
                 },
                 {
@@ -1449,7 +2238,32 @@
                       "承伤组"
                     ],
                     "notes": "噬血灵虫蛊会跳到面前十五尺的落点，圈只有四尺。二十五人普通至少八人一起承伤，英雄改由一人单吃；承伤者会拿到灵虫蛊。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组",
+                          "n": {
+                            "n": 8,
+                            "unit": "people",
+                            "op": "gte"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 8,
+                          "unit": "people"
+                        },
+                        "at": "前方十五尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -1477,7 +2291,19 @@
                       "连续找两次"
                     ],
                     "notes": "悉达罗摩放完毒雾立刻隐身换位，全场伤害会越来越高。让灵虫走到它身边，每次找到都会让它再换一次位置，连续两次就结束。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "悉达罗摩读条两秒后，全场持续掉血，越拖越疼",
+                          "随后悉达罗摩隐身换位置",
+                          "让灵虫走到它身边破隐身，别把灵虫全打掉",
+                          "连续找到两次，这场毒雾就结束"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1527,7 +2353,23 @@
                       "二段跳",
                       "扶摇躲开"
                     ],
-                    "notes": "厄毒喷涌以悉达罗摩为圆心打十尺内的人。读条结束前二段跳或扶摇，别站在它脚下。"
+                    "notes": "厄毒喷涌以悉达罗摩为圆心打十尺内的人。读条结束前二段跳或扶摇，别站在它脚下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "悉达罗摩"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1554,7 +2396,18 @@
                       "右前矩形"
                     ],
                     "notes": "悉达罗摩会跳到第一仇恨附近，朝左前、正前、右前各放一条矩形。三条都要离开，被打中还会被拉回去补一次厄毒喷涌。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "悉达罗摩跳到第一仇恨五尺内，朝左前、正前、右前三个方向各放一条四尺宽、三十尺长的矩形。",
+                          "三条矩形成扇形排开；看到三条预警就二段跳或扶摇起跳，别站在其中任何一条里。",
+                          "被打中会被拉到首领面前，还会再吃一次厄毒喷涌；站在首领侧面比躲在正面更稳。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1580,7 +2433,23 @@
                       "两尺内踩掉",
                       "毒雾 10 尺"
                     ],
-                    "notes": "蚀骨之花会在每个人附近生成，十秒后变成十尺毒雾。十秒内靠近到两尺内踩破它，别留着毒雾压团血。"
+                    "notes": "蚀骨之花会在每个人附近生成，十秒后变成十尺毒雾。十秒内靠近到两尺内踩破它，别留着毒雾压团血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "蚀骨之花"
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 }
               ]
@@ -1614,7 +2483,26 @@
                       "集火转火"
                     ],
                     "notes": "灵虫出现在场地中间，先打它的人会被追，没人打就追最近的。被盯的人带走，其他人等锁定后再转火，吸血结束前打断生命反哺。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "灵虫",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "五十秒后狂暴",
+                        "note": "先打它的人会被盯；被盯的人带走，吸血结束前打断生命反哺"
+                      }
+                    }
                   }
                 },
                 {
@@ -1638,7 +2526,15 @@
                       "先抬团血",
                       "减伤"
                     ],
-                    "notes": "厄毒爆发读条两秒后打全团。奶妈先把团血抬起来，把减伤留在这下或接下来的伤害里。"
+                    "notes": "厄毒爆发读条两秒后打全团。奶妈先把团血抬起来，把减伤留在这下或接下来的伤害里。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条两秒；提前抬团血，减伤留在这下或紧随其后的喷涌"
+                      }
+                    }
                   }
                 },
                 {
@@ -1665,7 +2561,31 @@
                       "承伤组"
                     ],
                     "notes": "噬血灵虫蛊会跳到面前十五尺的落点，圈只有四尺。二十五人普通至少八人一起承伤，英雄改由一人单吃；承伤者会拿到灵虫蛊。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "player",
+                          "name": "承伤者",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "前方十五尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -1693,7 +2613,19 @@
                       "连续找两次"
                     ],
                     "notes": "悉达罗摩放完毒雾立刻隐身换位，全场伤害会越来越高。让灵虫走到它身边，每次找到都会让它再换一次位置，连续两次就结束。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "悉达罗摩读条两秒后，全场持续掉血，越拖越疼",
+                          "随后悉达罗摩隐身换位置",
+                          "让灵虫走到它身边破隐身，别把灵虫全打掉",
+                          "连续找到两次，这场毒雾就结束"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1720,7 +2652,30 @@
                       "移动/跳跃/施法",
                       "对应灵虫吸血"
                     ],
-                    "notes": "承伤的人身上的灵虫蛊会按移动、跳跃、施法三种动作累积。对应种类的灵虫咬到你时才清掉同类蛊毒：吐毒清施法、跳跃清跳跃、移动清移动。"
+                    "notes": "承伤的人身上的灵虫蛊会按移动、跳跃、施法三种动作累积。对应种类的灵虫咬到你时才清掉同类蛊毒：吐毒清施法、跳跃清跳跃、移动清移动。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "吐毒灵虫",
+                            "to": "施法蛊",
+                            "verb": "咬到清掉"
+                          },
+                          {
+                            "from": "跳跃灵虫",
+                            "to": "跳跃蛊",
+                            "verb": "咬到清掉"
+                          },
+                          {
+                            "from": "移动灵虫",
+                            "to": "移动蛊",
+                            "verb": "咬到清掉"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1796,7 +2751,27 @@
                       "留人守瘤"
                     ],
                     "notes": "外场四角的赐恩血瘤各守一株尸腐秽血草。打掉血瘤才让对应的草枯萎；血瘤旁要留人，不然拍击会变快。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "赐恩血瘤",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "其他人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 },
                 {
@@ -1822,7 +2797,24 @@
                       "扶摇跳起",
                       "别被击飞"
                     ],
-                    "notes": "蛊血输送读完，尸腐秽血草会横扫它这一侧大范围，把人击飞并挂持续伤害。读到蛊血输送结束就扶摇起跳，落下时接二段跳保持高度。"
+                    "notes": "蛊血输送读完，尸腐秽血草会横扫它这一侧大范围，把人击飞并挂持续伤害。读到蛊血输送结束就扶摇起跳，落下时接二段跳保持高度。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "add",
+                          "name": "尸腐秽血草"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 40,
+                          "unit": "ft",
+                          "op": "approx"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1849,7 +2841,19 @@
                       "正面拦住",
                       "按好 QTE"
                     ],
-                    "notes": "被点名的人五秒后会被击倒；其他人跳到鬼虫正前方拦住它。拦下来的人要按好 QTE，超时或按错会炸死被点的人。"
+                    "notes": "被点名的人五秒后会被击倒；其他人跳到鬼虫正前方拦住它。拦下来的人要按好 QTE，超时或按错会炸死被点的人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "摄魂鬼虫点一名玩家，被点的人往指定位置走",
+                          "安排一人跳到鬼虫正前方拦住它",
+                          "拦住的人按好 QTE；超时或按错会炸死被点的人",
+                          "QTE 成功后鬼虫落地；打掉它捡起摄魄毒刺"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1875,7 +2879,22 @@
                       "捡起",
                       "扎勇虫"
                     ],
-                    "notes": "摄魂鬼虫被打掉后会留下摄魄毒刺，用互动键捡起来。扎给秽血勇虫能去掉无畏冲锋并让它掉层；二十五人普通起还能用毒刺清毒尸或拉下食腐毒飞虫。"
+                    "notes": "摄魂鬼虫被打掉后会留下摄魄毒刺，用互动键捡起来。扎给秽血勇虫能去掉无畏冲锋并让它掉层；二十五人普通起还能用毒刺清毒尸或拉下食腐毒飞虫。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "摄魄毒刺"
+                        },
+                        "verb": "collect",
+                        "by": {
+                          "role": "group",
+                          "name": "玩家"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1902,7 +2921,27 @@
                       "带出人群",
                       "集火打掉"
                     ],
-                    "notes": "秽血勇虫会追被点名的人。它身上的秽血稳定会一直掉，层数越低自爆越疼；被点的人把它带开，其他人尽快打掉。"
+                    "notes": "秽血勇虫会追被点名的人。它身上的秽血稳定会一直掉，层数越低自爆越疼；被点的人把它带开，其他人尽快打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "秽血勇虫"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "被点名的人把它带出人群"
+                      }
+                    }
                   }
                 },
                 {
@@ -1927,7 +2966,19 @@
                       "立刻挪开",
                       "别贪读条"
                     ],
-                    "notes": "任意血瘤被打破后，场上会不断在玩家脚下落红圈，延迟片刻爆炸。看到脚下出圈就移开，别站在原地读条。"
+                    "notes": "任意血瘤被打破后，场上会不断在玩家脚下落红圈，延迟片刻爆炸。看到脚下出圈就移开，别站在原地读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点玩家"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -1960,7 +3011,19 @@
                       "跟着走",
                       "浓血毒雾"
                     ],
-                    "notes": "四株草倒完，浓血毒雾会铺满全场。灵蝶撒出的蝶粉圈能免疫毒雾，但圈会随着灵蝶飞向血蛊巢心越来越小，得一直跟着。"
+                    "notes": "四株草倒完，浓血毒雾会铺满全场。灵蝶撒出的蝶粉圈能免疫毒雾，但圈会随着灵蝶飞向血蛊巢心越来越小，得一直跟着。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "to": "center",
+                        "destName": "蝶粉圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -1985,7 +3048,15 @@
                       "二段跳续高度",
                       "同时躲污血"
                     ],
-                    "notes": "内场会周期地震，每次持续十秒，离地高度不够就会一直掉血。地震时还要同时躲污血红圈，别只顾着跳。"
+                    "notes": "内场会周期地震，每次持续十秒，离地高度不够就会一直掉血。地震时还要同时躲污血红圈，别只顾着跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "每轮持续十秒；读条就扶摇起跳，跳早接二段跳保持高度"
+                      }
+                    }
                   }
                 }
               ]
@@ -2039,7 +3110,27 @@
                       "留人守瘤"
                     ],
                     "notes": "外场四角的赐恩血瘤各守一株尸腐秽血草。打掉血瘤才让对应的草枯萎；血瘤旁要留人，不然拍击会变快。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "赐恩血瘤",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "其他人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 },
                 {
@@ -2065,7 +3156,24 @@
                       "扶摇跳起",
                       "别被击飞"
                     ],
-                    "notes": "蛊血输送读完，尸腐秽血草会横扫它这一侧大范围，把人击飞并挂持续伤害。读到蛊血输送结束就扶摇起跳，落下时接二段跳保持高度。"
+                    "notes": "蛊血输送读完，尸腐秽血草会横扫它这一侧大范围，把人击飞并挂持续伤害。读到蛊血输送结束就扶摇起跳，落下时接二段跳保持高度。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "add",
+                          "name": "尸腐秽血草"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 40,
+                          "unit": "ft",
+                          "op": "approx"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2092,7 +3200,19 @@
                       "正面拦住",
                       "按好 QTE"
                     ],
-                    "notes": "被点名的人五秒后会被击倒；其他人跳到鬼虫正前方拦住它。拦下来的人要按好 QTE，超时或按错会炸死被点的人。"
+                    "notes": "被点名的人五秒后会被击倒；其他人跳到鬼虫正前方拦住它。拦下来的人要按好 QTE，超时或按错会炸死被点的人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "摄魂鬼虫点一名玩家，被点的人往指定位置走",
+                          "安排一人跳到鬼虫正前方拦住它",
+                          "拦住的人按好 QTE；超时或按错会炸死被点的人",
+                          "QTE 成功后鬼虫落地；打掉它捡起摄魄毒刺"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2119,7 +3239,22 @@
                       "捡起",
                       "扎勇虫"
                     ],
-                    "notes": "摄魂鬼虫被打掉后会留下摄魄毒刺，用互动键捡起来。扎给秽血勇虫能去掉无畏冲锋并让它掉层；二十五人普通起还能用毒刺清毒尸或拉下食腐毒飞虫。"
+                    "notes": "摄魂鬼虫被打掉后会留下摄魄毒刺，用互动键捡起来。扎给秽血勇虫能去掉无畏冲锋并让它掉层；二十五人普通起还能用毒刺清毒尸或拉下食腐毒飞虫。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "摄魄毒刺"
+                        },
+                        "verb": "collect",
+                        "by": {
+                          "role": "group",
+                          "name": "玩家"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2146,7 +3281,27 @@
                       "带出人群",
                       "集火打掉"
                     ],
-                    "notes": "秽血勇虫会追被点名的人。它身上的秽血稳定会一直掉，层数越低自爆越疼；被点的人把它带开，其他人尽快打掉。"
+                    "notes": "秽血勇虫会追被点名的人。它身上的秽血稳定会一直掉，层数越低自爆越疼；被点的人把它带开，其他人尽快打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "秽血勇虫"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "被点名的人把它带出人群"
+                      }
+                    }
                   }
                 },
                 {
@@ -2171,7 +3326,19 @@
                       "立刻挪开",
                       "别贪读条"
                     ],
-                    "notes": "任意血瘤被打破后，场上会不断在玩家脚下落红圈，延迟片刻爆炸。看到脚下出圈就移开，别站在原地读条。"
+                    "notes": "任意血瘤被打破后，场上会不断在玩家脚下落红圈，延迟片刻爆炸。看到脚下出圈就移开，别站在原地读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点玩家"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -2202,7 +3369,21 @@
                       "第一仇恨",
                       "鬼虫刺清场"
                     ],
-                    "notes": "外场开始后会从尸海毒渊不断爬出毒尸。它们攻击第一仇恨，越积越多；摄魄毒刺扎中一只，能清掉它和附近最多六只。"
+                    "notes": "外场开始后会从尸海毒渊不断爬出毒尸。它们攻击第一仇恨，越积越多；摄魄毒刺扎中一只，能清掉它和附近最多六只。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "毒尸"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "持续从尸海毒渊爬出，攻击第一仇恨；摄魄毒刺扎中一只，清掉它和附近最多六只"
+                      }
+                    }
                   }
                 },
                 {
@@ -2228,7 +3409,24 @@
                       "换边躲",
                       "最后砸血瘤"
                     ],
-                    "notes": "毒蛊血露会在一侧铺开二十四尺宽，并沿着环形场地移动，最后砸在放它的那枚血瘤上。看到它从哪边来就往另一边走。"
+                    "notes": "毒蛊血露会在一侧铺开二十四尺宽，并沿着环形场地移动，最后砸在放它的那枚血瘤上。看到它从哪边来就往另一边走。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "毒蛊血露"
+                        },
+                        "follow": "none",
+                        "route": "edge",
+                        "duration": {
+                          "n": 11,
+                          "unit": "seconds",
+                          "op": "approx"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2255,7 +3453,25 @@
                       "带出人群"
                     ],
                     "notes": "食腐毒飞虫会点一名治疗，让他在原地连续落四尺毒痰圈。被点的人把圈带出人群；捡到摄魄毒刺还能把飞虫拉下来，骑着它去清毒尸。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点治疗",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2282,7 +3498,19 @@
                       "跟着走",
                       "浓血毒雾"
                     ],
-                    "notes": "四株草倒完，浓血毒雾会铺满全场。灵蝶撒出的蝶粉圈能免疫毒雾，但圈会随着灵蝶飞向血蛊巢心越来越小，得一直跟着。"
+                    "notes": "四株草倒完，浓血毒雾会铺满全场。灵蝶撒出的蝶粉圈能免疫毒雾，但圈会随着灵蝶飞向血蛊巢心越来越小，得一直跟着。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "to": "center",
+                        "destName": "蝶粉圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -2307,7 +3535,15 @@
                       "二段跳续高度",
                       "同时躲污血"
                     ],
-                    "notes": "内场会周期地震，每次持续十秒，离地高度不够就会一直掉血。地震时还要同时躲污血红圈，别只顾着跳。"
+                    "notes": "内场会周期地震，每次持续十秒，离地高度不够就会一直掉血。地震时还要同时躲污血红圈，别只顾着跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "每轮持续十秒；读条就扶摇起跳，跳早接二段跳保持高度"
+                      }
+                    }
                   }
                 }
               ]
@@ -2361,7 +3597,27 @@
                       "留人守瘤"
                     ],
                     "notes": "外场四角的赐恩血瘤各守一株尸腐秽血草。打掉血瘤才让对应的草枯萎；血瘤旁要留人，不然拍击会变快。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "赐恩血瘤",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "其他人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 },
                 {
@@ -2387,7 +3643,24 @@
                       "扶摇跳起",
                       "别被击飞"
                     ],
-                    "notes": "蛊血输送读完，尸腐秽血草会横扫它这一侧大范围，把人击飞并挂持续伤害。读到蛊血输送结束就扶摇起跳，落下时接二段跳保持高度。"
+                    "notes": "蛊血输送读完，尸腐秽血草会横扫它这一侧大范围，把人击飞并挂持续伤害。读到蛊血输送结束就扶摇起跳，落下时接二段跳保持高度。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "add",
+                          "name": "尸腐秽血草"
+                        },
+                        "act": "jump",
+                        "who": "all",
+                        "r": {
+                          "n": 40,
+                          "unit": "ft",
+                          "op": "approx"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2414,7 +3687,19 @@
                       "正面拦住",
                       "按好 QTE"
                     ],
-                    "notes": "被点名的人五秒后会被击倒；其他人跳到鬼虫正前方拦住它。拦下来的人要按好 QTE，超时或按错会炸死被点的人。"
+                    "notes": "被点名的人五秒后会被击倒；其他人跳到鬼虫正前方拦住它。拦下来的人要按好 QTE，超时或按错会炸死被点的人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "摄魂鬼虫点一名玩家，被点的人往指定位置走",
+                          "安排一人跳到鬼虫正前方拦住它",
+                          "拦住的人按好 QTE；超时或按错会炸死被点的人",
+                          "QTE 成功后鬼虫落地；打掉它捡起摄魄毒刺"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2441,7 +3726,22 @@
                       "捡起",
                       "扎勇虫"
                     ],
-                    "notes": "摄魂鬼虫被打掉后会留下摄魄毒刺，用互动键捡起来。扎给秽血勇虫能去掉无畏冲锋并让它掉层；二十五人普通起还能用毒刺清毒尸或拉下食腐毒飞虫。"
+                    "notes": "摄魂鬼虫被打掉后会留下摄魄毒刺，用互动键捡起来。扎给秽血勇虫能去掉无畏冲锋并让它掉层；二十五人普通起还能用毒刺清毒尸或拉下食腐毒飞虫。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "摄魄毒刺"
+                        },
+                        "verb": "collect",
+                        "by": {
+                          "role": "group",
+                          "name": "玩家"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2468,7 +3768,27 @@
                       "带出人群",
                       "集火打掉"
                     ],
-                    "notes": "秽血勇虫会追被点名的人。它身上的秽血稳定会一直掉，层数越低自爆越疼；被点的人把它带开，其他人尽快打掉。"
+                    "notes": "秽血勇虫会追被点名的人。它身上的秽血稳定会一直掉，层数越低自爆越疼；被点的人把它带开，其他人尽快打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "秽血勇虫"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "open",
+                        "cause": "被点名的人把它带出人群"
+                      }
+                    }
                   }
                 },
                 {
@@ -2493,7 +3813,19 @@
                       "立刻挪开",
                       "别贪读条"
                     ],
-                    "notes": "任意血瘤被打破后，场上会不断在玩家脚下落红圈，延迟片刻爆炸。看到脚下出圈就移开，别站在原地读条。"
+                    "notes": "任意血瘤被打破后，场上会不断在玩家脚下落红圈，延迟片刻爆炸。看到脚下出圈就移开，别站在原地读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点玩家"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -2524,7 +3856,21 @@
                       "第一仇恨",
                       "鬼虫刺清场"
                     ],
-                    "notes": "外场开始后会从尸海毒渊不断爬出毒尸。它们攻击第一仇恨，越积越多；摄魄毒刺扎中一只，能清掉它和附近最多六只。"
+                    "notes": "外场开始后会从尸海毒渊不断爬出毒尸。它们攻击第一仇恨，越积越多；摄魄毒刺扎中一只，能清掉它和附近最多六只。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "毒尸"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "持续从尸海毒渊爬出，攻击第一仇恨；摄魄毒刺扎中一只，清掉它和附近最多六只"
+                      }
+                    }
                   }
                 },
                 {
@@ -2550,7 +3896,24 @@
                       "换边躲",
                       "最后砸血瘤"
                     ],
-                    "notes": "毒蛊血露会在一侧铺开二十四尺宽，并沿着环形场地移动，最后砸在放它的那枚血瘤上。看到它从哪边来就往另一边走。"
+                    "notes": "毒蛊血露会在一侧铺开二十四尺宽，并沿着环形场地移动，最后砸在放它的那枚血瘤上。看到它从哪边来就往另一边走。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "毒蛊血露"
+                        },
+                        "follow": "none",
+                        "route": "edge",
+                        "duration": {
+                          "n": 11,
+                          "unit": "seconds",
+                          "op": "approx"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2577,7 +3940,25 @@
                       "带出人群"
                     ],
                     "notes": "食腐毒飞虫会点一名治疗，让他在原地连续落四尺毒痰圈。被点的人把圈带出人群；捡到摄魄毒刺还能把飞虫拉下来，骑着它去清毒尸。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点治疗",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2604,7 +3985,19 @@
                       "跟着走",
                       "浓血毒雾"
                     ],
-                    "notes": "四株草倒完，浓血毒雾会铺满全场。灵蝶撒出的蝶粉圈能免疫毒雾，但圈会随着灵蝶飞向血蛊巢心越来越小，得一直跟着。"
+                    "notes": "四株草倒完，浓血毒雾会铺满全场。灵蝶撒出的蝶粉圈能免疫毒雾，但圈会随着灵蝶飞向血蛊巢心越来越小，得一直跟着。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "to": "center",
+                        "destName": "蝶粉圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -2629,7 +4022,15 @@
                       "二段跳续高度",
                       "同时躲污血"
                     ],
-                    "notes": "内场会周期地震，每次持续十秒，离地高度不够就会一直掉血。地震时还要同时躲污血红圈，别只顾着跳。"
+                    "notes": "内场会周期地震，每次持续十秒，离地高度不够就会一直掉血。地震时还要同时躲污血红圈，别只顾着跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "每轮持续十秒；读条就扶摇起跳，跳早接二段跳保持高度"
+                      }
+                    }
                   }
                 },
                 {
@@ -2655,7 +4056,23 @@
                       "安排人挡"
                     ],
                     "notes": "灵蝶出现后，两侧会有亡命卫虫冲过来。没挡住灵蝶会掉一大截血；去挡的人要开好减伤，两侧都要有人接应。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "add",
+                          "name": "亡命卫虫",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -2683,7 +4100,24 @@
                       "落到 13 尺以下"
                     ],
                     "notes": "英雄档的横扫分地面、空中两次。看血瘤上空摄魂鬼虫的动作判断先后：地面扫来时人要跳到十尺以上，空中扫来时人要落到十三尺以下。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "地面横扫先来",
+                            "then": "跳到十尺以上"
+                          },
+                          {
+                            "when": "空中横扫先来",
+                            "then": "落到十三尺以下"
+                          }
+                        ],
+                        "default": "看血瘤上空摄魂鬼虫的动作判断先后；两次横扫的高度要求相反"
+                      }
+                    }
                   }
                 }
               ]
@@ -2755,7 +4189,24 @@
                       "中心更痛",
                       "扶摇躲击飞"
                     ],
-                    "notes": "月泉淮生成二十尺气场时会击飞附近的人，气场里越靠中心减速越重、掉血越多。开怪站在二十尺外，被击飞时扶摇到最高点能躲。"
+                    "notes": "月泉淮生成二十尺气场时会击飞附近的人，气场里越靠中心减速越重、掉血越多。开怪站在二十尺外，被击飞时扶摇到最高点能躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "shape": "disc",
+                        "grow": "none",
+                        "safe": "outside",
+                        "r": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2781,7 +4232,27 @@
                       "踩火圈",
                       "清完就走"
                     ],
-                    "notes": "水之势会一层层叠上去，让玩家吃到的内功伤害越来越高。带着它踩进朱雀燃鼎的火圈会一次清空层数，但清完要马上离开火圈。"
+                    "notes": "水之势会一层层叠上去，让玩家吃到的内功伤害越来越高。带着它踩进朱雀燃鼎的火圈会一次清空层数，但清完要马上离开火圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "水之势",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "带着水之势踩进朱雀燃鼎的火圈一次清空；清完马上离开",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2808,7 +4279,20 @@
                       "清完就走"
                     ],
                     "notes": "朱雀燃鼎会点五个人，在他们脚下落六尺火圈。带着水之势站进去会清掉层数，但火圈本身还会烧十秒；清完立刻离开，别继续站在里面。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "enter"
+                      }
+                    }
                   }
                 },
                 {
@@ -2834,7 +4318,26 @@
                       "远离细线",
                       "扶摇最高点"
                     ],
-                    "notes": "月铳会朝一名玩家方向放一条两尺宽的长条，两秒后结算。看到朝自己来就离开那条线；扶摇跳到最高点也可避开。"
+                    "notes": "月铳会朝一名玩家方向放一条两尺宽的长条，两秒后结算。看到朝自己来就离开那条线；扶摇跳到最高点也可避开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2860,7 +4363,23 @@
                       "全员转火",
                       "31 秒"
                     ],
-                    "notes": "蓄积的内力出现在场中间，存在期间一直让全团掉血。所有输出立刻转火；打得越久，最后那一炸越疼，超过三十一秒就会灭团。"
+                    "notes": "蓄积的内力出现在场中间，存在期间一直让全团掉血。所有输出立刻转火；打得越久，最后那一炸越疼，超过三十一秒就会灭团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "蓄积的内力"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "所有输出"
+                        },
+                        "at": "center"
+                      }
+                    }
                   }
                 },
                 {
@@ -2888,7 +4407,32 @@
                       "打断会炸全团"
                     ],
                     "notes": "分身依次读清流、如镜、倒影、连绵、峦峰五个增益。前三个分别会回血、反内功、反外功，得打断；每断一次全团吃伤害。分身只存在六十秒，下次还会继承当前气血。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "清流",
+                            "then": "必断：会回血"
+                          },
+                          {
+                            "when": "如镜",
+                            "then": "必断：反内功"
+                          },
+                          {
+                            "when": "倒影",
+                            "then": "必断：反外功"
+                          },
+                          {
+                            "when": "连绵或峦峰",
+                            "then": "能放就放：会加分身伤害"
+                          }
+                        ],
+                        "default": "分身依次读五个增益，每断一次全团吃伤害；分身只存在六十秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -2914,7 +4458,19 @@
                       "挑飞读条",
                       "后跳躲开"
                     ],
-                    "notes": "月泉淮会对当前仇恨目标蓄力挑飞，中了会接连被挑飞五次。主T在读完前后跳躲开，后跳别朝着大团的方向。"
+                    "notes": "月泉淮会对当前仇恨目标蓄力挑飞，中了会接连被挑飞五次。主T在读完前后跳躲开，后跳别朝着大团的方向。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "player",
+                          "name": "主T"
+                        },
+                        "to": "outside",
+                        "via": "leap"
+                      }
+                    }
                   }
                 }
               ]
@@ -2966,7 +4522,24 @@
                       "中心更痛",
                       "扶摇躲击飞"
                     ],
-                    "notes": "月泉淮生成二十尺气场时会击飞附近的人，气场里越靠中心减速越重、掉血越多。开怪站在二十尺外，被击飞时扶摇到最高点能躲。"
+                    "notes": "月泉淮生成二十尺气场时会击飞附近的人，气场里越靠中心减速越重、掉血越多。开怪站在二十尺外，被击飞时扶摇到最高点能躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "shape": "disc",
+                        "grow": "none",
+                        "safe": "outside",
+                        "r": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2992,7 +4565,27 @@
                       "踩火圈",
                       "清完就走"
                     ],
-                    "notes": "水之势会一层层叠上去，让玩家吃到的内功伤害越来越高。带着它踩进朱雀燃鼎的火圈会一次清空层数，但清完要马上离开火圈。"
+                    "notes": "水之势会一层层叠上去，让玩家吃到的内功伤害越来越高。带着它踩进朱雀燃鼎的火圈会一次清空层数，但清完要马上离开火圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "水之势",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "带着水之势踩进朱雀燃鼎的火圈一次清空；清完马上离开",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3019,7 +4612,20 @@
                       "清完就走"
                     ],
                     "notes": "朱雀燃鼎会点五个人，在他们脚下落六尺火圈。带着水之势站进去会清掉层数，但火圈本身还会烧十秒；清完立刻离开，别继续站在里面。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "enter"
+                      }
+                    }
                   }
                 },
                 {
@@ -3045,7 +4651,26 @@
                       "远离细线",
                       "扶摇最高点"
                     ],
-                    "notes": "月铳会朝一名玩家方向放一条两尺宽的长条，两秒后结算。看到朝自己来就离开那条线；扶摇跳到最高点也可避开。"
+                    "notes": "月铳会朝一名玩家方向放一条两尺宽的长条，两秒后结算。看到朝自己来就离开那条线；扶摇跳到最高点也可避开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3071,7 +4696,23 @@
                       "全员转火",
                       "31 秒"
                     ],
-                    "notes": "蓄积的内力出现在场中间，存在期间一直让全团掉血。所有输出立刻转火；打得越久，最后那一炸越疼，超过三十一秒就会灭团。"
+                    "notes": "蓄积的内力出现在场中间，存在期间一直让全团掉血。所有输出立刻转火；打得越久，最后那一炸越疼，超过三十一秒就会灭团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "蓄积的内力"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "所有输出"
+                        },
+                        "at": "center"
+                      }
+                    }
                   }
                 },
                 {
@@ -3099,7 +4740,32 @@
                       "打断会炸全团"
                     ],
                     "notes": "分身依次读清流、如镜、倒影、连绵、峦峰五个增益。前三个分别会回血、反内功、反外功，得打断；每断一次全团吃伤害。分身只存在六十秒，下次还会继承当前气血。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "清流",
+                            "then": "必断：会回血"
+                          },
+                          {
+                            "when": "如镜",
+                            "then": "必断：反内功"
+                          },
+                          {
+                            "when": "倒影",
+                            "then": "必断：反外功"
+                          },
+                          {
+                            "when": "连绵或峦峰",
+                            "then": "能放就放：会加分身伤害"
+                          }
+                        ],
+                        "default": "分身依次读五个增益，每断一次全团吃伤害；分身只存在六十秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -3125,7 +4791,19 @@
                       "挑飞读条",
                       "后跳躲开"
                     ],
-                    "notes": "月泉淮会对当前仇恨目标蓄力挑飞，中了会接连被挑飞五次。主T在读完前后跳躲开，后跳别朝着大团的方向。"
+                    "notes": "月泉淮会对当前仇恨目标蓄力挑飞，中了会接连被挑飞五次。主T在读完前后跳躲开，后跳别朝着大团的方向。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "player",
+                          "name": "主T"
+                        },
+                        "to": "outside",
+                        "via": "leap"
+                      }
+                    }
                   }
                 }
               ]
@@ -3158,7 +4836,21 @@
                       "贴到一起",
                       "集火天锁"
                     ],
-                    "notes": "月泉淮会点一名近战和一名远程，两人被拉向彼此。走到三尺内会生成天锁，被锁的人动不了；其他人立刻集火天锁。"
+                    "notes": "月泉淮会点一名近战和一名远程，两人被拉向彼此。走到三尺内会生成天锁，被锁的人动不了；其他人立刻集火天锁。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被点近战",
+                            "to": "被点远程",
+                            "verb": "相互拉近，三尺内贴到一起",
+                            "after": "生成天锁，其他人立刻集火打掉"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3186,7 +4878,23 @@
                       "T 嘲讽"
                     ],
                     "notes": "夺命碧波剑会点一名玩家并引导十秒，最后朝他放一个半径二十尺、六十度的扇形。T 要在读条期间嘲讽打断；其他人别站到那条扇形里。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "T"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条期间嘲讽打断；其他人别站到扇形里"
+                      }
+                    }
                   }
                 }
               ]
@@ -3238,7 +4946,24 @@
                       "中心更痛",
                       "扶摇躲击飞"
                     ],
-                    "notes": "月泉淮生成二十尺气场时会击飞附近的人，气场里越靠中心减速越重、掉血越多。开怪站在二十尺外，被击飞时扶摇到最高点能躲。"
+                    "notes": "月泉淮生成二十尺气场时会击飞附近的人，气场里越靠中心减速越重、掉血越多。开怪站在二十尺外，被击飞时扶摇到最高点能躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "shape": "disc",
+                        "grow": "none",
+                        "safe": "outside",
+                        "r": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3264,7 +4989,27 @@
                       "踩火圈",
                       "清完就走"
                     ],
-                    "notes": "水之势会一层层叠上去，让玩家吃到的内功伤害越来越高。带着它踩进朱雀燃鼎的火圈会一次清空层数，但清完要马上离开火圈。"
+                    "notes": "水之势会一层层叠上去，让玩家吃到的内功伤害越来越高。带着它踩进朱雀燃鼎的火圈会一次清空层数，但清完要马上离开火圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "水之势",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "带着水之势踩进朱雀燃鼎的火圈一次清空；清完马上离开",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3291,7 +5036,20 @@
                       "清完就走"
                     ],
                     "notes": "朱雀燃鼎会点五个人，在他们脚下落六尺火圈。带着水之势站进去会清掉层数，但火圈本身还会烧十秒；清完立刻离开，别继续站在里面。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "enter"
+                      }
+                    }
                   }
                 },
                 {
@@ -3317,7 +5075,26 @@
                       "远离细线",
                       "扶摇最高点"
                     ],
-                    "notes": "月铳会朝一名玩家方向放一条两尺宽的长条，两秒后结算。看到朝自己来就离开那条线；扶摇跳到最高点也可避开。"
+                    "notes": "月铳会朝一名玩家方向放一条两尺宽的长条，两秒后结算。看到朝自己来就离开那条线；扶摇跳到最高点也可避开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3343,7 +5120,23 @@
                       "全员转火",
                       "31 秒"
                     ],
-                    "notes": "蓄积的内力出现在场中间，存在期间一直让全团掉血。所有输出立刻转火；打得越久，最后那一炸越疼，超过三十一秒就会灭团。"
+                    "notes": "蓄积的内力出现在场中间，存在期间一直让全团掉血。所有输出立刻转火；打得越久，最后那一炸越疼，超过三十一秒就会灭团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "蓄积的内力"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "所有输出"
+                        },
+                        "at": "center"
+                      }
+                    }
                   }
                 },
                 {
@@ -3371,7 +5164,32 @@
                       "打断会炸全团"
                     ],
                     "notes": "分身依次读清流、如镜、倒影、连绵、峦峰五个增益。前三个分别会回血、反内功、反外功，得打断；每断一次全团吃伤害。分身只存在六十秒，下次还会继承当前气血。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "清流",
+                            "then": "必断：会回血"
+                          },
+                          {
+                            "when": "如镜",
+                            "then": "必断：反内功"
+                          },
+                          {
+                            "when": "倒影",
+                            "then": "必断：反外功"
+                          },
+                          {
+                            "when": "连绵或峦峰",
+                            "then": "能放就放：会加分身伤害"
+                          }
+                        ],
+                        "default": "分身依次读五个增益，每断一次全团吃伤害；分身只存在六十秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -3397,7 +5215,19 @@
                       "挑飞读条",
                       "后跳躲开"
                     ],
-                    "notes": "月泉淮会对当前仇恨目标蓄力挑飞，中了会接连被挑飞五次。主T在读完前后跳躲开，后跳别朝着大团的方向。"
+                    "notes": "月泉淮会对当前仇恨目标蓄力挑飞，中了会接连被挑飞五次。主T在读完前后跳躲开，后跳别朝着大团的方向。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "player",
+                          "name": "主T"
+                        },
+                        "to": "outside",
+                        "via": "leap"
+                      }
+                    }
                   }
                 }
               ]
@@ -3430,7 +5260,21 @@
                       "贴到一起",
                       "集火天锁"
                     ],
-                    "notes": "月泉淮会点一名近战和一名远程，两人被拉向彼此。走到三尺内会生成天锁，被锁的人动不了；其他人立刻集火天锁。"
+                    "notes": "月泉淮会点一名近战和一名远程，两人被拉向彼此。走到三尺内会生成天锁，被锁的人动不了；其他人立刻集火天锁。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被点近战",
+                            "to": "被点远程",
+                            "verb": "相互拉近，三尺内贴到一起",
+                            "after": "生成天锁，其他人立刻集火打掉"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3458,7 +5302,23 @@
                       "T 嘲讽"
                     ],
                     "notes": "夺命碧波剑会点一名玩家并引导十秒，最后朝他放一个半径二十尺、六十度的扇形。T 要在读条期间嘲讽打断；其他人别站到那条扇形里。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "月泉淮"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "T"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条期间嘲讽打断；其他人别站到扇形里"
+                      }
+                    }
                   }
                 },
                 {
@@ -3485,7 +5345,19 @@
                       "自绝经脉",
                       "读完再起身"
                     ],
-                    "notes": "分身掉到七成和三成时，月泉淮回场中汲取内力。曲云会给全团仙凤凰蛊并重置自绝经脉，所有人先躺下；等引导结束后再起身。"
+                    "notes": "分身掉到七成和三成时，月泉淮回场中汲取内力。曲云会给全团仙凤凰蛊并重置自绝经脉，所有人先躺下；等引导结束后再起身。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "分身掉到七成和三成时，月泉淮回场中定住全团开始汲取",
+                          "曲云给全团仙凤凰蛊，并重置自绝经脉",
+                          "所有人用自绝经脉躺下",
+                          "读条结束后再起身，等主T拉稳"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3511,7 +5383,23 @@
                       "6 尺范围",
                       "靠向曲云"
                     ],
-                    "notes": "分身气血到五成和一成，月泉淮会回场中放千八百万凰炎冲，连续在玩家附近落六尺红圈。先躲开脚下的圈，再准备靠向曲云躲火凤。"
+                    "notes": "分身气血到五成和一成，月泉淮会回场中放千八百万凰炎冲，连续在玩家附近落六尺红圈。先躲开脚下的圈，再准备靠向曲云躲火凤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "凰炎红圈"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3538,7 +5426,24 @@
                       "圣元大阵",
                       "照样躲红圈"
                     ],
-                    "notes": "火凤读条五秒，读完会秒掉不在圣元大阵里的人。火凤期间全团靠近曲云，站进八尺的圣元大阵；阵只挡火凤，红圈照样要躲。"
+                    "notes": "火凤读条五秒，读完会秒掉不在圣元大阵里的人。火凤期间全团靠近曲云，站进八尺的圣元大阵；阵只挡火凤，红圈照样要躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "圣元大阵"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "全团",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -3609,7 +5514,30 @@
                       "离开正面",
                       "不能扶摇"
                     ],
-                    "notes": "飞蛇毒溅朝乌蒙贵的当前方向吐一条五尺宽、三十尺长的矩形。看到预警就离开他的正面，这招不能扶摇。"
+                    "notes": "飞蛇毒溅朝乌蒙贵的当前方向吐一条五尺宽、三十尺长的矩形。看到预警就离开他的正面，这招不能扶摇。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3635,7 +5563,20 @@
                       "蜈蚣毒雾",
                       "把首领带开"
                     ],
-                    "notes": "杖击会打乌蒙贵身边六尺，并在原地留一团三十秒的蜈蚣毒雾。站在里面会掉血，飞蛾碰到还会回血；主T要把首领和飞蛾带离毒雾。"
+                    "notes": "杖击会打乌蒙贵身边六尺，并在原地留一团三十秒的蜈蚣毒雾。站在里面会掉血，飞蛾碰到还会回血；主T要把首领和飞蛾带离毒雾。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "tankKite"
+                      }
+                    }
                   }
                 },
                 {
@@ -3662,7 +5603,30 @@
                       "绕到背后"
                     ],
                     "notes": "蛛毒是乌蒙贵正面的扇形，半径二十尺、一百二十度，被扫到会持续掉血。看到读条就绕到背后，它不能扶摇。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3689,7 +5653,25 @@
                       "集火转火"
                     ],
                     "notes": "三只飞蛾会从场地边缘不同方向出来，追着第一仇恨打。全团集火清掉，别让它们站进蜈蚣毒雾里回血。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "飞蛾",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "从场边不同方向出来，追第一仇恨；别让它们站进蜈蚣毒雾回血"
+                      }
+                    }
                   }
                 }
               ]
@@ -3722,7 +5704,23 @@
                       "带出人群"
                     ],
                     "notes": "鳞粉会落在被点的远程脚下，六尺内的人会不断叠层。叠到五层会变成混乱，乱跑还会传给三尺内的队友；被点的人要把圈带出人群。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点远程"
+                        },
+                        "act": "leave",
+                        "who": "marked",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3748,7 +5746,22 @@
                       "推开玩家",
                       "靠近巨蛾"
                     ],
-                    "notes": "振翅会不断把玩家和鳞粉团朝它正面推走，同时全团掉血。振翅时走到巨蛾身边，别站在鳞粉里，也别被推到场边。"
+                    "notes": "振翅会不断把玩家和鳞粉团朝它正面推走，同时全团掉血。振翅时走到巨蛾身边，别站在鳞粉里，也别被推到场边。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "黑条巨蛾"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 },
                 {
@@ -3774,7 +5787,26 @@
                       "主T带面向",
                       "横移躲开"
                     ],
-                    "notes": "黑条巨蛾的普攻会卷起直线旋风，沿第一仇恨方向吹去，扫到人会被击飞。主T把面向带好，其他人别站到那条直线上。"
+                    "notes": "黑条巨蛾的普攻会卷起直线旋风，沿第一仇恨方向吹去，扫到人会被击飞。主T把面向带好，其他人别站到那条直线上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "黑条巨蛾"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -3806,7 +5838,23 @@
                       "所有人转火",
                       "别让它自然消失"
                     ],
-                    "notes": "第三阶段乌蒙贵身上会有一层吸收伤害的毒气屏障。所有人集火把它打掉；要是让屏障自然消失，他会立刻再放一次万毒入体。"
+                    "notes": "第三阶段乌蒙贵身上会有一层吸收伤害的毒气屏障。所有人集火把它打掉；要是让屏障自然消失，他会立刻再放一次万毒入体。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "毒气屏障"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "at": "aroundBoss"
+                      }
+                    }
                   }
                 },
                 {
@@ -3832,7 +5880,23 @@
                       "叠 5 层",
                       "不能被战复"
                     ],
-                    "notes": "万毒入体会给全团挂上持续掉血，最多叠五层，被这个伤害击倒的人也没法战复。别让毒气屏障自然消失，不然会立刻再放一次。"
+                    "notes": "万毒入体会给全团挂上持续掉血，最多叠五层，被这个伤害击倒的人也没法战复。别让毒气屏障自然消失，不然会立刻再放一次。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "万毒入体",
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "action": "尽快打完；别让毒气屏障自然消失，否则会立刻再放一次",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -3883,7 +5947,30 @@
                       "离开正面",
                       "不能扶摇"
                     ],
-                    "notes": "飞蛇毒溅朝乌蒙贵的当前方向吐一条五尺宽、三十尺长的矩形。看到预警就离开他的正面，这招不能扶摇。"
+                    "notes": "飞蛇毒溅朝乌蒙贵的当前方向吐一条五尺宽、三十尺长的矩形。看到预警就离开他的正面，这招不能扶摇。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3909,7 +5996,20 @@
                       "蜈蚣毒雾",
                       "把首领带开"
                     ],
-                    "notes": "杖击会打乌蒙贵身边六尺，并在原地留一团三十秒的蜈蚣毒雾。站在里面会掉血，飞蛾碰到还会回血；主T要把首领和飞蛾带离毒雾。"
+                    "notes": "杖击会打乌蒙贵身边六尺，并在原地留一团三十秒的蜈蚣毒雾。站在里面会掉血，飞蛾碰到还会回血；主T要把首领和飞蛾带离毒雾。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "tankKite"
+                      }
+                    }
                   }
                 },
                 {
@@ -3936,7 +6036,30 @@
                       "绕到背后"
                     ],
                     "notes": "蛛毒是乌蒙贵正面的扇形，半径二十尺、一百二十度，被扫到会持续掉血。看到读条就绕到背后，它不能扶摇。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3963,7 +6086,25 @@
                       "集火转火"
                     ],
                     "notes": "三只飞蛾会从场地边缘不同方向出来，追着第一仇恨打。全团集火清掉，别让它们站进蜈蚣毒雾里回血。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "飞蛾",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "从场边不同方向出来，追第一仇恨；别让它们站进蜈蚣毒雾回血"
+                      }
+                    }
                   }
                 },
                 {
@@ -3990,7 +6131,19 @@
                       "10 尺传染",
                       "带出人群"
                     ],
-                    "notes": "尸骨掌法会优先点远程，生成一个追人的毒球。毒球碰到人会找十尺内下一个继续传，而且每传一次伤害翻倍；被点的人要带开，其他人别聚在一起。"
+                    "notes": "尸骨掌法会优先点远程，生成一个追人的毒球。毒球碰到人会找十尺内下一个继续传，而且每传一次伤害翻倍；被点的人要带开，其他人别聚在一起。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "毒球"
+                        },
+                        "follow": "nearest",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -4016,7 +6169,22 @@
                       "蛇咬",
                       "奶妈驱散"
                     ],
-                    "notes": "潜蛇喋咬会把所有人拉到乌蒙贵身前，一秒后全团掉血并挂上蛇咬：锁足还封轻功。奶妈要及时把蛇咬群驱掉，别让全团被锁在原地。"
+                    "notes": "潜蛇喋咬会把所有人拉到乌蒙贵身前，一秒后全团掉血并挂上蛇咬：锁足还封轻功。奶妈要及时把蛇咬群驱掉，别让全团被锁在原地。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "to": "toCaster"
+                      }
+                    }
                   }
                 }
               ]
@@ -4049,7 +6217,23 @@
                       "带出人群"
                     ],
                     "notes": "鳞粉会落在被点的远程脚下，六尺内的人会不断叠层。叠到五层会变成混乱，乱跑还会传给三尺内的队友；被点的人要把圈带出人群。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点远程"
+                        },
+                        "act": "leave",
+                        "who": "marked",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4075,7 +6259,22 @@
                       "推开玩家",
                       "靠近巨蛾"
                     ],
-                    "notes": "振翅会不断把玩家和鳞粉团朝它正面推走，同时全团掉血。振翅时走到巨蛾身边，别站在鳞粉里，也别被推到场边。"
+                    "notes": "振翅会不断把玩家和鳞粉团朝它正面推走，同时全团掉血。振翅时走到巨蛾身边，别站在鳞粉里，也别被推到场边。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "黑条巨蛾"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 },
                 {
@@ -4101,7 +6300,26 @@
                       "主T带面向",
                       "横移躲开"
                     ],
-                    "notes": "黑条巨蛾的普攻会卷起直线旋风，沿第一仇恨方向吹去，扫到人会被击飞。主T把面向带好，其他人别站到那条直线上。"
+                    "notes": "黑条巨蛾的普攻会卷起直线旋风，沿第一仇恨方向吹去，扫到人会被击飞。主T把面向带好，其他人别站到那条直线上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "黑条巨蛾"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4129,7 +6347,26 @@
                       "先打读条者"
                     ],
                     "notes": "黑条巨蛾六成和三成血时会招出四个触手并进入免伤。先打正在读鳞粉喷射的那只，其他触手会回满血；四个都打掉，巨蛾才会继续掉血。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "触手",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "血量六成和三成",
+                        "note": "先打正在读鳞粉喷射的那只；打掉一个其他触手回满血，四个打完巨蛾才掉血"
+                      }
+                    }
                   }
                 },
                 {
@@ -4156,7 +6393,24 @@
                       "鞭挞另躲"
                     ],
                     "notes": "没在读条的触手会横扫或鞭挞：横扫是半径二十尺、九十度的扇形，用扶摇最高点躲；鞭挞是三尺宽、二十尺长的矩形，不能扶摇，要离开那条线。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "触手横扫",
+                            "then": "正面 90° 扇形，半径 20 尺；扶摇跳到最高点躲"
+                          },
+                          {
+                            "when": "触手鞭挞",
+                            "then": "3 尺宽、20 尺长的矩形；不能扶摇，离开那条直线"
+                          }
+                        ],
+                        "default": "先认是哪一种：横扫能扶摇，鞭挞只能走位"
+                      }
+                    }
                   }
                 }
               ]
@@ -4188,7 +6442,23 @@
                       "所有人转火",
                       "别让它自然消失"
                     ],
-                    "notes": "第三阶段乌蒙贵身上会有一层吸收伤害的毒气屏障。所有人集火把它打掉；要是让屏障自然消失，他会立刻再放一次万毒入体。"
+                    "notes": "第三阶段乌蒙贵身上会有一层吸收伤害的毒气屏障。所有人集火把它打掉；要是让屏障自然消失，他会立刻再放一次万毒入体。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "毒气屏障"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "at": "aroundBoss"
+                      }
+                    }
                   }
                 },
                 {
@@ -4214,7 +6484,23 @@
                       "叠 5 层",
                       "不能被战复"
                     ],
-                    "notes": "万毒入体会给全团挂上持续掉血，最多叠五层，被这个伤害击倒的人也没法战复。别让毒气屏障自然消失，不然会立刻再放一次。"
+                    "notes": "万毒入体会给全团挂上持续掉血，最多叠五层，被这个伤害击倒的人也没法战复。别让毒气屏障自然消失，不然会立刻再放一次。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "万毒入体",
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "action": "尽快打完；别让毒气屏障自然消失，否则会立刻再放一次",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4240,7 +6526,23 @@
                       "延迟 3 秒",
                       "边走边打"
                     ],
-                    "notes": "第三阶段起，场上会随机落猛毒雷电，三秒后对三尺范围结算。看到脚下出圈就走开，它不能扶摇；打屏障时也要边走边打。"
+                    "notes": "第三阶段起，场上会随机落猛毒雷电，三秒后对三尺范围结算。看到脚下出圈就走开，它不能扶摇；打屏障时也要边走边打。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "猛毒雷电"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -4291,7 +6593,30 @@
                       "离开正面",
                       "不能扶摇"
                     ],
-                    "notes": "飞蛇毒溅朝乌蒙贵的当前方向吐一条五尺宽、三十尺长的矩形。看到预警就离开他的正面，这招不能扶摇。"
+                    "notes": "飞蛇毒溅朝乌蒙贵的当前方向吐一条五尺宽、三十尺长的矩形。看到预警就离开他的正面，这招不能扶摇。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4317,7 +6642,20 @@
                       "蜈蚣毒雾",
                       "把首领带开"
                     ],
-                    "notes": "杖击会打乌蒙贵身边六尺，并在原地留一团三十秒的蜈蚣毒雾。站在里面会掉血，飞蛾碰到还会回血；主T要把首领和飞蛾带离毒雾。"
+                    "notes": "杖击会打乌蒙贵身边六尺，并在原地留一团三十秒的蜈蚣毒雾。站在里面会掉血，飞蛾碰到还会回血；主T要把首领和飞蛾带离毒雾。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "tankKite"
+                      }
+                    }
                   }
                 },
                 {
@@ -4344,7 +6682,30 @@
                       "绕到背后"
                     ],
                     "notes": "蛛毒是乌蒙贵正面的扇形，半径二十尺、一百二十度，被扫到会持续掉血。看到读条就绕到背后，它不能扶摇。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4371,7 +6732,25 @@
                       "集火转火"
                     ],
                     "notes": "三只飞蛾会从场地边缘不同方向出来，追着第一仇恨打。全团集火清掉，别让它们站进蜈蚣毒雾里回血。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "飞蛾",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "从场边不同方向出来，追第一仇恨；别让它们站进蜈蚣毒雾回血"
+                      }
+                    }
                   }
                 },
                 {
@@ -4398,7 +6777,19 @@
                       "10 尺传染",
                       "带出人群"
                     ],
-                    "notes": "尸骨掌法会优先点远程，生成一个追人的毒球。毒球碰到人会找十尺内下一个继续传，而且每传一次伤害翻倍；被点的人要带开，其他人别聚在一起。"
+                    "notes": "尸骨掌法会优先点远程，生成一个追人的毒球。毒球碰到人会找十尺内下一个继续传，而且每传一次伤害翻倍；被点的人要带开，其他人别聚在一起。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "毒球"
+                        },
+                        "follow": "nearest",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -4424,7 +6815,22 @@
                       "蛇咬",
                       "奶妈驱散"
                     ],
-                    "notes": "潜蛇喋咬会把所有人拉到乌蒙贵身前，一秒后全团掉血并挂上蛇咬：锁足还封轻功。奶妈要及时把蛇咬群驱掉，别让全团被锁在原地。"
+                    "notes": "潜蛇喋咬会把所有人拉到乌蒙贵身前，一秒后全团掉血并挂上蛇咬：锁足还封轻功。奶妈要及时把蛇咬群驱掉，别让全团被锁在原地。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "乌蒙贵"
+                        },
+                        "to": "toCaster"
+                      }
+                    }
                   }
                 }
               ]
@@ -4457,7 +6863,23 @@
                       "带出人群"
                     ],
                     "notes": "鳞粉会落在被点的远程脚下，六尺内的人会不断叠层。叠到五层会变成混乱，乱跑还会传给三尺内的队友；被点的人要把圈带出人群。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点远程"
+                        },
+                        "act": "leave",
+                        "who": "marked",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4483,7 +6905,22 @@
                       "推开玩家",
                       "靠近巨蛾"
                     ],
-                    "notes": "振翅会不断把玩家和鳞粉团朝它正面推走，同时全团掉血。振翅时走到巨蛾身边，别站在鳞粉里，也别被推到场边。"
+                    "notes": "振翅会不断把玩家和鳞粉团朝它正面推走，同时全团掉血。振翅时走到巨蛾身边，别站在鳞粉里，也别被推到场边。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "黑条巨蛾"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 },
                 {
@@ -4509,7 +6946,26 @@
                       "主T带面向",
                       "横移躲开"
                     ],
-                    "notes": "黑条巨蛾的普攻会卷起直线旋风，沿第一仇恨方向吹去，扫到人会被击飞。主T把面向带好，其他人别站到那条直线上。"
+                    "notes": "黑条巨蛾的普攻会卷起直线旋风，沿第一仇恨方向吹去，扫到人会被击飞。主T把面向带好，其他人别站到那条直线上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "黑条巨蛾"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4537,7 +6993,26 @@
                       "先打读条者"
                     ],
                     "notes": "黑条巨蛾六成和三成血时会招出四个触手并进入免伤。先打正在读鳞粉喷射的那只，其他触手会回满血；四个都打掉，巨蛾才会继续掉血。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "触手",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "血量六成和三成",
+                        "note": "先打正在读鳞粉喷射的那只；打掉一个其他触手回满血，四个打完巨蛾才掉血"
+                      }
+                    }
                   }
                 },
                 {
@@ -4564,7 +7039,24 @@
                       "鞭挞另躲"
                     ],
                     "notes": "没在读条的触手会横扫或鞭挞：横扫是半径二十尺、九十度的扇形，用扶摇最高点躲；鞭挞是三尺宽、二十尺长的矩形，不能扶摇，要离开那条线。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "触手横扫",
+                            "then": "正面 90° 扇形，半径 20 尺；扶摇跳到最高点躲"
+                          },
+                          {
+                            "when": "触手鞭挞",
+                            "then": "3 尺宽、20 尺长的矩形；不能扶摇，离开那条直线"
+                          }
+                        ],
+                        "default": "先认是哪一种：横扫能扶摇，鞭挞只能走位"
+                      }
+                    }
                   }
                 },
                 {
@@ -4592,7 +7084,19 @@
                       "10 人站上去"
                     ],
                     "notes": "触手清完后黑条巨蛾会起飞丢蛾卵，落地前一直免伤。先打蛾卵，踩它留下的精华液才扶摇跳得够高；凑够十个人站上去，巨蛾就会落地。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "四个触手打完后，黑条巨蛾飞到空中按固定规律丢蛾卵，落地前一直免伤",
+                          "先打掉蛾卵；它落地会打周围六尺并击飞，不马上打掉还会孵化",
+                          "打掉蛾卵后踩地上的精华液，再扶摇跳上巨蛾",
+                          "它身上站满十个人，就会被压回地面"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -4624,7 +7128,23 @@
                       "所有人转火",
                       "别让它自然消失"
                     ],
-                    "notes": "第三阶段乌蒙贵身上会有一层吸收伤害的毒气屏障。所有人集火把它打掉；要是让屏障自然消失，他会立刻再放一次万毒入体。"
+                    "notes": "第三阶段乌蒙贵身上会有一层吸收伤害的毒气屏障。所有人集火把它打掉；要是让屏障自然消失，他会立刻再放一次万毒入体。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "毒气屏障"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "at": "aroundBoss"
+                      }
+                    }
                   }
                 },
                 {
@@ -4650,7 +7170,23 @@
                       "叠 5 层",
                       "不能被战复"
                     ],
-                    "notes": "万毒入体会给全团挂上持续掉血，最多叠五层，被这个伤害击倒的人也没法战复。别让毒气屏障自然消失，不然会立刻再放一次。"
+                    "notes": "万毒入体会给全团挂上持续掉血，最多叠五层，被这个伤害击倒的人也没法战复。别让毒气屏障自然消失，不然会立刻再放一次。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "万毒入体",
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "action": "尽快打完；别让毒气屏障自然消失，否则会立刻再放一次",
+                        "subject": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4676,7 +7212,23 @@
                       "延迟 3 秒",
                       "边走边打"
                     ],
-                    "notes": "第三阶段起，场上会随机落猛毒雷电，三秒后对三尺范围结算。看到脚下出圈就走开，它不能扶摇；打屏障时也要边走边打。"
+                    "notes": "第三阶段起，场上会随机落猛毒雷电，三秒后对三尺范围结算。看到脚下出圈就走开，它不能扶摇；打屏障时也要边走边打。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "猛毒雷电"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4703,7 +7255,15 @@
                       "治疗重点看"
                     ],
                     "notes": "死亡指鸣会点三名输出，四秒后每人吃一次大伤害。被点的人要提前开好减伤，治疗把单加留给他们。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "死亡指鸣点三名输出，四秒后每人吃一次大伤害",
+                        "do": "被点的人提前开好减伤，治疗把单加留给他们"
+                      }
+                    }
                   }
                 }
               ]

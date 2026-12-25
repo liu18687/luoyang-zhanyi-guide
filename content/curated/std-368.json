@@ -109,7 +109,18 @@
                       "T 先接怪",
                       "远程站岸上"
                     ],
-                    "notes": "每一波都要清完再往前，别在水里提前打第一波。"
+                    "notes": "每一波都要清完再往前，别在水里提前打第一波。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先上岸站稳，再开第一波守卫",
+                          "每波让 T 先接住，近战和远程都站在岸上打",
+                          "清完一波再上一波，一共 6 波"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -137,7 +148,15 @@
                       "游泳时不会中毒",
                       "别在水面一跳一跳"
                     ],
-                    "notes": "在水里游泳不会被挂毒，但浮在水面就可能中；中毒后碰水会一直掉血。"
+                    "notes": "在水里游泳不会被挂毒，但浮在水面就可能中；中毒后碰水会一直掉血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "中丹毒别碰水",
+                        "do": "先让治疗驱散，再下水；别在水面一跳一跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -165,7 +184,22 @@
                       "正常转火打掉",
                       "T 先接住近战怪"
                     ],
-                    "notes": "这一箭秒不了满血的人，被集火或血线不满才可能倒。"
+                    "notes": "这一箭秒不了满血的人，被集火或血线不满才可能倒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "海龙会弓箭手"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "action": "killSource"
+                      }
+                    }
                   }
                 },
                 {
@@ -193,7 +227,23 @@
                       "隔 1 秒续上",
                       "带毒别下水"
                     ],
-                    "notes": "淤泥叠满 5 层后要隔 1 秒续上，别让醉汉走到下一波。"
+                    "notes": "淤泥叠满 5 层后要隔 1 秒续上，别让醉汉走到下一波。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "淤泥",
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "action": "一人下水捡淤泥，往醉汉身上丢；叠满后每 1 秒补一次，别让层数掉",
+                        "subject": {
+                          "role": "add",
+                          "name": "喝醉的哨兵"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -227,7 +277,17 @@
                       "最多 10 层",
                       "层高换坦"
                     ],
-                    "notes": "沐血暗刃持续 30 秒、最多叠 10 层；层高时让另一个 T 接手。"
+                    "notes": "沐血暗刃持续 30 秒、最多叠 10 层；层高时让另一个 T 接手。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "层数高的 T",
+                        "to": "另一个 T",
+                        "trigger": "层数高了就换坦：停手后由另一个 T 嘲讽接过去",
+                        "limit": "等前一个的层数消掉再换回来，最多叠 10 层"
+                      }
+                    }
                   }
                 },
                 {
@@ -256,7 +316,24 @@
                       "变残毒再驱散",
                       "提前驱会传染"
                     ],
-                    "notes": "提前驱钩心毒会重置时间并多传染人；等它变成钩心残毒再驱。"
+                    "notes": "提前驱钩心毒会重置时间并多传染人；等它变成钩心残毒再驱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "钩心毒",
+                            "then": "不要驱散；提前驱会重置 10 秒并传染给原本没中的人"
+                          },
+                          {
+                            "when": "变成钩心残毒",
+                            "then": "尽快驱散"
+                          }
+                        ],
+                        "default": "优先点远程（含治疗），减速 30%，每秒毒性伤害"
+                      }
+                    }
                   }
                 },
                 {
@@ -284,7 +361,34 @@
                       "不能扶摇",
                       "往侧面出"
                     ],
-                    "notes": "矩形从被点者的位置向外延伸，不能扶摇跳过。"
+                    "notes": "矩形从被点者的位置向外延伸，不能扶摇跳过。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 14,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -312,7 +416,34 @@
                       "命中击退",
                       "分开走"
                     ],
-                    "notes": "两条矩形分开带，别叠在一起。"
+                    "notes": "两条矩形分开带，别叠在一起。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 14,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -342,7 +473,23 @@
                       "不能扶摇",
                       "先出圈再回"
                     ],
-                    "notes": "以黄穆为中心 12 尺内所有玩家受伤并被击退；先出圈再回。"
+                    "notes": "以黄穆为中心 12 尺内所有玩家受伤并被击退；先出圈再回。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "黄穆"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 12,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -372,7 +519,23 @@
                       "第一轮 1 个在正上",
                       "第二轮 2 个上下"
                     ],
-                    "notes": "球会朝离玩家相反的方向慢慢走，要派人跟着压住。"
+                    "notes": "球会朝离玩家相反的方向慢慢走，要派人跟着压住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "清心球"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "压球的人"
+                        },
+                        "at": "aroundBoss"
+                      }
+                    }
                   }
                 },
                 {
@@ -400,7 +563,28 @@
                       "出圈就暴乱",
                       "压球也要看边界"
                     ],
-                    "notes": "清心球和毒心球都受这条约束。"
+                    "notes": "清心球和毒心球都受这条约束。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "黄穆"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "none",
+                        "r": {
+                          "n": 14,
+                          "unit": "ft"
+                        },
+                        "inner": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -429,7 +613,31 @@
                       "球走人跟着走",
                       "别让它出气场"
                     ],
-                    "notes": "清心球要不多不少 4 个人站进 3.8 尺内才压得住。"
+                    "notes": "清心球要不多不少 4 个人站进 3.8 尺内才压得住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "压球的人",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 4,
+                          "unit": "people"
+                        },
+                        "at": "离球 3.8 尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -460,7 +668,19 @@
                       "本轮结束低于 70%",
                       "回满血进二阶段"
                     ],
-                    "notes": "转阶段在技能结束那一刻判定；中途把血量压下去不算。"
+                    "notes": "转阶段在技能结束那一刻判定；中途把血量压下去不算。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "把这轮清心球全部打破",
+                          "黄穆虚弱 10 秒：受到伤害提高 100%，趁这口压血",
+                          "本轮技能结束那一刻血量低于 70% 才转阶段，中途压下去不算",
+                          "两个清心球别挤到一起：相互靠近会抵消并回复黄穆气血"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -490,7 +710,27 @@
                       "卧龙摆尾",
                       "凝聚清心"
                     ],
-                    "notes": "轮换技能每个循环各放一次；血量首次低于 90% 触发卧龙摆尾和凝聚清心。"
+                    "notes": "轮换技能每个循环各放一次；血量首次低于 90% 触发卧龙摆尾和凝聚清心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "轮换技能组",
+                            "then": "蛟龙出海、双龙出海、卧龙摆尾、凝聚清心，每个循环各放一次"
+                          },
+                          {
+                            "when": "随机技能组",
+                            "then": "沐血暗刃、钩心毒针，轮流干扰"
+                          },
+                          {
+                            "when": "血量首次低于 90%",
+                            "then": "卧龙摆尾和凝聚清心一起触发；先出 12 尺，再回来处理球"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -524,7 +764,18 @@
                       "右下角出互动键",
                       "读完才能点"
                     ],
-                    "notes": "暗影会每秒给全团少量阴性伤害。"
+                    "notes": "暗影会每秒给全团少量阴性伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "黄穆回中读 5 秒梦魇，这 5 秒可以继续打",
+                          "每个玩家身边聚出一个暗影，暂时不能攻击",
+                          "读完右下角多出额外技能栏，用互动键点影子"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -553,7 +804,28 @@
                       "紫＝一不一样",
                       "一人只照一次"
                     ],
-                    "notes": "连线颜色看技能出的线，插件线可能串。"
+                    "notes": "连线颜色看技能出的线，插件线可能串。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "白线",
+                            "then": "两人都为杂念"
+                          },
+                          {
+                            "when": "黑线",
+                            "then": "两人都为毒心"
+                          },
+                          {
+                            "when": "紫线",
+                            "then": "一毒心一杂念"
+                          }
+                        ],
+                        "default": "照 8 尺内队友；同一个人同一时间只能被照一次；以技能出的线为准"
+                      }
+                    }
                   }
                 },
                 {
@@ -582,7 +854,18 @@
                       "点错一次只挂印记",
                       "每次占 5 秒调息"
                     ],
-                    "notes": "先点 3；提示错了或 2 还亮着，等调息转完再点 2。"
+                    "notes": "先点 3；提示错了或 2 还亮着，等调息转完再点 2。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先点 3：自己的暗影是杂念，点 3 让它现形",
+                          "提示错了或 2 还亮着，等 5 秒公共调息转完",
+                          "再点 2：自己的暗影是毒心，点 2 揭穿它"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -612,7 +895,40 @@
                       "痴→礼、慢→信",
                       "疑→义"
                     ],
-                    "notes": "认颜色：贪黄、嗔红、痴绿、慢紫、疑白。"
+                    "notes": "认颜色：贪黄、嗔红、痴绿、慢紫、疑白。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "贪",
+                            "to": "仁",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "嗔",
+                            "to": "智",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "痴",
+                            "to": "礼",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "慢",
+                            "to": "信",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "疑",
+                            "to": "义",
+                            "verb": "净化"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -641,7 +957,45 @@
                       "信破疑 → 变义",
                       "义破贪 → 变仁"
                     ],
-                    "notes": "目标先修到 50% 以下；没对上属性或血不够，圣心会消失。"
+                    "notes": "目标先修到 50% 以下；没对上属性或血不够，圣心会消失。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "仁",
+                            "to": "嗔",
+                            "verb": "破",
+                            "after": "变智"
+                          },
+                          {
+                            "from": "智",
+                            "to": "痴",
+                            "verb": "破",
+                            "after": "变礼"
+                          },
+                          {
+                            "from": "礼",
+                            "to": "慢",
+                            "verb": "破",
+                            "after": "变信"
+                          },
+                          {
+                            "from": "信",
+                            "to": "疑",
+                            "verb": "破",
+                            "after": "变义"
+                          },
+                          {
+                            "from": "义",
+                            "to": "贪",
+                            "verb": "破",
+                            "after": "变仁"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -670,7 +1024,25 @@
                       "全部清掉才解无敌",
                       "拉到黄穆脚下群"
                     ],
-                    "notes": "杂念会放缩小版的卧龙摆尾、蛟龙出海、双龙出海。"
+                    "notes": "杂念会放缩小版的卧龙摆尾、蛟龙出海、双龙出海。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "杂念影子",
+                            "n": {
+                              "n": 5,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先点 3 现形；拉到黄穆脚下群掉；所有杂念、毒心都清完，黄穆才解除无敌"
+                      }
+                    }
                   }
                 },
                 {
@@ -700,7 +1072,36 @@
                       "影慢：中招晕 5 秒",
                       "影疑：治疗降低"
                     ],
-                    "notes": "残心持续 60 秒，最多叠 5 层；疑会让受到的治疗降低 20%。"
+                    "notes": "残心持续 60 秒，最多叠 5 层；疑会让受到的治疗降低 20%。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "影贪",
+                            "then": "移动就掉血"
+                          },
+                          {
+                            "when": "影嗔",
+                            "then": "每秒掉血"
+                          },
+                          {
+                            "when": "影痴",
+                            "then": "减速 40%"
+                          },
+                          {
+                            "when": "影慢",
+                            "then": "被黄穆招式或普通攻击命中会晕 5 秒"
+                          },
+                          {
+                            "when": "影疑",
+                            "then": "受到治疗降低 20%"
+                          }
+                        ],
+                        "default": "直接打爆毒心影子，全团挂 60 秒残心，最多叠 5 层；走圣心破除可免掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -733,7 +1134,32 @@
                       "第三次 3 个",
                       "第四次 4 个"
                     ],
-                    "notes": "球先有 5 秒新生无敌，再开始 60 秒聚气；别让它爆。"
+                    "notes": "球先有 5 秒新生无敌，再开始 60 秒聚气；别让它爆。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一次",
+                            "then": "1 个，正上方"
+                          },
+                          {
+                            "when": "第二次",
+                            "then": "2 个，正上＋正下"
+                          },
+                          {
+                            "when": "第三次",
+                            "then": "3 个，正上＋左下＋右下"
+                          },
+                          {
+                            "when": "第四次",
+                            "then": "4 个，正上＋左＋正下＋右"
+                          }
+                        ],
+                        "default": "读条 60 秒，第 55 秒在离黄穆 12 尺处出球；球先有 5 秒新生无敌，再开始 60 秒聚气"
+                      }
+                    }
                   }
                 },
                 {
@@ -762,7 +1188,31 @@
                       "球走人跟着走",
                       "别让它出气场"
                     ],
-                    "notes": "每个毒心球都要 2 人贴进 3.8 尺内压住，多了少了都不行。"
+                    "notes": "每个毒心球都要 2 人贴进 3.8 尺内压住，多了少了都不行。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "压球的人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "离球 3.8 尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -791,7 +1241,31 @@
                       "两球相撞会回血",
                       "全团挂永久毒心"
                     ],
-                    "notes": "毒心球爆了或两球相撞，都会给全团挂永久毒心并回黄穆血。"
+                    "notes": "毒心球爆了或两球相撞，都会给全团挂永久毒心并回黄穆血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "毒心球没被压住或跑出黄穆 10-14 尺气场",
+                            "then": "全团每秒吃暴乱之息"
+                          },
+                          {
+                            "when": "被伤害直接打爆",
+                            "then": "全团挂 60 秒残心"
+                          },
+                          {
+                            "when": "聚气 60 秒到头",
+                            "then": "全团永久挂对应毒心，黄穆按球当时气血回血"
+                          },
+                          {
+                            "when": "两球相撞抵消",
+                            "then": "全团永久挂毒心并回黄穆血"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -819,7 +1293,25 @@
                       "目标要半血以下",
                       "别让圣心白跑"
                     ],
-                    "notes": "离圣心球 4 尺内要有不多不少 5 个人才推得动。"
+                    "notes": "离圣心球 4 尺内要有不多不少 5 个人才推得动。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "圣心球"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "group"
+                        },
+                        "need": {
+                          "n": 5,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -847,7 +1339,45 @@
                       "信破疑",
                       "义破贪"
                     ],
-                    "notes": "没对上属性或血不够，圣心会消失；用圣心破掉的毒心不挂残心。"
+                    "notes": "没对上属性或血不够，圣心会消失；用圣心破掉的毒心不挂残心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "仁",
+                            "to": "嗔",
+                            "verb": "破",
+                            "after": "变智"
+                          },
+                          {
+                            "from": "智",
+                            "to": "痴",
+                            "verb": "破",
+                            "after": "变礼"
+                          },
+                          {
+                            "from": "礼",
+                            "to": "慢",
+                            "verb": "破",
+                            "after": "变信"
+                          },
+                          {
+                            "from": "信",
+                            "to": "疑",
+                            "verb": "破",
+                            "after": "变义"
+                          },
+                          {
+                            "from": "义",
+                            "to": "贪",
+                            "verb": "破",
+                            "after": "变仁"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -875,7 +1405,15 @@
                       "团队减伤开上",
                       "注意身后落点"
                     ],
-                    "notes": "全团伤害躲不掉；减伤开上，击退时注意身后。"
+                    "notes": "全团伤害躲不掉；减伤开上，击退时注意身后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条 3 秒，全团阳性伤害并击退 6.25 尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -903,7 +1441,28 @@
                       "把毒心球血量也算上",
                       "其他时间不算"
                     ],
-                    "notes": "只有凝聚毒心结束或下一次梦魇读条前，黄穆血量低于 30% 才算通关。"
+                    "notes": "只有凝聚毒心结束或下一次梦魇读条前，黄穆血量低于 30% 才算通关。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "凝聚毒心结束的瞬间",
+                            "then": "黄穆血量低于 30% 直接通关"
+                          },
+                          {
+                            "when": "下一次梦魇开始读条之前",
+                            "then": "黄穆血量低于 30% 直接通关"
+                          },
+                          {
+                            "when": "其他时间",
+                            "then": "打到再低都不算，别提前停手"
+                          }
+                        ],
+                        "default": "血量把还没打掉的毒心球气血也算在内"
+                      }
+                    }
                   }
                 },
                 {
@@ -933,7 +1492,20 @@
                       "压球再破球",
                       "虚弱打黄穆"
                     ],
-                    "notes": "一轮打完再读梦魇，循环到 30% 通关。"
+                    "notes": "一轮打完再读梦魇，循环到 30% 通关。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "梦魇 5 秒：全团出暗影和互动技能栏",
+                          "点影、净化、破除，把影子清干净",
+                          "凝聚毒心 60 秒：第 55 秒出球，压住再推到对应位置破掉",
+                          "球全清完黄穆虚弱 10 秒，打黄穆",
+                          "虚弱打完再读梦魇，循环到 30% 通关"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1011,7 +1583,18 @@
                       "T 先接怪",
                       "远程站岸上"
                     ],
-                    "notes": "每一波都要清完再往前，别在水里提前打第一波。"
+                    "notes": "每一波都要清完再往前，别在水里提前打第一波。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先上岸站稳，再开第一波守卫",
+                          "每波让 T 先接住，近战和远程都站在岸上打",
+                          "清完一波再上一波，一共 6 波"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1039,7 +1622,15 @@
                       "游泳时不会中毒",
                       "别在水面一跳一跳"
                     ],
-                    "notes": "在水里游泳不会被挂毒，但浮在水面就可能中；中毒后碰水会一直掉血。"
+                    "notes": "在水里游泳不会被挂毒，但浮在水面就可能中；中毒后碰水会一直掉血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "中丹毒别碰水",
+                        "do": "先让治疗驱散，再下水；别在水面一跳一跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -1067,7 +1658,22 @@
                       "正常转火打掉",
                       "T 先接住近战怪"
                     ],
-                    "notes": "这一箭秒不了满血的人，被集火或血线不满才可能倒。"
+                    "notes": "这一箭秒不了满血的人，被集火或血线不满才可能倒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "海龙会弓箭手"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "action": "killSource"
+                      }
+                    }
                   }
                 },
                 {
@@ -1095,7 +1701,23 @@
                       "隔 1 秒续上",
                       "带毒别下水"
                     ],
-                    "notes": "淤泥叠满 5 层后要隔 1 秒续上，别让醉汉走到下一波。"
+                    "notes": "淤泥叠满 5 层后要隔 1 秒续上，别让醉汉走到下一波。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "淤泥",
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "action": "一人下水捡淤泥，往醉汉身上丢；叠满后每 1 秒补一次，别让层数掉",
+                        "subject": {
+                          "role": "add",
+                          "name": "喝醉的哨兵"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1129,7 +1751,17 @@
                       "最多 10 层",
                       "层高换坦"
                     ],
-                    "notes": "沐血暗刃持续 30 秒、最多叠 10 层；层高时让另一个 T 接手。"
+                    "notes": "沐血暗刃持续 30 秒、最多叠 10 层；层高时让另一个 T 接手。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "层数高的 T",
+                        "to": "另一个 T",
+                        "trigger": "层数高了就换坦：停手后由另一个 T 嘲讽接过去",
+                        "limit": "等前一个的层数消掉再换回来，最多叠 10 层"
+                      }
+                    }
                   }
                 },
                 {
@@ -1158,7 +1790,24 @@
                       "变残毒再驱散",
                       "提前驱会传染"
                     ],
-                    "notes": "提前驱钩心毒会重置时间并多传染人；等它变成钩心残毒再驱。"
+                    "notes": "提前驱钩心毒会重置时间并多传染人；等它变成钩心残毒再驱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "钩心毒",
+                            "then": "不要驱散；提前驱会重置 10 秒并传染给原本没中的人"
+                          },
+                          {
+                            "when": "变成钩心残毒",
+                            "then": "尽快驱散"
+                          }
+                        ],
+                        "default": "优先点远程（含治疗），减速 30%，每秒毒性伤害"
+                      }
+                    }
                   }
                 },
                 {
@@ -1186,7 +1835,34 @@
                       "不能扶摇",
                       "往侧面出"
                     ],
-                    "notes": "矩形从被点者的位置向外延伸，不能扶摇跳过。"
+                    "notes": "矩形从被点者的位置向外延伸，不能扶摇跳过。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 14,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1214,7 +1890,34 @@
                       "命中击退",
                       "分开走"
                     ],
-                    "notes": "两条矩形分开带，别叠在一起。"
+                    "notes": "两条矩形分开带，别叠在一起。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 14,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1244,7 +1947,23 @@
                       "不能扶摇",
                       "先出圈再回"
                     ],
-                    "notes": "以黄穆为中心 12 尺内所有玩家受伤并被击退；先出圈再回。"
+                    "notes": "以黄穆为中心 12 尺内所有玩家受伤并被击退；先出圈再回。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "黄穆"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 12,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1274,7 +1993,23 @@
                       "第一轮 1 个在正上",
                       "第二轮 2 个上下"
                     ],
-                    "notes": "球会朝离玩家相反的方向慢慢走，要派人跟着压住。"
+                    "notes": "球会朝离玩家相反的方向慢慢走，要派人跟着压住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "清心球"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "压球的人"
+                        },
+                        "at": "aroundBoss"
+                      }
+                    }
                   }
                 },
                 {
@@ -1302,7 +2037,28 @@
                       "出圈就暴乱",
                       "压球也要看边界"
                     ],
-                    "notes": "清心球和毒心球都受这条约束。"
+                    "notes": "清心球和毒心球都受这条约束。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "黄穆"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "none",
+                        "r": {
+                          "n": 14,
+                          "unit": "ft"
+                        },
+                        "inner": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1331,7 +2087,31 @@
                       "球走人跟着走",
                       "别让它出气场"
                     ],
-                    "notes": "清心球要不多不少 10 个人站进 3.8 尺内才压得住。"
+                    "notes": "清心球要不多不少 10 个人站进 3.8 尺内才压得住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "压球的人",
+                          "n": {
+                            "n": 10,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 10,
+                          "unit": "people"
+                        },
+                        "at": "离球 3.8 尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -1362,7 +2142,19 @@
                       "本轮结束低于 70%",
                       "回满血进二阶段"
                     ],
-                    "notes": "转阶段在技能结束那一刻判定；中途把血量压下去不算。"
+                    "notes": "转阶段在技能结束那一刻判定；中途把血量压下去不算。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "把这轮清心球全部打破",
+                          "黄穆虚弱 10 秒：受到伤害提高 100%，趁这口压血",
+                          "本轮技能结束那一刻血量低于 70% 才转阶段，中途压下去不算",
+                          "两个清心球别挤到一起：相互靠近会抵消并回复黄穆气血"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1392,7 +2184,27 @@
                       "卧龙摆尾",
                       "凝聚清心"
                     ],
-                    "notes": "轮换技能每个循环各放一次；血量首次低于 90% 触发卧龙摆尾和凝聚清心。"
+                    "notes": "轮换技能每个循环各放一次；血量首次低于 90% 触发卧龙摆尾和凝聚清心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "轮换技能组",
+                            "then": "蛟龙出海、双龙出海、卧龙摆尾、凝聚清心，每个循环各放一次"
+                          },
+                          {
+                            "when": "随机技能组",
+                            "then": "沐血暗刃、钩心毒针，轮流干扰"
+                          },
+                          {
+                            "when": "血量首次低于 90%",
+                            "then": "卧龙摆尾和凝聚清心一起触发；先出 12 尺，再回来处理球"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1426,7 +2238,18 @@
                       "右下角出互动键",
                       "读完才能点"
                     ],
-                    "notes": "暗影会每秒给全团少量阴性伤害。"
+                    "notes": "暗影会每秒给全团少量阴性伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "黄穆回中读 5 秒梦魇，这 5 秒可以继续打",
+                          "每个玩家身边聚出一个暗影，暂时不能攻击",
+                          "读完右下角多出额外技能栏，用互动键点影子"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1455,7 +2278,28 @@
                       "紫＝一不一样",
                       "一人只照一次"
                     ],
-                    "notes": "连线颜色看技能出的线，插件线可能串。"
+                    "notes": "连线颜色看技能出的线，插件线可能串。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "白线",
+                            "then": "两人都为杂念"
+                          },
+                          {
+                            "when": "黑线",
+                            "then": "两人都为毒心"
+                          },
+                          {
+                            "when": "紫线",
+                            "then": "一毒心一杂念"
+                          }
+                        ],
+                        "default": "照 8 尺内队友；同一个人同一时间只能被照一次；以技能出的线为准"
+                      }
+                    }
                   }
                 },
                 {
@@ -1485,7 +2329,18 @@
                       "抱团在黄穆脚下",
                       "全部点掉才解无敌"
                     ],
-                    "notes": "25 人英雄点错不会死；先点 3，2 还亮再点 2。"
+                    "notes": "25 人英雄点错不会死；先点 3，2 还亮再点 2。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先点 3：自己的暗影是杂念，点 3 让它现形",
+                          "提示错了或 2 还亮着，等 5 秒公共调息转完",
+                          "再点 2：自己的暗影是毒心，点 2 揭穿它"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1515,7 +2370,40 @@
                       "痴→礼、慢→信",
                       "疑→义"
                     ],
-                    "notes": "认颜色：贪黄、嗔红、痴绿、慢紫、疑白。"
+                    "notes": "认颜色：贪黄、嗔红、痴绿、慢紫、疑白。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "贪",
+                            "to": "仁",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "嗔",
+                            "to": "智",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "痴",
+                            "to": "礼",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "慢",
+                            "to": "信",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "疑",
+                            "to": "义",
+                            "verb": "净化"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1544,7 +2432,45 @@
                       "信破疑 → 变义",
                       "义破贪 → 变仁"
                     ],
-                    "notes": "目标先修到 50% 以下；没对上属性或血不够，圣心会消失。"
+                    "notes": "目标先修到 50% 以下；没对上属性或血不够，圣心会消失。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "仁",
+                            "to": "嗔",
+                            "verb": "破",
+                            "after": "变智"
+                          },
+                          {
+                            "from": "智",
+                            "to": "痴",
+                            "verb": "破",
+                            "after": "变礼"
+                          },
+                          {
+                            "from": "礼",
+                            "to": "慢",
+                            "verb": "破",
+                            "after": "变信"
+                          },
+                          {
+                            "from": "信",
+                            "to": "疑",
+                            "verb": "破",
+                            "after": "变义"
+                          },
+                          {
+                            "from": "义",
+                            "to": "贪",
+                            "verb": "破",
+                            "after": "变仁"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1574,7 +2500,25 @@
                       "全部清掉才解无敌",
                       "拉到黄穆脚下群"
                     ],
-                    "notes": "杂念会放缩小版的卧龙摆尾、蛟龙出海、双龙出海。"
+                    "notes": "杂念会放缩小版的卧龙摆尾、蛟龙出海、双龙出海。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "杂念影子",
+                            "n": {
+                              "n": 20,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先点 3 现形；拉到黄穆脚下群掉；所有杂念、毒心都清完，黄穆才解除无敌"
+                      }
+                    }
                   }
                 },
                 {
@@ -1604,7 +2548,36 @@
                       "影慢：中招晕 5 秒",
                       "影疑：治疗降低"
                     ],
-                    "notes": "残心持续 60 秒，最多叠 5 层；疑会让受到的治疗降低 40%。"
+                    "notes": "残心持续 60 秒，最多叠 5 层；疑会让受到的治疗降低 40%。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "影贪",
+                            "then": "移动就掉血"
+                          },
+                          {
+                            "when": "影嗔",
+                            "then": "每秒掉血"
+                          },
+                          {
+                            "when": "影痴",
+                            "then": "减速 40%"
+                          },
+                          {
+                            "when": "影慢",
+                            "then": "被黄穆招式或普通攻击命中会晕 5 秒"
+                          },
+                          {
+                            "when": "影疑",
+                            "then": "受到治疗降低 40%"
+                          }
+                        ],
+                        "default": "直接打爆毒心影子，全团挂 60 秒残心，最多叠 5 层；走圣心破除可免掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -1637,7 +2610,32 @@
                       "第三次 3 个",
                       "第四次 4 个"
                     ],
-                    "notes": "球先有 5 秒新生无敌，再开始 60 秒聚气；别让它爆。"
+                    "notes": "球先有 5 秒新生无敌，再开始 60 秒聚气；别让它爆。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一次",
+                            "then": "1 个，正上方"
+                          },
+                          {
+                            "when": "第二次",
+                            "then": "2 个，正上＋正下"
+                          },
+                          {
+                            "when": "第三次",
+                            "then": "3 个，正上＋左下＋右下"
+                          },
+                          {
+                            "when": "第四次",
+                            "then": "4 个，正上＋左＋正下＋右"
+                          }
+                        ],
+                        "default": "读条 60 秒，第 55 秒在离黄穆 12 尺处出球；球先有 5 秒新生无敌，再开始 60 秒聚气"
+                      }
+                    }
                   }
                 },
                 {
@@ -1666,7 +2664,31 @@
                       "球走人跟着走",
                       "别让它出气场"
                     ],
-                    "notes": "每个毒心球都要 5 人贴进 3.8 尺内压住，多了少了都不行。"
+                    "notes": "每个毒心球都要 5 人贴进 3.8 尺内压住，多了少了都不行。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "压球的人",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "离球 3.8 尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -1695,7 +2717,31 @@
                       "两球相撞会回血",
                       "全团挂永久毒心"
                     ],
-                    "notes": "毒心球爆了或两球相撞，都会给全团挂永久毒心并回黄穆血。"
+                    "notes": "毒心球爆了或两球相撞，都会给全团挂永久毒心并回黄穆血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "毒心球没被压住或跑出黄穆 10-14 尺气场",
+                            "then": "全团每秒吃暴乱之息"
+                          },
+                          {
+                            "when": "被伤害直接打爆",
+                            "then": "全团挂 60 秒残心"
+                          },
+                          {
+                            "when": "聚气 60 秒到头",
+                            "then": "全团永久挂对应毒心，黄穆按球当时气血回血"
+                          },
+                          {
+                            "when": "两球相撞抵消",
+                            "then": "全团永久挂毒心并回黄穆血"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1723,7 +2769,25 @@
                       "目标要半血以下",
                       "别让圣心白跑"
                     ],
-                    "notes": "离圣心球 4 尺内要有不多不少 5 个人才推得动。"
+                    "notes": "离圣心球 4 尺内要有不多不少 5 个人才推得动。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "圣心球"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "group"
+                        },
+                        "need": {
+                          "n": 5,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1751,7 +2815,45 @@
                       "信破疑",
                       "义破贪"
                     ],
-                    "notes": "没对上属性或血不够，圣心会消失；用圣心破掉的毒心不挂残心。"
+                    "notes": "没对上属性或血不够，圣心会消失；用圣心破掉的毒心不挂残心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "仁",
+                            "to": "嗔",
+                            "verb": "破",
+                            "after": "变智"
+                          },
+                          {
+                            "from": "智",
+                            "to": "痴",
+                            "verb": "破",
+                            "after": "变礼"
+                          },
+                          {
+                            "from": "礼",
+                            "to": "慢",
+                            "verb": "破",
+                            "after": "变信"
+                          },
+                          {
+                            "from": "信",
+                            "to": "疑",
+                            "verb": "破",
+                            "after": "变义"
+                          },
+                          {
+                            "from": "义",
+                            "to": "贪",
+                            "verb": "破",
+                            "after": "变仁"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1779,7 +2881,15 @@
                       "团队减伤开上",
                       "注意身后落点"
                     ],
-                    "notes": "全团伤害躲不掉；减伤开上，击退时注意身后。"
+                    "notes": "全团伤害躲不掉；减伤开上，击退时注意身后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条 3 秒，全团阳性伤害并击退 6.25 尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -1807,7 +2917,28 @@
                       "把毒心球血量也算上",
                       "其他时间不算"
                     ],
-                    "notes": "只有凝聚毒心结束或下一次梦魇读条前，黄穆血量低于 30% 才算通关。"
+                    "notes": "只有凝聚毒心结束或下一次梦魇读条前，黄穆血量低于 30% 才算通关。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "凝聚毒心结束的瞬间",
+                            "then": "黄穆血量低于 30% 直接通关"
+                          },
+                          {
+                            "when": "下一次梦魇开始读条之前",
+                            "then": "黄穆血量低于 30% 直接通关"
+                          },
+                          {
+                            "when": "其他时间",
+                            "then": "打到再低都不算，别提前停手"
+                          }
+                        ],
+                        "default": "血量把还没打掉的毒心球气血也算在内"
+                      }
+                    }
                   }
                 },
                 {
@@ -1837,7 +2968,20 @@
                       "压球再破球",
                       "虚弱打黄穆"
                     ],
-                    "notes": "一轮打完再读梦魇，循环到 30% 通关。"
+                    "notes": "一轮打完再读梦魇，循环到 30% 通关。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "梦魇 5 秒：全团出暗影和互动技能栏",
+                          "点影、净化、破除，把影子清干净",
+                          "凝聚毒心 60 秒：第 55 秒出球，压住再推到对应位置破掉",
+                          "球全清完黄穆虚弱 10 秒，打黄穆",
+                          "虚弱打完再读梦魇，循环到 30% 通关"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1916,7 +3060,18 @@
                       "T 先接怪",
                       "远程站岸上"
                     ],
-                    "notes": "每一波都要清完再往前，别在水里提前打第一波。"
+                    "notes": "每一波都要清完再往前，别在水里提前打第一波。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先上岸站稳，再开第一波守卫",
+                          "每波让 T 先接住，近战和远程都站在岸上打",
+                          "清完一波再上一波，一共 6 波"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1944,7 +3099,15 @@
                       "游泳时不会中毒",
                       "别在水面一跳一跳"
                     ],
-                    "notes": "在水里游泳不会被挂毒，但浮在水面就可能中；中毒后碰水会一直掉血。"
+                    "notes": "在水里游泳不会被挂毒，但浮在水面就可能中；中毒后碰水会一直掉血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "中丹毒别碰水",
+                        "do": "先让治疗驱散，再下水；别在水面一跳一跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -1972,7 +3135,23 @@
                       "打断并眩晕",
                       "捡满 20 块"
                     ],
-                    "notes": "只盯射手，其他怪不用丢石头。"
+                    "notes": "只盯射手，其他怪不用丢石头。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "射手"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "action": "interrupt",
+                        "requires": "先下水捡石块，捡满 20 块"
+                      }
+                    }
                   }
                 },
                 {
@@ -2000,7 +3179,23 @@
                       "隔 1 秒续上",
                       "带毒别下水"
                     ],
-                    "notes": "淤泥叠满 5 层后要隔 1 秒续上，别让醉汉走到下一波。"
+                    "notes": "淤泥叠满 5 层后要隔 1 秒续上，别让醉汉走到下一波。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "淤泥",
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "action": "一人下水捡淤泥，往醉汉身上丢；叠满后每 1 秒补一次，别让层数掉",
+                        "subject": {
+                          "role": "add",
+                          "name": "喝醉的哨兵"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2034,7 +3229,17 @@
                       "最多 10 层",
                       "层高换坦"
                     ],
-                    "notes": "沐血暗刃持续 30 秒、最多叠 10 层；层高时让另一个 T 接手。"
+                    "notes": "沐血暗刃持续 30 秒、最多叠 10 层；层高时让另一个 T 接手。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "层数高的 T",
+                        "to": "另一个 T",
+                        "trigger": "层数高了就换坦：停手后由另一个 T 嘲讽接过去",
+                        "limit": "等前一个的层数消掉再换回来，最多叠 10 层"
+                      }
+                    }
                   }
                 },
                 {
@@ -2063,7 +3268,24 @@
                       "变残毒再驱散",
                       "提前驱会传染"
                     ],
-                    "notes": "提前驱钩心毒会重置时间并多传染人；等它变成钩心残毒再驱。"
+                    "notes": "提前驱钩心毒会重置时间并多传染人；等它变成钩心残毒再驱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "钩心毒",
+                            "then": "不要驱散；提前驱会重置 10 秒并传染给原本没中的人"
+                          },
+                          {
+                            "when": "变成钩心残毒",
+                            "then": "尽快驱散"
+                          }
+                        ],
+                        "default": "优先点远程（含治疗），减速 30%，每秒毒性伤害"
+                      }
+                    }
                   }
                 },
                 {
@@ -2091,7 +3313,34 @@
                       "不能扶摇",
                       "往侧面出"
                     ],
-                    "notes": "矩形从被点者的位置向外延伸，不能扶摇跳过。"
+                    "notes": "矩形从被点者的位置向外延伸，不能扶摇跳过。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 14,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2119,7 +3368,34 @@
                       "命中击退",
                       "分开走"
                     ],
-                    "notes": "两条矩形分开带，别叠在一起。"
+                    "notes": "两条矩形分开带，别叠在一起。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 14,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2149,7 +3425,23 @@
                       "不能扶摇",
                       "先出圈再回"
                     ],
-                    "notes": "以黄穆为中心 12 尺内所有玩家受伤并被击退；先出圈再回。"
+                    "notes": "以黄穆为中心 12 尺内所有玩家受伤并被击退；先出圈再回。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "黄穆"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 12,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2179,7 +3471,23 @@
                       "第一轮 1 个在正上",
                       "第二轮 2 个上下"
                     ],
-                    "notes": "球会朝离玩家相反的方向慢慢走，要派人跟着压住。"
+                    "notes": "球会朝离玩家相反的方向慢慢走，要派人跟着压住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "清心球"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "压球的人"
+                        },
+                        "at": "aroundBoss"
+                      }
+                    }
                   }
                 },
                 {
@@ -2207,7 +3515,28 @@
                       "出圈就暴乱",
                       "压球也要看边界"
                     ],
-                    "notes": "清心球和毒心球都受这条约束。"
+                    "notes": "清心球和毒心球都受这条约束。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "黄穆"
+                        },
+                        "shape": "annulus",
+                        "grow": "none",
+                        "safe": "none",
+                        "r": {
+                          "n": 14,
+                          "unit": "ft"
+                        },
+                        "inner": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2238,7 +3567,18 @@
                       "多一个少一个都不行",
                       "暴乱最多叠 50 层"
                     ],
-                    "notes": "站进离球 3.8 尺内压住；人数一换就整队进出，不能多也不能少。"
+                    "notes": "站进离球 3.8 尺内压住；人数一换就整队进出，不能多也不能少。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "挑战清心球每 5 秒换一次需要压住的人数",
+                          "1 → 4 → 7 → 10 → 7 → 4 → 1，之后循环",
+                          "人数一换就整队进出，站进离球 3.8 尺内，多一个少一个都不行"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2269,7 +3609,19 @@
                       "本轮结束低于 70%",
                       "回满血进二阶段"
                     ],
-                    "notes": "转阶段在技能结束那一刻判定；中途把血量压下去不算。"
+                    "notes": "转阶段在技能结束那一刻判定；中途把血量压下去不算。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "把这轮清心球全部打破",
+                          "黄穆虚弱 10 秒：受到伤害提高 100%，趁这口压血",
+                          "本轮技能结束那一刻血量低于 70% 才转阶段，中途压下去不算",
+                          "两个清心球别挤到一起：相互靠近会抵消并回复黄穆气血"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2299,7 +3651,27 @@
                       "卧龙摆尾",
                       "凝聚清心"
                     ],
-                    "notes": "轮换技能每个循环各放一次；血量首次低于 90% 触发卧龙摆尾和凝聚清心。"
+                    "notes": "轮换技能每个循环各放一次；血量首次低于 90% 触发卧龙摆尾和凝聚清心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "轮换技能组",
+                            "then": "蛟龙出海、双龙出海、卧龙摆尾、凝聚清心，每个循环各放一次"
+                          },
+                          {
+                            "when": "随机技能组",
+                            "then": "沐血暗刃、钩心毒针，轮流干扰"
+                          },
+                          {
+                            "when": "血量首次低于 90%",
+                            "then": "卧龙摆尾和凝聚清心一起触发；先出 12 尺，再回来处理球"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2333,7 +3705,18 @@
                       "右下角出互动键",
                       "读完才能点"
                     ],
-                    "notes": "暗影会每秒给全团少量阴性伤害。"
+                    "notes": "暗影会每秒给全团少量阴性伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "黄穆回中读 5 秒梦魇，这 5 秒可以继续打",
+                          "每个玩家身边聚出一个暗影，暂时不能攻击",
+                          "读完右下角多出额外技能栏，用互动键点影子"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2362,7 +3745,28 @@
                       "紫＝一不一样",
                       "一人只照一次"
                     ],
-                    "notes": "连线颜色看技能出的线，插件线可能串。"
+                    "notes": "连线颜色看技能出的线，插件线可能串。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "白线",
+                            "then": "两人都为杂念"
+                          },
+                          {
+                            "when": "黑线",
+                            "then": "两人都为毒心"
+                          },
+                          {
+                            "when": "紫线",
+                            "then": "一毒心一杂念"
+                          }
+                        ],
+                        "default": "照 8 尺内队友；同一个人同一时间只能被照一次；以技能出的线为准"
+                      }
+                    }
                   }
                 },
                 {
@@ -2392,7 +3796,18 @@
                       "不能战斗复活",
                       "还会连累全团"
                     ],
-                    "notes": "点错 2 全团吃穿透伤害，点错 3 全团挂永久毒心。"
+                    "notes": "点错 2 全团吃穿透伤害，点错 3 全团挂永久毒心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先用火眼金睛把属性认准",
+                          "是杂念点 3，是毒心点 2；没照清属性之前不要点",
+                          "挑战点错第一次就重伤，不能战斗复活，还会连累全团"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2422,7 +3837,40 @@
                       "痴→礼、慢→信",
                       "疑→义"
                     ],
-                    "notes": "认颜色：贪黄、嗔红、痴绿、慢紫、疑白。"
+                    "notes": "认颜色：贪黄、嗔红、痴绿、慢紫、疑白。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "贪",
+                            "to": "仁",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "嗔",
+                            "to": "智",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "痴",
+                            "to": "礼",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "慢",
+                            "to": "信",
+                            "verb": "净化"
+                          },
+                          {
+                            "from": "疑",
+                            "to": "义",
+                            "verb": "净化"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2451,7 +3899,45 @@
                       "信破疑 → 变义",
                       "义破贪 → 变仁"
                     ],
-                    "notes": "目标先修到 50% 以下；没对上属性或血不够，圣心会消失。"
+                    "notes": "目标先修到 50% 以下；没对上属性或血不够，圣心会消失。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "仁",
+                            "to": "嗔",
+                            "verb": "破",
+                            "after": "变智"
+                          },
+                          {
+                            "from": "智",
+                            "to": "痴",
+                            "verb": "破",
+                            "after": "变礼"
+                          },
+                          {
+                            "from": "礼",
+                            "to": "慢",
+                            "verb": "破",
+                            "after": "变信"
+                          },
+                          {
+                            "from": "信",
+                            "to": "疑",
+                            "verb": "破",
+                            "after": "变义"
+                          },
+                          {
+                            "from": "义",
+                            "to": "贪",
+                            "verb": "破",
+                            "after": "变仁"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2480,7 +3966,25 @@
                       "全部清掉才解无敌",
                       "拉到黄穆脚下群"
                     ],
-                    "notes": "杂念会放缩小版的卧龙摆尾、蛟龙出海、双龙出海。"
+                    "notes": "杂念会放缩小版的卧龙摆尾、蛟龙出海、双龙出海。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "杂念影子",
+                            "n": {
+                              "n": 20,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先点 3 现形；拉到黄穆脚下群掉；所有杂念、毒心都清完，黄穆才解除无敌"
+                      }
+                    }
                   }
                 },
                 {
@@ -2510,7 +4014,36 @@
                       "影慢：中招晕 5 秒",
                       "影疑：治疗降低"
                     ],
-                    "notes": "残心持续 60 秒，最多叠 5 层；疑会让受到的治疗降低 40%。"
+                    "notes": "残心持续 60 秒，最多叠 5 层；疑会让受到的治疗降低 40%。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "影贪",
+                            "then": "移动就掉血"
+                          },
+                          {
+                            "when": "影嗔",
+                            "then": "每秒掉血"
+                          },
+                          {
+                            "when": "影痴",
+                            "then": "减速 40%"
+                          },
+                          {
+                            "when": "影慢",
+                            "then": "被黄穆招式或普通攻击命中会晕 5 秒"
+                          },
+                          {
+                            "when": "影疑",
+                            "then": "受到治疗降低 40%"
+                          }
+                        ],
+                        "default": "直接打爆毒心影子，全团挂 60 秒残心，最多叠 5 层；走圣心破除可免掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -2543,7 +4076,32 @@
                       "第三次 3 个",
                       "第四次 4 个"
                     ],
-                    "notes": "球先有 5 秒新生无敌，再开始 60 秒聚气；别让它爆。"
+                    "notes": "球先有 5 秒新生无敌，再开始 60 秒聚气；别让它爆。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一次",
+                            "then": "1 个，正上方"
+                          },
+                          {
+                            "when": "第二次",
+                            "then": "2 个，正上＋正下"
+                          },
+                          {
+                            "when": "第三次",
+                            "then": "3 个，正上＋左下＋右下"
+                          },
+                          {
+                            "when": "第四次",
+                            "then": "4 个，正上＋左＋正下＋右"
+                          }
+                        ],
+                        "default": "读条 60 秒，第 55 秒在离黄穆 12 尺处出球；球先有 5 秒新生无敌，再开始 60 秒聚气"
+                      }
+                    }
                   }
                 },
                 {
@@ -2575,7 +4133,28 @@
                       "站进 3.8 尺",
                       "别让它出气场"
                     ],
-                    "notes": "按当轮球数凑总人数，分到每个球上的人数固定，不能多也不能少。"
+                    "notes": "按当轮球数凑总人数，分到每个球上的人数固定，不能多也不能少。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "1 个球",
+                            "then": "共 5 人"
+                          },
+                          {
+                            "when": "2 个球",
+                            "then": "共 10 人，可以 4+6 或 5+5"
+                          },
+                          {
+                            "when": "3 个球",
+                            "then": "共 15 人"
+                          }
+                        ],
+                        "default": "分到每个球上的人数固定，按当轮球数凑总人数，听团长分配；每球站进离球 3.8 尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -2605,7 +4184,31 @@
                       "两球相撞会回血",
                       "全团挂永久毒心"
                     ],
-                    "notes": "毒心球爆了或两球相撞，都会给全团挂永久毒心并回黄穆血。"
+                    "notes": "毒心球爆了或两球相撞，都会给全团挂永久毒心并回黄穆血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "毒心球没被压住或跑出黄穆 10-14 尺气场",
+                            "then": "全团每秒吃暴乱之息"
+                          },
+                          {
+                            "when": "被伤害直接打爆",
+                            "then": "全团挂 60 秒残心"
+                          },
+                          {
+                            "when": "聚气 60 秒到头",
+                            "then": "全团永久挂对应毒心，黄穆按球当时气血回血"
+                          },
+                          {
+                            "when": "两球相撞抵消",
+                            "then": "全团永久挂毒心并回黄穆血"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2633,7 +4236,25 @@
                       "目标要半血以下",
                       "别让圣心白跑"
                     ],
-                    "notes": "离圣心球 4 尺内要有不多不少 5 个人才推得动。"
+                    "notes": "离圣心球 4 尺内要有不多不少 5 个人才推得动。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "圣心球"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "group"
+                        },
+                        "need": {
+                          "n": 5,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2661,7 +4282,45 @@
                       "信破疑",
                       "义破贪"
                     ],
-                    "notes": "没对上属性或血不够，圣心会消失；用圣心破掉的毒心不挂残心。"
+                    "notes": "没对上属性或血不够，圣心会消失；用圣心破掉的毒心不挂残心。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "仁",
+                            "to": "嗔",
+                            "verb": "破",
+                            "after": "变智"
+                          },
+                          {
+                            "from": "智",
+                            "to": "痴",
+                            "verb": "破",
+                            "after": "变礼"
+                          },
+                          {
+                            "from": "礼",
+                            "to": "慢",
+                            "verb": "破",
+                            "after": "变信"
+                          },
+                          {
+                            "from": "信",
+                            "to": "疑",
+                            "verb": "破",
+                            "after": "变义"
+                          },
+                          {
+                            "from": "义",
+                            "to": "贪",
+                            "verb": "破",
+                            "after": "变仁"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2689,7 +4348,15 @@
                       "团队减伤开上",
                       "注意身后落点"
                     ],
-                    "notes": "全团伤害躲不掉；减伤开上，击退时注意身后。"
+                    "notes": "全团伤害躲不掉；减伤开上，击退时注意身后。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条 3 秒，全团阳性伤害并击退 6.25 尺"
+                      }
+                    }
                   }
                 },
                 {
@@ -2717,7 +4384,28 @@
                       "把毒心球血量也算上",
                       "其他时间不算"
                     ],
-                    "notes": "只有凝聚毒心结束或下一次梦魇读条前，黄穆血量低于 30% 才算通关。"
+                    "notes": "只有凝聚毒心结束或下一次梦魇读条前，黄穆血量低于 30% 才算通关。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "凝聚毒心结束的瞬间",
+                            "then": "黄穆血量低于 30% 直接通关"
+                          },
+                          {
+                            "when": "下一次梦魇开始读条之前",
+                            "then": "黄穆血量低于 30% 直接通关"
+                          },
+                          {
+                            "when": "其他时间",
+                            "then": "打到再低都不算，别提前停手"
+                          }
+                        ],
+                        "default": "血量把还没打掉的毒心球气血也算在内"
+                      }
+                    }
                   }
                 },
                 {
@@ -2747,7 +4435,20 @@
                       "压球再破球",
                       "虚弱打黄穆"
                     ],
-                    "notes": "一轮打完再读梦魇，循环到 30% 通关。"
+                    "notes": "一轮打完再读梦魇，循环到 30% 通关。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "梦魇 5 秒：全团出暗影和互动技能栏",
+                          "点影、净化、破除，把影子清干净",
+                          "凝聚毒心 60 秒：第 55 秒出球，压住再推到对应位置破掉",
+                          "球全清完黄穆虚弱 10 秒，打黄穆",
+                          "虚弱打完再读梦魇，循环到 30% 通关"
+                        ]
+                      }
+                    }
                   }
                 }
               ]

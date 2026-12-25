@@ -4,7 +4,7 @@
  * ../content/sects/index.json 与 ../content/pve/handbook.json。
  */
 
-import { renderDiagram } from "./diagrams.js";
+import { renderDiagram, diagramDescription, analyzeDiagram } from "./diagrams.js";
 import { sectBadge, sectCover, safeSectColor } from "./pve-art.js";
 
 /* ------------------------------------------------------------------ *
@@ -678,6 +678,11 @@ function derivedAtlasSummary(dungeon) {
 
 function normalizeDiagram(raw) {
   if (!raw || typeof raw !== "object") return null;
+  let visual;
+  if (raw.visual && typeof raw.visual === "object") {
+    // v5 结构化视觉随机制持久化：原样保留 schema/model/facts，不在前端做字段裁剪或补默认。
+    try { visual = JSON.parse(JSON.stringify(raw.visual)); } catch { visual = undefined; }
+  }
   return {
     kind: String(raw.kind || "other"),
     title: toList(raw.title).join(" "),
@@ -685,6 +690,7 @@ function normalizeDiagram(raw) {
     count: raw.count == null || raw.count === "" ? null : Number(raw.count),
     angle: raw.angle == null || raw.angle === "" ? null : Number(raw.angle),
     notes: toList(raw.notes).join(""),
+    ...(visual ? { visual } : {}),
   };
 }
 
@@ -2268,9 +2274,16 @@ function guideMechanics(g, diff) {
 }
 
 function guideDiagramDescription(dg) {
-  const labels = (Array.isArray(dg.labels) ? dg.labels : []).map((value) => String(value ?? "").trim()).filter(Boolean);
-  const notes = Array.isArray(dg.notes) ? dg.notes.join("") : String(dg.notes ?? "");
-  return `${labels.length ? `按编号：${labels.map((label, i) => `${i + 1}、${label}`).join("；")}。` : ""}${notes.trim()}`;
+  // 与 SVG <desc> 共用同一段文字，避免读屏描述与图内说明漂移。
+  return diagramDescription(dg);
+}
+
+function diagramNotesInline(dg) {
+  // v5 所有模型都在 SVG 内渲染图注；v4 提示卡/状态层数卡同样内联，外置 figcaption 不再重复。
+  if (!dg) return false;
+  if (dg.visual && dg.visual.schema === "tactical.visual/v5") return true;
+  const mode = analyzeDiagram(dg).mode;
+  return mode === "advisory" || mode === "state";
 }
 
 function guideMechHtml(g, boss, diff, mechanic, phaseIndex, mechIndex) {
@@ -2278,6 +2291,8 @@ function guideMechHtml(g, boss, diff, mechanic, phaseIndex, mechIndex) {
   const anchor = `mech-${boss.id}-${phaseIndex}-${mechIndex}`;
   const dg = mechanic.diagram;
   const dgDescId = `dg-desc-${anchor}`;
+  const notesInline = diagramNotesInline(dg);
+  const dgModel = dg && dg.visual && dg.visual.schema === "tactical.visual/v5" ? ` data-diagram-model="${esc(dg.visual.model || "")}"` : "";
   return `<article class="mech guide-mech" id="${esc(anchor)}" data-spy>
     <h3 class="mech-name">${esc(mechanic.name)}</h3>
     ${mechanic.oneLiner ? `<p class="mech-lead">${esc(mechanic.oneLiner)}</p>` : ""}
@@ -2294,7 +2309,7 @@ function guideMechHtml(g, boss, diff, mechanic, phaseIndex, mechIndex) {
     }
     ${
       dg
-        ? `<figure class="mech-figure" data-diagram-kind="${esc(dg.kind || "other")}">
+        ? `<figure class="mech-figure" data-diagram-kind="${esc(dg.kind || "other")}"${dgModel}${notesInline ? ' data-notes-inline="true"' : ""}>
       <button class="mech-figure__open" type="button" data-guide-diagram="${esc(key)}" aria-label="放大查看示意图：${esc(dg.title || mechanic.name)}" aria-describedby="${esc(dgDescId)}">
         ${renderDiagram(dg)}
         <span class="sr-only" id="${esc(dgDescId)}">${esc(guideDiagramDescription(dg))}</span>
@@ -2302,7 +2317,7 @@ function guideMechHtml(g, boss, diff, mechanic, phaseIndex, mechIndex) {
       </button>
       <figcaption class="mech-figure__cap">
         <strong class="mech-figure__title">${esc(dg.title || mechanic.name)}</strong>
-        ${dg.notes ? `<span class="mech-figure__notes">${esc(dg.notes)}</span>` : ""}
+        ${dg.notes && !notesInline ? `<span class="mech-figure__notes">${esc(dg.notes)}</span>` : ""}
       </figcaption>
     </figure>`
         : ""
@@ -2733,6 +2748,7 @@ function renderGuideLightbox() {
   const index = state.guide.lightbox.index;
   const item = list[index];
   const dg = item.mechanic.diagram;
+  const notesInline = diagramNotesInline(dg);
   root.innerHTML = `<div class="lightbox guide-lightbox" role="dialog" aria-modal="true" aria-label="机制示意图大图">
     <button class="lb-close" type="button" data-action="guide-lb-close" aria-label="关闭大图">${icon("close", 22)}</button>
     ${total > 1 ? `<button class="lb-nav lb-prev" type="button" data-action="guide-lb-prev" aria-label="上一张">${icon("chevronLeft", 22)}</button>` : ""}
@@ -2741,7 +2757,7 @@ function renderGuideLightbox() {
       <figcaption class="lb-cap guide-lb-cap">
         <span class="lb-count">${index + 1} / ${total}</span>
         <span class="guide-lb-title"><strong>${esc(item.mechanic.name)}</strong> · ${esc(dg.title || "")}</span>
-        ${dg.notes ? `<span class="guide-lb-notes">${esc(dg.notes)}</span>` : ""}
+        ${dg.notes && !notesInline ? `<span class="guide-lb-notes">${esc(dg.notes)}</span>` : ""}
       </figcaption>
     </figure>
     ${total > 1 ? `<button class="lb-nav lb-next" type="button" data-action="guide-lb-next" aria-label="下一张">${icon("chevronRight", 22)}</button>` : ""}

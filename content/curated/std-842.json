@@ -64,7 +64,23 @@
                       "其余人绕到两侧"
                     ],
                     "notes": "引导开始就离开落点，别站在冲锋的终点。 被冲向的人往场边带，别穿过队友。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "火鸢兽"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被冲向的人"
+                        },
+                        "dest": "edge",
+                        "cause": "引导后冲向玩家位置，落点里有范围伤害"
+                      }
+                    }
                   }
                 },
                 {
@@ -86,7 +102,21 @@
                       "安全空地"
                     ],
                     "notes": "脚底出羽毛的人先撤出原地。 其余人宁可绕路，也别跨进羽毛范围。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones",
+                          "op": "gte"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 },
                 {
@@ -108,7 +138,22 @@
                       "从侧面绕开"
                     ],
                     "notes": "首领起跳就先让开，别站在它落地的羽毛旁边。 大家看面向往两侧散，别沿着冲刺方向后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "火鸢兽"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -170,7 +215,24 @@
                       "撞柱易伤，全队转火"
                     ],
                     "notes": "首领回到场地中心读条，点名一人后沿直线冲刺；被点者把路线带向场边三根柱子之一。撞柱后首领短暂易伤，全队转火；其余人离开冲锋路线。没撞到柱子、冲到边缘才会放全场伤害。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "疙瘩"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点者"
+                        },
+                        "dest": "object",
+                        "destName": "场边三根柱子",
+                        "cause": "撞柱后首领短暂易伤，全队转火；没撞到柱子、冲到边缘会放全场伤害"
+                      }
+                    }
                   }
                 },
                 {
@@ -192,7 +254,19 @@
                       "圈外等下一下"
                     ],
                     "notes": "看见范围先出圈，近战别在读条时贪。 别贴边站，被击退后不好回位。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "疙瘩"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -218,7 +292,19 @@
                       "连续 5 次，放完再回"
                     ],
                     "count": 5,
-                    "notes": "被点的往场外站，别让矩形扫过大团。 五道没放完别回大团。"
+                    "notes": "被点的往场外站，别让矩形扫过大团。 五道没放完别回大团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点后马上离开大团，站到场外侧",
+                          "疙瘩朝被点者的方向放第一道矩形，其他人别站进矩形",
+                          "一共连放五次，每放完一道先看脚底和面向",
+                          "五道没放完别回大团，提早回位后面照样会打到"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -279,7 +365,21 @@
                       "安全空地"
                     ],
                     "notes": "脚底出圈先走出伤害范围。 残留没消就绕开，别回头踩。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones",
+                          "op": "gte"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -301,7 +401,15 @@
                       "结算前起跳",
                       "落地先看脚底"
                     ],
-                    "notes": "撼地会打出全场伤害并附带眩晕。看见读条就提早挂好扶摇，在结算前起跳；落地先看脚底有没有红圈。"
+                    "notes": "撼地会打出全场伤害并附带眩晕。看见读条就提早挂好扶摇，在结算前起跳；落地先看脚底有没有红圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "看见读条提早挂好扶摇，结算前起跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -322,7 +430,15 @@
                       "治疗盯血",
                       "连续伤害结束再回位"
                     ],
-                    "notes": "被点的先开减伤保命。 治疗把这段时间的抬血留给他。"
+                    "notes": "被点的先开减伤保命。 治疗把这段时间的抬血留给他。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被烈火点名会连续掉血",
+                        "do": "马上开减伤，治疗盯紧血线；连续伤害结束再回位"
+                      }
+                    }
                   }
                 },
                 {
@@ -343,7 +459,19 @@
                       "边打边挪",
                       "躲完先看脚底"
                     ],
-                    "notes": "红圈会连续冒出，脚底有圈就走。 别站桩，躲完先看脚底有没有新圈。"
+                    "notes": "红圈会连续冒出，脚底有圈就走。 别站桩，躲完先看脚底有没有新圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]

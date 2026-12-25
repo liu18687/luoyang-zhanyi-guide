@@ -65,7 +65,19 @@
                       "圈消再回身"
                     ],
                     "notes": "枯荣大师瞬移到别处时，原地会留下分身并放出大红圈。站在圈里的人先出去，等圈消失再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "add",
+                          "name": "原地留下的分身"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -97,7 +109,20 @@
                       "边走边落，别停步"
                     ],
                     "notes": "一阳指会连续放出两枚点名红圈。红圈落在被点的脚底，头一枚一冒出就动身，别在原地等下一枚。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -128,7 +153,23 @@
                       "漏断首领会回血",
                       "七成和三成各一次"
                     ],
-                    "notes": "枯荣大师气血到七成和三成时读条净与无净；读条时交打断就行阻止回血，漏断首领会回气血。"
+                    "notes": "枯荣大师气血到七成和三成时读条净与无净；读条时交打断就行阻止回血，漏断首领会回气血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "枯荣大师"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "首领气血到七成和三成时读条"
+                      }
+                    }
                   }
                 }
               ]
@@ -175,7 +216,19 @@
                       "圈消再回身"
                     ],
                     "notes": "枯荣大师瞬移到别处时，原地会留下分身并放出大红圈。站在圈里的人先出去，等圈消失再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "add",
+                          "name": "原地留下的分身"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -207,7 +260,20 @@
                       "边走边落，别停步"
                     ],
                     "notes": "一阳指会连续放出两枚点名红圈。红圈落在被点的脚底，头一枚一冒出就动身，别在原地等下一枚。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -238,7 +304,23 @@
                       "漏断首领会回血",
                       "七成和三成各一次"
                     ],
-                    "notes": "枯荣大师气血到七成和三成时读条净与无净；读条时交打断就行阻止回血，漏断首领会回气血。"
+                    "notes": "枯荣大师气血到七成和三成时读条净与无净；读条时交打断就行阻止回血，漏断首领会回气血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "枯荣大师"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "首领气血到七成和三成时读条"
+                      }
+                    }
                   }
                 }
               ]
@@ -294,7 +376,21 @@
                       "一路走，别停步"
                     ],
                     "notes": "冲气少泽会连续点名同一个玩家，红圈一枚接一枚落在脚底；被点的要不停移动，把红圈带离队友。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones",
+                          "op": "gte"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -323,7 +419,30 @@
                       "往两边横移出去"
                     ],
                     "notes": "六经开阖朝被点的方向铺出一条矩形，伤害会在矩形范围里连续落下；站在范围里要往左右两侧离开，别沿矩形后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "段留影"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -355,7 +474,19 @@
                       "第二段伤害"
                     ],
                     "notes": "指剑拂阳会在脚底放出大红圈并连续炸两次。看见红圈就扶摇起跳，两段都躲开，别在第一段结束时落地。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "act": "jump",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -402,7 +533,21 @@
                       "一路走，别停步"
                     ],
                     "notes": "冲气少泽会连续点名同一个玩家，红圈一枚接一枚落在脚底；被点的要不停移动，把红圈带离队友。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones",
+                          "op": "gte"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -431,7 +576,30 @@
                       "往两边横移出去"
                     ],
                     "notes": "六经开阖朝被点的方向铺出一条矩形，伤害会在矩形范围里连续落下；站在范围里要往左右两侧离开，别沿矩形后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "段留影"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -463,7 +631,19 @@
                       "第二段伤害"
                     ],
                     "notes": "指剑拂阳会在脚底放出大红圈并连续炸两次。看见红圈就扶摇起跳，两段都躲开，别在第一段结束时落地。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "act": "jump",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -522,7 +702,19 @@
                       "沿同一方向走"
                     ],
                     "notes": "一式朝被点的玩家连拍三掌，地上依次落三段矩形。被点的保持一个方向移动，别折返撞进后面的矩形。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被一式点名，马上朝一个方向迈步",
+                          "第一掌沿同一方向落下矩形，继续走别折返",
+                          "第二掌、第三掌接着落，三块没出完别停",
+                          "三块矩形都出完再站定；没被点的让开路线"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -551,7 +743,15 @@
                       "治疗抬全团气血"
                     ],
                     "notes": "二式条读完后会对全团打出伤害。读条时开好减伤，治疗提早把团血抬起来，别等伤害落地后才反应。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条时开好减伤，读完条前把团血抬起来"
+                      }
+                    }
                   }
                 }
               ]
@@ -583,7 +783,27 @@
                       "漏一条线多一次伤害"
                     ],
                     "notes": "三式会召出三个分身，各自连线和读条。结算前对每个分身攻击一次，打断它的读条；没断掉的线会在结算时打出伤害。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "分身",
+                          "n": {
+                            "n": 3,
+                            "unit": "adds"
+                          }
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "action": "interrupt",
+                        "requires": "每个分身打一下，命中就断读条"
+                      }
+                    }
                   }
                 }
               ]
@@ -633,7 +853,19 @@
                       "沿同一方向走"
                     ],
                     "notes": "一式朝被点的玩家连拍三掌，地上依次落三段矩形。被点的保持一个方向移动，别折返撞进后面的矩形。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被一式点名，马上朝一个方向迈步",
+                          "第一掌沿同一方向落下矩形，继续走别折返",
+                          "第二掌、第三掌接着落，三块没出完别停",
+                          "三块矩形都出完再站定；没被点的让开路线"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -662,7 +894,15 @@
                       "治疗抬全团气血"
                     ],
                     "notes": "二式条读完后会对全团打出伤害。读条时开好减伤，治疗提早把团血抬起来，别等伤害落地后才反应。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条时开好减伤，读完条前把团血抬起来"
+                      }
+                    }
                   }
                 }
               ]
@@ -694,7 +934,27 @@
                       "漏一条线多一次伤害"
                     ],
                     "notes": "三式会召出三个分身，各自连线和读条。结算前对每个分身攻击一次，打断它的读条；没断掉的线会在结算时打出伤害。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "分身",
+                          "n": {
+                            "n": 3,
+                            "unit": "adds"
+                          }
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "全队"
+                        },
+                        "action": "interrupt",
+                        "requires": "每个分身打一下，命中就断读条"
+                      }
+                    }
                   }
                 }
               ]

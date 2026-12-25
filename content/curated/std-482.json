@@ -81,7 +81,30 @@
                       "扇形范围"
                     ],
                     "notes": "余晖朝一仇正面劈出半径二十五尺、约一百二十一度的扇形，蓄力三秒。主T把面向带向场边，近战穿到背后。",
-                    "angle": 121
+                    "angle": 121,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 121,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -108,7 +131,17 @@
                       "同向扇形"
                     ],
                     "notes": "起手是朝一名玩家放的四尺宽矩形，随后朝同一方向补一扇二十尺、九十度的扇形。两段都躲开。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先躲朝被点方向的窄矩形：4尺宽、25尺长，其他人先离开这条线",
+                          "紧接同方向补一扇20尺、90度扇形：绕到侧面，两段都躲"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -142,7 +175,42 @@
                     ],
                     "notes": "余晖朝一仇的右前、左前方向各劈一次半场扇形，顺序可反。每次看清朝向，贴到背后或绕到另一侧。",
                     "count": 2,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "casts": [
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "left",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -168,7 +236,21 @@
                       "先出人群",
                       "关注目标"
                     ],
-                    "notes": "寒刃刀气会点两个人，持续掉血并压低受治疗。离开人群，让奶妈驱散后再回来。"
+                    "notes": "寒刃刀气会点两个人，持续掉血并压低受治疗。离开人群，让奶妈驱散后再回来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被点两人",
+                            "to": "奶妈",
+                            "verb": "驱散",
+                            "after": "驱散后再回来"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -221,7 +303,30 @@
                       "扇形范围"
                     ],
                     "notes": "余晖朝一仇正面劈出半径二十五尺、约一百二十一度的扇形，蓄力三秒。主T把面向带向场边，近战穿到背后。",
-                    "angle": 121
+                    "angle": 121,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 121,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -248,7 +353,17 @@
                       "同向扇形"
                     ],
                     "notes": "起手是朝一名玩家放的四尺宽矩形，随后朝同一方向补一扇二十尺、九十度的扇形。两段都躲开。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先躲朝被点方向的窄矩形：4尺宽、25尺长，其他人先离开这条线",
+                          "紧接同方向补一扇20尺、90度扇形：绕到侧面，两段都躲"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -275,7 +390,23 @@
                       "两侧安全区"
                     ],
                     "notes": "余晖朝弱者标记层数最高的人冲锋，冲向他的路线上和余晖身边四尺都会受伤。被点的人出列，把路线拉空。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "open",
+                        "cause": "弱者标记最高，把冲锋路线拉出人群"
+                      }
+                    }
                   }
                 },
                 {
@@ -302,7 +433,20 @@
                       "满 100 团灭"
                     ],
                     "notes": "余晖的技能命中玩家会涨狂热崇拜；血海寒刀每多命中一人多涨三点。崇拜满一百会立刻重伤全团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "狂热崇拜",
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "全团重伤",
+                        "action": "躲好每一招，别让崇拜涨满"
+                      }
+                    }
                   }
                 }
               ]
@@ -336,7 +480,42 @@
                     ],
                     "notes": "余晖朝一仇的右前、左前方向各劈一次半场扇形，顺序可反。每次看清朝向，贴到背后或绕到另一侧。",
                     "count": 2,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "casts": [
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "left",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -362,7 +541,23 @@
                       "安排人打断",
                       "别让崇拜上涨"
                     ],
-                    "notes": "威吓战吼读两秒，读完加十点狂热崇拜，还会打断全团读条。安排打断，别让它读完。"
+                    "notes": "威吓战吼读两秒，读完加十点狂热崇拜，还会打断全团读条。安排打断，别让它读完。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条两秒内打断"
+                      }
+                    }
                   }
                 },
                 {
@@ -389,7 +584,23 @@
                       "血莲绽放落点"
                     ],
                     "notes": "寒刃血莲会冲向弱者标记层数最高的人，终点放血莲绽放。被点的人出列，其他人离开路线和落点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "open",
+                        "cause": "弱者标记最高，把冲锋路线拉出人群"
+                      }
+                    }
                   }
                 }
               ]
@@ -443,7 +654,30 @@
                       "扇形范围"
                     ],
                     "notes": "余晖朝一仇正面劈出半径二十五尺、约一百二十一度的扇形，蓄力三秒。主T把面向带向场边，近战穿到背后。",
-                    "angle": 121
+                    "angle": 121,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 121,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -470,7 +704,17 @@
                       "同向扇形"
                     ],
                     "notes": "起手是朝一名玩家放的四尺宽矩形，随后朝同一方向补一扇二十尺、九十度的扇形。两段都躲开。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先躲朝被点方向的窄矩形：4尺宽、25尺长，其他人先离开这条线",
+                          "紧接同方向补一扇20尺、90度扇形：绕到侧面，两段都躲"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -497,7 +741,23 @@
                       "两侧安全区"
                     ],
                     "notes": "余晖朝弱者标记层数最高的人冲锋，冲向他的路线上和余晖身边四尺都会受伤。被点的人出列，把路线拉空。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "open",
+                        "cause": "弱者标记最高，把冲锋路线拉出人群"
+                      }
+                    }
                   }
                 },
                 {
@@ -523,7 +783,18 @@
                       "第二段 5 秒：全团停手",
                       "打中一次就涨五点崇拜"
                     ],
-                    "notes": "挑衅会先跳回中场，读完第一段清掉自身减益，再倒读五秒。第二段每被技能命中一次就涨五点崇拜，停手。"
+                    "notes": "挑衅会先跳回中场，读完第一段清掉自身减益，再倒读五秒。第二段每被技能命中一次就涨五点崇拜，停手。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "余晖跳回场地中间，第一段读条3秒：打它没有反应",
+                          "接着倒读条5秒：全团停手，持续伤害和机关也提前收掉",
+                          "读条结束再继续输出"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -550,7 +821,20 @@
                       "满 100 团灭"
                     ],
                     "notes": "余晖的技能命中玩家会涨狂热崇拜；血海寒刀每多命中一人多涨三点。崇拜满一百会立刻重伤全团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "狂热崇拜",
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "全团重伤",
+                        "action": "躲好每一招，别让崇拜涨满"
+                      }
+                    }
                   }
                 }
               ]
@@ -584,7 +868,42 @@
                     ],
                     "notes": "余晖朝一仇的右前、左前方向各劈一次半场扇形，顺序可反。每次看清朝向，贴到背后或绕到另一侧。",
                     "count": 2,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "casts": [
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "left",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -610,7 +929,23 @@
                       "安排人打断",
                       "别让崇拜上涨"
                     ],
-                    "notes": "威吓战吼读两秒，读完加十点狂热崇拜，还会打断全团读条。安排打断，别让它读完。"
+                    "notes": "威吓战吼读两秒，读完加十点狂热崇拜，还会打断全团读条。安排打断，别让它读完。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "读条两秒内打断"
+                      }
+                    }
                   }
                 },
                 {
@@ -637,7 +972,23 @@
                       "血莲绽放落点"
                     ],
                     "notes": "寒刃血莲会冲向弱者标记层数最高的人，终点放血莲绽放。被点的人出列，其他人离开路线和落点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "余晖"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "open",
+                        "cause": "弱者标记最高，把冲锋路线拉出人群"
+                      }
+                    }
                   }
                 },
                 {
@@ -665,7 +1016,26 @@
                       "两组别叠一起"
                     ],
                     "notes": "寒刃绞杀点两名治疗或远程，五秒后依次冲锋，每次冲锋后八尺内要至少八个人分担第二段。两组分开站。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "两组"
+                        },
+                        "zones": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 8,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -733,7 +1103,30 @@
                       "安全区"
                     ],
                     "notes": "飞刃会先朝随机方向飞出五尺宽、二十五尺长的直线，一秒后沿原路飞回。去程和回程各吃一次伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宓桃"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -760,7 +1153,20 @@
                       "把宓桃拉出雾"
                     ],
                     "notes": "柳烟花雾读条三秒，在宓桃脚下留一团四尺白雾。踩到的人会被定住六秒，需要奶妈驱散。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 }
               ]
@@ -793,7 +1199,27 @@
                       "15 尺斩圈"
                     ],
                     "notes": "读完嗜血·缥缈就接嗜血缥缈斩：十五尺内是重击圈，缥缈要留在里面，其余人退到圈外。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "缥缈",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "insideStays",
+                        "inside": "缥缈",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -820,7 +1246,28 @@
                       "安全区"
                     ],
                     "notes": "毒刃会按随机顺序依次打零到八尺、八到十六尺、十六到二十四尺三个环。每次躲在当前还没炸的那个环里。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "内环（0–8尺）亮起",
+                            "then": "站到中环或外环，别站内环"
+                          },
+                          {
+                            "when": "中环（8–16尺）亮起",
+                            "then": "站到内环或外环"
+                          },
+                          {
+                            "when": "外环（16–24尺）亮起",
+                            "then": "站到内环或中环"
+                          }
+                        ],
+                        "default": "三环连续3次、先后随机；每次看当前哪一环还没炸，别背固定顺序"
+                      }
+                    }
                   }
                 }
               ]
@@ -872,7 +1319,30 @@
                       "安全区"
                     ],
                     "notes": "飞刃会先朝随机方向飞出五尺宽、二十五尺长的直线，一秒后沿原路飞回。去程和回程各吃一次伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宓桃"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -899,7 +1369,24 @@
                       "把首领拉出雾"
                     ],
                     "notes": "二十五人档的柳烟花雾会出白、粉两色。男角色驱散白雾拿到扇骨木，女角色驱散粉雾拿到曼陀罗，用来引后面的小怪。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "男角色：白雾",
+                            "then": "进白雾等奶妈驱散，拿到扇骨木，用来引小怪"
+                          },
+                          {
+                            "when": "女角色：粉雾",
+                            "then": "进粉雾等奶妈驱散，拿到曼陀罗，用来引小怪"
+                          }
+                        ],
+                        "default": "先看雾的颜色再进；被迷住6秒，得驱散才出得来，主T把宓桃拉出雾"
+                      }
+                    }
                   }
                 }
               ]
@@ -932,7 +1419,26 @@
                       "先处理小怪"
                     ],
                     "notes": "蛊心魅智期间宓桃进入无敌，一只天欲宫弟子或男宠从场边走向她。它进八尺就会读灭尽，全团要先用引导 QTE 把它拖住。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "天欲宫弟子或男宠",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "进宓桃八尺内会读灭尽",
+                        "note": "用引导QTE把它拖住，别让它碰到宓桃"
+                      }
+                    }
                   }
                 },
                 {
@@ -958,7 +1464,26 @@
                       "第一棒结束第二棒接",
                       "超过 10 尺会脱手"
                     ],
-                    "notes": "拿到 QTE 后，站在离小怪六到十尺处按下，它就会改追你；第一棒结束后第二棒再按。带它绕外场，别让它靠近宓桃。"
+                    "notes": "拿到 QTE 后，站在离小怪六到十尺处按下，它就会改追你；第一棒结束后第二棒再按。带它绕外场，别让它靠近宓桃。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "引导弟子与男宠",
+                          "n": {
+                            "n": 1,
+                            "unit": "adds"
+                          }
+                        },
+                        "target": {
+                          "role": "player"
+                        },
+                        "dest": "edge",
+                        "cause": "QTE牵住，保持6–10尺绕外场"
+                      }
+                    }
                   }
                 }
               ]
@@ -991,7 +1516,27 @@
                       "15 尺斩圈"
                     ],
                     "notes": "读完嗜血·缥缈就接嗜血缥缈斩：十五尺内是重击圈，缥缈要留在里面，其余人退到圈外。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "缥缈",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "insideStays",
+                        "inside": "缥缈",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1018,7 +1563,28 @@
                       "安全区"
                     ],
                     "notes": "毒刃会按随机顺序依次打零到八尺、八到十六尺、十六到二十四尺三个环。每次躲在当前还没炸的那个环里。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "内环（0–8尺）亮起",
+                            "then": "站到中环或外环，别站内环"
+                          },
+                          {
+                            "when": "中环（8–16尺）亮起",
+                            "then": "站到内环或外环"
+                          },
+                          {
+                            "when": "外环（16–24尺）亮起",
+                            "then": "站到内环或中环"
+                          }
+                        ],
+                        "default": "三环连续3次、先后随机；用飞刃的大环引爆残留白雾，别让三环把场地铺满"
+                      }
+                    }
                   }
                 }
               ]
@@ -1071,7 +1637,30 @@
                       "安全区"
                     ],
                     "notes": "飞刃会先朝随机方向飞出五尺宽、二十五尺长的直线，一秒后沿原路飞回。去程和回程各吃一次伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宓桃"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1098,7 +1687,24 @@
                       "把首领拉出雾"
                     ],
                     "notes": "二十五人档的柳烟花雾会出白、粉两色。男角色驱散白雾拿到扇骨木，女角色驱散粉雾拿到曼陀罗，用来引后面的小怪。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "男角色：白雾",
+                            "then": "进白雾等奶妈驱散，拿到扇骨木，用来引小怪"
+                          },
+                          {
+                            "when": "女角色：粉雾",
+                            "then": "进粉雾等奶妈驱散，拿到曼陀罗，用来引小怪"
+                          }
+                        ],
+                        "default": "先看雾的颜色再进；被迷住6秒，得驱散才出得来，主T把宓桃拉出雾"
+                      }
+                    }
                   }
                 }
               ]
@@ -1131,7 +1737,26 @@
                       "先处理小怪"
                     ],
                     "notes": "英雄档同时出两只小怪。它们身上有铜墙铁壁，普通伤害打不动；用引导 QTE 把两只都牵住，别让任何一只进宓桃八尺内。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "天欲宫弟子或男宠",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "进宓桃八尺内会读灭尽",
+                        "note": "两只都要用引导QTE牵住，别让任何一只碰到宓桃"
+                      }
+                    }
                   }
                 },
                 {
@@ -1157,7 +1782,26 @@
                       "第一棒结束第二棒接",
                       "超过 10 尺会脱手"
                     ],
-                    "notes": "英雄档两只小怪都要有人在六到十尺内用 QTE 牵住；第一棒结束第二棒接，别贴脸，也别让它们靠近宓桃。"
+                    "notes": "英雄档两只小怪都要有人在六到十尺内用 QTE 牵住；第一棒结束第二棒接，别贴脸，也别让它们靠近宓桃。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "引导弟子与男宠",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "target": {
+                          "role": "player"
+                        },
+                        "dest": "edge",
+                        "cause": "QTE牵住，保持6–10尺绕外场"
+                      }
+                    }
                   }
                 },
                 {
@@ -1184,7 +1828,24 @@
                       "被拉中就跑出六尺"
                     ],
                     "notes": "小怪引导后八秒会选一个人连线，约四秒后把对方拽到身边，炸自身六尺。看柳月剩最后一秒后跳，被拉中就立刻跑出六尺。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被连线，柳月剩最后1秒",
+                            "then": "后跳或小轻功，别被拉过去"
+                          },
+                          {
+                            "when": "已经被拉到小怪身边",
+                            "then": "立刻跑出小怪六尺范围"
+                          }
+                        ],
+                        "default": "小怪引导8秒后连线，约4秒后拉人；被炸到会顺带打到附近的人，先离开人群"
+                      }
+                    }
                   }
                 }
               ]
@@ -1217,7 +1878,27 @@
                       "15 尺斩圈"
                     ],
                     "notes": "读完嗜血·缥缈就接嗜血缥缈斩：十五尺内是重击圈，缥缈要留在里面，其余人退到圈外。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "缥缈",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "insideStays",
+                        "inside": "缥缈",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1244,7 +1925,28 @@
                       "安全区"
                     ],
                     "notes": "毒刃会按随机顺序依次打零到八尺、八到十六尺、十六到二十四尺三个环。每次躲在当前还没炸的那个环里。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "内环（0–8尺）亮起",
+                            "then": "站到中环或外环，别站内环"
+                          },
+                          {
+                            "when": "中环（8–16尺）亮起",
+                            "then": "站到内环或外环"
+                          },
+                          {
+                            "when": "外环（16–24尺）亮起",
+                            "then": "站到内环或中环"
+                          }
+                        ],
+                        "default": "三环连续3次、先后随机；用飞刃的大环引爆残留白雾，别让三环把场地铺满"
+                      }
+                    }
                   }
                 }
               ]
@@ -1315,7 +2017,30 @@
                       "扇形范围"
                     ],
                     "notes": "挽花朝随机方向蓄力三秒，劈出半径二十五尺、九十度的扇形。别往正后退，绕到侧面或背后。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1342,7 +2067,30 @@
                       "扇形范围"
                     ],
                     "notes": "摘月是两百七十度的大扇形，只有一边九十度的缺口安全。看准缺口站进去，别贴着边缘。",
-                    "angle": 270
+                    "angle": 270,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 270,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1370,7 +2118,21 @@
                       "别让主T先倒"
                     ],
                     "notes": "悬命线把主T和三名治疗绑在一起：普攻打主T会连带打到同承的人，持续二十秒。主T开减伤硬撑，别让危针先倒。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "主T",
+                            "to": "三名治疗",
+                            "verb": "同承伤害",
+                            "after": "主T倒则同承重伤"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1397,7 +2159,30 @@
                       "别叠圈"
                     ],
                     "notes": "白霜落挂五秒，结束时在被点者脚下炸六尺。被点的人马上出人群，往不同方向散开。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1430,7 +2215,25 @@
                       "别让百邪癫狂读条"
                     ],
                     "notes": "入鬼门会锁住两名玩家，鬼门针读条十五秒。全队在这段时间里集火鬼门针，不然被锁的人会吃巨额伤害。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "鬼门针",
+                          "n": {
+                            "n": 2,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1462,7 +2265,24 @@
                       "高的站着",
                       "最后回中线"
                     ],
-                    "notes": "银丝千织只分高低：线贴地就起跳，线在空中就站着。最后一根线后回到中间，别贴场边。"
+                    "notes": "银丝千织只分高低：线贴地就起跳，线在空中就站着。最后一根线后回到中间，别贴场边。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "横线贴地（低线）",
+                            "then": "原地起跳"
+                          },
+                          {
+                            "when": "横线悬空（高线）",
+                            "then": "站住不动"
+                          }
+                        ],
+                        "default": "最后一根线后回到中间，别贴场边"
+                      }
+                    }
                   }
                 }
               ]
@@ -1515,7 +2335,30 @@
                       "扇形范围"
                     ],
                     "notes": "挽花朝随机方向蓄力三秒，劈出半径二十五尺、九十度的扇形。别往正后退，绕到侧面或背后。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1542,7 +2385,30 @@
                       "扇形范围"
                     ],
                     "notes": "摘月是两百七十度的大扇形，只有一边九十度的缺口安全。看准缺口站进去，别贴着边缘。",
-                    "angle": 270
+                    "angle": 270,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 270,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1571,7 +2437,17 @@
                       "别让主T先倒"
                     ],
                     "notes": "二十五人普通起，主T每挨一次普攻危针就叠一层。点名后副T立刻接仇，让带危针的主T退开。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前主T",
+                        "to": "副T",
+                        "trigger": "悬命线点名后立刻接仇，让带危针的主T退开",
+                        "limit": "危针最多叠3层，别让主T先倒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1598,7 +2474,30 @@
                       "别叠圈"
                     ],
                     "notes": "二十五人普通的白霜落点四个人，五秒后各炸六尺。被点的人朝不同方向出人群，别让圈叠着。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1631,7 +2530,18 @@
                       "提前抱团别被推远"
                     ],
                     "notes": "二十五人普通起，入鬼门会先把全团击退十五尺，再锁三个人。提前抱团，被推散后马上回位转火鬼门针。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "提前抱团：入鬼门先把全团朝随机方向击退15尺，被推散马上回位",
+                          "随后点名3人，被鬼门针锁住不能移动放技能；鬼门针读条15秒",
+                          "全队转火打掉鬼门针，别让百邪癫狂读完"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1657,7 +2567,24 @@
                       "高的站着",
                       "线速越来越快"
                     ],
-                    "notes": "二十五人普通的银丝千织会逐渐加速，高线站住、低线起跳，最后一根线时回到中间。"
+                    "notes": "二十五人普通的银丝千织会逐渐加速，高线站住、低线起跳，最后一根线时回到中间。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "横线贴地（低线）",
+                            "then": "原地起跳"
+                          },
+                          {
+                            "when": "横线悬空（高线）",
+                            "then": "站住不动"
+                          }
+                        ],
+                        "default": "线会越来越快；最后一根线往中间回，别贴场边"
+                      }
+                    }
                   }
                 }
               ]
@@ -1711,7 +2638,30 @@
                       "扇形范围"
                     ],
                     "notes": "挽花朝随机方向蓄力三秒，劈出半径二十五尺、九十度的扇形。别往正后退，绕到侧面或背后。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1738,7 +2688,30 @@
                       "扇形范围"
                     ],
                     "notes": "摘月是两百七十度的大扇形，只有一边九十度的缺口安全。看准缺口站进去，别贴着边缘。",
-                    "angle": 270
+                    "angle": 270,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 270,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1767,7 +2740,17 @@
                       "别让主T先倒"
                     ],
                     "notes": "二十五人普通起，主T每挨一次普攻危针就叠一层。点名后副T立刻接仇，让带危针的主T退开。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前主T",
+                        "to": "副T",
+                        "trigger": "悬命线点名后立刻接仇，让带危针的主T退开",
+                        "limit": "危针最多叠3层，别让主T先倒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1794,7 +2777,18 @@
                       "提前抱团别被推远"
                     ],
                     "notes": "英雄档点四个人，仍然先击退再锁人。四根鬼门针都要在十五秒内打掉，奶妈先给被点的人保命。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "提前抱团：入鬼门先把全团朝随机方向击退15尺，被推散马上回位",
+                          "随后点名4人，四根鬼门针锁住他们，15秒内要全打掉",
+                          "全队集火鬼门针，奶妈先给被点的人保命；漏一根就有人倒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1821,7 +2815,30 @@
                       "别叠圈"
                     ],
                     "notes": "英雄档的白霜落点六个人，五秒后各炸六尺。被点的人马上出人群、朝不同方向散开。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 6,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1847,7 +2864,28 @@
                       "该站就站，该跳就跳",
                       "最后往中间跑"
                     ],
-                    "notes": "英雄档的跳绳在高低线之外多出两条斜线。先退到场边，看斜线方向决定站或跳，最后往中间收。"
+                    "notes": "英雄档的跳绳在高低线之外多出两条斜线。先退到场边，看斜线方向决定站或跳，最后往中间收。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "横线贴地（低线）",
+                            "then": "原地起跳"
+                          },
+                          {
+                            "when": "横线悬空（高线）",
+                            "then": "站住不动"
+                          },
+                          {
+                            "when": "英雄档多出左下到右上、右下到左上的两条斜线",
+                            "then": "先退到边界附近留一个身位，看斜线方向决定站或跳"
+                          }
+                        ],
+                        "default": "最后一根线快到边界时往中间跑，别被收尾炸到"
+                      }
+                    }
                   }
                 }
               ]
@@ -1880,7 +2918,19 @@
                       "打空内力条",
                       "虚弱 10 秒，戮身后狂暴"
                     ],
-                    "notes": "四成五血后武雪散换到对面圆盘读千丝乱，内力条打空才断；断掉后虚弱十秒，接着戮身并开始三分钟倒计时。"
+                    "notes": "四成五血后武雪散换到对面圆盘读千丝乱，内力条打空才断；断掉后虚弱十秒，接着戮身并开始三分钟倒计时。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "四成五血：武雪散把全团击退，跳到对面圆盘读千丝乱",
+                          "千丝乱读30秒：打空内力条，读条就断",
+                          "断掉后虚弱10秒：全力输出",
+                          "虚弱结束读戮身，三分钟后狂暴"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1913,7 +2963,30 @@
                       "2 秒读条"
                     ],
                     "notes": "戮·挽花仍是九十度扇形、二十五尺半径，但只读两秒，命中会叠更多耐力损耗。抬手就绕侧。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1940,7 +3013,26 @@
                       "2 秒读条"
                     ],
                     "notes": "戮·摘月还是两百七十度大扇形，只读两秒。缺口只有一边九十度，提前站进去。",
-                    "angle": 270
+                    "angle": 270,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 270,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1967,7 +3059,30 @@
                       "朝不同方向散"
                     ],
                     "notes": "戮·白霜落会点六个人，三秒后各炸六尺。比普通白霜落更短，看到标记马上散开。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 6,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1994,7 +3109,29 @@
                       "被推后原地停住",
                       "撑过 40 秒"
                     ],
-                    "notes": "穿脊牵肌会封轻功，每半秒按这半秒移动的距离掉血；每五秒随机推五人十五尺。被推完原地站着，等治疗抬满。"
+                    "notes": "穿脊牵肌会封轻功，每半秒按这半秒移动的距离掉血；每五秒随机推五人十五尺。被推完原地站着，等治疗抬满。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "武雪散"
+                        },
+                        "to": "outward",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2063,7 +3200,22 @@
                       "再进场输出"
                     ],
                     "notes": "进战瞬间猿飞就打身边八尺。所有人先站到八尺外，等主T进去接住，再跟进输出。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2090,7 +3242,22 @@
                       "被踢后马上接仇"
                     ],
                     "notes": "劲风腿会踢飞当前一仇并把仇恨清掉。主T后跳或开免控减距离，被踢后马上强仇接回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "当前主T"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 }
               ]
@@ -2122,7 +3289,17 @@
                       "三重延迟圈",
                       "找安全点"
                     ],
-                    "notes": "幻影腿先炸自身六尺，再猿飞消失，沿三条路径依次刷出三尺延迟圈。先离脚下，再避开后续红圈。"
+                    "notes": "幻影腿先炸自身六尺，再猿飞消失，沿三条路径依次刷出三尺延迟圈。先离脚下，再避开后续红圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "幻影腿先炸猿飞自身6尺：先离开脚下",
+                          "猿飞消失，从随机方向沿三条路径依次落3尺延迟红圈：站在没有圈的地方"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2149,7 +3326,18 @@
                       "别被摔伤"
                     ],
                     "notes": "凌空腿点两名输出，把他们击飞上天；落地前要自己二段跳。被点的人往中间走，别被踢出去。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点的人往场地中间走，别被踢出界",
+                          "被击飞上天，到最高点后开始下落",
+                          "快落地时按二段跳，别摔伤"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2181,7 +3369,15 @@
                       "起跳或二段跳",
                       "别被击倒"
                     ],
-                    "notes": "裂地腿打二十尺内的低高度，蓄力两秒。挂扶摇或二段跳，在过半时起跳，躲掉击倒。"
+                    "notes": "裂地腿打二十尺内的低高度，蓄力两秒。挂扶摇或二段跳，在过半时起跳，躲掉击倒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条过半起跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -2207,7 +3403,23 @@
                       "安排人打断",
                       "别先被击倒"
                     ],
-                    "notes": "裂地腿后紧跟疾影腿；读到读条就打断，不然三秒后在六个固定点落十尺半的红圈。"
+                    "notes": "裂地腿后紧跟疾影腿；读到读条就打断，不然三秒后在六个固定点落十尺半的红圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "先躲好裂地腿，安排没被击倒的人打断"
+                      }
+                    }
                   }
                 }
               ]
@@ -2260,7 +3472,22 @@
                       "再进场输出"
                     ],
                     "notes": "进战瞬间猿飞就打身边八尺。所有人先站到八尺外，等主T进去接住，再跟进输出。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2287,7 +3514,22 @@
                       "踢完马上接仇"
                     ],
                     "notes": "劲风腿会踢飞当前一仇并把仇恨清掉。主T后跳或开免控减距离，被踢后马上强仇接回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "当前主T"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 },
                 {
@@ -2313,7 +3555,17 @@
                       "三重延迟圈",
                       "找安全点"
                     ],
-                    "notes": "幻影腿先炸自身六尺，再猿飞消失，沿三条路径依次刷出三尺延迟圈。先离脚下，再避开后续红圈。"
+                    "notes": "幻影腿先炸自身六尺，再猿飞消失，沿三条路径依次刷出三尺延迟圈。先离脚下，再避开后续红圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "幻影腿先炸猿飞自身6尺：先离开脚下",
+                          "猿飞消失，从随机方向沿三条路径依次落3尺延迟红圈：站在没有圈的地方"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2340,7 +3592,18 @@
                       "别被摔伤"
                     ],
                     "notes": "凌空腿点两名输出，把他们击飞上天；落地前要自己二段跳。被点的人往中间走，别被踢出去。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点输出往场地中间走，别被踢出界",
+                          "被击飞上天，到最高点后开始下落",
+                          "快落地时按二段跳，别摔伤"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2366,7 +3629,15 @@
                       "跳完别急着落",
                       "别吃眼冒金星"
                     ],
-                    "notes": "二十尺裂地腿后，二十五尺扫石腿会扫中等高度以下；被扫到会眼冒金星五秒。跳一次还不够。"
+                    "notes": "二十尺裂地腿后，二十五尺扫石腿会扫中等高度以下；被扫到会眼冒金星五秒。跳一次还不够。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "过半起跳，扫石后落地"
+                      }
+                    }
                   }
                 },
                 {
@@ -2392,7 +3663,23 @@
                       "每轮都要打断",
                       "别先被震住"
                     ],
-                    "notes": "二十五人普通起连放两次，第二次更短。每次都要打断，不然六个固定落点的延迟圈会铺开。"
+                    "notes": "二十五人普通起连放两次，第二次更短。每次都要打断，不然六个固定落点的延迟圈会铺开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "第二循环起连放两次，每轮都打断，安排没被晕的人"
+                      }
+                    }
                   }
                 }
               ]
@@ -2426,7 +3713,22 @@
                       "第二脚：加速后射门",
                       "别让球撞人或出界"
                     ],
-                    "notes": "猿飞每四点五秒朝随机方向出球。把球先踢给队友，加速两次后射回首领才会削层；别让球撞人、撞边或出界。"
+                    "notes": "猿飞每四点五秒朝随机方向出球。把球先踢给队友，加速两次后射回首领才会削层；别让球撞人、撞边或出界。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "横绝气劲"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "group",
+                          "name": "非治疗心法"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2459,7 +3761,22 @@
                       "非T别硬吃"
                     ],
                     "notes": "横绝气劲清完猿飞会虚弱；虚弱结束就放气定冲阳，打十五尺。看到虚弱快结束就退出十五尺。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2513,7 +3830,22 @@
                       "再进场输出"
                     ],
                     "notes": "进战瞬间猿飞就打身边八尺。所有人先站到八尺外，等主T进去接住，再跟进输出。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2540,7 +3872,22 @@
                       "踢完马上接仇"
                     ],
                     "notes": "劲风腿会踢飞当前一仇并把仇恨清掉。主T后跳或开免控减距离，被踢后马上强仇接回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "当前主T"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 },
                 {
@@ -2567,7 +3914,24 @@
                       "落地接承伤"
                     ],
                     "notes": "英雄档的凌空腿会把四人击飞到半空，猿飞再依次击落。被点的人别按方向键，落地时接堕天腿承伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "第一次踢球前被点上天",
+                            "then": "快落地时自己二段跳"
+                          },
+                          {
+                            "when": "踢过球后被击飞",
+                            "then": "停在半空别按方向键，等猿飞依次击落"
+                          }
+                        ],
+                        "default": "落地时六尺内要有人承伤"
+                      }
+                    }
                   }
                 },
                 {
@@ -2594,7 +3958,18 @@
                       "别被摔伤"
                     ],
                     "notes": "凌空腿点两名输出，把他们击飞上天；落地前要自己二段跳。被点的人往中间走，别被踢出去。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点的人往场地中间走，别被踢出界",
+                          "被击飞上天，到最高点后开始下落",
+                          "快落地时按二段跳，别摔伤"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2621,7 +3996,30 @@
                       "出人群再背对场外"
                     ],
                     "notes": "猿飞点一名输出，瞬移到其正面踢飞；第二循环起正面半圈也会被踢，第三循环起还会撞飞路上的人。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 6,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2647,7 +4045,15 @@
                       "跳完别急着落",
                       "别吃眼冒金星"
                     ],
-                    "notes": "二十尺裂地腿后，二十五尺扫石腿会扫中等高度以下；被扫到会眼冒金星五秒。跳一次还不够。"
+                    "notes": "二十尺裂地腿后，二十五尺扫石腿会扫中等高度以下；被扫到会眼冒金星五秒。跳一次还不够。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "过半起跳，扫石后落地"
+                      }
+                    }
                   }
                 },
                 {
@@ -2673,7 +4079,23 @@
                       "每次都要打断",
                       "提前安排轮换"
                     ],
-                    "notes": "英雄档疾影腿会一路加强到连放三次，第三下速度最快。每次都要打断，安排好人轮换。"
+                    "notes": "英雄档疾影腿会一路加强到连放三次，第三下速度最快。每次都要打断，安排好人轮换。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "第三循环起连放三次，提前安排轮换，每次都打断"
+                      }
+                    }
                   }
                 }
               ]
@@ -2707,7 +4129,25 @@
                       "落地别按方向键"
                     ],
                     "notes": "被点四人浮空后会被猿飞依次击落，落地时六尺内要有人分担；每个落点至少三人。承伤的经脉尽碎要奶满才起。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group"
+                        },
+                        "zones": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 3,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2741,7 +4181,22 @@
                       "至少加速三次再射门",
                       "别贴首领七尺内"
                     ],
-                    "notes": "英雄档三次踢球分别在八成、五成五、三成血；球要连续钝角踢腿加速至少三次再射回。层数清空，猿飞只虚弱十秒。"
+                    "notes": "英雄档三次踢球分别在八成、五成五、三成血；球要连续钝角踢腿加速至少三次再射回。层数清空，猿飞只虚弱十秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "横绝气劲"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "group",
+                          "name": "非治疗心法"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2774,7 +4229,22 @@
                       "非T别硬吃"
                     ],
                     "notes": "横绝气劲清完猿飞会虚弱；虚弱结束就放气定冲阳，打十五尺。看到虚弱快结束就退出十五尺。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2801,7 +4271,22 @@
                       "别在圈里等"
                     ],
                     "notes": "五成五和三成踢完球，猿飞会读气盈血海，覆盖二十一尺、蓄力五点五秒。得跳出约二十尺的平台，再二段跳折回。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "猿飞"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 21,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2870,7 +4355,24 @@
                       "站排与排之间"
                     ],
                     "notes": "万剑阵从随机方向起，一轮五把并排、共五轮。每把八尺圈，出现两秒后砸下，站到排与排之间。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "每轮五把飞剑并排亮起八尺圈",
+                            "then": "站到排与排之间，别站进圈里"
+                          },
+                          {
+                            "when": "这一轮已经落下",
+                            "then": "看下一轮从哪边起，站到还没落子的空档"
+                          }
+                        ],
+                        "default": "共五轮依次落下、从随机方向起；每个红圈出现两秒后砸下"
+                      }
+                    }
                   }
                 },
                 {
@@ -2897,7 +4399,22 @@
                       "别让它碰到"
                     ],
                     "notes": "鸠盘茶只吃减速，定身、眩晕都留不住它。先给减速，再集火；碰到增长天王就回满。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "木人·鸠盘茶"
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "只吃减速，不吃定身、眩晕",
+                        "note": "先挂减速出破绽，再集火打掉；别让它碰到增长天王"
+                      }
+                    }
                   }
                 }
               ]
@@ -2930,7 +4447,18 @@
                       "躲到两侧"
                     ],
                     "notes": "净天眼点三个人，每人会被三道六尺宽、二十尺长的光线盯上，四秒一轮共四轮。被点就出人群。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点三人立刻出人群，其他人离开他们身边",
+                          "预警两秒后，每人身上扫出三道6尺宽、20尺长的矩形光线",
+                          "每4秒一轮，共4轮；净化还挂着就别回人群，其他人看到矩形也让开"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2957,7 +4485,22 @@
                       "减速对它没用"
                     ],
                     "notes": "龙王只吃定身、眩晕、击倒，别拿减速浪费时间。控住后集火，别让它碰到广目天王。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "木人·龙王"
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "吃定身、眩晕，不吃减速",
+                        "note": "控住后集火，别让它碰到广目天王"
+                      }
+                    }
                   }
                 }
               ]
@@ -3010,7 +4553,24 @@
                       "站排与排之间"
                     ],
                     "notes": "万剑阵从随机方向起，一轮五把并排、共五轮。每把八尺圈，出现两秒后砸下，站到排与排之间。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "每轮五把飞剑并排亮起八尺圈",
+                            "then": "站到排与排之间，别站进圈里"
+                          },
+                          {
+                            "when": "这一轮已经落下",
+                            "then": "看下一轮从哪边起，站到还没落子的空档"
+                          }
+                        ],
+                        "default": "共五轮依次落下、从随机方向起；每个红圈出现两秒后砸下"
+                      }
+                    }
                   }
                 },
                 {
@@ -3037,7 +4597,22 @@
                       "别让它碰到"
                     ],
                     "notes": "鸠盘茶只吃减速，定身、眩晕都留不住它。先给减速，再集火；碰到增长天王就回满。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "木人·鸠盘茶"
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "只吃减速，不吃定身、眩晕",
+                        "note": "先挂减速出破绽，再集火打掉；别让它碰到增长天王"
+                      }
+                    }
                   }
                 }
               ]
@@ -3070,7 +4645,22 @@
                       "别让龙进人群"
                     ],
                     "notes": "逐珠龙会一直追戏龙珠，碰到就连续放龙怒。安排一个人推着珠绕外场，别让龙进人群，也别把珠推出场。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "戏龙珠"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "player"
+                        },
+                        "at": "edge"
+                      }
+                    }
                   }
                 },
                 {
@@ -3097,7 +4687,18 @@
                       "躲到两侧"
                     ],
                     "notes": "二十五人普通净天眼点四个人，每人三道六尺宽、二十尺长的光线，四秒一轮共四轮。被点就出人群。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点四人立刻出人群，其他人离开他们身边",
+                          "预警两秒后，每人身上扫出三道6尺宽、20尺长的矩形光线",
+                          "每4秒一轮，共4轮；净化还挂着就别回人群，其他人看到矩形也让开"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3124,7 +4725,22 @@
                       "减速对它没用"
                     ],
                     "notes": "龙王只吃定身、眩晕、击倒，别拿减速浪费时间。控住后集火，别让它碰到广目天王。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "木人·龙王"
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "吃定身、眩晕，不吃减速",
+                        "note": "控住后集火，别让它碰到广目天王"
+                      }
+                    }
                   }
                 }
               ]
@@ -3156,7 +4772,19 @@
                       "30 秒内打掉核心",
                       "核心爆炸要抱团分担"
                     ],
-                    "notes": "两位天王倒下后出蒸汽，踩上去跳高台。核心随机先后亮，读条三十秒，每七点五秒一次爆炸；三十秒内打不掉，对应天王复活。"
+                    "notes": "两位天王倒下后出蒸汽，踩上去跳高台。核心随机先后亮，读条三十秒，每七点五秒一次爆炸；三十秒内打不掉，对应天王复活。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "两位天王倒下后，踩场边蒸汽（四尺内）跳上高台",
+                          "充能核心随机先后亮起，各读30秒；先集火已经亮的那个",
+                          "每7.5秒一次核心爆炸，20尺内抱团分担",
+                          "30秒内打掉；打不掉对应天王满血复活"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3210,7 +4838,34 @@
                       "别让矩形扫进人群"
                     ],
                     "notes": "英雄档增长天王每次普攻后，从当前目标位置朝二仇方向扫六尺宽、三十尺长矩形。二仇站对，矩形引向空场。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "当前目标",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 6,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3237,7 +4892,24 @@
                       "站排与排之间"
                     ],
                     "notes": "万剑阵从随机方向起，一轮五把并排、共五轮。每把八尺圈，出现两秒后砸下，站到排与排之间。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "每轮五把飞剑并排亮起八尺圈",
+                            "then": "站到排与排之间，别站进圈里"
+                          },
+                          {
+                            "when": "这一轮已经落下",
+                            "then": "看下一轮从哪边起，站到还没落子的空档"
+                          }
+                        ],
+                        "default": "共五轮依次落下、从随机方向起；每个红圈出现两秒后砸下"
+                      }
+                    }
                   }
                 },
                 {
@@ -3264,7 +4936,24 @@
                       "只打缺口那几把",
                       "打错直接团灭"
                     ],
-                    "notes": "卍剑阵先躲五轮飞剑，落地后看地上的卍字。只打缺口里的飞剑，打错就会凑不齐卍字，技能结束全团重伤。"
+                    "notes": "卍剑阵先躲五轮飞剑，落地后看地上的卍字。只打缺口里的飞剑，打错就会凑不齐卍字，技能结束全团重伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "五轮飞剑落地后地上显出卍字",
+                            "then": "只打缺口里的飞剑，把卍字凑齐"
+                          },
+                          {
+                            "when": "打掉缺口外的剑",
+                            "then": "卍字凑不齐，技能结束全团重伤"
+                          }
+                        ],
+                        "default": "先躲五轮飞剑，每轮五个8尺圈；看清卍字再动手"
+                      }
+                    }
                   }
                 },
                 {
@@ -3291,7 +4980,22 @@
                       "别让它碰到"
                     ],
                     "notes": "鸠盘茶只吃减速，定身、眩晕都留不住它。先给减速，再集火；碰到增长天王就回满。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "木人·鸠盘茶"
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "只吃减速，不吃定身、眩晕",
+                        "note": "先挂减速出破绽，再集火打掉；别让它碰到增长天王"
+                      }
+                    }
                   }
                 }
               ]
@@ -3324,7 +5028,22 @@
                       "别让龙进人群"
                     ],
                     "notes": "逐珠龙追着戏龙珠走，碰到就连续放龙怒。英雄档半血后会多刷一对，安排两个人各带一颗，别让龙进人群。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "戏龙珠"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "player"
+                        },
+                        "at": "edge"
+                      }
+                    }
                   }
                 },
                 {
@@ -3351,7 +5070,18 @@
                       "净化没完别回"
                     ],
                     "notes": "英雄档净天眼点四个人，持续二十秒、五轮光柱；被扫到会叠精神匮乏。被点的人离开人群直到净化结束。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点四人立刻出人群，其他人离开他们身边",
+                          "每人身上扫出三道6尺宽、20尺长的矩形光线",
+                          "净化持续20秒，每4秒一轮共5轮；净化没完别回人群，其他人看到矩形也让开"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3378,7 +5108,22 @@
                       "减速对它没用"
                     ],
                     "notes": "龙王只吃定身、眩晕、击倒，别拿减速浪费时间。控住后集火，别让它碰到广目天王。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "木人·龙王"
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "吃定身、眩晕，不吃减速",
+                        "note": "控住后集火，别让它碰到广目天王"
+                      }
+                    }
                   }
                 }
               ]
@@ -3411,7 +5156,19 @@
                       "30 秒内打掉核心",
                       "核心爆炸要抱团分担"
                     ],
-                    "notes": "英雄档两位天王倒下后，踩蒸汽跳高台打两个核心；热浪每五秒一次，核心爆炸要抱团分担。打完后进入最终阶段。"
+                    "notes": "英雄档两位天王倒下后，踩蒸汽跳高台打两个核心；热浪每五秒一次，核心爆炸要抱团分担。打完后进入最终阶段。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "两位天王倒下后，踩蒸汽跳上高台打充能核心",
+                          "两个核心随机先后亮，各读30秒；先集火已亮的那个",
+                          "热浪每5秒一次；核心爆炸在20尺内抱团分担",
+                          "两个核心都打掉后进入最终阶段：提多罗吒和多闻天王同时上场"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3445,7 +5202,40 @@
                       "挥拳：输出并打断壁垒",
                       "曲终：修复时收尾"
                     ],
-                    "notes": "把多闻天王打到八成血，它变绿后互动上机。伞击攒动力、叠核心裂痕；挥拳输出并叠脚部裂痕、打断森罗壁垒；三印解万千烦恼；曲终收尾。"
+                    "notes": "把多闻天王打到八成血，它变绿后互动上机。伞击攒动力、叠核心裂痕；挥拳输出并叠脚部裂痕、打断森罗壁垒；三印解万千烦恼；曲终收尾。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "平时要攒动力、叠核心裂痕",
+                            "then": "伞击"
+                          },
+                          {
+                            "when": "要主要输出、叠脚部裂痕",
+                            "then": "挥拳"
+                          },
+                          {
+                            "when": "提多罗吒读森罗壁垒",
+                            "then": "用挥拳打断"
+                          },
+                          {
+                            "when": "血线有压力",
+                            "then": "天降甘霖回血"
+                          },
+                          {
+                            "when": "有30点动力、要消音波",
+                            "then": "宝幡镇世"
+                          },
+                          {
+                            "when": "中了万千烦恼",
+                            "then": "三印加身放出戒定慧三印"
+                          }
+                        ],
+                        "default": "把首领血打空后它会尝试修复，用曲终收尾"
+                      }
+                    }
                   }
                 },
                 {
@@ -3471,7 +5261,30 @@
                       "痴 → 靠近慧",
                       "三印最多留 15 秒"
                     ],
-                    "notes": "万千烦恼会让全团中贪、嗔、痴之一；对应靠近戒、定、慧三印就能解。三印由高达用三印加身放出，最多留十五秒。"
+                    "notes": "万千烦恼会让全团中贪、嗔、痴之一；对应靠近戒、定、慧三印就能解。三印由高达用三印加身放出，最多留十五秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "贪",
+                            "to": "戒",
+                            "verb": "靠近解除"
+                          },
+                          {
+                            "from": "嗔",
+                            "to": "定",
+                            "verb": "靠近解除"
+                          },
+                          {
+                            "from": "痴",
+                            "to": "慧",
+                            "verb": "靠近解除"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3498,7 +5311,22 @@
                       "捡零件补动力"
                     ],
                     "notes": "夜叉没有仇恨，只朝多闻天王的操控者走；碰到或被打死都会自爆，伤三尺内的人并扣高达血。打掉后捡零件补动力。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "木人·夜叉"
+                          }
+                        ],
+                        "action": "control",
+                        "threshold": "自爆3尺内伤玩家并扣高达血",
+                        "note": "只朝多闻天王的操控者走；能控就控、能打就打，打掉后捡动力零件"
+                      }
+                    }
                   }
                 },
                 {
@@ -3525,7 +5353,23 @@
                       "挥拳打断",
                       "对应技能消失"
                     ],
-                    "notes": "提多罗吒在八成、三成五血读森罗壁垒，引导十五秒。只有高达的挥拳能断；断掉后按裂痕层数封掉万千烦恼或刚震。"
+                    "notes": "提多罗吒在八成、三成五血读森罗壁垒，引导十五秒。只有高达的挥拳能断；断掉后按裂痕层数封掉万千烦恼或刚震。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "提多罗吒"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "高达"
+                        },
+                        "action": "interrupt",
+                        "requires": "只有高达的挥拳能打断，把挥拳留好"
+                      }
+                    }
                   }
                 },
                 {
@@ -3553,7 +5397,23 @@
                       "连断三次后易伤"
                     ],
                     "notes": "乾闼婆读五秒飞天，身上有吸收伤害且免疫打断的护盾；先烈针驱散再打断。跳成功两次，提多罗吒就回满血；连断三次它才会易伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "木人·乾闼婆"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "先驱散飞天护盾再打断，连断三次才易伤"
+                      }
+                    }
                   }
                 },
                 {
@@ -3581,7 +5441,22 @@
                       "扶摇躲不掉"
                     ],
                     "notes": "三成五血后，落雷会一组三个追着高达头顶落，间隔四秒、三秒半后落地，十二尺圈。扶摇无效，提前走出圈。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "落雷"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 12,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3607,7 +5482,24 @@
                       "刚震：读条三秒",
                       "起跳躲眩晕"
                     ],
-                    "notes": "破镜的音波直线扫过，站到两条音波的间隙里或用扶摇跳过；刚震读三秒，低高度会被眩晕十秒，看到读条就起跳。"
+                    "notes": "破镜的音波直线扫过，站到两条音波的间隙里或用扶摇跳过；刚震读三秒，低高度会被眩晕十秒，看到读条就起跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "破镜音波从面前扫来",
+                            "then": "站到两条音波的间隙，或扶摇跳过"
+                          },
+                          {
+                            "when": "刚震开始读条3秒",
+                            "then": "起跳或二段跳，躲低高度眩晕"
+                          }
+                        ],
+                        "default": "英雄档音波两排交叉，空隙更窄；紧跟大团走，别贴边"
+                      }
+                    }
                   }
                 }
               ]
@@ -3679,7 +5571,18 @@
                       "两侧安全"
                     ],
                     "notes": "隼掠式优先点近战，蓄力四秒后依次扫三条三尺宽、二十尺长的矩形。被点的人出正面，其他人别站延长线。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "隼掠式优先点随机近战：朝其方向跳去，蓄力4秒",
+                          "沿同一方向依次扫三条三尺宽、二十尺长矩形",
+                          "被点的先离开正面，其他人别站延长线，别往回穿"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3706,7 +5609,18 @@
                       "侧面安全"
                     ],
                     "notes": "鹰啄式先向后跳，再朝左前、正前、右前扫三条五尺宽、三十尺长的矩形。往侧面走最稳。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "鹰啄式优先选附近人数多的方向；岳琳先向后跳，再蓄力四秒。",
+                          "随后朝左前、正前、右前各扫一条五尺宽、三十尺长的矩形。",
+                          "站在侧面最稳；别把人群带到岳琳面向正前方。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3733,7 +5647,24 @@
                       "横向走出"
                     ],
                     "notes": "雁翔式点一名远程，在他位置的左下、右下各扫一条六尺宽、二十尺长矩形。两条并排，横向离开。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点远程脚下左下、右下各出现一条6×20尺矩形",
+                            "then": "横向走出两条线，别往正后退"
+                          },
+                          {
+                            "when": "队友站在被点者身边",
+                            "then": "马上离开他身边，别顺着矩形站"
+                          }
+                        ],
+                        "default": "被点的人先别动面向，看到脚下两条线就横着走"
+                      }
+                    }
                   }
                 }
               ]
@@ -3765,7 +5696,23 @@
                       "安排人打断",
                       "别被击倒"
                     ],
-                    "notes": "鹫伏式蓄力四秒打主T并击倒三秒；安排近战或副T打断。打断完再回去躲下一轮矩形。"
+                    "notes": "鹫伏式蓄力四秒打主T并击倒三秒；安排近战或副T打断。打断完再回去躲下一轮矩形。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "岳琳"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "近战或副T"
+                        },
+                        "action": "interrupt",
+                        "requires": "蓄力四秒内打断，别让主T被击倒"
+                      }
+                    }
                   }
                 },
                 {
@@ -3792,7 +5739,30 @@
                       "别站圈里"
                     ],
                     "notes": "蜂刺箭雨每十秒点一名远程，短暂延迟后在落点炸六尺。被点的人离开人群，别站圈里。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -3825,7 +5795,15 @@
                       "躲开寒土",
                       "开减伤顶过"
                     ],
-                    "notes": "黑冥寒狱杀在七成五、两成五血各读一次，读条十秒、期间无敌。寒土六尺圈会减速掉血，最后全团大掉血，满血减伤。"
+                    "notes": "黑冥寒狱杀在七成五、两成五血各读一次，读条十秒、期间无敌。寒土六尺圈会减速掉血，最后全团大掉血，满血减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "躲六尺寒土，结束满血减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -3858,7 +5836,23 @@
                       "蟊贼别带进去"
                     ],
                     "notes": "岳琅停步后读千锤百炼，一秒后给三十五尺内友方叠护盾。把岳琳和蟊贼带出金圈，最多叠十层。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "岳琅"
+                        },
+                        "act": "leave",
+                        "who": "岳琳和蟊贼",
+                        "r": {
+                          "n": 35,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3885,7 +5879,19 @@
                       "离开这一侧"
                     ],
                     "notes": "岳琅会朝一侧丢五把铁锤，打出五条五尺宽、七十尺长的矩形。被砸到眩晕五秒，往侧面走开。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "岳琅蓄力四秒，朝一侧丢出五把铁锤，砸出五条五尺宽、七十尺长的矩形。",
+                          "五条打满一个扇形区域，不是一个点；别想从中间缝穿。",
+                          "被打到会眩晕五秒；看到岳琅抬手就离开那一侧，往侧面走。",
+                          "转身往侧面走，不是往后退。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3912,7 +5918,21 @@
                       "集火打掉"
                     ],
                     "notes": "半血后岳琅会召蜂群蟊贼，主T拉住，DPS集火；别让小怪进入岳琅的金圈被叠护盾。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蜂群蟊贼"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "主T拉住，DPS集火；别带进岳琅金圈叠护盾，背身打会减速"
+                      }
+                    }
                   }
                 }
               ]
@@ -3965,7 +5985,18 @@
                       "两侧安全"
                     ],
                     "notes": "隼掠式优先点近战，蓄力四秒后依次扫三条三尺宽、二十尺长的矩形。被点的人出正面，其他人别站延长线。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "隼掠式优先点随机近战：朝其方向跳去，蓄力4秒",
+                          "沿同一方向依次扫三条三尺宽、二十尺长矩形",
+                          "被点的先离开正面，其他人别站延长线，别往回穿"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3992,7 +6023,18 @@
                       "侧面安全"
                     ],
                     "notes": "鹰啄式先向后跳，再朝左前、正前、右前扫三条五尺宽、三十尺长的矩形。往侧面走最稳。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "鹰啄式优先选附近人数多的方向；岳琳先向后跳，再蓄力四秒。",
+                          "随后朝左前、正前、右前各扫一条五尺宽、三十尺长的矩形。",
+                          "站在侧面最稳；别把人群带到岳琳面向正前方。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4019,7 +6061,24 @@
                       "横向走出"
                     ],
                     "notes": "雁翔式点一名远程，在他位置的左下、右下各扫一条六尺宽、二十尺长矩形。两条并排，横向离开。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点远程脚下左下、右下各出现一条6×20尺矩形",
+                            "then": "横向走出两条线，别往正后退"
+                          },
+                          {
+                            "when": "队友站在被点者身边",
+                            "then": "马上离开他身边，别顺着矩形站"
+                          }
+                        ],
+                        "default": "被点的人先别动面向，看到脚下两条线就横着走"
+                      }
+                    }
                   }
                 },
                 {
@@ -4045,7 +6104,23 @@
                       "安排人打断",
                       "别被击倒"
                     ],
-                    "notes": "鹫伏式蓄力四秒打主T并击倒三秒；安排近战或副T打断。打断完再回去躲下一轮矩形。"
+                    "notes": "鹫伏式蓄力四秒打主T并击倒三秒；安排近战或副T打断。打断完再回去躲下一轮矩形。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "岳琳"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "近战或副T"
+                        },
+                        "action": "interrupt",
+                        "requires": "蓄力四秒内打断，别让主T被击倒"
+                      }
+                    }
                   }
                 }
               ]
@@ -4078,7 +6153,30 @@
                       "别站圈里"
                     ],
                     "notes": "蜂刺箭雨每十秒点一名远程，短暂延迟后在落点炸六尺。被点的人离开人群，别站圈里。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4105,7 +6203,15 @@
                       "躲开寒土",
                       "开减伤顶过"
                     ],
-                    "notes": "黑冥寒狱杀在七成五、两成五血各读一次，读条十秒、期间无敌。寒土六尺圈会减速掉血，最后全团大掉血，满血减伤。"
+                    "notes": "黑冥寒狱杀在七成五、两成五血各读一次，读条十秒、期间无敌。寒土六尺圈会减速掉血，最后全团大掉血，满血减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "躲六尺寒土，结束满血减伤"
+                      }
+                    }
                   }
                 },
                 {
@@ -4132,7 +6238,23 @@
                       "蟊贼别带进去"
                     ],
                     "notes": "岳琅停步后读千锤百炼，一秒后给三十五尺内友方叠护盾。把岳琳和蟊贼带出金圈，最多叠十层。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "岳琅"
+                        },
+                        "act": "leave",
+                        "who": "岳琳和蟊贼",
+                        "r": {
+                          "n": 35,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4159,7 +6281,19 @@
                       "离开这一侧"
                     ],
                     "notes": "岳琅会朝一侧丢五把铁锤，打出五条五尺宽、七十尺长的矩形。被砸到眩晕五秒，往侧面走开。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "岳琅蓄力四秒，朝一侧丢出五把铁锤，砸出五条五尺宽、七十尺长的矩形。",
+                          "五条打满一个扇形区域，不是一个点；别想从中间缝穿。",
+                          "被打到会眩晕五秒；看到岳琅抬手就离开那一侧，往侧面走。",
+                          "转身往侧面走，不是往后退。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4186,7 +6320,21 @@
                       "集火打掉"
                     ],
                     "notes": "半血后岳琅会召蜂群蟊贼，主T拉住，DPS集火；别让小怪进入岳琅的金圈被叠护盾。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蜂群蟊贼"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "小怪吃仇恨，主T拉住、DPS集火；别带进岳琅金圈，背身打会减速"
+                      }
+                    }
                   }
                 }
               ]
@@ -4219,7 +6367,30 @@
                       "断开后后面全部作废",
                       "撑满 3 分钟夺剑"
                     ],
-                    "notes": "岳琳残血后进入传功。全队从慧痴开始排一列，每个人正对前一位、隔约两尺传功；中间断开，后面全作废。总功力压住对面三分钟，曳影剑归玩家。"
+                    "notes": "岳琳残血后进入传功。全队从慧痴开始排一列，每个人正对前一位、隔约两尺传功；中间断开，后面全作废。总功力压住对面三分钟，曳影剑归玩家。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "player",
+                          "name": "慧痴"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全队",
+                            "at": "withCenter"
+                          }
+                        ],
+                        "gap": {
+                          "min": 2,
+                          "max": 2,
+                          "unit": "ft"
+                        },
+                        "rule": "从慧痴开始排成一列，每个人正对前一位、隔约两尺把功力传给下一位；中间断链后面全部作废"
+                      }
+                    }
                   }
                 },
                 {
@@ -4246,7 +6417,28 @@
                       "别让它们冲散队列"
                     ],
                     "notes": "传功时蜂群胖墩会读条震地，要打断；莽夫吃控要盯住；凶贼集火打掉。别让它们冲散传功队列。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "蜂群胖墩读蜂群震地",
+                            "then": "安排打断，别让五秒后震倒全团"
+                          },
+                          {
+                            "when": "蜂群莽夫冲来",
+                            "then": "控住它，别让它冲进传功队列"
+                          },
+                          {
+                            "when": "蜂群凶贼出现",
+                            "then": "集火打掉"
+                          }
+                        ],
+                        "default": "T拉住，其他人边传功边打；别让它们站上传功队列"
+                      }
+                    }
                   }
                 }
               ]
@@ -4301,7 +6493,24 @@
                       "两层到期转一层"
                     ],
                     "notes": "英雄档岳琳的技能命中就叠冥翎羽痕，鹫伏一次两层，第三层立刻死；每层还会让岳琳读条更快。两层到期只转回一层。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "冥翎羽痕",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "第三层立刻重伤",
+                        "action": "所有技能都别中；两层到期只转回一层"
+                      }
+                    }
                   }
                 },
                 {
@@ -4328,7 +6537,18 @@
                       "两侧安全"
                     ],
                     "notes": "隼掠式优先点近战，蓄力四秒后依次扫三条三尺宽、二十尺长的矩形。被点的人出正面，其他人别站延长线。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "隼掠式优先点随机近战：朝其方向跳去，蓄力4秒",
+                          "沿同一方向依次扫三条三尺宽、二十尺长矩形",
+                          "被点的先离开正面，其他人别站延长线，别往回穿"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4355,7 +6575,18 @@
                       "侧面安全"
                     ],
                     "notes": "鹰啄式先向后跳，再朝左前、正前、右前扫三条五尺宽、三十尺长的矩形。往侧面走最稳。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "鹰啄式优先选附近人数多的方向；岳琳先向后跳，再蓄力四秒。",
+                          "随后朝左前、正前、右前各扫一条五尺宽、三十尺长的矩形。",
+                          "站在侧面最稳；别把人群带到岳琳面向正前方。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4382,7 +6613,24 @@
                       "横向走出"
                     ],
                     "notes": "雁翔式点一名远程，在他位置的左下、右下各扫一条六尺宽、二十尺长矩形。两条并排，横向离开。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点远程脚下左下、右下各出现一条6×20尺矩形",
+                            "then": "横向走出两条线，别往正后退"
+                          },
+                          {
+                            "when": "队友站在被点者身边",
+                            "then": "马上离开他身边，别顺着矩形站"
+                          }
+                        ],
+                        "default": "被点的人先别动面向，看到脚下两条线就横着走"
+                      }
+                    }
                   }
                 },
                 {
@@ -4408,7 +6656,23 @@
                       "安排人打断",
                       "别被击倒"
                     ],
-                    "notes": "鹫伏式蓄力四秒打主T并击倒三秒；安排近战或副T打断。打断完再回去躲下一轮矩形。"
+                    "notes": "鹫伏式蓄力四秒打主T并击倒三秒；安排近战或副T打断。打断完再回去躲下一轮矩形。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "岳琳"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "近战或副T"
+                        },
+                        "action": "interrupt",
+                        "requires": "蓄力四秒内打断，别让主T被击倒"
+                      }
+                    }
                   }
                 },
                 {
@@ -4435,7 +6699,30 @@
                       "别站圈里"
                     ],
                     "notes": "蜂刺箭雨每十秒点一名远程，短暂延迟后在落点炸六尺。被点的人离开人群，别站圈里。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4462,7 +6749,15 @@
                       "躲开寒土",
                       "满血再开减伤"
                     ],
-                    "notes": "英雄档的黑冥寒狱杀在九成和六成四各读一次，读条期间出六尺寒土。最后全团挨穿透伤害，满血减伤，别中招。"
+                    "notes": "英雄档的黑冥寒狱杀在九成和六成四各读一次，读条期间出六尺寒土。最后全团挨穿透伤害，满血减伤，别中招。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "躲寒土，结束满血减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -4495,7 +6790,23 @@
                       "蟊贼别带进去"
                     ],
                     "notes": "岳琅停步后读千锤百炼，一秒后给三十五尺内友方叠护盾。把岳琳和蟊贼带出金圈，最多叠十层。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "岳琅"
+                        },
+                        "act": "leave",
+                        "who": "岳琳和蟊贼",
+                        "r": {
+                          "n": 35,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4522,7 +6833,19 @@
                       "离开这一侧"
                     ],
                     "notes": "岳琅会朝一侧丢五把铁锤，打出五条五尺宽、七十尺长的矩形。被砸到眩晕五秒，往侧面走开。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "岳琅蓄力四秒，朝一侧丢出五把铁锤，砸出五条五尺宽、七十尺长的矩形。",
+                          "五条打满一个扇形区域，不是一个点；别想从中间缝穿。",
+                          "被打到会眩晕五秒；看到岳琅抬手就离开那一侧，往侧面走。",
+                          "转身往侧面走，不是往后退。"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4550,7 +6873,23 @@
                       "别靠到 3 尺内"
                     ],
                     "notes": "岳琅点一名近战和一名远程，两秒后两人的武器被吸走并开始互相拉近。两人各碰兵器架解磁石，靠近三尺内会炸全团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tether",
+                      "facts": {
+                        "pairs": {
+                          "n": 1,
+                          "unit": "pairs"
+                        },
+                        "minApart": {
+                          "n": 3,
+                          "unit": "ft",
+                          "op": "gt"
+                        },
+                        "action": "separate"
+                      }
+                    }
                   }
                 },
                 {
@@ -4577,7 +6916,21 @@
                       "集火打掉"
                     ],
                     "notes": "半血后岳琅会召蜂群蟊贼，主T拉住，DPS集火；别让小怪进入岳琅的金圈被叠护盾。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蜂群蟊贼"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "小怪免控，主T拉住、DPS集火；别带进岳琅金圈，背身打会减速"
+                      }
+                    }
                   }
                 }
               ]
@@ -4610,7 +6963,30 @@
                       "正对、隔约 2 尺",
                       "攒够 134 点功力"
                     ],
-                    "notes": "英雄档四成三血进传功。从慧痴开始排成一列，正对前一位、约隔两尺；至少攒够一百三十四点功力，撑满三分钟。"
+                    "notes": "英雄档四成三血进传功。从慧痴开始排成一列，正对前一位、约隔两尺；至少攒够一百三十四点功力，撑满三分钟。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "player",
+                          "name": "慧痴"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全队",
+                            "at": "withCenter"
+                          }
+                        ],
+                        "gap": {
+                          "min": 2,
+                          "max": 2,
+                          "unit": "ft"
+                        },
+                        "rule": "四成三血开始：从慧痴起排成一列，正对前一位、约隔两尺传功，攒够134点功力并撑满三分钟"
+                      }
+                    }
                   }
                 },
                 {
@@ -4638,7 +7014,32 @@
                       "同名两只就加强"
                     ],
                     "notes": "英雄传功阶段会持续刷凶贼、胖墩、莽夫。胖墩读条要打断，莽夫要控住，凶贼集火；同名两只同时在场会加强。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "蜂群胖墩读蜂群震地",
+                            "then": "安排打断，别让五秒后震倒全团"
+                          },
+                          {
+                            "when": "蜂群莽夫冲来",
+                            "then": "控住它，别让它冲进传功队列"
+                          },
+                          {
+                            "when": "蜂群凶贼出现",
+                            "then": "集火打掉"
+                          },
+                          {
+                            "when": "同名两只小怪同时在场",
+                            "then": "会加强，尽量一只一只处理"
+                          }
+                        ],
+                        "default": "T拉住，边传边打，别让它们站上传功队列"
+                      }
+                    }
                   }
                 }
               ]
@@ -4671,7 +7072,23 @@
                       "爆杀打断",
                       "别让读条走完"
                     ],
-                    "notes": "岳琳在三成一、两成二、一成血读终鸣，读十秒后全团重伤；这次她不是无敌。把曳影剑送到五尺内用爆杀打断。"
+                    "notes": "岳琳在三成一、两成二、一成血读终鸣，读十秒后全团重伤；这次她不是无敌。把曳影剑送到五尺内用爆杀打断。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "岳琳"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "控剑的人"
+                        },
+                        "action": "interrupt",
+                        "requires": "把曳影剑送到岳琳五尺内用爆杀打断，读条十秒"
+                      }
+                    }
                   }
                 },
                 {
@@ -4699,7 +7116,22 @@
                       "爆杀：两只一起清",
                       "留痕：换人接剑"
                     ],
-                    "notes": "控剑者用驱影把剑送到弩手位置，站在弩手身后把硬汉或悍匪引来；近战怪进剑五尺就爆杀。留痕下剑换人。"
+                    "notes": "控剑者用驱影把剑送到弩手位置，站在弩手身后把硬汉或悍匪引来；近战怪进剑五尺就爆杀。留痕下剑换人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "曳影剑"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "控剑者"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4726,7 +7158,33 @@
                       "用爆杀一起清"
                     ],
                     "notes": "每十三秒刷一只弩手和一只硬汉或悍匪，弩手在逆时针约九十度外。弩手五秒后点人，近战怪追控剑者；拉到剑旁一起爆杀。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "蜂群弩手",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          },
+                          {
+                            "role": "add",
+                            "name": "硬汉或悍匪",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "弩手五秒后朝随机玩家放箭，控剑的人必吃；近战怪追控剑的人，拉到剑五尺内一起爆杀；同种两只同场伤害翻倍"
+                      }
+                    }
                   }
                 }
               ]

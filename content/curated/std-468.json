@@ -79,7 +79,22 @@
                       "左右两侧安全"
                     ],
                     "notes": "刺剑式沿陈骇当前面向放出矩形。看到红条，主T向左或右挪出范围；被刺中会挂流血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "陈骇"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -104,7 +119,22 @@
                       "其他人别站正面"
                     ],
                     "notes": "扫剑式朝当前目标扫出扇形。看到红扇面向左或右挪，别站在陈骇正前。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "陈骇"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -130,7 +160,26 @@
                     ],
                     "notes": "鸬鹚展翅在陈骇侧边铺开半场范围。看到预警绕过首领到另一侧，等范围结束再回输出位。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "陈骇"
+                        },
+                        "casts": [
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -181,7 +230,22 @@
                       "别顺着矩形后退"
                     ],
                     "notes": "刺剑式朝当前目标放出矩形，命中挂流血。主T看到红条向左或右挪，别顺着矩形后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "陈骇"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -206,7 +270,22 @@
                       "其他人站两侧"
                     ],
                     "notes": "扫剑式朝当前目标扫出扇形。被点的人往左右离开，其他人站两侧，别挤在陈骇正前。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "陈骇"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -232,7 +311,26 @@
                     ],
                     "notes": "鸬鹚展翅扫开陈骇一侧大片范围。预警一出，全员绕到另一侧，等范围结束再回输出位。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "陈骇"
+                        },
+                        "casts": [
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -304,7 +402,30 @@
                       "13 到 16 尺外圈伤害"
                     ],
                     "notes": "雾影气刃在雾影千斩周围打两圈：0 到 11 尺和 13 到 16 尺。远程站 11 到 13 尺空隙；近战退进空隙或开减伤硬扛。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全员",
+                            "at": "separate"
+                          }
+                        ],
+                        "gap": {
+                          "min": 11,
+                          "max": 13,
+                          "unit": "ft"
+                        },
+                        "rule": "站 11 到 13 尺空隙；别贴进 0 到 11 尺内圈，也别退到 13 到 16 尺外圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -329,7 +450,22 @@
                       "其他人别站正面"
                     ],
                     "notes": "忍·苍穹闪朝前打出大量伤害。被点的人往左或右挪，别站雾影千斩正前硬吃。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -355,7 +491,22 @@
                       "命中会晕两秒"
                     ],
                     "notes": "忍·天剑闪是跃起后劈正面的重击。劈中会晕两秒，主T看到跃起就向左右挪。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -390,7 +541,22 @@
                       "其他人离开路径"
                     ],
                     "notes": "雾影飞燕短暂运功后朝当前目标直线穿刺，路径上的玩家中招并叠易伤。其他人远离路线；主T吃第一下，连吃三层以上开减伤，下一次把首领朝场内带回。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -423,7 +589,35 @@
                       "时限内全部拔完"
                     ],
                     "notes": "打完雾影千斩，四名队员分头进春夏秋冬四谷，清掉小怪走到深处拔剑柄。四把剑柄在同一段时限内拔完，通往陈徽的路才开。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "剑柄",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "四名队员",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "at": "scattered",
+                        "need": {
+                          "n": 4,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -478,7 +672,30 @@
                       "13 到 16 尺外圈"
                     ],
                     "notes": "雾影气刃在首领周围打两圈：0 到 11 尺和 13 到 16 尺。远程站 11 到 13 尺空隙，近战退进空隙或开减伤硬扛。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全员",
+                            "at": "separate"
+                          }
+                        ],
+                        "gap": {
+                          "min": 11,
+                          "max": 13,
+                          "unit": "ft"
+                        },
+                        "rule": "站 11 到 13 尺空隙；别贴进 0 到 11 尺内圈，也别退到 13 到 16 尺外圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -503,7 +720,22 @@
                       "其他人让开正面"
                     ],
                     "notes": "忍·苍穹闪朝前打出大量伤害。被点的人横向挪出正面，其他人别站雾影千斩正前。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -529,7 +761,22 @@
                       "命中会晕两秒"
                     ],
                     "notes": "忍·天剑闪是跃起后劈正面的重击，命中晕两秒。主T看到跃起就向左右挪，其他人别站正面。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -564,7 +811,22 @@
                       "其他人远离路径"
                     ],
                     "notes": "雾影飞燕朝当前目标直线穿刺，路径上的人中招叠易伤。主T连吃三层以上开减伤；其他人离开路径，近战绕弧线追。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "雾影千斩"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -597,7 +859,35 @@
                       "时限内全部拔完"
                     ],
                     "notes": "打完雾影千斩，四名队员分头进春夏秋冬四谷，清掉小怪走到深处拔剑柄。四把剑柄在同一段时限内拔完，通往陈徽的路才开。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "剑柄",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "四名队员",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "at": "scattered",
+                        "need": {
+                          "n": 4,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -665,7 +955,18 @@
                       "碰伞会直接开怪",
                       "开打后逆时针打伞"
                     ],
-                    "notes": "陈徽这一关靠近伞就开怪。所有人进门前贴墙站好，人齐后一起靠近伞；开打后按逆时针一把一把打四把伞。"
+                    "notes": "陈徽这一关靠近伞就开怪。所有人进门前贴墙站好，人齐后一起靠近伞；开打后按逆时针一把一把打四把伞。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进场先贴墙边站，别提前靠近任意一把伞",
+                          "确认五个人都到齐",
+                          "再一起走向伞开怪"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -696,7 +997,19 @@
                       "别站着连续吃伤害"
                     ],
                     "notes": "第一把落雨伞会在场上留下很多小红圈。脚下出预警就挪开，别站着不动；血线不稳先开减伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "落雨伞"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -721,7 +1034,20 @@
                       "或开减伤硬扛"
                     ],
                     "notes": "第二把伞放出向外扩散的环形伤害。环扫到身边就挂扶摇起跳，或者开减伤硬扛。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "第二把伞"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none"
+                      }
+                    }
                   }
                 },
                 {
@@ -746,7 +1072,24 @@
                       "往两侧挪开"
                     ],
                     "notes": "第三把伞打出直线矩形。看到红条就往两侧让，别顺着直线后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "看到地上红条（第三把伞直线矩形）",
+                            "then": "往直线两侧让，别顺着直线后退"
+                          },
+                          {
+                            "when": "没被点名",
+                            "then": "也要躲，矩形会扫过整条直线"
+                          }
+                        ],
+                        "default": "站在直线上就会被扫到"
+                      }
+                    }
                   }
                 },
                 {
@@ -771,7 +1114,19 @@
                       "远程站远，区域外输出"
                     ],
                     "notes": "第四把伞在场上留下四块菱形范围，持续造成伤害。远程站远一点，近战绕到另一侧，所有人站菱形外输出。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第四把伞会在场上留下四块菱形范围，每一块都会持续造成伤害。",
+                          "看到菱形先离开，别站进菱形里。",
+                          "远程站远一点打；近战绕到另一侧输出，别为了追输出踩进去。",
+                          "等伞打完再回输出位。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -804,7 +1159,20 @@
                       "火圈留下别踩"
                     ],
                     "notes": "琉璃业火点名一人，倒计时结束后在脚下生成持续伤害的圆形区域。被点的在结束前走出人群，把火排到空地，等火圈消失再回去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -829,7 +1197,22 @@
                       "其他人别站正前"
                     ],
                     "notes": "气吞八方打出正面伤害。主T把陈徽面向带离人群，其他人别站首领正前，治疗抬好血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "陈徽"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -880,7 +1263,18 @@
                       "碰伞会直接开怪",
                       "开打后逆时针打伞"
                     ],
-                    "notes": "陈徽这一关靠近伞就开怪。所有人进门前贴墙站好，人齐后一起靠近伞；开打后按逆时针一把一把打四把伞。"
+                    "notes": "陈徽这一关靠近伞就开怪。所有人进门前贴墙站好，人齐后一起靠近伞；开打后按逆时针一把一把打四把伞。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进场先贴墙边站，别提前靠近任意一把伞",
+                          "确认五个人都到齐",
+                          "再一起走向伞开怪"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -911,7 +1305,19 @@
                       "别站着连续吃伤害"
                     ],
                     "notes": "第一把落雨伞在场上留下很多小红圈。脚下出预警就躲，边打边挪；血线不稳先开减伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "落雨伞"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -936,7 +1342,20 @@
                       "或开减伤硬扛"
                     ],
                     "notes": "第二把伞放出向外扩散的环形伤害。环扫到身边就挂扶摇起跳，或者开减伤硬扛。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "expandingZone",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "第二把伞"
+                        },
+                        "shape": "disc",
+                        "grow": "outward",
+                        "safe": "none"
+                      }
+                    }
                   }
                 },
                 {
@@ -961,7 +1380,24 @@
                       "往两侧挪开"
                     ],
                     "notes": "第三把伞打出直线矩形。看到红条就往两侧让，别顺着直线后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "看到地上红条（第三把伞直线矩形）",
+                            "then": "往直线两侧让，别顺着直线后退"
+                          },
+                          {
+                            "when": "没被点名",
+                            "then": "也要躲，矩形会扫过整条直线"
+                          }
+                        ],
+                        "default": "站在直线上就会被扫到"
+                      }
+                    }
                   }
                 },
                 {
@@ -986,7 +1422,19 @@
                       "远程站远，区域外输出"
                     ],
                     "notes": "第四把伞在场上留下四块菱形范围，持续造成伤害。远程站远一点，近战绕到另一侧，所有人站菱形外输出。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第四把伞会在场上留下四块菱形范围，每一块都会持续造成伤害。",
+                          "看到菱形先离开，别站进菱形里。",
+                          "远程站远一点打；近战绕到另一侧输出，别为了追输出踩进去。",
+                          "等伞打完再回输出位。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1019,7 +1467,20 @@
                       "火圈留下别踩"
                     ],
                     "notes": "琉璃业火点名一人，倒计时结束后在脚下生成持续伤害的圆形区域。被点的在结束前走出人群，把火排到空地，等火圈消失再回去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -1044,7 +1505,22 @@
                       "其他人别站正前"
                     ],
                     "notes": "气吞八方打出正面伤害。主T把陈徽面向带离人群，其他人别站首领正前，治疗抬好血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "陈徽"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]

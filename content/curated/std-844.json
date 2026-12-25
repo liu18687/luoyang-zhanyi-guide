@@ -58,7 +58,26 @@
                       "清完再开首领"
                     ],
                     "notes": "进本出生在船上；甲板上的四个狼牙士兵清完后，烛鳞官才会被激活。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "狼牙士兵",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "四个狼牙士兵清完",
+                        "note": "四个都清完，烛鳞官才会被激活；先集火清掉再开首领"
+                      }
+                    }
                   }
                 }
               ]
@@ -87,7 +106,19 @@
                       "残火别踩"
                     ],
                     "notes": "红圈落在被点玩家脚底，躲开红圈后，地上的残留火焰仍然会伤人。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的玩家"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -116,7 +147,24 @@
                       "别沿矩形后退"
                     ],
                     "notes": "矩形从烛鳞官面前伸出，覆盖范围里会打出伤害；站在里的人往矩形的两侧离开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "看见烛鳞官面前的矩形预警",
+                            "then": "在矩形里就马上往两边横移出去，别沿着线往后跑"
+                          },
+                          {
+                            "when": "被点的要吃下这轮预警",
+                            "then": "把矩形带离大团，朝空地放"
+                          }
+                        ],
+                        "default": "主坦把烛鳞官的面向带稳，别让矩形扫到近战和治疗"
+                      }
+                    }
                   }
                 }
               ]
@@ -145,7 +193,23 @@
                       "其余人留在内场"
                     ],
                     "notes": "点名后生成灯魂火焰，一路追着被点的玩家。被追的人保持移动，沿场边绕大圈把火带离大团，边走边打不停手，别让火焰穿过队友。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "灯魂火焰"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "dest": "edge",
+                        "cause": "一路追着被点的，站着不动才会被追上"
+                      }
+                    }
                   }
                 }
               ]
@@ -200,7 +264,19 @@
                       "炸完再回来"
                     ],
                     "notes": "机甲冒出在场地上后开始倒读条，条读完时对机甲周围打出范围伤害；看见红圈先撤出。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "add",
+                          "name": "机甲"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -229,7 +305,30 @@
                       "减伤开好"
                     ],
                     "notes": "技能点名一位玩家，引导结束后朝其位置冲锋打出伤害；被点的靠近首领站，能缩短冲锋路线，减伤有效。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "阿史德不赛音"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -258,7 +357,19 @@
                       "远离红圈和爆炸落点"
                     ],
                     "notes": "红圈先落在场中；倒读条时首领会和机甲互换位置，随后机甲爆炸。红圈和首领换位后的位置都要远离，等爆炸结束再回来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "红圈先落场中，先撤出红圈范围",
+                          "倒读条时盯住首领和机甲，它们会互换位置",
+                          "换位后别站红圈里，也别贴近换过去的首领",
+                          "等机甲爆炸结束再回输出位"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -316,7 +427,30 @@
                       "向两侧躲开"
                     ],
                     "notes": "开局后场外冒出巨尸奴，选择玩家位置进行矩形冲锋读条；站在路线上会受伤，巨尸奴不用击败。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "巨尸奴"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被选中的玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -345,7 +479,26 @@
                       "背后可回"
                     ],
                     "notes": "厄镰横扫覆盖晏厄面前180°半场，扇形会随她当前的面向变化；站在面前的人沿弧线往两侧或背后绕开。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "晏厄"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "面前半场扇形，180度"
@@ -371,7 +524,30 @@
                       "往两侧闪开"
                     ],
                     "notes": "晏厄回到场中央后，会朝一位玩家所在的方向释放矩形读条；被选中的人往两侧离开，其余人也别站在路线上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "晏厄"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被选中的玩家",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -400,7 +576,20 @@
                       "带出大团分开摆"
                     ],
                     "notes": "晏灾点名玩家释放三个红圈范围伤害；被点的把红圈带出大团，三个圈分开摆。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   },
                   "thresholds": [
                     "一次三个红圈"
@@ -432,7 +621,19 @@
                       "红圈消失再回"
                     ],
                     "notes": "击败晏厄后还要继续打晏灾；晏灾脚底冒出红圈时，站在附近的人先撤出。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "晏灾"
+                        },
+                        "act": "leave",
+                        "who": "近战"
+                      }
+                    }
                   }
                 }
               ]

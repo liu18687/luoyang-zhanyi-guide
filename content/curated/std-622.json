@@ -70,7 +70,22 @@
                       "绕背后或退出范围"
                     ],
                     "notes": "停灵簪点一名玩家，首领瞬移到他身边后读条放正面扇形。被点名的人先离开人群，其他人也别站在扇形里；被扫到会叠刺破。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "笑妆娘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "疯癫状态下扇形范围更大。"
@@ -102,7 +117,19 @@
                       "圈没了再回"
                     ],
                     "notes": "月哭坟读完条对首领周围一圈造成伤害并叠刺破。悲怨状态圈更大；看到地上出大红圈就先出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "笑妆娘"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   },
                   "thresholds": [
                     "悲怨状态下圈的范围更大。"
@@ -134,7 +161,19 @@
                       "首领跳来后小心脚下圈"
                     ],
                     "notes": "被殇魂舞点到的人先离开人群；首领朝其方向放3道矩形，再跳到他身边放一圈。两段伤害都会叠刺破。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被殇魂舞点到的人挂视线，先离开人群",
+                          "首领取朝该方向放3道矩形，横向挪出范围",
+                          "长条一结束，首领会跳到被点者身边再放一圈",
+                          "第二段圈一出，接着走或小轻功离开"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "娇媚状态下殇魂舞放出三道矩形，随后还会接一圈。"
@@ -166,7 +205,24 @@
                       "层数归零重新计"
                     ],
                     "notes": "停灵簪、月哭坟、殇魂舞命中都会叠刺破。叠到3层会立刻造成一次大伤害并清空层数；前两层就要开始躲。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "刺破",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "立刻造成一次大伤害并清空层数",
+                        "action": "每中一招叠一层；叠到两层就停手躲下一招"
+                      }
+                    }
                   },
                   "thresholds": [
                     "三层触发一次大伤害并清空层数。"
@@ -219,7 +275,22 @@
                       "绕背后或退出范围"
                     ],
                     "notes": "停灵簪点一名玩家，首领瞬移到他身边后读条放正面扇形。被点名的人先离开人群，其他人也别站在扇形里；被扫到会叠刺破。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "笑妆娘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "疯癫状态下扇形范围更大。"
@@ -251,7 +322,19 @@
                       "圈没了再回"
                     ],
                     "notes": "月哭坟读完条对首领周围一圈造成伤害并叠刺破。悲怨状态圈更大；看到地上出大红圈就先出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "笑妆娘"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   },
                   "thresholds": [
                     "悲怨状态下圈的范围更大。"
@@ -283,7 +366,19 @@
                       "首领跳来后小心脚下圈"
                     ],
                     "notes": "被殇魂舞点到的人先离开人群；首领朝其方向放3道矩形，再跳到他身边放一圈。两段伤害都会叠刺破。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被殇魂舞点名后先出人群，别把3道矩形的方向带给队友",
+                          "矩形朝自己来就横着走，别顺着长条往后跑",
+                          "首领跳到身边就立刻走开，脚下那一圈才是第二段伤害",
+                          "圈没出来前别停步；其他人远离落点"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "娇媚状态下殇魂舞放出三道矩形，随后还会接一圈。"
@@ -315,7 +410,24 @@
                       "层数归零重新计"
                     ],
                     "notes": "停灵簪、月哭坟、殇魂舞命中都会叠刺破。叠到3层会立刻造成一次大伤害并清空层数；前两层就要开始躲。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "刺破",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "立刻造成一次大伤害并清空层数",
+                        "action": "每中一招叠一层；叠到两层就停手躲下一招"
+                      }
+                    }
                   },
                   "thresholds": [
                     "三层触发一次大伤害并清空层数。"
@@ -379,7 +491,20 @@
                       "范围技能避开本体和影子"
                     ],
                     "notes": "傅七殊替玩家挡场边的小怪，不能吃玩家治疗；挨打会和影子换位，倒下则战斗立即脱战。朝向和矩形都要避开他与影子。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "傅七殊",
+                            "to": "影子",
+                            "verb": "挨打会和影子换位；傅七殊倒下就脱战"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -408,7 +533,30 @@
                       "没盾的人别站连线"
                     ],
                     "notes": "杳月缠流连线傅七殊，读条结束朝傅七殊发射伤害。带梅花三弄的人站到首领与傅七殊之间，用盾挡下这一发；没盾的人别站线上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "白兆霆"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "傅七殊",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "梅花三弄只能挡一次伤害。"
@@ -441,7 +589,26 @@
                     ],
                     "notes": "金玄砂掌朝首领当前面向扫出正面半圆，命中造成伤害并叠减速。主T把面向带向空场，其他人绕到背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "白兆霆"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "正面180度半圆，命中会减速。"
@@ -474,7 +641,29 @@
                       "别压在傅七殊影子上"
                     ],
                     "notes": "幽怜气斩同时以一名玩家和傅七殊为目标放出两条矩形。被点名的人把矩形带离人群，也不要让矩形盖住傅七殊的影子；傅七殊会换位躲避。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "白兆霆"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -504,7 +693,15 @@
                     ],
                     "notes": "冥丝暗褛读完条对全场造成伤害，命中会定身并沉默。看到读条就挂扶摇，快结束时起跳，最高点接二段跳躲开。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条将尽起跳，最高点接二段跳"
+                      }
+                    }
                   },
                   "thresholds": [
                     "命中后定身并沉默10秒。"
@@ -557,7 +754,20 @@
                       "范围技能避开本体和影子"
                     ],
                     "notes": "傅七殊替玩家挡场边的小怪，不能吃玩家治疗；挨打会和影子换位，倒下则战斗立即脱战。朝向和矩形都要避开他与影子。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "傅七殊",
+                            "to": "影子",
+                            "verb": "挨打会和影子换位；傅七殊倒下就脱战"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -586,7 +796,30 @@
                       "没盾的人别站连线"
                     ],
                     "notes": "杳月缠流连线傅七殊，读条结束朝傅七殊发射伤害。带梅花三弄的人站到首领与傅七殊之间，用盾挡下这一发；没盾的人别站线上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "白兆霆"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "傅七殊",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "梅花三弄只能挡一次伤害。"
@@ -619,7 +852,26 @@
                     ],
                     "notes": "金玄砂掌朝首领当前面向扫出正面半圆，命中造成伤害并叠减速。主T把面向带向空场，其他人绕到背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "白兆霆"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "正面180度半圆，命中会减速。"
@@ -651,7 +903,29 @@
                       "别压在傅七殊影子上"
                     ],
                     "notes": "幽怜气斩同时以一名玩家和傅七殊为目标放出两条矩形。被点名的人把矩形带离人群，也不要让矩形盖住傅七殊的影子；傅七殊会换位躲避。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "白兆霆"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -681,7 +955,15 @@
                     ],
                     "notes": "冥丝暗褛读完条对全场造成伤害，命中会定身并沉默。看到读条就挂扶摇，快结束时起跳，最高点接二段跳躲开。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条将尽起跳，最高点接二段跳"
+                      }
+                    }
                   },
                   "thresholds": [
                     "命中后定身并沉默10秒。"
@@ -745,7 +1027,26 @@
                       "主T把面向往空场带"
                     ],
                     "notes": "平卢军体拳朝当前一仇的面向连续扫两次扇形。主T把面向带向空场，别让扇形扫到两位长歌弟子；其他人绕到背后。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "邙赫达"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          },
+                          {
+                            "facing": "front"
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "朝当前一仇连扫两次扇形。"
@@ -777,7 +1078,19 @@
                       "离两位长歌弟子远点"
                     ],
                     "notes": "拳震四方点名一名玩家，在其脚下落一个红圈并造成伤害、眩晕和沉默。被点名的人把圈带走，别留在长歌弟子脚下。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   },
                   "thresholds": [
                     "被点名的人脚下落一个红圈。"
@@ -809,7 +1122,22 @@
                       "被撞的弟子乏力"
                     ],
                     "notes": "狼牙军体拳能打断。没打断，他会朝目标冲过去，路上的人都会受伤，挨撞的长歌弟子还会乏力、放不出音域。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "邙赫达"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   },
                   "thresholds": [
                     "读条可打断；漏断后首领会冲锋。"
@@ -842,7 +1170,24 @@
                       "全员进圈"
                     ],
                     "notes": "震耳读完条打全场。还没乏力的长歌弟子会以自身为中心放半径10尺的音域；所有人靠过去站进圈，读完再回位。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "音域"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "全员",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "音域半径10尺，站在未乏力的长歌弟子身边。"
@@ -874,7 +1219,20 @@
                       "乏力后音域放不出"
                     ],
                     "notes": "傅七殊和桑来照每挨一次首领伤害就叠一层虚弱，叠满了变乏力，音域就放不出来。首领的扇形、红圈和冲锋都别往他们身上引。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "虚弱",
+                        "onMax": "叠满了变乏力",
+                        "action": "每挨一次首领伤害叠一层虚弱；叠满变乏力，音域放不出",
+                        "subject": {
+                          "role": "group",
+                          "name": "傅七殊和桑来照"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -925,7 +1283,26 @@
                       "主T把面向往空场带"
                     ],
                     "notes": "平卢军体拳朝当前一仇的面向连续扫两次扇形。主T把面向带向空场，别让扇形扫到两位长歌弟子；其他人绕到背后。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "邙赫达"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          },
+                          {
+                            "facing": "front"
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "朝当前一仇连扫两次扇形。"
@@ -957,7 +1334,19 @@
                       "离两位长歌弟子远点"
                     ],
                     "notes": "拳震四方点名一名玩家，在其脚下落一个红圈并造成伤害、眩晕和沉默。被点名的人把圈带走，别留在长歌弟子脚下。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   },
                   "thresholds": [
                     "被点名的人脚下落一个红圈。"
@@ -989,7 +1378,22 @@
                       "被撞的弟子乏力"
                     ],
                     "notes": "狼牙军体拳能打断。没打断，他会朝目标冲过去，路上的人都会受伤，挨撞的长歌弟子还会乏力、放不出音域。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "邙赫达"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   },
                   "thresholds": [
                     "读条可打断；漏断后首领会冲锋。"
@@ -1022,7 +1426,24 @@
                       "全员进圈"
                     ],
                     "notes": "震耳读完条打全场。还没乏力的长歌弟子会以自身为中心放半径10尺的音域；所有人靠过去站进圈，读完再回位。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "音域"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "全员",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "音域半径10尺，站在未乏力的长歌弟子身边。"
@@ -1054,7 +1475,20 @@
                       "乏力后音域放不出"
                     ],
                     "notes": "傅七殊和桑来照每挨一次首领伤害就叠一层虚弱，叠满了变乏力，音域就放不出来。首领的扇形、红圈和冲锋都别往他们身上引。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "虚弱",
+                        "onMax": "叠满了变乏力",
+                        "action": "每挨一次首领伤害叠一层虚弱；叠满变乏力，音域放不出",
+                        "subject": {
+                          "role": "group",
+                          "name": "傅七殊和桑来照"
+                        }
+                      }
+                    }
                   }
                 }
               ]

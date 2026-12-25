@@ -82,7 +82,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "巴图仁钦"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站到首领侧面或背后，别挤到坦克前面。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -108,7 +135,25 @@
                       "掉落直接重伤"
                     ],
                     "notes": "开怪大家站上金刚台，从台上掉下去会直接重伤。",
-                    "count": 7
+                    "count": 7,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "point",
+                          "name": "金刚台"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全员",
+                            "at": "center"
+                          }
+                        ],
+                        "rule": "全员留在金刚台内，别追着首领跑到台边；从台上掉下去会直接重伤。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "开战 2 秒上金刚台",
@@ -140,7 +185,31 @@
                       "4 秒后落下"
                     ],
                     "notes": "蓄力 4 秒后在目标脚底形成禅杖，再延迟 4 秒落地，8 尺范围受伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 1 名远程",
@@ -167,7 +236,31 @@
                       "其余人远离"
                     ],
                     "notes": "点名当前一仇，6 秒后脚底冒出 15 尺大圈，再延迟 6 秒落地。坦克把圈带出大团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "当前坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名当前坦克",
@@ -221,7 +314,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "巴图仁钦"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站到首领侧面或背后，别挤到坦克前面。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -247,7 +367,25 @@
                       "掉落直接重伤"
                     ],
                     "notes": "开怪大家站上金刚台，从台上掉下去会直接重伤。平台每挨 3 次禅杖就碎，碎了的地面不能再站。",
-                    "count": 7
+                    "count": 7,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "point",
+                          "name": "金刚台"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全员",
+                            "at": "center"
+                          }
+                        ],
+                        "rule": "全员留在金刚台内；每块平台挨 3 次禅杖就碎，冒裂纹就换台，掉下去直接重伤。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "开战 2 秒上金刚台",
@@ -280,7 +418,31 @@
                       "4 秒后落下"
                     ],
                     "notes": "蓄力 4 秒后在目标脚底形成禅杖，再延迟 4 秒落地，8 尺范围受伤。落点会消耗平台耐久。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 2,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 2 名远程",
@@ -308,7 +470,31 @@
                       "其余人远离"
                     ],
                     "notes": "点名当前一仇，6 秒后脚底冒出 15 尺大圈，再延迟 6 秒落地。坦克把圈带出大团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "当前坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名当前坦克",
@@ -337,7 +523,28 @@
                       "碎台会掉人"
                     ],
                     "notes": "禅杖每砸到一次平台叠 1 层损毁，3 层马上摧毁。摧毁的平台不能站，台上的人会坠落；首领脚底那块碎了直接团灭。",
-                    "count": 7
+                    "count": 7,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "平台损毁",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "碎掉的平台不能再站",
+                        "action": "1 层泛光，2 层裂纹，3 层碎裂；泛光台别再堆人，裂纹台优先放弃",
+                        "subject": {
+                          "role": "object",
+                          "name": "平台"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "同一平台 3 层损毁",
@@ -372,7 +579,19 @@
                       "逆时针挪一格"
                     ],
                     "notes": "读条 15 秒，第 3、6、9 秒各生成一波，从任意 2 个平台朝场内逆时针放出 21 尺宽、55 尺长的矩形，延迟 6 秒结算。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条第 3 秒第一波：从任意 2 个平台朝场内放出 21 尺宽、55 尺长矩形",
+                          "第 6 秒第二波，第 9 秒第三波，每波延迟 6 秒结算",
+                          "沿场内逆时针走，每放完一波往前挪一格，别停在矩形里",
+                          "别顺着矩形方向走，两波之间也别回头"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "第 3/6/9 秒各一波",
@@ -400,7 +619,15 @@
                       "治疗排减伤"
                     ],
                     "notes": "全团连续吃穿透伤害，最少 3 次。每摧毁一块平台，就额外多放一次。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条 1 秒、延迟 1 秒后全团伤害，最少 3 跳；每碎一块平台多 1 跳"
+                      }
+                    }
                   },
                   "thresholds": [
                     "最少 3 次",
@@ -431,7 +658,27 @@
                       "25 普通 2 层",
                       "25 英雄 4 层"
                     ],
-                    "notes": "每倒一名玩家，首领拿到血祭梵天；每层使其最终伤害提高 5%，至多 100 层，一直整场。"
+                    "notes": "每倒一名玩家，首领拿到血祭梵天；每层使其最终伤害提高 5%，至多 100 层，一直整场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "血祭梵天",
+                        "step": {
+                          "n": 2,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "action": "每倒一人叠层，每层首领最终伤害提高 5%，一直整场；尽量别减员",
+                        "subject": {
+                          "role": "boss",
+                          "name": "巴图仁钦"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "每层 +5% 最终伤害",
@@ -485,7 +732,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "巴图仁钦"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站到首领侧面或背后，别挤到坦克前面。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -512,7 +786,25 @@
                       "掉落直接重伤"
                     ],
                     "notes": "开怪大家站上金刚台，从台上掉下去会直接重伤。平台每挨 3 次禅杖就碎，碎了的地面不能再站。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "point",
+                          "name": "金刚台"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全员",
+                            "at": "center"
+                          }
+                        ],
+                        "rule": "全场 8 块平台，入口方向多一块独立平台；每块挨 3 次禅杖就碎，掉下去直接重伤。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "开战 2 秒上金刚台",
@@ -545,7 +837,31 @@
                       "4 秒后落下"
                     ],
                     "notes": "蓄力 4 秒后在目标脚底形成禅杖，再延迟 4 秒落地，8 尺范围受伤。落点会消耗平台耐久。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 3 名远程",
@@ -573,7 +889,31 @@
                       "其余人远离"
                     ],
                     "notes": "点名当前一仇，6 秒后脚底冒出 15 尺大圈，再延迟 6 秒落地。坦克把圈带出大团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "当前坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名当前坦克",
@@ -602,7 +942,28 @@
                       "碎台会掉人"
                     ],
                     "notes": "禅杖每砸到一次平台叠 1 层损毁，3 层马上摧毁。摧毁的平台不能站，台上的人会坠落；首领脚底那块碎了直接团灭。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "平台损毁",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "碎掉的平台不能再站",
+                        "action": "1 层泛光，2 层裂纹，3 层碎裂；泛光台别再堆人，裂纹台优先放弃",
+                        "subject": {
+                          "role": "object",
+                          "name": "平台"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "同一平台 3 层损毁",
@@ -637,7 +998,19 @@
                       "逆时针挪一格"
                     ],
                     "notes": "读条 15 秒，第 3、6、9 秒各生成一波，从任意 2 个平台朝场内逆时针放出 21 尺宽、55 尺长的矩形，延迟 6 秒结算。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "读条第 3 秒第一波：从任意 2 个平台朝场内放出 21 尺宽、55 尺长矩形",
+                          "第 6 秒第二波，第 9 秒第三波，每波延迟 6 秒结算",
+                          "沿场内逆时针走，每放完一波往前挪一格，别停在矩形里",
+                          "别顺着矩形方向走，两波之间也别回头"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "第 3/6/9 秒各一波",
@@ -665,7 +1038,15 @@
                       "治疗排减伤"
                     ],
                     "notes": "全团连续吃穿透伤害，最少 3 次。每摧毁一块平台，就额外多放一次。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读条 1 秒、延迟 1 秒后全团伤害，最少 3 跳；每碎一块平台多 1 跳"
+                      }
+                    }
                   },
                   "thresholds": [
                     "最少 3 次",
@@ -696,7 +1077,27 @@
                       "25 普通 2 层",
                       "25 英雄 4 层"
                     ],
-                    "notes": "每倒一名玩家，首领拿到血祭梵天；每层使其最终伤害提高 5%，至多 100 层，一直整场。"
+                    "notes": "每倒一名玩家，首领拿到血祭梵天；每层使其最终伤害提高 5%，至多 100 层，一直整场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "血祭梵天",
+                        "step": {
+                          "n": 4,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "action": "每倒一人叠层，每层首领最终伤害提高 5%，一直整场；尽量别减员",
+                        "subject": {
+                          "role": "boss",
+                          "name": "巴图仁钦"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "每层 +5% 最终伤害",
@@ -723,7 +1124,36 @@
                       "挑损毁最低",
                       "中间平台不点"
                     ],
-                    "notes": "首领气血低于 90/70/30/10% 时，各朝一块损毁最低的非中间平台落禅杖；低于 50% 时全平台同时落。"
+                    "notes": "首领气血低于 90/70/30/10% 时，各朝一块损毁最低的非中间平台落禅杖；低于 50% 时全平台同时落。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "首领气血低于 90%",
+                            "then": "挑损毁最低、非中间的平台落一根禅杖"
+                          },
+                          {
+                            "when": "首领气血低于 70%",
+                            "then": "同样落一根禅杖"
+                          },
+                          {
+                            "when": "首领气血低于 30%",
+                            "then": "同样落一根禅杖"
+                          },
+                          {
+                            "when": "首领气血低于 10%",
+                            "then": "同样落一根禅杖"
+                          },
+                          {
+                            "when": "首领气血低于 50%",
+                            "then": "所有平台同时落一次禅杖"
+                          }
+                        ],
+                        "default": "四个血线都会各落一根，别只盯半血那一下"
+                      }
+                    }
                   },
                   "thresholds": [
                     "90/70/30/10% 单台",
@@ -794,7 +1224,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "竭勒"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站在首领侧面或背后，别挤到坦克前面吃普攻。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -821,7 +1278,53 @@
                       "连躲两次"
                     ],
                     "notes": "任意左/右 180°、半径 15 尺扇形；第一下后马上向左右各补一次，蓄力只有 1.75 秒。中技能叠耐力损耗。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "竭勒"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "left",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 15 尺",
@@ -849,7 +1352,20 @@
                       "横移出线"
                     ],
                     "notes": "首领转向任意一名玩家，朝左、左前、前、右前、右五个方向各放一条 1.5 尺宽矩形，蓄力 4 秒。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领转向任意一名玩家，朝当前朝向蓄力 4 秒。",
+                          "朝当前朝向的左、左前、前、右前、右五个方向，各打一条 1.5 尺宽矩形。",
+                          "被选中的人先动；其余人到首领侧面或背后找空档，别站正前。",
+                          "看见五条预警就横移出去，没法扶摇；矩形之间有空隙。",
+                          "别在首领读条时绕到它面前。"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 条矩形",
@@ -902,7 +1418,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "竭勒"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站在首领侧面或背后，别挤到坦克前面吃普攻。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -929,7 +1472,53 @@
                       "连躲两次"
                     ],
                     "notes": "任意左/右 180°、半径 15 尺扇形；第一下后马上向左右各补一次，蓄力只有 1.75 秒。中技能叠耐力损耗。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "竭勒"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "left",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 15 尺",
@@ -957,7 +1546,20 @@
                       "横移出线"
                     ],
                     "notes": "首领转向任意一名玩家，朝左、左前、前、右前、右五个方向各放一条 1.5 尺宽矩形，蓄力 4 秒。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领转向任意一名玩家，朝当前朝向蓄力 4 秒。",
+                          "朝当前朝向的左、左前、前、右前、右五个方向，各打一条 1.5 尺宽矩形。",
+                          "被选中的人先动；其余人到首领侧面或背后找空档，别站正前。",
+                          "看见五条预警就横移出去，没法扶摇；矩形之间有空隙。",
+                          "别在首领读条时绕到它面前。"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 条矩形",
@@ -989,7 +1591,15 @@
                       "超时团灭",
                       "虚弱期再继续"
                     ],
-                    "notes": "开战拿到 4 分 30 秒陷阵之志，自然结束全团重伤。每次破阵斩开始后暂停计时，虚弱结束后继续。"
+                    "notes": "开战拿到 4 分 30 秒陷阵之志，自然结束全团重伤。每次破阵斩开始后暂停计时，虚弱结束后继续。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "4 分 30 秒陷阵之志，破阵斩期间暂停计时，超时全团重伤",
+                        "do": "把爆发留给破阵斩后的虚弱窗口，趁计时暂停尽快压进下一段"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 分 30 秒",
@@ -1016,7 +1626,26 @@
                       "火留 30 秒"
                     ],
                     "notes": "点名 1 名远程输出，5 秒后在目标脚底和 3 个任意点落下 5 尺火圈，火焰一直 30 秒。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 1 名远程",
@@ -1045,7 +1674,26 @@
                       "结束有 8 秒易伤"
                     ],
                     "notes": "血量 80%/40%/5% 触发。蓄力 5 秒后朝固定方向冲锋，连续 3 次，每次间隔 2.75 秒；结束后 8 秒疲乏，受伤提高 40%。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "rect",
+                        "who": {
+                          "role": "group"
+                        },
+                        "zones": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "每次冲锋的矩形"
+                      }
+                    }
                   },
                   "thresholds": [
                     "80%/40%/5% 触发",
@@ -1072,7 +1720,15 @@
                       "受伤 +40%",
                       "爆发窗口"
                     ],
-                    "notes": "每次破阵斩的虚弱结束后，竭勒拿到 8 秒疲乏，吃到的伤害提高 40%。"
+                    "notes": "每次破阵斩的虚弱结束后，竭勒拿到 8 秒疲乏，吃到的伤害提高 40%。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "破阵斩结束后 8 秒疲乏，竭勒吃到的伤害提高 40%",
+                        "do": "坦克减伤能开，输出把爆发留到疲乏"
+                      }
+                    }
                   },
                   "thresholds": [
                     "8 秒",
@@ -1124,7 +1780,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "竭勒"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站在首领侧面或背后，别挤到坦克前面吃普攻。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -1151,7 +1834,53 @@
                       "连躲两次"
                     ],
                     "notes": "任意左/右 180°、半径 15 尺扇形；第一下后马上向左右各补一次，蓄力只有 1.75 秒。中技能叠耐力损耗。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "竭勒"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "left",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 15,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 15 尺",
@@ -1179,7 +1908,20 @@
                       "横移出线"
                     ],
                     "notes": "首领转向任意一名玩家，朝左、左前、前、右前、右五个方向各放一条 1.5 尺宽矩形，蓄力 4 秒。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领转向任意一名玩家，朝当前朝向蓄力 4 秒。",
+                          "朝当前朝向的左、左前、前、右前、右五个方向，各打一条 1.5 尺宽矩形。",
+                          "被选中的人先动；其余人到首领侧面或背后找空档，别站正前。",
+                          "看见五条预警就横移出去，没法扶摇；矩形之间有空隙。",
+                          "别在首领读条时绕到它面前。"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 条矩形",
@@ -1211,7 +1953,15 @@
                       "超时团灭",
                       "虚弱期再继续"
                     ],
-                    "notes": "开战拿到 4 分 30 秒陷阵之志，自然结束全团重伤。每次破阵斩开始后暂停计时，虚弱结束后继续。"
+                    "notes": "开战拿到 4 分 30 秒陷阵之志，自然结束全团重伤。每次破阵斩开始后暂停计时，虚弱结束后继续。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "4 分 30 秒陷阵之志，破阵斩期间暂停计时，超时全团重伤",
+                        "do": "把爆发留给破阵斩后的虚弱窗口，趁计时暂停尽快压进下一段"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 分 30 秒",
@@ -1238,7 +1988,26 @@
                       "火留 30 秒"
                     ],
                     "notes": "点名 1 名远程输出，5 秒后在目标脚底和 3 个任意点落下 5 尺火圈，火焰一直 30 秒。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 1 名远程",
@@ -1267,7 +2036,26 @@
                       "结束有 8 秒易伤"
                     ],
                     "notes": "血量 80%/40%/5% 触发。蓄力 5 秒后朝固定方向冲锋，连续 3 次，每次间隔 2.75 秒；结束后 8 秒疲乏，受伤提高 40%。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "rect",
+                        "who": {
+                          "role": "group"
+                        },
+                        "zones": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "每次冲锋的矩形"
+                      }
+                    }
                   },
                   "thresholds": [
                     "80% 触发破阵斩",
@@ -1295,7 +2083,15 @@
                       "受伤 +40%",
                       "爆发窗口"
                     ],
-                    "notes": "每次破阵斩的虚弱结束后，竭勒拿到 8 秒疲乏，吃到的伤害提高 40%。"
+                    "notes": "每次破阵斩的虚弱结束后，竭勒拿到 8 秒疲乏，吃到的伤害提高 40%。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "破阵斩结束后 8 秒疲乏，竭勒吃到的伤害提高 40%",
+                        "do": "坦克减伤能开，输出把爆发留到疲乏"
+                      }
+                    }
                   },
                   "thresholds": [
                     "8 秒",
@@ -1328,7 +2124,29 @@
                       "别站面前"
                     ],
                     "notes": "40% 后破阵斩换跃：首领飞天 11 尺，蓄力 5 秒后冲锋。矩形覆盖高度上下 3 尺，命中的空中玩家会被一起击退；人数越多，坦克退得越近。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "marked",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "who": {
+                          "role": "group",
+                          "n": {
+                            "n": 8,
+                            "unit": "people"
+                          }
+                        },
+                        "exceptions": "接的人跳到坦克身后，别站面前；8 人以上只退 12 尺，人越多坦克被推得越近"
+                      }
+                    }
                   },
                   "thresholds": [
                     "40% 后替换",
@@ -1355,7 +2173,15 @@
                       "30 秒后消失",
                       "大团站上风"
                     ],
-                    "notes": "80% 后的破阵斩结束时起风：所有燃烧火圈变成 4 尺宽、10 尺长的火墙，每 3 秒向下风蔓延一次，一直 30 秒，进入破阵斩时提早移除。"
+                    "notes": "80% 后的破阵斩结束时起风：所有燃烧火圈变成 4 尺宽、10 尺长的火墙，每 3 秒向下风蔓延一次，一直 30 秒，进入破阵斩时提早移除。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "燃烧火圈变 4 尺宽、10 尺长火墙，每 3 秒向下风蔓延，持续 30 秒",
+                        "do": "大团和首领站上风侧，别站火墙前进方向；进入破阵斩时火墙会提早消掉"
+                      }
+                    }
                   },
                   "thresholds": [
                     "80% 后起风",
@@ -1390,7 +2216,25 @@
                       "落单被冲走"
                     ],
                     "notes": "20% 后潮水从上游涌来：全员不能跳、不能用常规轻功，一直被冲向下游。周围 4 尺内最少 5 名队友才不会被快速拖走。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "group",
+                          "name": "大团"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全员",
+                            "at": "withCenter"
+                          }
+                        ],
+                        "rule": "全员跟紧大团；周围 4 尺内至少 5 名队友，落单会被冲走；不能跳、不能用常规轻功"
+                      }
+                    }
                   },
                   "thresholds": [
                     "20% 后开始",
@@ -1424,7 +2268,26 @@
                       "接空全团眩晕 5 秒"
                     ],
                     "notes": "5% 后破阵斩换挑：把目标向后挑飞约 10 尺，落点 3 尺要最少 1+7 名玩家接住；接空全团眩晕 5 秒。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 8,
+                          "unit": "people"
+                        },
+                        "at": "落点"
+                      }
+                    }
                   },
                   "thresholds": [
                     "5% 后替换",
@@ -1495,7 +2358,31 @@
                       "治疗驱散",
                       "坦克承伤"
                     ],
-                    "notes": "普攻打当前一仇并叠 1 层北冥寒劲；每层每秒掉血，至多 10 层，一直 30 秒，能被驱散。"
+                    "notes": "普攻打当前一仇并叠 1 层北冥寒劲；每层每秒掉血，至多 10 层，一直 30 秒，能被驱散。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "北冥寒劲",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "治疗及时驱散；坦克把面向拉稳，其余人别站到首领面前",
+                        "subject": {
+                          "role": "player",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "北冥寒劲至多 10 层",
@@ -1522,7 +2409,20 @@
                       "穿背躲伤害",
                       "二段跳躲海浪"
                     ],
-                    "notes": "头顶箭头指方向，蓄力 5 秒加 1 秒延迟后打出 50 尺宽、25 尺长的矩形。2 秒后尾部生成反向横穿全场的波浪，二段跳躲。"
+                    "notes": "头顶箭头指方向，蓄力 5 秒加 1 秒延迟后打出 50 尺宽、25 尺长的矩形。2 秒后尾部生成反向横穿全场的波浪，二段跳躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "箭头指哪边，坦克把首领带到箭头所指的场边",
+                          "首领蓄力 5 秒加 1 秒延迟，打出 50 尺宽、25 尺长矩形",
+                          "看见矩形预警就穿过首领背后躲开",
+                          "矩形结束 2 秒后，尾部生成反向横穿全场的海浪",
+                          "海浪高 1.5 尺，二段跳躲，别以为躲完矩形就结束"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 5 秒",
@@ -1550,7 +2450,19 @@
                       "6–10 尺起环",
                       "每秒外扩 4 尺"
                     ],
-                    "notes": "头顶箭头方向蓄力 5 秒，8 尺外落 15 尺圈；1.5 秒后在 6–10 尺生成环形波浪，每秒外扩 4 尺，一直 10 秒到 46–50 尺。"
+                    "notes": "头顶箭头方向蓄力 5 秒，8 尺外落 15 尺圈；1.5 秒后在 6–10 尺生成环形波浪，每秒外扩 4 尺，一直 10 秒到 46–50 尺。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领朝箭头方向蓄力 5 秒，在 8 尺外落下 15 尺圆形冲击",
+                          "圆形冒出后穿背或开位移离开 15 尺",
+                          "1.5 秒后原地生成环形波浪，起初在 6–10 尺",
+                          "每秒外扩 4 尺，一直 10 秒到 46–50 尺；遇到环浪二段跳"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 5 秒",
@@ -1577,7 +2489,15 @@
                       "荡波一直 30 秒",
                       "治疗预读群抬"
                     ],
-                    "notes": "蓄力 3 秒后对全团打出伤害并挂荡波，每秒掉血，一直 30 秒。"
+                    "notes": "蓄力 3 秒后对全团打出伤害并挂荡波，每秒掉血，一直 30 秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "蓄力 3 秒后全团伤害并挂荡波，每秒掉血，一直 30 秒"
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 3 秒",
@@ -1629,7 +2549,31 @@
                       "治疗驱散",
                       "坦克承伤"
                     ],
-                    "notes": "普攻打当前一仇并叠 1 层北冥寒劲；每层每秒掉血，至多 10 层，一直 30 秒，能被驱散。"
+                    "notes": "普攻打当前一仇并叠 1 层北冥寒劲；每层每秒掉血，至多 10 层，一直 30 秒，能被驱散。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "北冥寒劲",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "治疗及时驱散；坦克把面向拉稳，其余人别站到首领面前",
+                        "subject": {
+                          "role": "player",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "北冥寒劲至多 10 层",
@@ -1657,7 +2601,20 @@
                       "穿背躲伤害",
                       "二段跳躲海浪"
                     ],
-                    "notes": "头顶箭头指方向，蓄力 5 秒加 1 秒延迟后打出 50 尺宽、25 尺长的矩形。2 秒后尾部生成反向横穿全场的波浪，二段跳躲。"
+                    "notes": "头顶箭头指方向，蓄力 5 秒加 1 秒延迟后打出 50 尺宽、25 尺长的矩形。2 秒后尾部生成反向横穿全场的波浪，二段跳躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "箭头指哪边，坦克把首领带到箭头所指的场边",
+                          "首领蓄力 5 秒加 1 秒延迟，打出 50 尺宽、25 尺长矩形",
+                          "看见矩形预警就穿过首领背后躲开",
+                          "矩形结束 2 秒后，尾部生成反向横穿全场的海浪",
+                          "海浪高 1.5 尺，二段跳躲；原地还会留下 50×25 尺内力浪潮残留"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 5 秒",
@@ -1686,7 +2643,20 @@
                       "6–10 尺起环",
                       "每秒外扩 4 尺"
                     ],
-                    "notes": "头顶箭头方向蓄力 5 秒，8 尺外落 15 尺圈；1.5 秒后在 6–10 尺生成环形波浪，每秒外扩 4 尺，一直 10 秒到 46–50 尺。"
+                    "notes": "头顶箭头方向蓄力 5 秒，8 尺外落 15 尺圈；1.5 秒后在 6–10 尺生成环形波浪，每秒外扩 4 尺，一直 10 秒到 46–50 尺。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领朝箭头方向蓄力 5 秒，在 8 尺外落下 15 尺圆形冲击",
+                          "圆形冒出后穿背或开位移离开 15 尺",
+                          "1.5 秒后原地生成环形波浪，起初在 6–10 尺",
+                          "每秒外扩 4 尺，一直 10 秒到 46–50 尺；遇到环浪二段跳",
+                          "25 人档还会在原地留下 15 尺残留，每秒掉血并减速"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 5 秒",
@@ -1714,7 +2684,15 @@
                       "荡波一直 30 秒",
                       "治疗预读群抬"
                     ],
-                    "notes": "蓄力 3 秒后对全团打出伤害并挂荡波，每秒掉血，一直 30 秒。25 人普通会清空内力浪潮残留；25 人英雄不清。"
+                    "notes": "蓄力 3 秒后对全团打出伤害并挂荡波，每秒掉血，一直 30 秒。25 人普通会清空内力浪潮残留；25 人英雄不清。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "蓄力 3 秒后全团伤害并挂荡波，每秒掉血，一直 30 秒"
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 3 秒",
@@ -1741,7 +2719,15 @@
                       "寒渊减速 50%",
                       "荡波式会清空"
                     ],
-                    "notes": "击浪式、跃海式会留下内力浪潮残留；站在里每秒掉血并挂寒渊，移动速度降低 50%。25 人普通荡波式会清空，25 人英雄不会。"
+                    "notes": "击浪式、跃海式会留下内力浪潮残留；站在里每秒掉血并挂寒渊，移动速度降低 50%。25 人普通荡波式会清空，25 人英雄不会。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "站在内力浪潮残留里每秒掉血并挂寒渊，移速降低 50%",
+                        "do": "别踩水洼；25 人普通荡波式会清空残留，坦克带位把下一块留在大团之外"
+                      }
+                    }
                   },
                   "thresholds": [
                     "寒渊移速 -50%",
@@ -1769,7 +2755,26 @@
                       "落地向两侧散"
                     ],
                     "notes": "2.5 秒后打出伤害、打断动作，并把被点的拉拽到内力分身前。落地马上向两侧散开。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "by": {
+                          "role": "object",
+                          "name": "内力分身"
+                        },
+                        "to": "toCaster"
+                      }
+                    }
                   },
                   "thresholds": [
                     "25 普通 3 人 / 25 英雄 5 人",
@@ -1822,7 +2827,31 @@
                       "治疗驱散",
                       "坦克承伤"
                     ],
-                    "notes": "普攻打当前一仇并叠 1 层北冥寒劲；每层每秒掉血，至多 10 层，一直 30 秒，能被驱散。"
+                    "notes": "普攻打当前一仇并叠 1 层北冥寒劲；每层每秒掉血，至多 10 层，一直 30 秒，能被驱散。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "北冥寒劲",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "action": "治疗及时驱散；坦克把面向拉稳，其余人别站到首领面前",
+                        "subject": {
+                          "role": "player",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "北冥寒劲至多 10 层",
@@ -1850,7 +2879,21 @@
                       "穿背躲伤害",
                       "二段跳躲海浪"
                     ],
-                    "notes": "头顶箭头指方向，蓄力 5 秒加 1 秒延迟后打出 50 尺宽、25 尺长的矩形。2 秒后尾部生成反向横穿全场的波浪，二段跳躲。"
+                    "notes": "头顶箭头指方向，蓄力 5 秒加 1 秒延迟后打出 50 尺宽、25 尺长的矩形。2 秒后尾部生成反向横穿全场的波浪，二段跳躲。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "箭头指哪边，坦克把首领带到箭头所指的场边",
+                          "首领蓄力 5 秒加 1 秒延迟，打出 50 尺宽、25 尺长矩形",
+                          "看见矩形预警就穿过首领背后躲开",
+                          "矩形结束 2 秒后，尾部生成反向横穿全场的海浪",
+                          "海浪高 1.5 尺，二段跳躲；原地还会留下 50×25 尺内力浪潮残留",
+                          "每轮按顺或逆时针依次放击浪式、跃海式，最后放荡波式"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 5 秒",
@@ -1879,7 +2922,20 @@
                       "6–10 尺起环",
                       "每秒外扩 4 尺"
                     ],
-                    "notes": "头顶箭头方向蓄力 5 秒，8 尺外落 15 尺圈；1.5 秒后在 6–10 尺生成环形波浪，每秒外扩 4 尺，一直 10 秒到 46–50 尺。"
+                    "notes": "头顶箭头方向蓄力 5 秒，8 尺外落 15 尺圈；1.5 秒后在 6–10 尺生成环形波浪，每秒外扩 4 尺，一直 10 秒到 46–50 尺。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领朝箭头方向蓄力 5 秒，在 8 尺外落下 15 尺圆形冲击",
+                          "圆形冒出后穿背或开位移离开 15 尺",
+                          "1.5 秒后原地生成环形波浪，起初在 6–10 尺",
+                          "每秒外扩 4 尺，一直 10 秒到 46–50 尺；遇到环浪二段跳",
+                          "25 人档还会在原地留下 15 尺残留，每秒掉血并减速"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 5 秒",
@@ -1907,7 +2963,15 @@
                       "荡波一直 30 秒",
                       "治疗预读群抬"
                     ],
-                    "notes": "蓄力 3 秒后对全团打出伤害并挂荡波，每秒掉血，一直 30 秒。25 人普通会清空内力浪潮残留；25 人英雄不清。"
+                    "notes": "蓄力 3 秒后对全团打出伤害并挂荡波，每秒掉血，一直 30 秒。25 人普通会清空内力浪潮残留；25 人英雄不清。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "蓄力 3 秒后全团伤害并挂荡波，每秒掉血，一直 30 秒"
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 3 秒",
@@ -1934,7 +2998,15 @@
                       "寒渊减速 50%",
                       "荡波式不会清"
                     ],
-                    "notes": "击浪式、跃海式会留下内力浪潮残留；站在里每秒掉血并挂寒渊，移动速度降低 50%。25 人普通荡波式会清空，25 人英雄不会。"
+                    "notes": "击浪式、跃海式会留下内力浪潮残留；站在里每秒掉血并挂寒渊，移动速度降低 50%。25 人普通荡波式会清空，25 人英雄不会。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "站在内力浪潮残留里每秒掉血并挂寒渊，移速降低 50%",
+                        "do": "别踩水洼；25 人英雄荡波式不会清残留，下一轮要绕开旧水洼，重叠会吃多次伤害"
+                      }
+                    }
                   },
                   "thresholds": [
                     "寒渊移速 -50%",
@@ -1962,7 +3034,26 @@
                       "落地向两侧散"
                     ],
                     "notes": "2.5 秒后打出伤害、打断动作，并把被点的拉拽到内力分身前。落地马上向两侧散开。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "by": {
+                          "role": "object",
+                          "name": "内力分身"
+                        },
+                        "to": "toCaster"
+                      }
+                    }
                   },
                   "thresholds": [
                     "25 普通 3 人 / 25 英雄 5 人",
@@ -1994,7 +3085,19 @@
                       "打化身",
                       "清幻海鲸鲵"
                     ],
-                    "notes": "战斗到 2 分 15 秒，图南子藏起本体，改用无机子化身战斗。化身不受常规技能影响；击破后本体才会现身。"
+                    "notes": "战斗到 2 分 15 秒，图南子藏起本体，改用无机子化身战斗。化身不受常规技能影响；击破后本体才会现身。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "战斗到 2 分 15 秒，图南子隐藏本体，改打无机子化身",
+                          "化身依次放万里鹏击、鹏翼搏风、垂钓；打掉场上的幻海鲸鲵",
+                          "垂钓把准星带进内力浪潮残留会钓起大鱼，进 QTE 连踢三次",
+                          "击破化身 8 秒后本体现身，抓住窗口集火收尾"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "2 分 15 秒转阶段",
@@ -2020,7 +3123,31 @@
                       "出大团"
                     ],
                     "notes": "点名 1 名玩家，3 秒后在当前位置落 5 尺圆形伤害，并留下一直 30 秒的小型内力浪潮残留。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 尺圆",
@@ -2047,7 +3174,15 @@
                       "每跳后刷鲸鲵"
                     ],
                     "notes": "全团五连 AOE：第一到第四跳分别是基础伤害的 100%/133.3%/183.3%/250%，第五跳致死；每跳后生成 1 只幻海鲸鲵。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "蓄力 4 秒后五连全团伤害，第五跳致死；每跳后生成 1 只幻海鲸鲵"
+                      }
+                    }
                   },
                   "thresholds": [
                     "至多 5 跳",
@@ -2074,7 +3209,21 @@
                       "别站面前躲水球",
                       "别让它回水洼"
                     ],
-                    "notes": "幻海鲸鲵会普攻当前一仇并叠北冥寒劲。水球打正前 4 尺落点，泡沫滑行点名后直线冲撞；别让它把水球或滑行落进残留。"
+                    "notes": "幻海鲸鲵会普攻当前一仇并叠北冥寒劲。水球打正前 4 尺落点，泡沫滑行点名后直线冲撞；别让它把水球或滑行落进残留。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "幻海鲸鲵"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "坦克拉住面向，输出转火；别站正前 4 尺，别让它回水洼"
+                      }
+                    }
                   },
                   "thresholds": [
                     "水球落点 3 尺",
@@ -2107,7 +3256,28 @@
                       "3 尺内被钩",
                       "落进水洼钓大鱼"
                     ],
-                    "notes": "点名 1 名玩家，准星以玩家 95% 的速度追 5 秒；结束把 3 尺内的玩家钩走。没钩到人且准星落在残留上，会钓起大鱼。"
+                    "notes": "点名 1 名玩家，准星以玩家 95% 的速度追 5 秒；结束把 3 尺内的玩家钩走。没钩到人且准星落在残留上，会钓起大鱼。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "图南子"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "designated",
+                        "destName": "内力浪潮残留",
+                        "cause": "准星追 5 秒，3 尺内会被钩走；把准星带进水洼钓大鱼"
+                      }
+                    }
                   },
                   "thresholds": [
                     "一直 5 秒",
@@ -2136,7 +3306,32 @@
                       "连中三次"
                     ],
                     "notes": "被拉上天的玩家按 1 左踢、2 前踢、3 右踢，把鱼踢向无机子化身。每次命中打出化身 34% 最大气血伤害，并生成 1、2、3 只幻海鲸鲵。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "大鱼在角色左边",
+                            "then": "按 1 左踢"
+                          },
+                          {
+                            "when": "大鱼在角色正前",
+                            "then": "按 2 前踢"
+                          },
+                          {
+                            "when": "大鱼在角色右边",
+                            "then": "按 3 右踢"
+                          },
+                          {
+                            "when": "没踢中",
+                            "then": "鱼送到化身面前，叠 1 层鱼得水，伤害提高 20%"
+                          }
+                        ],
+                        "default": "连续踢中三次，把鱼踢向无机子化身"
+                      }
+                    }
                   },
                   "thresholds": [
                     "三次 QTE",
@@ -2164,7 +3359,23 @@
                       "别站面前"
                     ],
                     "notes": "幻海鲸鲵朝正前约 4 尺吐出泡泡，落点 3 尺范围伤害；要是落在内力浪潮残留里，会对全团打出伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "add",
+                          "name": "幻海鲸鲵"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "正前 4 尺",
@@ -2192,7 +3403,23 @@
                       "滑进残留回 30% 血"
                     ],
                     "notes": "小鱼点名 1 名玩家，蓄力 3 秒后朝当前方向直线冲撞，靠近 4 尺会被穿透击飞。结束时若在残留里，会回 30% 最大气血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "add",
+                          "name": "小鱼"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 3 秒",
@@ -2263,7 +3490,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只打当前一仇。坦克把面向拉稳，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只打当前一仇。坦克把面向拉稳，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "叶葵"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站在首领侧面或背后，别站到首领面前吃普攻。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -2290,7 +3544,26 @@
                       "坦克出大团"
                     ],
                     "notes": "当前一仇被一直拉向叶葵 5 秒，结束时在当前位置炸 10 尺穿透伤害。坦克把圈带出大团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "一直 5 秒",
@@ -2317,7 +3590,18 @@
                       "会一直在场"
                     ],
                     "notes": "蓄力 3 秒后在固定任意位置落斧头，不摧毁会一直在场。靠近 4 尺会一直掉血；链命的人伤害更高。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsHazard",
+                      "facts": {
+                        "pillars": {
+                          "n": 2,
+                          "unit": "pillars"
+                        },
+                        "danger": "body"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 尺范围",
@@ -2346,7 +3630,20 @@
                       "左右移动磨 100 层"
                     ],
                     "notes": "被连的两人一起把锁链带到斧头背面，站到斧头背后、夹角小于 135°、朝斧刃反方向左右移动，每 0.25 秒磨掉链命崩解层数。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "蓄力 3 秒后点人，两两连成 1 组",
+                          "被连的两人一起把锁链带到斧头背面",
+                          "站斧头背后、两人与斧头夹角小于 135°，朝斧刃反方向左右移动",
+                          "每 0.25 秒磨掉 1 层，100 层磨到 0 才安全解链",
+                          "超过 15 尺直接致死；缠绕时两人别贴到 1 尺内"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "一直至多 20 秒",
@@ -2375,7 +3672,15 @@
                       "读完立刻出圈"
                     ],
                     "notes": "蓄力 5 秒后引导 5 秒，每秒对全团打出一次穿透伤害，共 5 次。治疗提早排群抬。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "蓄力 5 秒后引导 5 秒，每秒全团伤害，共 5 次"
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 次全团伤害",
@@ -2401,7 +3706,15 @@
                       "读完全团致死",
                       "提早把血打掉"
                     ],
-                    "notes": "到时限后叶葵读轻蔑 5 秒，读完对全团打出致死真实伤害。10 人普通和 25 人普通时限是 5 分 45 秒。"
+                    "notes": "到时限后叶葵读轻蔑 5 秒，读完对全团打出致死真实伤害。10 人普通和 25 人普通时限是 5 分 45 秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "5 分 45 秒时限，到时读条 5 秒，读完全团致死"
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 分 45 秒时限",
@@ -2454,7 +3767,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只打当前一仇。坦克把面向拉稳，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只打当前一仇。坦克把面向拉稳，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "叶葵"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站在首领侧面或背后，别站到首领面前吃普攻。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -2481,7 +3821,26 @@
                       "坦克出大团"
                     ],
                     "notes": "当前一仇被一直拉向叶葵 5 秒，结束时在当前位置炸 10 尺穿透伤害。坦克把圈带出大团。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "一直 5 秒",
@@ -2509,7 +3868,18 @@
                       "会一直在场"
                     ],
                     "notes": "蓄力 3 秒后在固定任意位置落斧头，不摧毁会一直在场。靠近 4 尺会一直掉血；链命的人伤害更高。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsHazard",
+                      "facts": {
+                        "pillars": {
+                          "n": 4,
+                          "unit": "pillars"
+                        },
+                        "danger": "body"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 尺范围",
@@ -2538,7 +3908,20 @@
                       "左右移动磨 100 层"
                     ],
                     "notes": "被连的两人一起把锁链带到斧头背面，站到斧头背后、夹角小于 135°、朝斧刃反方向左右移动，每 0.25 秒磨掉链命崩解层数。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "蓄力 3 秒后点 5 名输出 + 1 名治疗，两两成 3 组",
+                          "被连的两人一起把锁链带到斧头背面",
+                          "站斧头背后、两人与斧头夹角小于 135°，朝斧刃反方向左右移动",
+                          "每 0.25 秒磨掉 1 层，100 层磨到 0 才安全解链",
+                          "超过 15 尺直接致死；缠绕时两人别贴到 1 尺内"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "一直至多 20 秒",
@@ -2567,7 +3950,15 @@
                       "读完立刻出圈"
                     ],
                     "notes": "蓄力 5 秒后引导 5 秒，每秒对全团打出一次穿透伤害，共 5 次。治疗提早排群抬。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "蓄力 5 秒后引导 5 秒，每秒全团伤害，共 5 次"
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 次全团伤害",
@@ -2599,7 +3990,15 @@
                       "读完全团致死",
                       "提早把血打掉"
                     ],
-                    "notes": "到时限后叶葵读轻蔑 5 秒，读完对全团打出致死真实伤害。10 人普通和 25 人普通时限是 5 分 45 秒。"
+                    "notes": "到时限后叶葵读轻蔑 5 秒，读完对全团打出致死真实伤害。10 人普通和 25 人普通时限是 5 分 45 秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "5 分 45 秒时限，到时读条 5 秒，读完全团致死"
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 分 45 秒时限",
@@ -2626,7 +4025,27 @@
                       "相撞全团掉血"
                     ],
                     "notes": "场边冒出 4 把旋刃，6 秒后追最近的人，移速为玩家 95%。碰到 2 尺会受伤；两把相撞消失并对全团打出伤害。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "旋刃",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "nearest",
+                        "route": "straight",
+                        "r": {
+                          "n": 2,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 把旋刃",
@@ -2682,7 +4101,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只打当前一仇。坦克把面向拉稳，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只打当前一仇。坦克把面向拉稳，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "叶葵"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站在首领侧面或背后，别站到首领面前吃普攻。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -2707,7 +4153,24 @@
                       "1 层抵 1 层",
                       "10 层倒地"
                     ],
-                    "notes": "烈焰每层减 10% 治疗，寒冰每层减 10% 伤害，一直 30 秒；1 层烈焰和 1 层寒冰互相抵消，同种到 10 层直接重伤。"
+                    "notes": "烈焰每层减 10% 治疗，寒冰每层减 10% 伤害，一直 30 秒；1 层烈焰和 1 层寒冰互相抵消，同种到 10 层直接重伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "烈焰与寒冰",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "onMax": "直接重伤",
+                        "action": "1 层烈焰抵消 1 层寒冰；层数高了找异色圈或异色斧头消"
+                      }
+                    }
                   },
                   "thresholds": [
                     "每层 10%",
@@ -2736,7 +4199,24 @@
                       "站错 40 尺全团"
                     ],
                     "notes": "锁影缠身一直 5 秒，结束在当前位置炸 10 尺。25 人英雄要站进与锁链颜色相反的坠刃：站对只炸 10 尺，站错对 40 尺内大家打出高额伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "坦克站进与锁链颜色相反的坠刃",
+                            "then": "只炸 10 尺"
+                          },
+                          {
+                            "when": "没站进异色坠刃",
+                            "then": "对 40 尺内所有玩家打出高额穿透伤害"
+                          }
+                        ],
+                        "default": "锁影 5 秒结束时在当前位置炸圈；锁影结束挂 60 秒破甲，别让同一个坦克一直吃"
+                      }
+                    }
                   },
                   "thresholds": [
                     "一直 5 秒",
@@ -2765,7 +4245,18 @@
                       "会一直在场"
                     ],
                     "notes": "蓄力 3 秒后在固定任意位置落斧头，不摧毁会一直在场。靠近 4 尺会一直掉血；链命的人伤害更高。25 人英雄的斧头分红/蓝属性。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsHazard",
+                      "facts": {
+                        "pillars": {
+                          "n": 4,
+                          "unit": "pillars"
+                        },
+                        "danger": "body"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 尺范围",
@@ -2794,7 +4285,20 @@
                       "夹角小于 135°",
                       "左右移动磨 100 层"
                     ],
-                    "notes": "25 人英雄按次数两两连人。两人一起把锁链带到异色斧头背面，夹角小于 135°、朝斧刃反方向左右移动，每 0.25 秒磨掉链命崩解；同色斧头不能消。"
+                    "notes": "25 人英雄按次数两两连人。两人一起把锁链带到异色斧头背面，夹角小于 135°、朝斧刃反方向左右移动，每 0.25 秒磨掉链命崩解；同色斧头不能消。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "25 人英雄按次数两两点人，找与锁链颜色相反的斧头",
+                          "被连的两人一起把锁链带到异色斧头背面",
+                          "站斧头背后、两人与斧头夹角小于 135°，朝斧刃反方向左右移动",
+                          "每 0.25 秒磨掉 1 层，100 层磨到 0 才安全解链；同色斧头不能消",
+                          "超过 15 尺直接致死；缠绕时两人别贴到 1 尺内"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "一直至多 20 秒",
@@ -2830,7 +4334,24 @@
                       "读完立刻出圈"
                     ],
                     "notes": "引导 5 秒、每秒一次，共 5 次全团穿透伤害。25 人英雄技能带火/冰属性：站进异色坠刃只吃低伤害并叠 1 层；没站进吃高伤害并叠 2 层。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "站进与技能颜色相反的坠刃",
+                            "then": "只吃低伤害，叠 1 层对应属性"
+                          },
+                          {
+                            "when": "没站进异色坠刃",
+                            "then": "吃高伤害，叠 2 层对应属性"
+                          }
+                        ],
+                        "default": "引导 5 秒、每秒一次共 5 次全团穿透伤害；读完 5 次马上出圈"
+                      }
+                    }
                   },
                   "thresholds": [
                     "5 次全团伤害",
@@ -2858,7 +4379,24 @@
                       "蓝去右"
                     ],
                     "notes": "蓄力 4 秒，对左或右侧半径 60 尺的 180° 扇形打出穿透伤害。红色烈焰扫叶葵右侧，蓝色寒冰扫叶葵左侧。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "红色烈焰",
+                            "then": "扫叶葵右侧，红去左"
+                          },
+                          {
+                            "when": "蓝色寒冰",
+                            "then": "扫叶葵左侧，蓝去右"
+                          }
+                        ],
+                        "default": "看读条前挥舞的锁链和刀刃颜色；被扫到叠 5 层对应属性，10 层直接倒"
+                      }
+                    }
                   },
                   "thresholds": [
                     "180° 扇形",
@@ -2891,7 +4429,22 @@
                       "带异色斧头",
                       "听口令再撞"
                     ],
-                    "notes": "25 人英雄的旋刃带红/蓝属性，按次数冒出 2/4/3/5/4 把并分大小。追最近的人，相撞会触发不同范围伤害并叠属性层数。"
+                    "notes": "25 人英雄的旋刃带红/蓝属性，按次数冒出 2/4/3/5/4 把并分大小。追最近的人，相撞会触发不同范围伤害并叠属性层数。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第 1 次 2 把小刀（红蓝各一）",
+                          "第 2 次 4 把同色小刀",
+                          "第 3 次 1 大 2 小",
+                          "第 4 次 2 大 3 小",
+                          "第 5 次 4 把小刀（2 红 2 蓝）",
+                          "6 秒后追最近的人；被追的绕场跑，别把旋刃带进大团",
+                          "相撞按团长指定顺序，别擅自撞刀"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "6 秒后追人",
@@ -2919,7 +4472,32 @@
                       "小刀碰异色斧变无属性",
                       "无属性小刀对撞"
                     ],
-                    "notes": "小刀碰同色斧变大刀，大刀碰异色斧变回小刀，小刀碰异色斧变无属性小刀。两个无属性小刀对撞才会给叶葵叠碎刃入体。"
+                    "notes": "小刀碰同色斧变大刀，大刀碰异色斧变回小刀，小刀碰异色斧变无属性小刀。两个无属性小刀对撞才会给叶葵叠碎刃入体。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "小刀碰同色斧头",
+                            "then": "变成大刀"
+                          },
+                          {
+                            "when": "大刀碰异色斧头",
+                            "then": "变回小刀"
+                          },
+                          {
+                            "when": "小刀碰异色斧头",
+                            "then": "变成无属性小刀"
+                          },
+                          {
+                            "when": "两把无属性小刀对撞",
+                            "then": "全团伤害，叶葵掉 6% 最大气血并叠 1 层碎刃入体"
+                          }
+                        ],
+                        "default": "按团长顺序把刀褪成无属性，再让两把无属性小刀对撞"
+                      }
+                    }
                   },
                   "thresholds": [
                     "无属性小刀对撞",
@@ -2947,7 +4525,28 @@
                       "受伤 +100%"
                     ],
                     "notes": "两个无属性小刀相撞会给叶葵叠 1 层碎刃入体，并炸掉其 6% 最大气血。叠到 6 层转为虚弱，吃到的所有伤害提高 100%，直到战斗结束。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "碎刃入体",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 6,
+                          "unit": "stacks"
+                        },
+                        "onMax": "虚弱",
+                        "action": "两个无属性小刀对撞叠层，每次炸掉叶葵 6% 最大气血；6 层转虚弱，受到的伤害提高 100%，一直整场",
+                        "subject": {
+                          "role": "boss",
+                          "name": "叶葵"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "6 层",
@@ -2973,7 +4572,15 @@
                       "读完全团致死",
                       "提早把血打掉"
                     ],
-                    "notes": "到时限后叶葵读轻蔑 5 秒，读完对全团打出致死真实伤害。25 人英雄时限是 6 分 25 秒。"
+                    "notes": "到时限后叶葵读轻蔑 5 秒，读完对全团打出致死真实伤害。25 人英雄时限是 6 分 25 秒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "6 分 25 秒时限，到时读条 5 秒，读完全团致死"
+                      }
+                    }
                   },
                   "thresholds": [
                     "6 分 25 秒时限",
@@ -3043,7 +4650,34 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "groups": [
+                          {
+                            "role": "player",
+                            "name": "坦克",
+                            "n": {
+                              "n": 1,
+                              "unit": "people"
+                            },
+                            "at": "withCenter"
+                          },
+                          {
+                            "role": "group",
+                            "name": "其余人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "坦克稳住面向，其余人站在首领侧面或背后，别站到首领面前吃普攻。"
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇"
@@ -3070,7 +4704,22 @@
                       "10 人普通没残留"
                     ],
                     "notes": "全团禁轻功 8 秒，场中间生成 20 个音波球，1.5 秒后向外直线飞出。碰到 1.5 尺内每 0.5 秒掉血并叠脆弱。",
-                    "count": 20
+                    "count": 20,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "shape": "circle",
+                        "n": {
+                          "n": 20,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "8 秒禁轻功",
@@ -3099,7 +4748,25 @@
                       "残留重叠会全团炸"
                     ],
                     "notes": "蓄力 2 秒，以 3 秒间隔点两轮远程；被点者 3 秒后开始每秒炸脚底 4 尺，5 秒后留下残音域。两个残音域生成时重叠会引爆全团并叠 4 层脆弱。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "两轮点名",
@@ -3128,7 +4795,42 @@
                       "再穿回来"
                     ],
                     "notes": "蓄力 3 秒，朝当前方向打半径 20 尺、180° 扇形并击退 20 尺；结束后马上对背后再打一次，蓄力 1.5 秒。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "back",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 20 尺",
@@ -3159,7 +4861,19 @@
                       "被点的出大团"
                     ],
                     "notes": "蓄力 3 秒，点 2 名非防御心法；5 秒后（25 人英雄 8+9 秒）在当前位置朝东南西北四个方向打 6 尺宽雷击。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领蓄力 3 秒，点 2 名非防御心法",
+                          "被点的 5 秒后在当前位置朝东南西北同时打 6 尺宽雷击",
+                          "十字雷击命中叠脆弱；被点者倒地会提早引爆",
+                          "被点的走到指定点，把十字空档留给大团或场外，其余人躲开十字"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 2 人",
@@ -3217,7 +4931,32 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。25 人档会叠伞击，10 层直接倒。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。25 人档会叠伞击，10 层直接倒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "伞击",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "onMax": "直接重伤",
+                        "action": "坦克稳住面向，层数高了就换 T，治疗看住当前坦克；其余人站侧面或背后",
+                        "subject": {
+                          "role": "player",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -3245,7 +4984,22 @@
                       "25 人档留 8 个音域"
                     ],
                     "notes": "全团禁轻功 8 秒，场中间生成 20 个音波球，1.5 秒后向外直线飞出。碰到 1.5 尺内每 0.5 秒掉血并叠脆弱。25 人档还会留下 8 个残留音域。",
-                    "count": 20
+                    "count": 20,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "shape": "circle",
+                        "n": {
+                          "n": 20,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "8 秒禁轻功",
@@ -3275,7 +5029,25 @@
                       "残留重叠会全团炸"
                     ],
                     "notes": "蓄力 2 秒，以 3 秒间隔点两轮远程；被点者 3 秒后开始每秒炸脚底 4 尺，5 秒后留下残音域。两个残音域生成时重叠会引爆全团并叠 4 层脆弱。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "两轮点名",
@@ -3304,7 +5076,42 @@
                       "再穿回来"
                     ],
                     "notes": "蓄力 3 秒，朝当前方向打半径 20 尺、180° 扇形并击退 20 尺；结束后马上对背后再打一次，蓄力 1.5 秒。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "back",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 20 尺",
@@ -3335,7 +5142,20 @@
                       "封足由艮山掌·二式解除"
                     ],
                     "notes": "蓄力 3 秒，点 2 名非防御心法；5 秒后（25 人英雄 8+9 秒）在当前位置朝东南西北四个方向打 6 尺宽雷击。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领蓄力 3 秒，点 2 名非防御心法",
+                          "被点的 5 秒后在当前位置朝东南西北同时打 6 尺宽雷击",
+                          "十字雷击命中叠脆弱；被点者倒地会提早引爆",
+                          "25 人档全团挂封足，不能用扶摇直上，直到被艮山掌·二式命中解除",
+                          "被点的把十字带出大团；雷击能命中残留音域，把它重新激活成音波球"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 2 人",
@@ -3370,7 +5190,15 @@
                       "引爆全部残留",
                       "每个残留叠 4 层"
                     ],
-                    "notes": "蓄力 10 秒（25 人英雄 3 秒）后全团受伤并击退 11.5 尺；后跳、小轻功能躲掉击退。同时消耗全部残留音域，每个引爆一次全团伤害并叠 4 层脆弱。"
+                    "notes": "蓄力 10 秒（25 人英雄 3 秒）后全团受伤并击退 11.5 尺；后跳、小轻功能躲掉击退。同时消耗全部残留音域，每个引爆一次全团伤害并叠 4 层脆弱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "蓄力 10 秒 后全团伤害并击退 11.5 尺；后跳、小轻功可躲；同时引爆全部残留音域，每个叠 4 层脆弱"
+                      }
+                    }
                   },
                   "thresholds": [
                     "击退 11.5 尺",
@@ -3398,7 +5226,30 @@
                       "坦克引向空场"
                     ],
                     "notes": "转向当前点名目标，蓄力 3 秒后对半径 30 尺、120° 的扇形打出伤害。 命中叠 10 层脆弱，没法扶摇。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 30 尺",
@@ -3427,7 +5278,30 @@
                       "坦克引向空场"
                     ],
                     "notes": "转回目标，蓄力 2 秒后对半径 30 尺、180° 的半场打出伤害。 命中叠 10 层脆弱，没法扶摇。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 30 尺",
@@ -3454,7 +5328,30 @@
                       "蓄力 1 秒",
                       "站到矩形两侧"
                     ],
-                    "notes": "击水三千最后一下：蓄力 1 秒，对 4 尺宽、30 尺长矩形打出伤害，命中叠 10 层脆弱。"
+                    "notes": "击水三千最后一下：蓄力 1 秒，对 4 尺宽、30 尺长矩形打出伤害，命中叠 10 层脆弱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "4×30 尺矩形",
@@ -3482,7 +5379,26 @@
                       "15 尺驰风震域"
                     ],
                     "notes": "回场中蓄力 6 秒，再引导 8 秒把大家吸向首领；引导结束 20 尺内致死。结束时朝被点的放小旋风，落地形成 15 尺大驰风震域。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "大家"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "to": "toCaster",
+                        "r": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "锁定 14 秒",
@@ -3519,7 +5435,20 @@
                       "4 秒后逐波灵游"
                     ],
                     "notes": "首领回场中，点 4 名非防御心法，5 秒后把人挑上天并浮空免伤；约 4 秒后分身放逐波灵游，把被点的砸回地面。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领回场中，点 4 名非防御心法挂伞影",
+                          "5 秒后把人挑上天，同时首领浮空免伤",
+                          "约 4 秒后逐波灵游把被点的朝后约 5 尺砸回地面",
+                          "落地出 10 尺黄圈，1 秒后炸真实伤害，安排人进圈分担",
+                          "落地生成小驰风震域，之后清掉并出伞影"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 4 人",
@@ -3547,7 +5476,23 @@
                       "被点的别独站"
                     ],
                     "notes": "被点的落地后，落点 10 尺圈在 1 秒后炸真实伤害；进圈分担的人越多伤害越低。被逐波灵游重伤不能战复。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组"
+                        },
+                        "zones": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "at": "标记落点"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 个落点",
@@ -3575,7 +5520,22 @@
                       "清完出伞影"
                     ],
                     "notes": "逐波灵游落地留下 10 尺小驰风震域；6.75 秒后跃潮斩波清掉它并打出致死伤害，随后原地生成伞影。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "小驰风震域"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "10 尺范围",
@@ -3603,7 +5563,25 @@
                       "结束前清干净"
                     ],
                     "notes": "小驰风震域被跃潮斩波清掉后，原地生成一把伞影；每 2 秒对所有玩家打出一次穿刺伤害。浮游天地结束时若还有伞影，会被引爆。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "伞影",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每个落点 1 把，每 2 秒全团伤害；转火打掉，结束前清干净，否则被首领引爆"
+                      }
+                    }
                   },
                   "thresholds": [
                     "每个落点 1 把",
@@ -3639,7 +5617,28 @@
                       "清完转虚弱"
                     ],
                     "notes": "点名当前坦克，蓄力 8 秒后第 6 秒冲向目标区域，10 尺内致死。落点中心在大驰风震域时会消耗它并放澹然若海，同时拿到乏力；结束时把乏力转为虚弱。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "designated",
+                        "destName": "大驰风震域",
+                        "cause": "点名坦克，蓄力 8 秒，第 6 秒冲向目标区域，10 尺内致死；把落点引进大驰风震域"
+                      }
+                    }
                   },
                   "thresholds": [
                     "凝视 6 秒",
@@ -3669,7 +5668,19 @@
                       "向两侧躲"
                     ],
                     "notes": "跃潮斩波命中大驰风震域后，从尹雪尘脚底朝 6 个固定方向放出 6 道小旋风；碰到 3 尺内会受伤并叠脆弱，没法扶摇。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "跃潮斩波命中大驰风震域后，尹雪尘脚底朝 6 个固定方向放出 6 道小旋风。",
+                          "小旋风直线前进，躲到它两侧，别在首领脚底扎堆；没法扶摇。",
+                          "碰到小旋风 3 尺内会受伤并叠脆弱：25 人普通 2 层。",
+                          "25 人英雄把 3 个域叠在一起炸，乏力层数更高。"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "6 道小旋风",
@@ -3728,7 +5739,32 @@
                       "坦克稳住面向",
                       "其余人站侧面"
                     ],
-                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。25 人档会叠伞击，10 层直接倒。"
+                    "notes": "普攻只对当前一仇打出伤害。坦克拉住面向，治疗看住坦克，其余人站到首领侧面。25 人档会叠伞击，10 层直接倒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "伞击",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "onMax": "直接重伤",
+                        "action": "坦克稳住面向，层数高了就换 T，治疗看住当前坦克；其余人站侧面或背后",
+                        "subject": {
+                          "role": "player",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "普攻只打当前一仇",
@@ -3756,7 +5792,22 @@
                       "英雄档多 1 个角落音域"
                     ],
                     "notes": "全团禁轻功 8 秒，场中间生成 20 个音波球，1.5 秒后向外直线飞出。碰到 1.5 尺内每 0.5 秒掉血并叠脆弱。25 人档还会留下 8 个残留音域。",
-                    "count": 20
+                    "count": 20,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "shape": "circle",
+                        "n": {
+                          "n": 20,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "8 秒禁轻功",
@@ -3786,7 +5837,25 @@
                       "残留重叠会全团炸"
                     ],
                     "notes": "蓄力 2 秒，以 3 秒间隔点两轮远程；被点者 3 秒后开始每秒炸脚底 4 尺，5 秒后留下残音域。两个残音域生成时重叠会引爆全团并叠 4 层脆弱。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "name": "被点的远程",
+                          "n": {
+                            "n": 4,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "两轮点名",
@@ -3815,7 +5884,42 @@
                       "再穿回来"
                     ],
                     "notes": "蓄力 3 秒，朝当前方向打半径 20 尺、180° 扇形并击退 20 尺；结束后马上对背后再打一次，蓄力 1.5 秒。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "back",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 20,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 20 尺",
@@ -3846,7 +5950,21 @@
                       "封足由艮山掌·二式解除"
                     ],
                     "notes": "蓄力 3 秒，点 2 名非防御心法；5 秒后（25 人英雄 8+9 秒）在当前位置朝东南西北四个方向打 6 尺宽雷击。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领蓄力 3 秒，点 2 名非防御心法",
+                          "被点的 8+9 秒后在当前位置朝东南西北同时打 6 尺宽雷击",
+                          "十字雷击命中叠脆弱；被点者倒地会提早引爆",
+                          "25 人档全团挂封足，不能用扶摇直上，直到被艮山掌·二式命中解除",
+                          "被点的把十字带出大团；雷击能命中残留音域，把它重新激活成音波球",
+                          "25 人英雄还会接艮山掌·一式：被点的先后被击退 15 尺，提早站好面向"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 2 人",
@@ -3876,7 +5994,19 @@
                       "别站推飞路线"
                     ],
                     "notes": "震雷引选中的 2 人拿到凝视 5 秒；蓄力 3 秒后对其中一人打出穿透伤害并击退 15 尺，1 秒后再对另一人瞬发。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被震雷引选中的 2 名玩家拿到凝视 5 秒",
+                          "蓄力 3 秒，对剩余时间更长的目标造成伤害并击退 15 尺",
+                          "1 秒后再对剩下的玩家瞬发一次击退 15 尺",
+                          "被推的人站到团长指定点位，背对落点、面向大团外侧；其余人别站推飞路线"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "凝视 5 秒",
@@ -3909,7 +6039,15 @@
                       "引爆全部残留",
                       "每个残留叠 4 层"
                     ],
-                    "notes": "蓄力 10 秒（25 人英雄 3 秒）后全团受伤并击退 11.5 尺；后跳、小轻功能躲掉击退。同时消耗全部残留音域，每个引爆一次全团伤害并叠 4 层脆弱。"
+                    "notes": "蓄力 10 秒（25 人英雄 3 秒）后全团受伤并击退 11.5 尺；后跳、小轻功能躲掉击退。同时消耗全部残留音域，每个引爆一次全团伤害并叠 4 层脆弱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "蓄力 3 秒 后全团伤害并击退 11.5 尺；后跳、小轻功可躲；同时引爆全部残留音域，每个叠 4 层脆弱"
+                      }
+                    }
                   },
                   "thresholds": [
                     "击退 11.5 尺",
@@ -3937,7 +6075,30 @@
                       "坦克引向空场"
                     ],
                     "notes": "转向当前点名目标，蓄力 3 秒后对半径 30 尺、120° 的扇形打出伤害。 命中叠 10 层脆弱，没法扶摇。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 30 尺",
@@ -3966,7 +6127,30 @@
                       "坦克引向空场"
                     ],
                     "notes": "转回目标，蓄力 2 秒后对半径 30 尺、180° 的半场打出伤害。 命中叠 10 层脆弱，没法扶摇。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "半径 30 尺",
@@ -3993,7 +6177,30 @@
                       "蓄力 1 秒",
                       "站到矩形两侧"
                     ],
-                    "notes": "击水三千最后一下：蓄力 1 秒，对 4 尺宽、30 尺长矩形打出伤害，命中叠 10 层脆弱。"
+                    "notes": "击水三千最后一下：蓄力 1 秒，对 4 尺宽、30 尺长矩形打出伤害，命中叠 10 层脆弱。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 30,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "4×30 尺矩形",
@@ -4021,7 +6228,26 @@
                       "15 尺驰风震域"
                     ],
                     "notes": "回场中蓄力 6 秒，再引导 8 秒把大家吸向首领；引导结束 20 尺内致死。结束时朝被点的放小旋风，落地形成 15 尺大驰风震域。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "大家"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "to": "toCaster",
+                        "r": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "锁定 14 秒",
@@ -4058,7 +6284,20 @@
                       "4 秒后逐波灵游"
                     ],
                     "notes": "首领回场中，点 4 名非防御心法，5 秒后把人挑上天并浮空免伤；约 4 秒后分身放逐波灵游，把被点的砸回地面。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领回场中，点 4 名非防御心法挂伞影",
+                          "5 秒后把人挑上天，同时首领浮空免伤",
+                          "约 4 秒后逐波灵游把被点的朝后约 5 尺砸回地面",
+                          "落地出 10 尺黄圈，1 秒后炸真实伤害，安排人进圈分担",
+                          "落地生成小驰风震域，之后清掉并出伞影"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "点名 4 人",
@@ -4086,7 +6325,23 @@
                       "被点的别独站"
                     ],
                     "notes": "被点的落地后，落点 10 尺圈在 1 秒后炸真实伤害；进圈分担的人越多伤害越低。被逐波灵游重伤不能战复。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组"
+                        },
+                        "zones": {
+                          "n": 4,
+                          "unit": "zones"
+                        },
+                        "at": "标记落点"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 个落点",
@@ -4114,7 +6369,22 @@
                       "清完出伞影"
                     ],
                     "notes": "逐波灵游落地留下 10 尺小驰风震域；6.75 秒后跃潮斩波清掉它并打出致死伤害，随后原地生成伞影。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "小驰风震域"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "10 尺范围",
@@ -4142,7 +6412,25 @@
                       "结束前清干净"
                     ],
                     "notes": "小驰风震域被跃潮斩波清掉后，原地生成一把伞影；每 2 秒对所有玩家打出一次穿刺伤害。浮游天地结束时若还有伞影，会被引爆。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "伞影",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "每个落点 1 把，每 2 秒全团伤害；转火打掉，结束前清干净，否则被首领引爆"
+                      }
+                    }
                   },
                   "thresholds": [
                     "每个落点 1 把",
@@ -4178,7 +6466,28 @@
                       "清完转虚弱"
                     ],
                     "notes": "点名当前坦克，蓄力 8 秒后第 6 秒冲向目标区域，10 尺内致死。落点中心在大驰风震域时会消耗它并放澹然若海，同时拿到乏力；结束时把乏力转为虚弱。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "尹雪尘"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "坦克",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "dest": "designated",
+                        "destName": "大驰风震域",
+                        "cause": "点名坦克，蓄力 8 秒，第 6 秒冲向目标区域，10 尺内致死；把落点引进大驰风震域"
+                      }
+                    }
                   },
                   "thresholds": [
                     "凝视 6 秒",
@@ -4208,7 +6517,19 @@
                       "向两侧躲"
                     ],
                     "notes": "跃潮斩波命中大驰风震域后，从尹雪尘脚底朝 6 个固定方向放出 6 道小旋风；碰到 3 尺内会受伤并叠脆弱，没法扶摇。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "跃潮斩波命中大驰风震域后，尹雪尘脚底朝 6 个固定方向放出 6 道小旋风。",
+                          "小旋风直线前进，躲到它两侧，别在首领脚底扎堆；没法扶摇。",
+                          "碰到小旋风 3 尺内会受伤并叠脆弱：25 人普通 2 层，25 人英雄 4 层。",
+                          "25 人英雄把 3 个域叠在一起炸，乏力层数更高。"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "6 道小旋风",
@@ -4245,7 +6566,28 @@
                       "无内力干扰就是本体"
                     ],
                     "notes": "4 名玩家被平沙落雁变成玩家分身，4 个首领分身和 4 个玩家分身围成八边形；本体藏在首领分身中，没被内力干扰的那个就是本体。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "某个首领分身一直没吃到任何内力干扰",
+                            "then": "它就是尹雪尘本体，集火击破结束整个技能"
+                          },
+                          {
+                            "when": "提早打破任意分身、打破玩家分身或超过 3 分钟",
+                            "then": "本体冒出且不受伤害，随后振翅图南秒全团"
+                          },
+                          {
+                            "when": "内场玩家把内力丢给面前的分身",
+                            "then": "被命中的分身 5 秒内不能放下一次同类技能"
+                          }
+                        ],
+                        "default": "4 个首领分身和 4 个玩家分身围成八边形；外场均匀压血，别打被平沙落雁的队友分身"
+                      }
+                    }
                   },
                   "thresholds": [
                     "4 个首领分身",
@@ -4274,7 +6616,41 @@
                       "丢给面前的分身"
                     ],
                     "notes": "木落雁归后给凌海诀，破阵曲·羽后给问石心法，艮山掌或震雷引后给归元诀；内力一直 6 秒，命中分身会扰乱它下一次同类技能 5 秒。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "木落雁归",
+                            "to": "凌海诀",
+                            "verb": "结束后获得"
+                          },
+                          {
+                            "from": "破阵曲·羽",
+                            "to": "问石心法",
+                            "verb": "结束后获得"
+                          },
+                          {
+                            "from": "艮山掌",
+                            "to": "归元诀",
+                            "verb": "结束后获得"
+                          },
+                          {
+                            "from": "震雷引",
+                            "to": "归元诀",
+                            "verb": "结束后获得"
+                          },
+                          {
+                            "from": "内场玩家",
+                            "to": "面前的首领分身",
+                            "verb": "丢内力试探",
+                            "after": "没被任何内力干扰的就是本体"
+                          }
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "3 凌海诀",
@@ -4303,7 +6679,26 @@
                       "玩家受伤变脆",
                       "分身吃到回血 + 增伤"
                     ],
-                    "notes": "分身蓄力 5 秒，朝当前方向打 2 尺宽绿线矩形。第一个命中的是玩家：该玩家伤害提高 30% 并一直掉血；第一个命中的是分身：回 30% 血并提高 50% 伤害。"
+                    "notes": "分身蓄力 5 秒，朝当前方向打 2 尺宽绿线矩形。第一个命中的是玩家：该玩家伤害提高 30% 并一直掉血；第一个命中的是分身：回 30% 血并提高 50% 伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹雪尘分身"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "蓄力 5 秒",
@@ -4331,7 +6726,24 @@
                       "7 秒蓄力",
                       "击退 10 尺"
                     ],
-                    "notes": "分身对 1 名玩家或指引的目标给 5 秒凝视，蓄力 7 秒后打出穿透伤害并击退 10 尺；命中尹雪尘分身时打出其 2% 最大气血的伤害。"
+                    "notes": "分身对 1 名玩家或指引的目标给 5 秒凝视，蓄力 7 秒后打出穿透伤害并击退 10 尺；命中尹雪尘分身时打出其 2% 最大气血的伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "红线对准首领分身",
+                            "then": "命中分身，打掉其 2% 最大气血"
+                          },
+                          {
+                            "when": "红线扫到玩家或队友分身",
+                            "then": "打出穿透伤害并击退 10 尺"
+                          }
+                        ],
+                        "default": "分身给 1 名玩家 5 秒凝视，蓄力 7 秒；内场用左转、右转把红线对准首领分身"
+                      }
+                    }
                   },
                   "thresholds": [
                     "凝视 5 秒",
@@ -4359,7 +6771,30 @@
                       "左转 / 右转带方向",
                       "外场站安全点"
                     ],
-                    "notes": "分身蓄力 5 秒，朝当前朝向打 20 尺宽、50 尺长的致死矩形；被平沙落雁控制的玩家分身能用左转、右转改方向，外场到安全点集合。"
+                    "notes": "分身蓄力 5 秒，朝当前朝向打 20 尺宽、50 尺长的致死矩形；被平沙落雁控制的玩家分身能用左转、右转改方向，外场到安全点集合。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹雪尘的分身"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 50,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "20×50 尺矩形",
@@ -4387,7 +6822,26 @@
                       "外场被点出大团"
                     ],
                     "notes": "分身给 1 名玩家或指引的目标 3 秒震雷引，蓄力 3 秒后在目标位置落 5 尺圆形雷击；命中尹雪尘分身打出 2% 最大气血伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "thresholds": [
                     "3 秒点名",

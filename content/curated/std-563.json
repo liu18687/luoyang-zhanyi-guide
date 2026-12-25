@@ -72,7 +72,26 @@
                     ],
                     "notes": "星芒剑·风朝当前第一仇恨目标的初始位置扫出扇形，读条结束后造成伤害并击飞。站里面的人往两侧走，或绕到首领背后。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "李君竹"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -98,7 +117,20 @@
                       "出圈，等消失再回"
                     ],
                     "notes": "星芒冰剑落随机点名一人，在其脚下留蓝色冰圈，圈内持续造成伤害。被点的人立刻出圈，别把圈留在人群中间。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -124,7 +156,26 @@
                       "向两侧横移出去"
                     ],
                     "notes": "星芒剑·雪随机点名一人，朝其面向铺出矩形，读条结束造成伤害并定身。被点的人别顺着矩形后退，从两侧横移出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点名的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -156,7 +207,23 @@
                       "队友集火打掉"
                     ],
                     "notes": "剑宗高级弟子在四成血后从场地角落刷出，连住一名玩家并持续追赶；被连线的人会被拖慢，追上就重伤。被连线的人带开，其他队友转火打掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "剑宗高级弟子"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被紫色连线的人"
+                        },
+                        "dest": "edge",
+                        "cause": "紫色连线追踪，被追上会瞬间重伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -208,7 +275,26 @@
                     ],
                     "notes": "星芒剑·风朝当前第一仇恨目标的初始位置扫出扇形，读条结束后造成伤害并击飞。站里面的人往两侧走，或绕到首领背后。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "李君竹"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -234,7 +320,20 @@
                       "出圈，等消失再回"
                     ],
                     "notes": "星芒冰剑落随机点名一人，在其脚下留蓝色冰圈，圈内持续造成伤害。被点的人立刻出圈，别把圈留在人群中间。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -260,7 +359,26 @@
                       "向两侧横移出去"
                     ],
                     "notes": "星芒剑·雪随机点名一人，朝其面向铺出矩形，读条结束造成伤害并定身。被点的人别顺着矩形后退，从两侧横移出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点名的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -292,7 +410,23 @@
                       "队友集火打掉"
                     ],
                     "notes": "剑宗高级弟子在四成血后从场地角落刷出，连住一名玩家并持续追赶；被连线的人会被拖慢，追上就重伤。被连线的人带开，其他队友转火打掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "剑宗高级弟子"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被紫色连线的人"
+                        },
+                        "dest": "edge",
+                        "cause": "紫色连线追踪，被追上会瞬间重伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -355,7 +489,23 @@
                       "持续掉血，可叠加",
                       "治疗及时驱散"
                     ],
-                    "notes": "解秀朝的所有技能命中都会附带一层阴雨毒，玩家和柳惊涛都会叠上。毒会持续掉血并可叠加，治疗要带驱散并盯住柳惊涛。"
+                    "notes": "解秀朝的所有技能命中都会附带一层阴雨毒，玩家和柳惊涛都会叠上。毒会持续掉血并可叠加，治疗要带驱散并盯住柳惊涛。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "阴雨毒",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "onMax": "层数越高，治疗压力越大",
+                        "action": "治疗及时驱散，玩家和柳惊涛身上都要清",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -381,7 +531,19 @@
                       "命中叠一层阴雨毒"
                     ],
                     "notes": "散凌阴雨针以首领为中心放出大圈，读条结束造成伤害并叠一层阴雨毒。站圈里可以扶摇起跳，也可以提前走出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "解秀朝"
+                        },
+                        "act": "jump",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -407,7 +569,20 @@
                       "每段叠一层阴雨毒"
                     ],
                     "notes": "连绵阴雨针随机点名一人，在其脚下留红圈，连续多段造成伤害；每一段都会叠一层阴雨毒。被点名的人立刻出圈，别把圈留在柳惊涛或队友身边。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -433,7 +608,22 @@
                       "挡住也会叠阴雨毒"
                     ],
                     "notes": "徐啸穿林针朝柳惊涛的方向铺出矩形，结算时命中路径上第一个玩家或柳惊涛。安排一个人提前站进矩形挡住，别让柳惊涛吃到这一下。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "解秀朝"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -465,7 +655,20 @@
                       "3 秒结束前必须在圈内"
                     ],
                     "notes": "解秀朝气血到两成时给所有玩家挂上冰髓毒，3 秒后没站在柳惊涛刀气圈里的人会瞬间重伤。全队立刻集合到柳惊涛身边，别站着不动。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "柳惊涛的刀气圈"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "所有人"
+                      }
+                    }
                   }
                 }
               ]
@@ -517,7 +720,23 @@
                       "持续掉血，可叠加",
                       "治疗及时驱散"
                     ],
-                    "notes": "解秀朝的所有技能命中都会附带一层阴雨毒，玩家和柳惊涛都会叠上。毒会持续掉血并可叠加，治疗要带驱散并盯住柳惊涛。"
+                    "notes": "解秀朝的所有技能命中都会附带一层阴雨毒，玩家和柳惊涛都会叠上。毒会持续掉血并可叠加，治疗要带驱散并盯住柳惊涛。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "阴雨毒",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "onMax": "毒层叠起来更危险",
+                        "action": "治疗要尽早驱散，开场先清柳惊涛身上的毒",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -543,7 +762,19 @@
                       "命中叠一层阴雨毒"
                     ],
                     "notes": "散凌阴雨针以首领为中心放出大圈，读条结束造成伤害并叠一层阴雨毒。站圈里可以扶摇起跳，也可以提前走出去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "解秀朝"
+                        },
+                        "act": "jump",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -569,7 +800,20 @@
                       "每段叠一层阴雨毒"
                     ],
                     "notes": "连绵阴雨针随机点名一人，在其脚下留红圈，连续多段造成伤害；每一段都会叠一层阴雨毒。被点名的人立刻出圈，别把圈留在柳惊涛或队友身边。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -595,7 +839,22 @@
                       "挡住也会叠阴雨毒"
                     ],
                     "notes": "徐啸穿林针朝柳惊涛的方向铺出矩形，结算时命中路径上第一个玩家或柳惊涛。安排一个人提前站进矩形挡住，别让柳惊涛吃到这一下。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "解秀朝"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -627,7 +886,20 @@
                       "3 秒结束前必须在圈内"
                     ],
                     "notes": "解秀朝气血到两成时给所有玩家挂上冰髓毒，3 秒后没站在柳惊涛刀气圈里的人会瞬间重伤。全队立刻集合到柳惊涛身边，别站着不动。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "柳惊涛的刀气圈"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "所有人"
+                      }
+                    }
                   }
                 }
               ]
@@ -691,7 +963,22 @@
                     ],
                     "notes": "戟戮峰回是瞬发大范围横扫，覆盖首领左前到身后，可扶摇高点或浮空规避。看到首领甩武器的动作就起跳，别等伤害跳出来。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武云阙"
+                        },
+                        "casts": [
+                          {
+                            "facing": "left"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -717,7 +1004,26 @@
                       "离开矩形，别带回人群"
                     ],
                     "notes": "罗织针沼由场外的武鳐天点名，在被点名者脚下放出多段矩形伤害。看到矩形就离开，别把它留在队友脚下。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点名的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -743,7 +1049,26 @@
                       "其他人避开这条直线"
                     ],
                     "notes": "戟刺八方随机点名一人并锁足，蓄力后将其击退，同时朝其原来的方向放出一段矩形。被点名的人先往空地站，其他人别站在那条直线上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点名的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -769,7 +1094,22 @@
                       "其他人绕到背后"
                     ],
                     "notes": "重戟连刺朝当前第一仇恨目标的方向读条，结束后在正面造成小范围多段伤害。主T穿到背后或后跳躲开，其他人别站正面。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武云阙"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -822,7 +1162,22 @@
                     ],
                     "notes": "戟戮峰回是瞬发大范围横扫，覆盖首领左前到身后，可扶摇高点或浮空规避。看到首领甩武器的动作就起跳，别等伤害跳出来。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武云阙"
+                        },
+                        "casts": [
+                          {
+                            "facing": "left"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -848,7 +1203,26 @@
                       "离开矩形，别带回人群"
                     ],
                     "notes": "罗织针沼由场外的武鳐天点名，在被点名者脚下放出多段矩形伤害。看到矩形就离开，别把它留在队友脚下。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点名的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -874,7 +1248,26 @@
                       "其他人避开这条直线"
                     ],
                     "notes": "戟刺八方随机点名一人并锁足，蓄力后将其击退，同时朝其原来的方向放出一段矩形。被点名的人先往空地站，其他人别站在那条直线上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被点名的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -900,7 +1293,22 @@
                       "其他人绕到背后"
                     ],
                     "notes": "重戟连刺朝当前第一仇恨目标的方向读条，结束后在正面造成小范围多段伤害。主T穿到背后或后跳躲开，其他人别站正面。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "武云阙"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]

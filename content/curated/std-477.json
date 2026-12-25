@@ -74,7 +74,22 @@
                       "被扫到会叠鸩毒"
                     ],
                     "notes": "鸩翅只扫首领面前扇形。看到预警往侧面或背后走；吃到会掉血并叠一层鸩毒。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "雀卿"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -103,7 +118,15 @@
                     ],
                     "notes": "鸩羽让所有人叠一层鸩毒，躲不开。叠完先看团血，把减伤留到鸩鸟毒啄。",
                     "count": 5,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "鸩羽落下时"
+                      }
+                    }
                   }
                 }
               ]
@@ -133,7 +156,23 @@
                       "鸩羽全团叠一层",
                       "层数高先开减伤"
                     ],
-                    "notes": "鸩翅和鸩羽都叠鸩毒；毒层越高，鸩鸟毒啄的全场伤害越疼。叠高了先开减伤，别硬扛。"
+                    "notes": "鸩翅和鸩羽都叠鸩毒；毒层越高，鸩鸟毒啄的全场伤害越疼。叠高了先开减伤，别硬扛。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "鸩毒",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "onMax": "层数越高，鸩鸟毒啄越疼",
+                        "action": "层数高先开减伤，治疗照看毒层高的人；鸩翅能躲就躲",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -165,7 +204,15 @@
                     ],
                     "notes": "鸩鸟毒啄按每个人身上的鸩毒层数结算全场伤害。毒层高时提前开减伤，治疗同时抬团血。",
                     "count": 5,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "按每个人身上的鸩毒层数结算"
+                      }
+                    }
                   }
                 }
               ]
@@ -217,7 +264,22 @@
                       "被扫到会叠鸩毒"
                     ],
                     "notes": "鸩翅只扫首领面前扇形。看到预警往侧面或背后走；吃到会掉血并叠一层鸩毒。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "雀卿"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -246,7 +308,15 @@
                     ],
                     "notes": "鸩羽让所有人叠一层鸩毒，躲不开。叠完先看团血，把减伤留到鸩鸟毒啄。",
                     "count": 5,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "heal",
+                        "timing": "鸩羽落下时"
+                      }
+                    }
                   }
                 }
               ]
@@ -276,7 +346,23 @@
                       "鸩羽全团叠一层",
                       "层数高先开减伤"
                     ],
-                    "notes": "鸩翅和鸩羽都叠鸩毒；毒层越高，鸩鸟毒啄的全场伤害越疼。叠高了先开减伤，别硬扛。"
+                    "notes": "鸩翅和鸩羽都叠鸩毒；毒层越高，鸩鸟毒啄的全场伤害越疼。叠高了先开减伤，别硬扛。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "鸩毒",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "onMax": "层数越高，鸩鸟毒啄越疼",
+                        "action": "层数高先开减伤，治疗照看毒层高的人；鸩翅能躲就躲",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -308,7 +394,15 @@
                     ],
                     "notes": "鸩鸟毒啄按每个人身上的鸩毒层数结算全场伤害。毒层高时提前开减伤，治疗同时抬团血。",
                     "count": 5,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "按每个人身上的鸩毒层数结算"
+                      }
+                    }
                   }
                 }
               ]
@@ -368,7 +462,22 @@
                       "落地往内场走"
                     ],
                     "notes": "阮梅用挑飞把当前一仇击飞。后跳能躲；没躲掉就朝内场落，别被带到场外导致脱战。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "阮梅"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 }
               ]
@@ -396,7 +505,19 @@
                       "躲完就回位"
                     ],
                     "notes": "枪圆只扫阮梅身边一小圈。看到起手往外让一步，躲完再回位，别跑太远。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "阮梅"
+                        },
+                        "act": "leave",
+                        "who": "近战"
+                      }
+                    }
                   }
                 }
               ]
@@ -424,7 +545,22 @@
                       "被推就朝内场落"
                     ],
                     "notes": "长枪直戳会击退当前一仇。站边缘被推出场地会拉脱；后跳能躲，没躲掉就朝内场落。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "阮梅"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 }
               ]
@@ -454,7 +590,22 @@
                       "水贼贴着会给她增益",
                       "清完水贼再打首领"
                     ],
-                    "notes": "阮梅气血降到三成左右会无敌并召来水贼。把水贼拉离她再清；水贼清完，无敌才解除。"
+                    "notes": "阮梅气血降到三成左右会无敌并召来水贼。把水贼拉离她再清；水贼清完，无敌才解除。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "水贼"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "阮梅气血降到三成左右",
+                        "note": "把水贼拉离阮梅再清；水贼清完，阮梅的无敌才解除"
+                      }
+                    }
                   }
                 }
               ]
@@ -502,7 +653,22 @@
                       "落地往内场走"
                     ],
                     "notes": "阮梅用挑飞把当前一仇击飞。后跳能躲；没躲掉就朝内场落，别被带到场外导致脱战。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "阮梅"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 }
               ]
@@ -530,7 +696,19 @@
                       "躲完就回位"
                     ],
                     "notes": "枪圆只扫阮梅身边一小圈。看到起手往外让一步，躲完再回位，别跑太远。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "阮梅"
+                        },
+                        "act": "leave",
+                        "who": "近战"
+                      }
+                    }
                   }
                 }
               ]
@@ -558,7 +736,22 @@
                       "被推就朝内场落"
                     ],
                     "notes": "长枪直戳会击退当前一仇。站边缘被推出场地会拉脱；后跳能躲，没躲掉就朝内场落。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "阮梅"
+                        },
+                        "to": "outward"
+                      }
+                    }
                   }
                 }
               ]
@@ -588,7 +781,22 @@
                       "水贼贴着会给她增益",
                       "清完水贼再打首领"
                     ],
-                    "notes": "阮梅气血降到三成左右会无敌并召来水贼。把水贼拉离她再清；水贼清完，无敌才解除。"
+                    "notes": "阮梅气血降到三成左右会无敌并召来水贼。把水贼拉离她再清；水贼清完，无敌才解除。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "水贼"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "阮梅气血降到三成左右",
+                        "note": "把水贼拉离阮梅再清；水贼清完，阮梅的无敌才解除"
+                      }
+                    }
                   }
                 }
               ]
@@ -649,7 +857,15 @@
                       "定身结束再回位"
                     ],
                     "notes": "分骨错筋重击当前一仇并定身。一仇提前开减伤，治疗重点抬血；其他人别把面向带到他身上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "分骨错筋重击当前一仇并定身",
+                        "do": "一仇先开减伤，治疗重点抬血；定身结束回首领背后或侧面"
+                      }
+                    }
                   }
                 }
               ]
@@ -681,7 +897,22 @@
                       "治疗及时驱散"
                     ],
                     "notes": "破风一击朝罗刀正面放一条长矩形。被命中会叠金创痉，往两侧走开，治疗尽快驱散。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "罗刀"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -712,7 +943,19 @@
                       "穿出去，别顺条后退"
                     ],
                     "notes": "破风一击·大朝多个方向同时放出长矩形。看清空当再穿出去，被扫到会叠金创痉。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "破风一击·大同时朝多个方向放出三条长矩形。",
+                          "先停一下，看清哪边没有被覆盖，再从两条长矩形之间的空当穿出去。",
+                          "别顺着其中一条往后跑，那里也在范围里。",
+                          "被扫到会叠金创痉，让治疗一起驱散。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -740,7 +983,15 @@
                       "治疗及时驱散"
                     ],
                     "notes": "魅影重重绕到随机一名玩家身后，挂上和破风一击同一种金创痉。它躲不掉，靠治疗驱散。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "魅影重重绕到随机一名玩家身后，挂金创痉，躲不掉",
+                        "do": "被点的别慌，治疗及时驱散；层数叠高先减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -772,7 +1023,23 @@
                       "治疗及时驱散"
                     ],
                     "notes": "破风一击、破风一击·大和魅影重重都会叠金创痉。层数越高掉血越快，治疗及时驱散，层数高时先开减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "金创痉",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "onMax": "层数越高掉血越快",
+                        "action": "治疗及时驱散，层数高先开减伤",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -821,7 +1088,15 @@
                       "定身结束再回位"
                     ],
                     "notes": "分骨错筋重击当前一仇并定身。一仇提前开减伤，治疗重点抬血；其他人别把面向带到他身上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "分骨错筋重击当前一仇并定身",
+                        "do": "一仇先开减伤，治疗重点抬血；定身结束回首领背后或侧面"
+                      }
+                    }
                   }
                 }
               ]
@@ -853,7 +1128,22 @@
                       "治疗及时驱散"
                     ],
                     "notes": "破风一击朝罗刀正面放一条长矩形。被命中会叠金创痉，往两侧走开，治疗尽快驱散。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "罗刀"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -884,7 +1174,19 @@
                       "穿出去，别顺条后退"
                     ],
                     "notes": "破风一击·大朝多个方向同时放出长矩形。看清空当再穿出去，被扫到会叠金创痉。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "破风一击·大同时朝多个方向放出三条长矩形。",
+                          "先停一下，看清哪边没有被覆盖，再从两条长矩形之间的空当穿出去。",
+                          "别顺着其中一条往后跑，那里也在范围里。",
+                          "被扫到会叠金创痉，让治疗一起驱散。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -912,7 +1214,15 @@
                       "治疗及时驱散"
                     ],
                     "notes": "魅影重重绕到随机一名玩家身后，挂上和破风一击同一种金创痉。它躲不掉，靠治疗驱散。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "魅影重重绕到随机一名玩家身后，挂金创痉，躲不掉",
+                        "do": "被点的别慌，治疗及时驱散；层数叠高先减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -944,7 +1254,23 @@
                       "治疗及时驱散"
                     ],
                     "notes": "破风一击、破风一击·大和魅影重重都会叠金创痉。层数越高掉血越快，治疗及时驱散，层数高时先开减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "金创痉",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "onMax": "层数越高掉血越快",
+                        "action": "治疗及时驱散，层数高先开减伤",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 }
               ]

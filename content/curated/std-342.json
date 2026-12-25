@@ -73,7 +73,15 @@
                       "其他人不抢一仇"
                     ],
                     "notes": "斩龙对着当前目标（主T）砸下高额伤害。主T在它落下前开减伤，治疗看住血线，其他人别抢一仇。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "斩龙只砸当前目标，主T开减伤硬吃",
+                        "do": "治疗提前盯主T血线；其他人别抢一仇，站首领背后或侧面输出"
+                      }
+                    }
                   }
                 }
               ]
@@ -101,7 +109,21 @@
                       "一起分担这一下"
                     ],
                     "notes": "腾龙点名一名玩家冲过去。被点的人站住，其他人往他身边靠，靠在一起分担伤害。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "其他人"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -129,7 +151,23 @@
                       "其他人先散开"
                     ],
                     "notes": "回龙会追着被点的人持续转圈，靠近首领的人会持续掉血。被点的人把首领带离人群，扶摇或跑动拖过技能，其他人先散开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "杀末邪"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "edge",
+                        "cause": "回龙追着被点的人转"
+                      }
+                    }
                   }
                 }
               ]
@@ -159,7 +197,22 @@
                       "漏打断首领增伤",
                       "治疗盯住主T"
                     ],
-                    "notes": "魇食是运功读条，完成后首领伤害提高。看到读条就打断；漏了让主T开减伤，治疗重点看血。"
+                    "notes": "魇食是运功读条，完成后首领伤害提高。看到读条就打断；漏了让主T开减伤，治疗重点看血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "杀末邪"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -207,7 +260,15 @@
                       "其他人不抢一仇"
                     ],
                     "notes": "斩龙对着当前目标（主T）砸下高额伤害。主T在它到来前开减伤，治疗看住血线，其他人别抢一仇。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "斩龙只砸当前目标，主T开减伤硬吃",
+                        "do": "治疗提前看主T血线；其他人别抢一仇，站首领背后或侧面输出"
+                      }
+                    }
                   }
                 }
               ]
@@ -235,7 +296,21 @@
                       "一起分担这一下"
                     ],
                     "notes": "腾龙点名一名玩家冲过去。被点的人站住，其他人往他身边靠，靠在一起分担这一下。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "其他人"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -263,7 +338,23 @@
                       "其他人先散开"
                     ],
                     "notes": "回龙追着被点的人持续转圈，靠近首领的人持续掉血。被点的人把首领带离人群，扶摇或跑动拖过技能，其他人先散开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "杀末邪"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "edge",
+                        "cause": "回龙追着被点的人转"
+                      }
+                    }
                   }
                 }
               ]
@@ -293,7 +384,22 @@
                       "漏打断首领增伤",
                       "治疗盯紧主T"
                     ],
-                    "notes": "魇食运功读条，完成后首领伤害提高。看到读条就打断；漏了让主T开减伤，治疗重点看血。"
+                    "notes": "魇食运功读条，完成后首领伤害提高。看到读条就打断；漏了让主T开减伤，治疗重点看血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "杀末邪"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -355,7 +461,26 @@
                       "清完再回头打首领"
                     ],
                     "notes": "风向无情召唤一株植物，过一段时间对所有人造成伤害。植物出现就转火，别等它读完条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "植物",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "拖到时间会伤全团",
+                        "note": "马上转火打掉；首领血已经很少，就抢在植物炸开前先打死他"
+                      }
+                    }
                   }
                 }
               ]
@@ -383,7 +508,22 @@
                       "没清掉就开减伤"
                     ],
                     "notes": "复幽草活着会持续提高月笼草的伤害。先转火打掉复幽草，再回头输出首领；一时打不掉就让主T开减伤、治疗看稳血线。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "复幽草"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "复幽草活着会持续提高月笼草的伤害",
+                        "note": "先转火打掉；一时打不掉，主T开减伤、治疗看稳血线"
+                      }
+                    }
                   }
                 }
               ]
@@ -411,7 +551,18 @@
                       "解完立刻离开毒圈"
                     ],
                     "notes": "断骨散会定身、持续掉血，并让移动变慢。走进水里可以解除；解除时水面留下持续伤害的毒圈，解完立刻上岸离开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被断骨散点名先被缠住，走不动",
+                          "等定身结束，走到河边下水，解除断骨散",
+                          "解掉后水面留一个持续伤害的毒圈，立刻上岸走远"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -443,7 +594,26 @@
                     ],
                     "notes": "九霄剑朝当前方向扫出 120° 扇形。看到读条就离开正面，往两侧走或绕到背后，别顺着扇形后退。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "月笼草"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -470,7 +640,18 @@
                       "被点的人一直往前走",
                       "别把矩形带进人群"
                     ],
-                    "notes": "破云剑点名一名玩家，朝他连续放出长矩形伤害。被点的人立刻持续往前走，别停步，也别把矩形带进人群。"
+                    "notes": "破云剑点名一名玩家，朝他连续放出长矩形伤害。被点的人立刻持续往前走，别停步，也别把矩形带进人群。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "破云剑点名一名玩家",
+                          "朝他连续放出长矩形伤害，一道接一道",
+                          "被点的人立刻一直往前走，别停，也别把矩形带进人群"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -519,7 +700,26 @@
                       "清完再回头打首领"
                     ],
                     "notes": "风向无情召唤一株植物，过一段时间对全团造成伤害。植物出现就转火，别等它读完条。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "植物",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "拖到时间伤全团",
+                        "note": "马上转火打掉；首领血已经很少，就抢在植物炸开前先打死他"
+                      }
+                    }
                   }
                 }
               ]
@@ -547,7 +747,22 @@
                       "没清掉就开减伤"
                     ],
                     "notes": "复幽草活着持续提高月笼草的伤害。先转火打掉复幽草，再回头输出首领；一时打不掉就让主T开好减伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "复幽草"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "复幽草活着会持续提高月笼草的伤害",
+                        "note": "先转火打掉；一时打不掉，主T开减伤、治疗看稳血线"
+                      }
+                    }
                   }
                 }
               ]
@@ -575,7 +790,18 @@
                       "解完立刻离开毒圈"
                     ],
                     "notes": "断骨散会定身、持续掉血并让移动变慢。走进水里可以解除；解除时水面留下持续伤害的毒圈，解完立刻上岸离开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被断骨散点名会先被缠住，走不动",
+                          "等定身结束就走到河边下水，水能解除断骨散",
+                          "解掉后水面留一个持续伤害的毒圈，立刻上岸走远"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -607,7 +833,26 @@
                     ],
                     "notes": "九霄剑朝当前方向扫出 120° 扇形。看到读条离开正面，往两侧或背后走，别顺着扇形后退。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "月笼草"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -634,7 +879,18 @@
                       "被点的人一直往前跑",
                       "别把矩形带进人群"
                     ],
-                    "notes": "破云剑点名一人，朝他连续放出长矩形伤害。被点的人立刻持续往前走，别停步，也别把矩形带进人群。"
+                    "notes": "破云剑点名一人，朝他连续放出长矩形伤害。被点的人立刻持续往前走，别停步，也别把矩形带进人群。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "破云剑点名一名玩家",
+                          "朝他连续放出长矩形伤害，一道接一道",
+                          "被点的人立刻一直往前走，别停，也别把矩形带进人群"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -701,7 +957,26 @@
                     ],
                     "notes": "残月动弦朝当前面向扫出 120° 扇形。看到读条往两侧走，或绕到侧面和背后，别站在正前。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "蒹葭"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -728,7 +1003,18 @@
                       "脚下出圈立刻走开",
                       "圈会重叠，别贴边站"
                     ],
-                    "notes": "游龙荡影持续运功期间，场地不断落下随机小范围伤害圈。看到脚下出圈就挪开，圈会重叠，别贴圈边站。"
+                    "notes": "游龙荡影持续运功期间，场地不断落下随机小范围伤害圈。看到脚下出圈就挪开，圈会重叠，别贴圈边站。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "游龙荡影持续运功，场地不断落下随机小范围伤害圈",
+                          "看到脚下出圈立刻走开",
+                          "圈会重叠，别贴着另一个圈站"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -756,7 +1042,19 @@
                       "越靠中心越疼"
                     ],
                     "notes": "明泉坠星放出很大的伤害圈，离中心越近伤害越高。看到圈就往外跑；来不及就扶摇起跳并开减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "蒹葭"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -784,7 +1082,20 @@
                       "圈消失前别回来"
                     ],
                     "notes": "玄阴残照点名一名玩家，一段时间后在脚下生成持续伤害区域。被点的人把圈带到场边，其他人远离，圈消失再回去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -815,7 +1126,21 @@
                       "躲技能也一起走"
                     ],
                     "notes": "水月连影连起两名玩家。两人相隔太远会被眩晕；被连的两人保持十尺内，躲技能时一起移动。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被连的两人",
+                            "to": "彼此",
+                            "verb": "保持十尺内，别跑散",
+                            "after": "拉开超过十尺会被眩晕"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -842,7 +1167,15 @@
                       "闪避和命中提高",
                       "继续输出别停手"
                     ],
-                    "notes": "血量变低后，蒹葭的闪避和命中会提高。没有新的圈要躲，继续输出，主T开好减伤、治疗看稳血线。"
+                    "notes": "血量变低后，蒹葭的闪避和命中会提高。没有新的圈要躲，继续输出，主T开好减伤、治疗看稳血线。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "蒹葭血量变低后，虚月镜流让闪避和命中提高",
+                        "do": "没有新圈要躲，继续输出；主T开好减伤，治疗盯紧血线"
+                      }
+                    }
                   }
                 }
               ]
@@ -896,7 +1229,26 @@
                     ],
                     "notes": "残月动弦朝当前面向扫出 120° 扇形。看到读条往两侧走，或绕到侧面和背后，别站正前。",
                     "count": 1,
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "蒹葭"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -923,7 +1275,18 @@
                       "脚下出圈立刻走开",
                       "圈会重叠，别贴边站"
                     ],
-                    "notes": "游龙荡影运功期间，场地不断落下随机小范围伤害圈。脚下出圈就挪开，圈会重叠，别贴圈边站。"
+                    "notes": "游龙荡影运功期间，场地不断落下随机小范围伤害圈。脚下出圈就挪开，圈会重叠，别贴圈边站。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "游龙荡影持续运功，场地不断落下随机小范围伤害圈",
+                          "看到脚下出圈立刻走开",
+                          "圈会重叠，别贴着另一个圈站"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -951,7 +1314,19 @@
                       "越靠中心越疼"
                     ],
                     "notes": "明泉坠星放出很大的伤害圈，离中心越近伤害越高。看到圈就往外跑；来不及扶摇起跳并开减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "蒹葭"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -979,7 +1354,20 @@
                       "圈消失前别回来"
                     ],
                     "notes": "玄阴残照点名一人，一段时间后在脚下生成持续伤害区域。被点的人把圈带场边，其他人远离，等圈消失再回。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -1010,7 +1398,21 @@
                       "躲技能也一起走"
                     ],
                     "notes": "水月连影连起两名玩家。两人隔太远会被眩晕；被连的两人保持十尺内，躲技能时一起移动。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被连的两人",
+                            "to": "彼此",
+                            "verb": "保持十尺内，别跑散",
+                            "after": "拉开超过十尺会被眩晕"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1037,7 +1439,15 @@
                       "闪避和命中提高",
                       "继续输出别停手"
                     ],
-                    "notes": "血量变低后，蒹葭的闪避和命中提高。没有新圈要躲，继续输出，主T开好减伤、治疗看稳血线。"
+                    "notes": "血量变低后，蒹葭的闪避和命中提高。没有新圈要躲，继续输出，主T开好减伤、治疗看稳血线。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "蒹葭血量变低后，虚月镜流让闪避和命中提高",
+                        "do": "没有新圈要躲，继续输出；主T开好减伤，治疗盯紧血线"
+                      }
+                    }
                   }
                 }
               ]

@@ -102,7 +102,15 @@
                       "存活分：死亡会扣",
                       "招式分与险象环生"
                     ],
-                    "notes": "每个阶段分别结算时间和伤害，再按招式处理给分；死一个人就少一截存活分。"
+                    "notes": "每个阶段分别结算时间和伤害，再按招式处理给分；死一个人就少一截存活分。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "评分看阶段时间、气血伤害、存活和招式处理；普通战复 -1000 分，杯水留影 -500 分，中途离队扣 15% 团分",
+                        "do": "想拿排名，先做到不死人、不漏招"
+                      }
+                    }
                   }
                 }
               ]
@@ -136,7 +144,19 @@
                       "越靠后范围越大"
                     ],
                     "notes": "被点的人先离开人群，轮到自己那一批再走出掌印；掌印是穿透伤害，扶摇躲不掉。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "千手掌只点仇恨靠后的最多十人：先离开人群，别和没被点的人挤在一起",
+                          "这十人按仇恨从高到低分四批落掌：先四人，再三人，再两人，最后一人",
+                          "轮到自己那一批时走出脚下掌印，落完再回；越靠后落掌范围越大（最大 12 尺）",
+                          "同批的人别并排站，也别从别人的掌印上穿过去"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -165,7 +185,32 @@
                     ],
                     "notes": "承伤圈围着被点的人，至少十五人；二十人以上伤害最低。",
                     "count": 15,
-                    "angle": 45
+                    "angle": 45,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "所有人",
+                          "n": {
+                            "n": 15,
+                            "unit": "people",
+                            "op": "gte"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 15,
+                          "unit": "people"
+                        },
+                        "at": "被点的人脚下的十尺圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -192,7 +237,28 @@
                       "同方向别一前一后站"
                     ],
                     "notes": "以自己到首领的连线为基准背对；转身偏了会扫到同方向的队友。",
-                    "angle": 45
+                    "angle": 45,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "读条时",
+                            "then": "每个人朝远离首领的方向转身，正背对首领"
+                          },
+                          {
+                            "when": "同方向有人一前一后站着",
+                            "then": "前一个人的扇形会扫到后一个人；按团长排的线一起转面向，别乱挪"
+                          },
+                          {
+                            "when": "面向偏了",
+                            "then": "扇形会扫到同方向的队友"
+                          }
+                        ],
+                        "default": "蓄力 3 秒；每人在自己位置沿首领到你的方向向外打 10 尺、45° 扇形；读条前调好面向"
+                      }
+                    }
                   }
                 },
                 {
@@ -220,7 +286,26 @@
                       "别碰地上的碎石"
                     ],
                     "notes": "引导结束会对二十尺内造成巨额伤害；五尺内会被封住动作。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "to": "toCaster",
+                        "r": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -248,7 +333,18 @@
                       "从四色里选一色"
                     ],
                     "notes": "金钟罩五尺内会被击退并叠耐力损耗；罩子结束后才回来贴身输出。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "四招放完，首领开金钟罩：先退到五尺外，罩子破前别贴身",
+                          "罩子结束，他虚弱十秒，这时再交爆发",
+                          "接着悟读条三秒，从般若、罗汉、达摩、戒律里选一色；悟读条时适当停手，别把血线压进下一阶段"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -281,7 +377,32 @@
                       "戒律：背后叠净影"
                     ],
                     "notes": "同时满足时按达摩、罗汉、般若、戒律的顺序取一个；都不满足时走默认顺序。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "想让他出达摩：全力打伤害",
+                            "then": "引导到达摩"
+                          },
+                          {
+                            "when": "想让他出罗汉：奶够",
+                            "then": "引导到罗汉"
+                          },
+                          {
+                            "when": "想让他出般若：留人不满血",
+                            "then": "引导到般若"
+                          },
+                          {
+                            "when": "想让他出戒律：站到他背后叠净影",
+                            "then": "引导到戒律"
+                          }
+                        ],
+                        "default": "几项同时满足按达摩、罗汉、般若、戒律的顺序取；都不满足走默认轴：般若、戒律、达摩、罗汉"
+                      }
+                    }
                   }
                 },
                 {
@@ -311,7 +432,27 @@
                     ],
                     "notes": "虚影每次打完会绕人转九十度或一百八十度，跟着它转面向；总共打四次。",
                     "count": 4,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "寂灭",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 6,
+                          "unit": "stacks"
+                        },
+                        "onMax": "团灭",
+                        "action": "面向虚影即可格挡；虚影每次打完绕你转 90° 或 180°，总共打四次",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -339,7 +480,33 @@
                       "横着走出矩形"
                     ],
                     "notes": "矩形方向在虚影出现时已经定下；跑出去后别顺着线后退。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "n": {
+                            "n": 8,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 8,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 25,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -367,7 +534,33 @@
                       "退到十尺外"
                     ],
                     "notes": "矩形朝他当时的位置出；被点的人别贴着首领，其他人别站他正面。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -394,7 +587,24 @@
                       "治疗两层前驱散"
                     ],
                     "notes": "偏花可叠加、可驱散；第二层起会在目标脚下炸出十尺圈。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "偏花",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "onMax": "第二层起炸十尺圈",
+                        "action": "治疗看到第一层就驱散，别等第二层；没来得及驱散，被点的人先离开人群开减伤",
+                        "subject": {
+                          "role": "player",
+                          "name": "当前目标"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -423,7 +633,28 @@
                       "别高过五尺，一人只吃一次"
                     ],
                     "notes": "看到新的虚影再起跳；四层散花必须全部消掉，否则技能结束时全团重伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "散花",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 4,
+                          "unit": "stacks"
+                        },
+                        "onMax": "技能结束时全团重伤",
+                        "action": "按团长排的顺序按扶摇直上，空中起跳；一人只吃一次",
+                        "subject": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -451,7 +682,30 @@
                       "所有人退到 30 尺外"
                     ],
                     "notes": "打破护盾会变成 360° 全向伤害；等技能结束再回位。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -483,7 +737,30 @@
                       "近战站背后或侧面"
                     ],
                     "notes": "普通攻击也是扇形伤害，别再站到首领正面。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 6,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -510,7 +787,40 @@
                       "伏魔：蓝体后跳、黄体扶摇"
                     ],
                     "notes": "每次大挪移或六道坐像后都会切换体态；看准了再按打法处理。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "少阳（蓝）· 大韦陀献杵",
+                            "then": "可以打断"
+                          },
+                          {
+                            "when": "少阳（蓝）· 普门杖法",
+                            "then": "安排一个人进三尺内承伤"
+                          },
+                          {
+                            "when": "少阳（蓝）· 伏魔铲法",
+                            "then": "没有高度限制，后跳或免控处理"
+                          },
+                          {
+                            "when": "金刚不坏（黄）· 大韦陀献杵",
+                            "then": "不能打断，读条结束前朝侧面躲"
+                          },
+                          {
+                            "when": "金刚不坏（黄）· 普门杖法",
+                            "then": "第一段伤害变固定伤害，全员提前离开二十五尺"
+                          },
+                          {
+                            "when": "金刚不坏（黄）· 伏魔铲法",
+                            "then": "命中前会打断读条，提前扶摇滞空"
+                          }
+                        ],
+                        "default": "每一波技能前先看首领身上是哪一种，再按颜色处理"
+                      }
+                    }
                   }
                 },
                 {
@@ -536,7 +846,26 @@
                       "坦克贴住首领",
                       "远程别站正后方"
                     ],
-                    "notes": "他还会突然瞬移；瞬移后第一仇恨还远，就立刻再补一发一指禅。"
+                    "notes": "他还会突然瞬移；瞬移后第一仇恨还远，就立刻再补一发一指禅。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -562,7 +891,30 @@
                       "每半秒重新选人",
                       "近战先退出去"
                     ],
-                    "notes": "每半秒重新选最近的人；最后一跳伤害更高，还会击退。"
+                    "notes": "每半秒重新选最近的人；最后一跳伤害更高，还会击退。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -588,7 +940,30 @@
                       "蓝体：安排打断",
                       "黄体：侧移小轻功"
                     ],
-                    "notes": "黄体金刚不坏时无法打断，只能躲开；别让矩形对着人群。"
+                    "notes": "黄体金刚不坏时无法打断，只能躲开；别让矩形对着人群。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 20,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -616,7 +991,31 @@
                       "黄体：全员出二十五尺",
                       "第一段空了会补第二段"
                     ],
-                    "notes": "蓝体少阳可让一人开减伤承伤；黄体金刚不坏必须全部离开二十五尺。"
+                    "notes": "蓝体少阳可让一人开减伤承伤；黄体金刚不坏必须全部离开二十五尺。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "安排一个开减伤的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "首领自身三尺范围"
+                      }
+                    }
                   }
                 },
                 {
@@ -642,7 +1041,28 @@
                       "被击倒会挨补刀",
                       "两秒后全场伤害"
                     ],
-                    "notes": "只要有人被击倒，两秒后全场再吃一次伤害，倒地的人会直接死。"
+                    "notes": "只要有人被击倒，两秒后全场再吃一次伤害，倒地的人会直接死。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "少阳（蓝）",
+                            "then": "读条快结束时后跳，或者开免控、解控，别被击倒"
+                          },
+                          {
+                            "when": "金刚不坏（黄）",
+                            "then": "提前挂扶摇，读条到一半左右起跳滞空"
+                          },
+                          {
+                            "when": "有人被击倒",
+                            "then": "两秒后全场再吃一次大伤害，倒地的人直接死；立刻解控站起来"
+                          }
+                        ],
+                        "default": "重点是别被击倒；被击倒的人立刻交解控"
+                      }
+                    }
                   }
                 }
               ]
@@ -676,7 +1096,28 @@
                       "每次驱散消一层"
                     ],
                     "notes": "每次现身后只有第一口驱散有效；三次驱散完，技能结束并清掉狮子吼。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "大挪移身法",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "技能结束",
+                        "action": "每次现身后只有第一口驱散有效，一口只消一层；被点名的人离开人群，其他人离他十尺以上",
+                        "subject": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -703,7 +1144,29 @@
                       "普门 / 大韦陀 / 一指禅三选一"
                     ],
                     "notes": "提前分好六个点；分身的普门承伤伤害低，本体那份照常规处理。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "groups": [
+                          {
+                            "role": "add",
+                            "name": "分身",
+                            "n": {
+                              "n": 5,
+                              "unit": "adds"
+                            },
+                            "at": "edge"
+                          }
+                        ],
+                        "rule": "五个分身加本体围成一个正六边形，六个人同时放同一招：普门、大韦陀、一指禅三选一"
+                      }
+                    }
                   }
                 },
                 {
@@ -730,7 +1193,26 @@
                       "本体那份照常规接"
                     ],
                     "notes": "分身普门伤害大幅降低，本体普门伤害不变；别漏点。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group"
+                        },
+                        "zones": {
+                          "n": 6,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 1,
+                          "unit": "people"
+                        },
+                        "at": "六个点各自三尺圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -757,7 +1239,26 @@
                       "伤害变普通、会定身",
                       "两人：一人贴、一人断"
                     ],
-                    "notes": "分身的大韦陀可以打断；一个人处理就站在外侧开减伤。"
+                    "notes": "分身的大韦陀可以打断；一个人处理就站在外侧开减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "分身",
+                          "n": {
+                            "n": 5,
+                            "unit": "adds"
+                          }
+                        },
+                        "by": {
+                          "role": "group"
+                        },
+                        "action": "interrupt",
+                        "requires": "每个分身安排两个人：一人贴上去引导面向，另一人负责打断"
+                      }
+                    }
                   }
                 },
                 {
@@ -785,7 +1286,34 @@
                       "站在分身背后"
                     ],
                     "notes": "目标一旦选定就不换；靠场地外圈或分身背后躲开交叉的矩形。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "add",
+                          "name": "分身",
+                          "n": {
+                            "n": 6,
+                            "unit": "adds"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 5,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -814,7 +1342,21 @@
                       "最后五秒离人五尺"
                     ],
                     "notes": "最后五秒贴身会把业果传出去；被点的人分头去撞幻象，别抢同一个。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "to": "edge"
+                      }
+                    }
                   }
                 },
                 {
@@ -841,7 +1383,26 @@
                       "气纯无敌留给这波"
                     ],
                     "notes": "分身会跟着本体的四个常规技反复出现；越快击杀，容错越高。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "分身",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "分身约八千四百万血",
+                        "note": "全团远离本体抱团，气纯无敌留给分身这波；分身一出现所有人转火打掉，放完约十秒消失，本体再放那四招时又出现"
+                      }
+                    }
                   }
                 }
               ]
@@ -877,7 +1438,30 @@
                       "外功只挡外功兵器"
                     ],
                     "notes": "属性不合会被兵器秒杀；兵器穿过中间被点的人时，也会给他挂一层伏魔·诛。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "兵器",
+                          "n": {
+                            "n": 6,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "intercept",
+                        "by": {
+                          "role": "group",
+                          "n": {
+                            "n": 18,
+                            "unit": "people"
+                          }
+                        },
+                        "at": "air"
+                      }
+                    }
                   }
                 },
                 {
@@ -905,7 +1489,28 @@
                       "高点：扶摇加二段"
                     ],
                     "notes": "兵器激活前到它下方；三个人别挤在一点，免得一次撞掉多层。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "认领到低点兵器",
+                            "then": "兵器动前一秒一段跳"
+                          },
+                          {
+                            "when": "认领到高点兵器",
+                            "then": "扶摇到最高再接二段跳，让兵器撞上来"
+                          },
+                          {
+                            "when": "没赶到",
+                            "then": "高位兵器在低半段用二段跳、近中段用扶摇；低位兵器在高半段用扶摇、近中段用二段"
+                          }
+                        ],
+                        "default": "开场走到自己属性兵器下方；三个人别挤在一个点"
+                      }
+                    }
                   }
                 },
                 {
@@ -933,7 +1538,28 @@
                       "有人死亡就失败"
                     ],
                     "notes": "每把兵器三层，六把共十八层；被点袈裟伏魔的人被兵器穿过也会叠层。",
-                    "count": 18
+                    "count": 18,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "全团活人身上的伏魔·诛合计够十八层，而且这一阶段没人死亡",
+                            "then": "结算通过"
+                          },
+                          {
+                            "when": "合计不够十八层，或这一阶段有人死亡",
+                            "then": "判定失败，五十八秒全团重伤"
+                          },
+                          {
+                            "when": "被点的人叠到两层及以上",
+                            "then": "结算后会死；三层及以上直接失败"
+                          }
+                        ],
+                        "default": "每把兵器三层，六把一共十八层，最终都要落在活着的人身上"
+                      }
+                    }
                   }
                 }
               ]
@@ -968,7 +1594,15 @@
                       "停下后获得红色增益"
                     ],
                     "notes": "同一个人不会连续两轮被点；被点之后走一步算一步。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "每轮随机点十名非坦克：四个外功、四个内功、两个治疗；移动和跳跃持续消耗特殊内力",
+                        "do": "被点的人走动攒红色增益，停下后再按吐纳；红色增益最多二十层、持续五秒；被强制位移不花内力"
+                      }
+                    }
                   }
                 },
                 {
@@ -995,7 +1629,15 @@
                       "趁剩余时间还长按吐纳",
                       "换成聚集内力"
                     ],
-                    "notes": "红色增益最多二十层；剩余时间越长，吐纳换得越多。"
+                    "notes": "红色增益最多二十层；剩余时间越长，吐纳换得越多。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "点灯的人停下后，按吐纳把身上的红色增益换成聚集内力",
+                        "do": "红色增益剩余超过三秒时按满额；吐纳冷却五秒，每轮最多攒出一千二百点；按的时候别还在移动"
+                      }
+                    }
                   }
                 },
                 {
@@ -1022,7 +1664,19 @@
                       "一次花光聚集内力",
                       "可以边走边放"
                     ],
-                    "notes": "内力爆发不花特殊内力，只看攒了多少聚集内力。"
+                    "notes": "内力爆发不花特殊内力，只看攒了多少聚集内力。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "把聚集内力一次打空：输出引导五跳伤害，治疗换成治疗增益",
+                          "输出可以边走边放、扶摇时也能放；引导被打断会中止，聚集内力不返还",
+                          "治疗留到团队集中掉血时再按",
+                          "每轮点灯都给新的值，别攒满之后舍不得用"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1049,7 +1703,21 @@
                       "队友靠近传聚集内力",
                       "每人只能被传一次"
                     ],
-                    "notes": "每秒约传十点，一百点就能让对方恢复；救人会消耗自己的聚集内力。"
+                    "notes": "每秒约传十点，一百点就能让对方恢复；救人会消耗自己的聚集内力。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "队友",
+                            "to": "被定身的人",
+                            "verb": "靠近传聚集内力",
+                            "after": "每秒约十点，一百点就能让他恢复；每人只能被传一次"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1078,7 +1746,64 @@
                     ],
                     "notes": "第二棍和第四棍等级一定相同；最低的一棍对应本轮无值阶段的技能顺序。",
                     "count": 4,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "right",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "back",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "left",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -1104,7 +1829,15 @@
                       "五秒读条里打足伤害",
                       "佛光结算回特殊内力"
                     ],
-                    "notes": "回值看全团在弱点窗口里的伤害总量；黄体大韦陀、伏魔和蓝体普门最好认。"
+                    "notes": "回值看全团在弱点窗口里的伤害总量；黄体大韦陀、伏魔和蓝体普门最好认。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "每轮末尾读条佛光普照"
+                      }
+                    }
                   }
                 }
               ]
@@ -1139,7 +1872,31 @@
                       "贴到三尺内"
                     ],
                     "notes": "金球碰到人后很快消失；看到自己的罪业消掉再离开点位。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "十个人",
+                          "n": {
+                            "n": 10,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 2,
+                          "unit": "people"
+                        },
+                        "at": "离首领二十五尺的圆周上"
+                      }
+                    }
                   }
                 },
                 {
@@ -1168,7 +1925,26 @@
                       "用内力爆发打赢它"
                     ],
                     "notes": "同一招连炸两次会死；击杀后本轮点灯的人各回四百点特殊内力。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "夜叉法相",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "夜叉法相约六千五百万血",
+                        "note": "点灯的输出用内力爆发打它；每次出现最多吃十次伤害，打满十次没死就无敌到这一轮结束；没轮到你打的离法相十尺外，别挤在人堆里；击杀后点灯的人各回四百点特殊内力"
+                      }
+                    }
                   }
                 },
                 {
@@ -1196,7 +1972,26 @@
                       "贴得越近增伤越高"
                     ],
                     "notes": "十秒内打掉全部内力球，否则每颗都会给全团叠一层永久易伤。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "内力球",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "每颗约一千八百八十万血",
+                        "note": "三颗球十秒后一起炸：十秒内全打掉；离球越近增伤越高，最多十层；每颗没打掉都会给全团叠一层永久易伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -1230,7 +2025,30 @@
                       "八道矩形只打一条线"
                     ],
                     "notes": "重复命中会扣五百点特殊内力；引导位别贴着大团。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 5,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 100,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1259,7 +2077,33 @@
                       "两珠近三尺就炸"
                     ],
                     "notes": "内功负责外功金珠，外功负责内功金珠；被追的人别乱跑。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "内功输出",
+                            "to": "外功金珠",
+                            "verb": "负责打掉",
+                            "after": "外功金珠免疫外功"
+                          },
+                          {
+                            "from": "外功输出",
+                            "to": "内功金珠",
+                            "verb": "负责打掉",
+                            "after": "内功金珠免疫内功"
+                          },
+                          {
+                            "from": "外功金珠",
+                            "to": "内功金珠",
+                            "verb": "靠近三尺就炸",
+                            "after": "对全场造成伤害，还扣所有点灯的人一百点特殊内力"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1288,7 +2132,30 @@
                     ],
                     "notes": "第一次转九十度；每次金钟罩的旋转角度会越变越大。",
                     "count": 1,
-                    "angle": 270
+                    "angle": 270,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 270,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 55,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1320,7 +2187,18 @@
                       "等转向出来再跑"
                     ],
                     "notes": "每次金钟罩旋转的角度会变，先看清这次转多少度再跑。",
-                    "angle": 270
+                    "angle": 270,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "每次金钟罩先出十尺，别被推进别的伤害",
+                          "第二次旋转 180°：无论顺转逆转，站在首领正面十尺外就不会被扫到",
+                          "第三次旋转 270°：只有九十度缺口，等旋转方向出来后第一时间朝缺口跑，提前留好聂云"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1350,7 +2228,24 @@
                       "圈心相距十六尺以上"
                     ],
                     "notes": "金圈相交会引爆并对全团造成巨额伤害；承伤后按编号散到自己的点位。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 10,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 8,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1384,7 +2279,22 @@
                       "内力爆发不算玩家技能",
                       "其他人严格停手"
                     ],
-                    "notes": "被玩家技能打到会召唤带连线的法相；护盾打掉之前无法打断。"
+                    "notes": "被玩家技能打到会召唤带连线的法相；护盾打掉之前无法打断。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "by": {
+                          "role": "group"
+                        },
+                        "action": "interrupt",
+                        "requires": "先用内力爆发打掉护盾；护盾在时免疫打断，护盾一破马上打断"
+                      }
+                    }
                   }
                 },
                 {
@@ -1411,7 +2321,27 @@
                       "叠三层即死",
                       "被连的人横向让开"
                     ],
-                    "notes": "每名玩家最多触发一次连线；读条期间非指定的人停手就不会出。"
+                    "notes": "每名玩家最多触发一次连线；读条期间非指定的人停手就不会出。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "一阳指凝",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "立刻死",
+                        "action": "被连线的人往侧面让开线头，其他人别站延长线；非指定的人停手",
+                        "subject": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1444,7 +2374,19 @@
                       "别回被金圈盖住的旧点",
                       "找旁边缝隙解罪业"
                     ],
-                    "notes": "金圈会一直留在地上；被拉后去圈外的缝隙，贴着金球三尺内解。"
+                    "notes": "金圈会一直留在地上；被拉后去圈外的缝隙，贴着金球三尺内解。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先照常修罗掌法：十名点灯承伤，按编号散开把金圈放下",
+                          "紧接着擒龙手把十个人拉回场中，再读罪业掌法",
+                          "被拉后先看脚下和前方：别回被金圈盖住的旧点，去它旁边的缝隙，贴着金球三尺内解",
+                          "金圈会一直留在地上，伤害还在；解完罪业立刻离开，别站在圈里攒值"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1478,7 +2420,26 @@
                       "打掉莲花才能动"
                     ],
                     "notes": "被点的人别出人群；拖太久会开始扣特殊内力。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "佛莲",
+                            "n": {
+                              "n": 6,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "佛莲约六百五十万血",
+                        "note": "只点输出，优先点非点灯的人；被点的人定身，没被点的人在首领脚下抱团让佛莲出在一起，一起群掉；打掉莲花人才能动"
+                      }
+                    }
                   }
                 }
               ]
@@ -1511,7 +2472,19 @@
                       "之后是罪业掌法"
                     ],
                     "notes": "放置类技能会提前触发法相；只让安排好的人动手。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "三颗内力球照第一轮处理：十秒内打掉，别让它们炸给全团叠易伤",
+                          "球清完到法相出现之间严格停手：持续伤害、放置类技能、宠物提前收掉",
+                          "法相只让安排好的两名点灯输出用内力爆发打；其他人躲好它的十尺红圈，别拿技能蹭它",
+                          "法相打完就是罪业拉人：解球前先开好减伤、吃逍遥散"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1544,7 +2517,22 @@
                       "护盾一破马上打断",
                       "结束马上转金珠"
                     ],
-                    "notes": "这一轮三个技能挨得紧，放置类技能要提前收掉。"
+                    "notes": "这一轮三个技能挨得紧，放置类技能要提前收掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "by": {
+                          "role": "group"
+                        },
+                        "action": "interrupt",
+                        "requires": "指定的人用内力爆发打掉五千五百万的护盾；其他人提前停手，护盾一破马上打断"
+                      }
+                    }
                   }
                 }
               ]
@@ -1577,7 +2565,15 @@
                     ],
                     "notes": "360° 时无论顺转逆转都是全向；提前预留无敌和减伤。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "旋转结束后"
+                      }
+                    }
                   }
                 },
                 {
@@ -1603,7 +2599,22 @@
                       "避开地上的金圈"
                     ],
                     "notes": "这一轮先保命再输出；被击飞后回大团。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "修罗僧"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1636,7 +2647,19 @@
                     ],
                     "notes": "这一轮的金钟罩只有九十度缺口；把最后的聚集内力全打给首领。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先修罗掌法排圈，再拉人解罪业",
+                          "最后是九十度金钟罩：值够的人借聂云跑出九十度缺口",
+                          "值不够的人别硬跑：硬吃一次，比力竭被定身好",
+                          "点灯的人把攒下的聚集内力全打给首领；第十轮之后回到第一轮的技能组"
+                        ]
+                      }
+                    }
                   }
                 }
               ]

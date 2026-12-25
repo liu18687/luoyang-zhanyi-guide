@@ -71,7 +71,20 @@
                       "第三圈：落完再回位"
                     ],
                     "notes": "脚底会接连落三个红圈。第一个圈冒出就走，别等结算再挪，也别往队友身边带。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -102,7 +115,18 @@
                       "从空当穿出去"
                     ],
                     "notes": "四周分身同时放出六道矩形。别站在矩形里硬吃，重叠区更危险，找空当穿出去。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "场地四周冒出分身时，六道矩形会一起压向场内；先停手看清方向。",
+                          "从两道矩形之间的空当穿出去；别站在矩形里硬吃，重叠的地方伤害更高。",
+                          "带侠客时让侠客跟着走；站着不动容易被矩形扫到。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -153,7 +177,20 @@
                       "第三圈：落完再回位"
                     ],
                     "notes": "脚底会接连落三个红圈。第一个圈冒出就走，别等结算再挪，也别往队友身边带。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -184,7 +221,18 @@
                       "从空当穿出去"
                     ],
                     "notes": "四周分身同时放出六道矩形。别站在矩形里硬吃，重叠区更危险，找空当穿出去。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "场地四周冒出分身时，六道矩形会一起压向场内；先停手看清方向。",
+                          "从两道矩形之间的空当穿出去；别站在矩形里硬吃，重叠的地方伤害更高。",
+                          "带侠客时让侠客跟着走；站着不动容易被矩形扫到。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -245,7 +293,15 @@
                       "一直掉血·不叠加",
                       "治疗盯住血线"
                     ],
-                    "notes": "一仇和中了技能的人会带上冰髓剑毒，效果期间一直掉血，不会叠加。治疗要同时盯着主T和中招队友。"
+                    "notes": "一仇和中了技能的人会带上冰髓剑毒，效果期间一直掉血，不会叠加。治疗要同时盯着主T和中招队友。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "主T开打就带着冰髓剑毒，中了天山剑法也会被挂上",
+                        "do": "治疗同时盯住主T和中招队友的血线；中招的人先保命，躲开下一招"
+                      }
+                    }
                   }
                 }
               ]
@@ -277,7 +333,26 @@
                     ],
                     "notes": "任意点一个人，朝他放出180度半场扇形。别站面前，往两侧绕到首领背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "思结日"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -308,7 +383,19 @@
                       "三个圈都消了再回位"
                     ],
                     "notes": "场上任意冒出三个红圈，看见脚底有圈就离开圈外。别只躲自己那一个，圈边也别站。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -339,7 +426,19 @@
                       "别顺着矩形后退"
                     ],
                     "notes": "任意点一个人，放出三道分散的矩形。被点的往两边横移出去，别沿着矩形的方向后退。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "思结日任意点一个人，放出左中右三道分散的矩形。",
+                          "被点的看清矩形的方向，往左侧或右侧横着移出去。",
+                          "别顺着矩形的方向一路后退，那样还在矩形里。",
+                          "其余人也别站在矩形里，等矩形消失再回位。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -389,7 +488,15 @@
                       "一直掉血·不叠加",
                       "治疗盯住血线"
                     ],
-                    "notes": "一仇和中了技能的人会带上冰髓剑毒，效果期间一直掉血，不会叠加。治疗要同时盯着主T和中招队友。"
+                    "notes": "一仇和中了技能的人会带上冰髓剑毒，效果期间一直掉血，不会叠加。治疗要同时盯着主T和中招队友。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "主T开打就带着冰髓剑毒，中了天山剑法也会被挂上",
+                        "do": "治疗同时盯住主T和中招队友的血线；中招的人先保命，躲开下一招"
+                      }
+                    }
                   }
                 }
               ]
@@ -421,7 +528,26 @@
                     ],
                     "notes": "任意点一个人，朝他放出180度半场扇形。别站面前，往两侧绕到首领背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "思结日"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -452,7 +578,19 @@
                       "三个圈都消了再回位"
                     ],
                     "notes": "场上任意冒出三个红圈，看见脚底有圈就离开圈外。别只躲自己那一个，圈边也别站。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "红圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -483,7 +621,19 @@
                       "别顺着矩形后退"
                     ],
                     "notes": "任意点一个人，放出三道分散的矩形。被点的往两边横移出去，别沿着矩形的方向后退。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "思结日任意点一个人，放出左中右三道分散的矩形。",
+                          "被点的看清矩形的方向，往左侧或右侧横着移出去。",
+                          "别顺着矩形的方向一路后退，那样还在矩形里。",
+                          "其余人也别站在矩形里，等矩形消失再回位。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -546,7 +696,23 @@
                       "中招留下蓝冰圈"
                     ],
                     "notes": "被点的身边会冒出追人的冰刺。带着它沿场边绕，把它带离队友；中招会留下不会消失、还会减速的蓝冰圈。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "冰刺"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "dest": "edge",
+                        "cause": "被冰刺追上会留下不会消失、会减速的蓝冰圈，别丢在队友路线上"
+                      }
+                    }
                   }
                 }
               ]
@@ -574,7 +740,30 @@
                       "别顺着矩形后退"
                     ],
                     "notes": "任意点一个人，朝他放出一道矩形。被点的往两边横移出去，别沿着矩形的方向后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "月凌人"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -604,7 +793,15 @@
                       "读完条马上起跳",
                       "落地准备下一轮"
                     ],
-                    "notes": "条读完后冰刺会绕场连续扫射，方向有时顺时针，有时反转。读完条马上起跳，落地准备下一跳。"
+                    "notes": "条读完后冰刺会绕场连续扫射，方向有时顺时针，有时反转。读完条马上起跳，落地准备下一跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条结束马上起跳，落地准备下一轮"
+                      }
+                    }
                   }
                 }
               ]
@@ -656,7 +853,23 @@
                       "中招留下蓝冰圈"
                     ],
                     "notes": "被点的身边会冒出追人的冰刺。带着它沿场边绕，把它带离队友；中招会留下不会消失、还会减速的蓝冰圈。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "冰刺"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "dest": "edge",
+                        "cause": "被冰刺追上会留下不会消失、会减速的蓝冰圈，别丢在队友路线上"
+                      }
+                    }
                   }
                 }
               ]
@@ -684,7 +897,30 @@
                       "别顺着矩形后退"
                     ],
                     "notes": "任意点一个人，朝他放出一道矩形。被点的往两边横移出去，别沿着矩形的方向后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "月凌人"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -714,7 +950,15 @@
                       "读完条马上起跳",
                       "落地准备下一轮"
                     ],
-                    "notes": "条读完后冰刺会绕场连续扫射，方向有时顺时针，有时反转。读完条马上起跳，落地准备下一跳。"
+                    "notes": "条读完后冰刺会绕场连续扫射，方向有时顺时针，有时反转。读完条马上起跳，落地准备下一跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条结束马上起跳，落地准备下一轮"
+                      }
+                    }
                   }
                 }
               ]

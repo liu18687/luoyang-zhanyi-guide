@@ -71,7 +71,19 @@
                       "横着走出范围",
                       "中了挂水毒"
                     ],
-                    "notes": "读条后关八天隐身，场上每个人脚下会出现矩形。看到预警横着走出去；中招挂20秒水毒，每2秒掉一次血。"
+                    "notes": "读条后关八天隐身，场上每个人脚下会出现矩形。看到预警横着走出去；中招挂20秒水毒，每2秒掉一次血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "关八天读条后隐身，每个人脚下会落下矩形",
+                          "脚下或身边亮起矩形，立刻横着走出去",
+                          "别站在原地接着读条",
+                          "中招会挂20秒水毒；先躲开预警"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -101,7 +113,15 @@
                       "按移动距离吃伤害",
                       "原地站定，别交位移"
                     ],
-                    "notes": "鲨齿匕随机点一人，挂上按移动距离算伤害的血流不止。被点的人原地站定，别交位移，等减益走完再动。"
+                    "notes": "鲨齿匕随机点一人，挂上按移动距离算伤害的血流不止。被点的人原地站定，别交位移，等减益走完再动。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被鲨齿匕点名后原地站定，别交位移",
+                        "do": "等血流不止走完再动；往队友身边蹭会多吃伤害"
+                      }
+                    }
                   }
                 }
               ]
@@ -128,7 +148,22 @@
                       "一脚踢回场中",
                       "队友让出落点"
                     ],
-                    "notes": "血流不止结束时，关八天会瞬移到被点者背后，一脚踢回场中并造成伤害。队友别围在落点，治疗提前抬血。"
+                    "notes": "血流不止结束时，关八天会瞬移到被点者背后，一脚踢回场中并造成伤害。队友别围在落点，治疗提前抬血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "关八天"
+                        },
+                        "to": "toCenter"
+                      }
+                    }
                   }
                 }
               ]
@@ -159,7 +194,23 @@
                       "一仇沿场边带走"
                     ],
                     "notes": "关八天化成水龙卷，持续追一仇。一仇沿场边带走，其他人离六尺以外，治疗看住一仇血线。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "关八天"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "dest": "edge",
+                        "cause": "水龙卷"
+                      }
+                    }
                   }
                 }
               ]
@@ -190,7 +241,30 @@
                       "一仇往侧面带走"
                     ],
                     "notes": "分水割朝一仇方向放120度正面扇形，范围8尺。一仇看到读条往侧面挪，把扇形带离人群。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "关八天"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -220,7 +294,15 @@
                       "每2秒掉血一次",
                       "中招后找治疗"
                     ],
-                    "notes": "关八天技能命中挂水毒：每2秒受毒性伤害，持续20秒。中招后找治疗，下一次预警先躲开。"
+                    "notes": "关八天技能命中挂水毒：每2秒受毒性伤害，持续20秒。中招后找治疗，下一次预警先躲开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "技能命中挂水毒：每2秒掉一次血，持续20秒",
+                        "do": "中招后找治疗，下次预警先躲开"
+                      }
+                    }
                   }
                 }
               ]
@@ -271,7 +353,19 @@
                       "横着走出范围",
                       "命中挂水毒"
                     ],
-                    "notes": "读条后关八天消失，场上每个人脚下落矩形。看到预警横着走；中招挂20秒水毒，每2秒掉一次血。"
+                    "notes": "读条后关八天消失，场上每个人脚下落矩形。看到预警横着走；中招挂20秒水毒，每2秒掉一次血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "关八天读条后消失，场上每个人脚下出现矩形预警",
+                          "脚下亮起矩形就横着走出范围",
+                          "别站在原地读条",
+                          "中招挂20秒水毒，能躲就躲"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -301,7 +395,15 @@
                       "按移动距离吃伤害",
                       "站定别交位移"
                     ],
-                    "notes": "鲨齿匕随机点一人挂血流不止，按移动距离算伤害。被点的人原地站定，别交位移，等减益结束再动。"
+                    "notes": "鲨齿匕随机点一人挂血流不止，按移动距离算伤害。被点的人原地站定，别交位移，等减益结束再动。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被鲨齿匕点名后原地站定，别交位移",
+                        "do": "等血流不止结束再动"
+                      }
+                    }
                   }
                 }
               ]
@@ -328,7 +430,22 @@
                       "一脚踢回场中",
                       "队友让出落点"
                     ],
-                    "notes": "血流不止结束时，关八天闪到被点者背后，一脚踢回场中并造成伤害。队友别围在落点，治疗提前抬血。"
+                    "notes": "血流不止结束时，关八天闪到被点者背后，一脚踢回场中并造成伤害。队友别围在落点，治疗提前抬血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "关八天"
+                        },
+                        "to": "toCenter"
+                      }
+                    }
                   }
                 }
               ]
@@ -359,7 +476,23 @@
                       "一仇沿场边带"
                     ],
                     "notes": "关八天化身水龙卷追一仇。一仇沿场边带走，其他人离六尺以外，治疗看住一仇血线。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "关八天"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "一仇"
+                        },
+                        "dest": "edge",
+                        "cause": "水龙卷"
+                      }
+                    }
                   }
                 }
               ]
@@ -390,7 +523,30 @@
                       "一仇往侧面带走"
                     ],
                     "notes": "分水割朝一仇方向放120度正面扇形，范围8尺。一仇看到读条往侧面挪，把扇形带离人群。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "关八天"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -420,7 +576,15 @@
                       "每2秒掉血一次",
                       "中招后找治疗"
                     ],
-                    "notes": "关八天技能命中挂水毒：每2秒受毒性伤害，持续20秒。中招后找治疗，下一次预警先躲开。"
+                    "notes": "关八天技能命中挂水毒：每2秒受毒性伤害，持续20秒。中招后找治疗，下一次预警先躲开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "技能命中挂水毒：每2秒掉一次血，持续20秒",
+                        "do": "中招后找治疗，别省减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -483,7 +647,27 @@
                       "躲到木桩背后"
                     ],
                     "notes": "进战激活4根木桩。筋肉爆弹点名后躲到木桩背后，让木桩挡在苍森和你之间；撞上木桩他会眩晕3秒。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "pillar",
+                          "name": "极境试炼木桩",
+                          "n": {
+                            "n": 4,
+                            "unit": "pillars"
+                          }
+                        },
+                        "verb": "intercept",
+                        "by": {
+                          "role": "player",
+                          "name": "被点的人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 }
               ]
@@ -516,7 +700,22 @@
                       "漏断：吃伤害+碾碎"
                     ],
                     "notes": "苍森点主T挂胆丧并读条蓄力重击，读条约3秒。有打断的人在结束前打断；漏断主T吃伤害并叠上持续30秒的碾碎。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "苍森"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -547,7 +746,24 @@
                       "撞上木桩晕3秒"
                     ],
                     "notes": "被点名的人绕到木桩后面，让木桩挡在苍森和自己中间。苍森撞桩眩晕3秒；在空地上跑，他会一直追到撞上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "苍森"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "object",
+                        "destName": "极境试炼木桩",
+                        "cause": "筋肉爆弹"
+                      }
+                    }
                   }
                 }
               ]
@@ -580,7 +796,26 @@
                       "没挡下：全队眩晕"
                     ],
                     "notes": "被拉的人被束缚10秒，随后朝木桩踢出。队友站在被点者和木桩之间的连线上、离被点者4尺以上才能挡下；没挡住会撞桩并眩晕全队。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被拉走的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -611,7 +846,28 @@
                       "叠到50层满",
                       "转身体修复"
                     ],
-                    "notes": "身体崩溃从进战开始叠，每层让苍森多受1%伤害。叠到50层进入身体修复；修复期间层数回落，修完重新叠。"
+                    "notes": "身体崩溃从进战开始叠，每层让苍森多受1%伤害。叠到50层进入身体修复；修复期间层数回落，修完重新叠。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "身体崩溃",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 50,
+                          "unit": "stacks"
+                        },
+                        "onMax": "进入身体修复",
+                        "action": "每层让苍森多受1%伤害；修复期间层数回落，修完重新叠",
+                        "subject": {
+                          "role": "boss",
+                          "name": "苍森"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -643,7 +899,26 @@
                       "修完再打苍森"
                     ],
                     "notes": "身体崩溃叠到50层，苍森进入减伤并召唤2只镇海护卫。每只护卫都会给他减伤，先把两只都打掉，身体修复才会结束。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "镇海护卫",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "身体崩溃叠到50层触发",
+                        "note": "每只护卫都给苍森减伤；先把2只都打掉，再回头打苍森"
+                      }
+                    }
                   }
                 }
               ]
@@ -695,7 +970,27 @@
                       "躲到木桩背后"
                     ],
                     "notes": "进战激活4根木桩。筋肉爆弹点名后绕到木桩后，让木桩挡在苍森和你之间；撞上木桩他会眩晕3秒。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "pillar",
+                          "name": "极境试炼木桩",
+                          "n": {
+                            "n": 4,
+                            "unit": "pillars"
+                          }
+                        },
+                        "verb": "intercept",
+                        "by": {
+                          "role": "player",
+                          "name": "被点的人"
+                        },
+                        "at": "scattered"
+                      }
+                    }
                   }
                 }
               ]
@@ -728,7 +1023,22 @@
                       "漏断：吃伤害+碾碎"
                     ],
                     "notes": "苍森点主T挂胆丧并读条约3秒的蓄力重击。有打断的人在结束前打断；漏断主T吃伤害并叠上持续30秒的碾碎。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "苍森"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 }
               ]
@@ -759,7 +1069,24 @@
                       "撞上木桩晕3秒"
                     ],
                     "notes": "被点名的人绕到木桩后，让木桩挡在苍森和自己之间。苍森撞桩眩晕3秒；在空地上跑，他会一直追到撞上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "苍森"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "object",
+                        "destName": "极境试炼木桩",
+                        "cause": "筋肉爆弹"
+                      }
+                    }
                   }
                 }
               ]
@@ -792,7 +1119,26 @@
                       "没挡下：全队眩晕"
                     ],
                     "notes": "被拉的人被束缚10秒，随后朝木桩踢出。队友站在被点者和木桩之间的连线上、离被点者4尺以上才能挡下；没挡住会撞桩并眩晕全队。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "name": "被拉走的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -823,7 +1169,28 @@
                       "叠到50层满",
                       "转身体修复"
                     ],
-                    "notes": "身体崩溃从进战开始叠，每层让苍森多受1%伤害。叠到50层进入身体修复；修复期间层数回落，修完重新叠。"
+                    "notes": "身体崩溃从进战开始叠，每层让苍森多受1%伤害。叠到50层进入身体修复；修复期间层数回落，修完重新叠。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "身体崩溃",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 50,
+                          "unit": "stacks"
+                        },
+                        "onMax": "进入身体修复",
+                        "action": "每层让苍森多受1%伤害；修复期间层数回落，修完重新叠",
+                        "subject": {
+                          "role": "boss",
+                          "name": "苍森"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -855,7 +1222,26 @@
                       "修完再打苍森"
                     ],
                     "notes": "身体崩溃叠到50层，苍森减伤并召出2只镇海护卫。每只护卫都会给他减伤，先把两只都打掉，身体修复才结束。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "镇海护卫",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "身体崩溃叠到50层触发",
+                        "note": "每只护卫都给苍森减伤；先把2只都打掉，再回头打苍森"
+                      }
+                    }
                   }
                 }
               ]
@@ -918,7 +1304,29 @@
                       "队友错开站"
                     ],
                     "notes": "墨汁喷吐朝一名玩家方向喷直线伤害。被点的人横向走开，队友别和他站成一条线。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "巨型何罗"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -948,7 +1356,22 @@
                       "地上留金圈",
                       "留给恶毒凝视"
                     ],
-                    "notes": "虫群在岸边出现，打满20下才清掉。清掉后留下金色光圈，用来挡接下来的恶毒凝视。"
+                    "notes": "虫群在岸边出现，打满20下才清掉。清掉后留下金色光圈，用来挡接下来的恶毒凝视。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "虫群"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "打满20下才清掉",
+                        "note": "清掉后地上留下金圈，用来挡恶毒凝视"
+                      }
+                    }
                   }
                 }
               ]
@@ -979,7 +1402,20 @@
                       "凝视结束再出圈"
                     ],
                     "notes": "恶毒凝视会让圈外的人不受控地走向巨型何罗。看到金圈立刻全队进圈，等凝视结束再出来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "金圈"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "全员"
+                      }
+                    }
                   }
                 }
               ]
@@ -1011,7 +1447,28 @@
                       "普通档全场可后跳"
                     ],
                     "notes": "碾压放两次半场矩形和一次全场矩形，顺序随机。半场矩形往另一侧走，全场矩形挂扶摇跳起；普通档全场还能后跳。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "左右半场的大矩形",
+                            "then": "往另一侧横着走"
+                          },
+                          {
+                            "when": "铺满全场的矩形",
+                            "then": "提前挂扶摇，读条结束跳到最高点"
+                          },
+                          {
+                            "when": "普通档的全场矩形",
+                            "then": "还能后跳躲"
+                          }
+                        ],
+                        "default": "两次半场矩形加一次全场矩形，顺序随机"
+                      }
+                    }
                   }
                 }
               ]
@@ -1042,7 +1499,21 @@
                       "救下后首领挂易伤"
                     ],
                     "notes": "绞杀缠住一名玩家并持续掉血。全队立刻把伤害打够，绞杀结束就救下来，首领也会出现易伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被触手缠住的人",
+                            "to": "全队",
+                            "verb": "持续掉血，立刻集火打够伤害",
+                            "after": "救下后巨型何罗出现易伤"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1094,7 +1565,29 @@
                       "队友向两侧散开"
                     ],
                     "notes": "墨汁喷吐朝一名玩家方向喷直线伤害。被点的人横向走开，队友别和他站成一条线。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "巨型何罗"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1124,7 +1617,22 @@
                       "清完留下金圈",
                       "圈留给恶毒凝视"
                     ],
-                    "notes": "虫群在岸边出现，打满20下才清掉。清掉后留下金色光圈，用来挡接下来的恶毒凝视。"
+                    "notes": "虫群在岸边出现，打满20下才清掉。清掉后留下金色光圈，用来挡接下来的恶毒凝视。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "虫群"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "打满20下才清掉",
+                        "note": "清掉后地上留下金圈，用来挡恶毒凝视"
+                      }
+                    }
                   }
                 }
               ]
@@ -1155,7 +1663,20 @@
                       "等凝视结束再出"
                     ],
                     "notes": "恶毒凝视让圈外的人不受控地走向巨型何罗。看到金圈立刻全队进圈，等凝视结束再出来。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "金圈"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "全员"
+                      }
+                    }
                   }
                 }
               ]
@@ -1187,7 +1708,28 @@
                       "后跳没用，老实扶摇"
                     ],
                     "notes": "碾压放两次半场矩形和一次全场矩形，顺序随机。半场矩形往另一边走，全场矩形挂扶摇跳起；英雄档后跳挡不住，只能扶摇。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "左右半场的大矩形",
+                            "then": "往另一侧横着走"
+                          },
+                          {
+                            "when": "铺满全场的矩形",
+                            "then": "提前挂扶摇，读条结束跳到最高点"
+                          },
+                          {
+                            "when": "英雄档的全场矩形",
+                            "then": "后跳没用，老实挂扶摇跳"
+                          }
+                        ],
+                        "default": "两次半场矩形加一次全场矩形，顺序随机"
+                      }
+                    }
                   }
                 }
               ]
@@ -1218,7 +1760,21 @@
                       "救下后首领挂易伤"
                     ],
                     "notes": "绞杀缠住一名玩家并持续掉血。全队立刻打够伤害，绞杀结束就救下来，首领也会出现易伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "被触手缠住的人",
+                            "to": "全队",
+                            "verb": "持续掉血，立刻集火打够伤害",
+                            "after": "救下后巨型何罗出现易伤"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]

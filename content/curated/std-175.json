@@ -71,7 +71,18 @@
                       "守住倒计时",
                       "席庶云出现"
                     ],
-                    "notes": "对话高俊后倒计时开始，帐篷前刷小怪；守到倒计时结束，席庶云现身。"
+                    "notes": "对话高俊后倒计时开始，帐篷前刷小怪；守到倒计时结束，席庶云现身。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "上小山坡找高俊对话，倒计时直接开始",
+                          "小怪从帐篷前刷，先别急着冲，看清这一波从哪边来",
+                          "小怪全清，守到倒计时走完，席庶云就出现"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -93,7 +104,19 @@
                       "别让它冲过去"
                     ],
                     "notes": "冲锋兵一路往城门跑，弩箭车先给减速，其他人集火，别放它过去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "add",
+                          "name": "狼牙冲锋兵"
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -114,7 +137,21 @@
                       "命中就减速",
                       "其他人补伤害"
                     ],
-                    "notes": "弩箭车用 QTE 点射，优先冲锋兵；命中后减速，队友补伤害。"
+                    "notes": "弩箭车用 QTE 点射，优先冲锋兵；命中后减速，队友补伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "弩箭车"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -135,7 +172,22 @@
                       "被喷的人出人群",
                       "治疗盯好血"
                     ],
-                    "notes": "喷火兵挨到第一下会朝出手的人喷正面扇形。拉面向的人把它带离人群，被喷的人找治疗。"
+                    "notes": "喷火兵挨到第一下会朝出手的人喷正面扇形。拉面向的人把它带离人群，被喷的人找治疗。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "喷火狼牙兵"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -155,7 +207,15 @@
                       "到上限就拉脱",
                       "别全团追一只"
                     ],
-                    "notes": "小怪放走到上限就会失败；快到时拉脱重来，别全团离开阵地追一只怪。"
+                    "notes": "小怪放走到上限就会失败；快到时拉脱重来，别全团离开阵地追一只怪。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "放走的小怪会累计，到上限就直接失败",
+                        "do": "接近上限还没打掉就拉脱重来；别全团去追一只跑远的怪"
+                      }
+                    }
                   }
                 }
               ]
@@ -182,7 +242,18 @@
                       "全团集火席庶云",
                       "打掉收工"
                     ],
-                    "notes": "倒计时结束后席庶云出现，全团放下杂事转火，集火打掉。"
+                    "notes": "倒计时结束后席庶云出现，全团放下杂事转火，集火打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "倒计时走完，席庶云往城门走",
+                          "弩车手下来，漏掉的小怪别再追",
+                          "全团转火席庶云，读条和技能看清再走位"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -228,7 +299,18 @@
                       "再清喷火兵",
                       "漏到上限就失败"
                     ],
-                    "notes": "小怪每二十秒一波，三波一循环，往城门跑；漏怪会累计，到上限直接失败。"
+                    "notes": "小怪每二十秒一波，三波一循环，往城门跑；漏怪会累计，到上限直接失败。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "小怪每二十秒一波，三波一循环，往城门跑",
+                          "先拦冲锋兵，再清喷火兵",
+                          "漏怪会累计，到上限直接失败；漏得越多，席庶云出来时血越厚"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -249,7 +331,26 @@
                       "命中减速带伤害",
                       "漏了就叫输出补"
                     ],
-                    "notes": "三台弩车各盯一个冲锋兵，用 QTE 点射；命中减速并造成伤害，漏掉的由附近输出补。"
+                    "notes": "三台弩车各盯一个冲锋兵，用 QTE 点射；命中减速并造成伤害，漏掉的由附近输出补。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "弩箭车",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "弩车手"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -271,7 +372,21 @@
                       "用完要等刷新"
                     ],
                     "notes": "山坡上的滚石朝刷新点推，撞到附近小怪会炸开眩晕；用过的石头要等刷新。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "滚石"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -292,7 +407,22 @@
                       "面向带离人群",
                       "被喷到会叠燃烧"
                     ],
-                    "notes": "喷火兵第一下挨打就朝出手的人喷正面扇形。拉面向的人把它带向外侧，被喷到会叠燃烧。"
+                    "notes": "喷火兵第一下挨打就朝出手的人喷正面扇形。拉面向的人把它带向外侧，被喷到会叠燃烧。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "喷火狼牙兵"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -313,7 +443,22 @@
                       "漏了场上全加速",
                       "替补也备好"
                     ],
-                    "notes": "喷火兵会读急行军；读出来所有怪都会加速。安排主打断和替补。"
+                    "notes": "喷火兵会读急行军；读出来所有怪都会加速。安排主打断和替补。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "喷火兵"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断的人"
+                        },
+                        "action": "interrupt"
+                      }
+                    }
                   }
                 },
                 {
@@ -334,7 +479,15 @@
                       "别让弓兵越积越多"
                     ],
                     "notes": "弓箭手原地随机点射，弩车手和治疗要重点照顾；弓兵越积越多会扛不住。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "弓箭手原地随机点射，弩车手和治疗要重点照顾",
+                        "do": "别把弓兵留太多，越积越难处理"
+                      }
+                    }
                   }
                 },
                 {
@@ -355,7 +508,19 @@
                       "圈里别站人"
                     ],
                     "notes": "投石车砸城门会甩下火焰飞石，落点变成火圈；站上去会连续掉血，看到就走开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "火圈"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -383,7 +548,20 @@
                       "别连累旁边的人"
                     ],
                     "notes": "火星点三名玩家，几秒后在脚下爆炸，会带到身边的人。被点的离开人群开减伤。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -404,7 +582,20 @@
                       "跳河或躲墙后",
                       "读完再回场"
                     ],
-                    "notes": "席庶云读条云烟卷，读完还在视线内的会被秒。跳河或卡到雕像、墙后，读完再回来。"
+                    "notes": "席庶云读条云烟卷，读完还在视线内的会被秒。跳河或卡到雕像、墙后，读完再回来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "to": "designated",
+                        "destName": "视线外：跳河或躲到雕像、墙后",
+                        "via": "run"
+                      }
+                    }
                   }
                 },
                 {
@@ -425,7 +616,18 @@
                       "躲好火星云烟卷",
                       "打掉收工"
                     ],
-                    "notes": "守住倒计时后席庶云在桥头停下，全团上桥转火，躲好火星和云烟卷直到打掉。"
+                    "notes": "守住倒计时后席庶云在桥头停下，全团上桥转火，躲好火星和云烟卷直到打掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "守住倒计时，席庶云在桥头停下",
+                          "全团上桥追上去转火",
+                          "躲好火星和云烟卷，别贪，打掉收工"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -485,7 +687,24 @@
                       "一步步带进门洞",
                       "引怪的人先出来"
                     ],
-                    "notes": "藤甲兵每挨一下技能就朝出手的人走，层数同时减少。引导的人换位置，把它带进门洞。"
+                    "notes": "藤甲兵每挨一下技能就朝出手的人走，层数同时减少。引导的人换位置，把它带进门洞。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "藤甲兵"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "引导的人"
+                        },
+                        "dest": "designated",
+                        "destName": "正南门门洞",
+                        "cause": "每被打中一次就朝出手的人走，引导的人换位置把它带进门洞"
+                      }
+                    }
                   }
                 },
                 {
@@ -506,7 +725,18 @@
                       "引怪的人先出门",
                       "门洞里全烧掉"
                     ],
-                    "notes": "门洞前后门檐上各有一个油罐，两个人同时倒油才能烧到门洞里；先确认引怪的人已经出来。"
+                    "notes": "门洞前后门檐上各有一个油罐，两个人同时倒油才能烧到门洞里；先确认引怪的人已经出来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "等引怪的人先走出门洞",
+                          "门洞前后两个人同时对话两边的油罐倒油",
+                          "门洞里所有人一起被烧掉，敌我不分"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -527,7 +757,20 @@
                       "层数叠高找治疗",
                       "停手它就走原路"
                     ],
-                    "notes": "每次攻击藤甲兵会被弓手锁定掉血；层数高了停手换人，治疗照顾好被锁定的人。"
+                    "notes": "每次攻击藤甲兵会被弓手锁定掉血；层数高了停手换人，治疗照顾好被锁定的人。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "锁定",
+                        "subject": {
+                          "role": "group",
+                          "name": "引导的人"
+                        },
+                        "onMax": "层数叠高就换人",
+                        "action": "每打藤甲兵一下会被弓手锁定持续掉血；层数高了停手换人，治疗看住被锁定的人"
+                      }
+                    }
                   }
                 }
               ]
@@ -554,7 +797,18 @@
                       "空中的一箭秒",
                       "落地的补伤害"
                     ],
-                    "notes": "推滚石让轻功兵跳起来，弩手用 QTE 射空中的兵；落地的由其他人补掉。"
+                    "notes": "推滚石让轻功兵跳起来，弩手用 QTE 射空中的兵；落地的由其他人补掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "一人推滚石，让轻功兵碰到石头跳起来",
+                          "弩手等它跳起来再按 QTE 射，空中一箭就掉",
+                          "落地的轻功兵伤害很低，其他人补掉"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -575,7 +829,19 @@
                       "疲惫就换人",
                       "下墙躲红圈输出"
                     ],
-                    "notes": "上城墙捡石头砸持盾兵破盾，砸完会疲惫，换下一班上；破盾后下来集火并躲红圈。"
+                    "notes": "上城墙捡石头砸持盾兵破盾，砸完会疲惫，换下一班上；破盾后下来集火并躲红圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "上城墙捡石头，等石头可用",
+                          "用 QTE 砸狼牙持盾兵，破掉它的持盾",
+                          "砸一次会有疲惫，等它消了再上；两班人轮着来",
+                          "破盾后下墙集火，躲开地上的红圈"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -596,7 +862,19 @@
                       "捡掉落的锁链",
                       "套住大汉集火"
                     ],
-                    "notes": "投石车砸在动的草堆，把潜行者炸出来集火；捡它掉的锁链套住狼牙大汉。"
+                    "notes": "投石车砸在动的草堆，把潜行者炸出来集火；捡它掉的锁链套住狼牙大汉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "投石车对准在动的草堆砸，把狼牙潜行者炸出来",
+                          "潜行者现身就集火，死后掉落锁链",
+                          "捡锁链套住往城门冲的狼牙大汉",
+                          "套住后集火打掉"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -618,7 +896,20 @@
                       "没踩会炸周围"
                     ],
                     "notes": "领了工兵 buff 的人能看到地雷，站上去踩掉；其他人远离，没踩的地雷会炸到周围的人。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "地雷"
+                        },
+                        "act": "enter",
+                        "who": "排雷的人",
+                        "inside": "排雷的人"
+                      }
+                    }
                   }
                 }
               ]
@@ -645,7 +936,18 @@
                       "三十秒内打掉",
                       "没打掉就回满"
                     ],
-                    "notes": "守住城门后宝箱出现在秦王殿门前，三十秒内打掉；没打掉会回满。"
+                    "notes": "守住城门后宝箱出现在秦王殿门前，三十秒内打掉；没打掉会回满。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "倒计时结束，宝箱出现在秦王殿门前",
+                          "全团立刻转火，三十秒内打掉宝箱",
+                          "没打掉宝箱会回满，得从头再来"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -692,7 +994,28 @@
                       "只打几下带进门",
                       "别把层数打空"
                     ],
-                    "notes": "藤甲兵身上有进击层数，每挨一次技能少一层并朝出手的人走；三只一起带进门洞。"
+                    "notes": "藤甲兵身上有进击层数，每挨一次技能少一层并朝出手的人走；三只一起带进门洞。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "藤甲兵",
+                          "n": {
+                            "n": 3,
+                            "unit": "adds"
+                          }
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "引导的人"
+                        },
+                        "dest": "designated",
+                        "destName": "门洞",
+                        "cause": "身上五层进击，打一下少一层并朝出手的人走；三到四下就该带进洞，别把层数打空"
+                      }
+                    }
                   }
                 },
                 {
@@ -713,7 +1036,18 @@
                       "引怪的人先出门",
                       "门洞里全烧掉"
                     ],
-                    "notes": "门洞前后各有一个油罐，两人同时倒油才有效；倒之前确认引怪的人已经撤出门洞。"
+                    "notes": "门洞前后各有一个油罐，两人同时倒油才有效；倒之前确认引怪的人已经撤出门洞。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "等引怪的人走出门洞",
+                          "门洞前后两个人同时对话两边的油罐倒油",
+                          "油烧到门洞里所有人，敌我不分"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -734,7 +1068,20 @@
                       "层数叠高换人",
                       "治疗看住引导"
                     ],
-                    "notes": "攻击藤甲兵会被弓手锁定掉血；层数高了就换人引导，治疗重点照顾。"
+                    "notes": "攻击藤甲兵会被弓手锁定掉血；层数高了就换人引导，治疗重点照顾。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "锁定",
+                        "subject": {
+                          "role": "group",
+                          "name": "引导的人"
+                        },
+                        "onMax": "层数叠高换人",
+                        "action": "每打藤甲兵一下会被弓手锁定持续掉血；层数高了停手换人，治疗重点照顾"
+                      }
+                    }
                   }
                 }
               ]
@@ -761,7 +1108,19 @@
                       "弩手射空中的",
                       "河边的先射"
                     ],
-                    "notes": "推滚石让轻功兵跳起来，弩手射空中的；河边的轻功兵先跳，优先处理。"
+                    "notes": "推滚石让轻功兵跳起来，弩手射空中的；河边的轻功兵先跳，优先处理。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "一人推滚石，把桥上的轻功兵逼得跳起来",
+                          "弩手等它跳起来再射，空中的一箭就掉",
+                          "桥两侧和河边都会刷；河边的先跳，先射河边的",
+                          "落地的轻功兵伤害很低，其他人补掉"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -782,7 +1141,19 @@
                       "捡掉落的锁链",
                       "套住大汉集火"
                     ],
-                    "notes": "投石车砸在动的草丛，把潜行者炸出来集火；捡锁链套住狼牙大汉，叠够层数定住。"
+                    "notes": "投石车砸在动的草丛，把潜行者炸出来集火；捡锁链套住狼牙大汉，叠够层数定住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "草丛在动就砸，投石车命中把潜行者炸出来并眩晕",
+                          "潜行者集火打掉，捡它掉的锁链",
+                          "狼牙大汉出现就丢锁链，套够层数定住",
+                          "定住后集火打掉"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -803,7 +1174,19 @@
                       "有疲惫就换人",
                       "下墙躲红圈输出"
                     ],
-                    "notes": "上城墙捡石头砸持盾兵破盾，砸一次会疲惫，换人上；破盾后下来集火并躲红圈。"
+                    "notes": "上城墙捡石头砸持盾兵破盾，砸一次会疲惫，换人上；破盾后下来集火并躲红圈。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "上城墙捡石头，用石头砸持盾兵破盾",
+                          "砸一次会叠疲惫，不能再举石头，换下一班上墙",
+                          "破盾后下墙集火",
+                          "同时躲开脚下的红圈；下来的人接着输出"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -825,7 +1208,23 @@
                       "喷火面向别对雷"
                     ],
                     "notes": "工兵会在喷火兵附近放地雷；安排三人轮流踩，破甲叠两层就换。喷火兵别对着地雷喷。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "破甲",
+                        "max": {
+                          "n": 2,
+                          "unit": "stacks"
+                        },
+                        "subject": {
+                          "role": "group",
+                          "name": "排雷的人"
+                        },
+                        "action": "三个人轮流踩雷，破甲叠两层就换人；喷火兵的面向别对着地雷"
+                      }
+                    }
                   }
                 }
               ]
@@ -852,7 +1251,18 @@
                       "三十秒内打掉",
                       "没打掉就回满"
                     ],
-                    "notes": "守住全部城门后宝箱出现，三十秒内打掉；没打掉会回满。"
+                    "notes": "守住全部城门后宝箱出现，三十秒内打掉；没打掉会回满。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "守住全部城门，倒计时结束，宝箱出现",
+                          "全团转火，三十秒内打掉宝箱",
+                          "没打掉宝箱会回满，得重来"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -913,7 +1323,21 @@
                       "别站外面"
                     ],
                     "notes": "散花排云箭读条时全团靠到曹雪阳身边才安全，有减伤就开，读完再散开。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "曹雪阳"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -935,7 +1359,24 @@
                       "别让它撞回首领"
                     ],
                     "notes": "两把追命箭矢慢慢移动，用技能打一下就能改方向。安排人持续带箭，别让箭出界或撞回曹炎烈。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "追命箭矢",
+                          "n": {
+                            "n": 2,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight",
+                        "boundaryFail": true
+                      }
+                    }
                   }
                 },
                 {
@@ -956,7 +1397,24 @@
                       "错第三次全团掉血",
                       "按对就过"
                     ],
-                    "notes": "曹炎烈随机点人出 QTE，按对应键位；第三次按错会打出全团伤害。"
+                    "notes": "曹炎烈随机点人出 QTE，按对应键位；第三次按错会打出全团伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被点名，出现 QTE 键位",
+                            "then": "看哪个亮按哪个，连续按对就过"
+                          },
+                          {
+                            "when": "按错第一次",
+                            "then": "还有机会；第三次按错会全团吃大量伤害"
+                          }
+                        ],
+                        "default": "被点的人先停手看 QTE，别乱按"
+                      }
+                    }
                   }
                 }
               ]
@@ -984,7 +1442,19 @@
                       "拿到风之力再蹑云"
                     ],
                     "notes": "旋风戟时场地两边出小龙卷风，踩进去起跳，碰到黑云或白云拿到风之力。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "曹炎烈跳中场读旋风戟，场地两边各出一个小龙卷风",
+                          "站到小龙卷风里，起跳后碰到黑云或白云",
+                          "拿到风之力，蹑云就没有冷却，可以快速换云",
+                          "没拿到风之力就落地，会挨旋风戟"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1005,7 +1475,19 @@
                       "换另一朵继续",
                       "脚落地就掉风之力"
                     ],
-                    "notes": "碰过一朵云后不能再从它那里拿风之力，要换到黑云或白云；脚碰到地面会失去风之力。"
+                    "notes": "碰过一朵云后不能再从它那里拿风之力，要换到黑云或白云；脚碰到地面会失去风之力。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "碰一朵白云或黑云拿风之力",
+                          "同一朵云不能马上再碰，换另一朵继续",
+                          "在白云和黑云之间来回蹑云，保持身上有风之力",
+                          "脚碰到地面会失去风之力；空中顺路吃绿球回血"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1027,7 +1509,21 @@
                       "先吃散花排云箭"
                     ],
                     "notes": "跳风快结束时看曹雪阳的落点，落地后全团靠过去；她身边会放散花排云箭。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "曹雪阳"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1055,7 +1551,21 @@
                       "打完再回首领"
                     ],
                     "notes": "追魂戟真气会追着曹雪阳打，出现后全团立刻转火；曹雪阳倒了就团灭。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "追魂戟真气"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "它会对曹雪阳造成大量伤害，曹雪阳不能倒；打掉再转回曹炎烈"
+                      }
+                    }
                   }
                 }
               ]
@@ -1102,7 +1612,21 @@
                       "站外面会倒"
                     ],
                     "notes": "散花排云箭读条时全团进曹雪阳的保护圈，有减伤就开；站在外面会被秒。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "曹雪阳"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1123,7 +1647,24 @@
                       "第三次按错全团掉血",
                       "按对就过"
                     ],
-                    "notes": "梅花三弄会随机点人出 QTE，按对应键位；第三次按错会打出范围伤害。"
+                    "notes": "梅花三弄会随机点人出 QTE，按对应键位；第三次按错会打出范围伤害。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "被随机点名，出现 QTE 键位",
+                            "then": "看准对应键位按，别按错"
+                          },
+                          {
+                            "when": "按错第三次",
+                            "then": "会打出范围大伤害，团血直接崩"
+                          }
+                        ],
+                        "default": "被点了先停手按键，按对就过"
+                      }
+                    }
                   }
                 },
                 {
@@ -1145,7 +1686,24 @@
                       "撞回首领也会秒人"
                     ],
                     "notes": "两把追命箭矢直线移动，用技能打一下会改方向；安排两个人带箭，别让它出界或撞回曹炎烈。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "追命箭矢",
+                          "n": {
+                            "n": 2,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight",
+                        "boundaryFail": true
+                      }
+                    }
                   }
                 },
                 {
@@ -1166,7 +1724,20 @@
                       "层数高了换人",
                       "箭回满会三连箭"
                     ],
-                    "notes": "每次打箭全团掉血，出手的人叠箭气；层数高了换人。没人打，箭回满后就会连续放箭气。"
+                    "notes": "每次打箭全团掉血，出手的人叠箭气；层数高了换人。没人打，箭回满后就会连续放箭气。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "箭气",
+                        "subject": {
+                          "role": "group",
+                          "name": "打箭的人"
+                        },
+                        "onMax": "层数高了换人",
+                        "action": "每次打箭全团掉血，打的人叠箭气；层数高了换另一组接手，别让箭回满放三连箭气"
+                      }
+                    }
                   }
                 },
                 {
@@ -1187,7 +1758,23 @@
                       "主坦带开面向",
                       "别让技能扫进大团"
                     ],
-                    "notes": "铁戟战八方会打到曹炎烈六尺内的所有人；近战站侧后，主坦把面向带开。"
+                    "notes": "铁戟战八方会打到曹炎烈六尺内的所有人；近战站侧后，主坦把面向带开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "曹炎烈"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1215,7 +1802,19 @@
                       "风之力刷新蹑云"
                     ],
                     "notes": "两边的小龙卷风能让人起跳，碰到黑云或白云就拿到风之力，蹑云冷却清零。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "场地两边先出小龙卷风，踩进去本身轻如燕",
+                          "起跳，在空中碰到黑云或白云",
+                          "拿到风之力后，蹑云没有冷却，可以在云间快速移动",
+                          "没有风之力会被旋风戟打下去"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1236,7 +1835,19 @@
                       "换另一朵继续",
                       "风之力快没了提前换"
                     ],
-                    "notes": "碰过一朵云后不能马上再拿，要去另一朵；在白云和黑云之间来回蹑云，保持风之力。"
+                    "notes": "碰过一朵云后不能马上再拿，要去另一朵；在白云和黑云之间来回蹑云，保持风之力。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先碰一朵云拿风之力，它会给你一个不能再拿的标记",
+                          "同一朵不能连碰，换到另一朵",
+                          "在白云和黑云之间来回蹑云，风之力快消时提前换",
+                          "别在云上停太久"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1258,7 +1869,23 @@
                       "从中间蹑云过去"
                     ],
                     "notes": "空中四条旋转气流两条一组对穿，碰到就失去风之力；看准中间空档蹑云穿过去。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "旋转气流",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -1280,7 +1907,26 @@
                       "至少吃两次"
                     ],
                     "notes": "跳风时空中刷四颗绿豆豆，碰到回血；高低不同，挑低的吃，整段至少吃两次。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "绿豆豆",
+                          "n": {
+                            "n": 4,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "collect",
+                        "by": {
+                          "role": "group"
+                        },
+                        "at": "air"
+                      }
+                    }
                   }
                 },
                 {
@@ -1302,7 +1948,21 @@
                       "落地先吃散花排云箭"
                     ],
                     "notes": "跳风快结束先找曹雪阳的落点，全员往她那里落；落地先吃散花排云箭。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "曹雪阳"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全员"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1330,7 +1990,21 @@
                       "打掉再回首领"
                     ],
                     "notes": "追魂戟真气会猛打曹雪阳，出现后全团马上转火；曹雪阳倒下就会团灭。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "追魂戟真气"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "曹雪阳身边八尺内有真气反冲，别贴太近；必须在限定时间内打掉，曹雪阳不能倒"
+                      }
+                    }
                   }
                 },
                 {
@@ -1351,7 +2025,18 @@
                       "两把追命箭矢再现",
                       "照第一轮处理"
                     ],
-                    "notes": "追魂戟真气打掉后曹炎烈回地面，两把追命箭矢再次出现；按第一轮的分组继续。"
+                    "notes": "追魂戟真气打掉后曹炎烈回地面，两把追命箭矢再次出现；按第一轮的分组继续。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "追魂戟真气打掉，曹炎烈回到地面",
+                          "两把追命箭矢又会出来",
+                          "照着第一轮的分组继续带箭、跳风"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1412,7 +2097,18 @@
                       "五关随机开两关",
                       "先分组再传送"
                     ],
-                    "notes": "对话朱剑秋选决一死战，五关里随机开两关；按预先分好的组分别传送。"
+                    "notes": "对话朱剑秋选决一死战，五关里随机开两关；按预先分好的组分别传送。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "到天罡营找朱剑秋，选决一死战",
+                          "五关里随机开两关；看到是哪两关",
+                          "照预先分好的组去对应绿色 NPC 传送，别扎堆去一关"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1433,7 +2129,19 @@
                       "倒计时开始",
                       "八分钟内过关"
                     ],
-                    "notes": "传送到场地后，全组把落点绿色 NPC 的准备好了对话完，倒计时才开始。"
+                    "notes": "传送到场地后，全组把落点绿色 NPC 的准备好了对话完，倒计时才开始。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "每组传送到场地后，先找落点的绿色 NPC",
+                          "全组每个人都要把准备好了对话一遍",
+                          "全组点完，倒计时才开始；先到的先准备",
+                          "开始后按分关流程打，八分钟内过关"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1460,7 +2168,25 @@
                       "拉住首领打掉"
                     ],
                     "notes": "据点派一奶加两三个输出，拉住钱万贤直接打掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "钱万贤",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "派一奶加两三个输出到据点；坦克拉住钱万贤，输出集火打掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -1482,7 +2208,20 @@
                       "杀伙夫拿火把",
                       "烧草垛清斥候"
                     ],
-                    "notes": "先拿迷香从背后清屋顶哨兵，全部清完再进场；杀伙夫拿火把，点着草垛并清掉斥候。"
+                    "notes": "先拿迷香从背后清屋顶哨兵，全部清完再进场；杀伙夫拿火把，点着草垛并清掉斥候。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先从门口拿迷香，上屋顶从背后迷住哨兵再打掉",
+                          "屋顶哨兵没清完别进场；清完进场清两波小怪",
+                          "到右上角杀伙夫，拾取火把",
+                          "先烧上面的草垛，再烧下面的",
+                          "斥候出来就控住打掉；哨兵要带迷香效果再动手"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1503,7 +2242,19 @@
                       "桥上来怪就清",
                       "保住场中天策兵"
                     ],
-                    "notes": "找绿色 NPC 领暗杀匕首，未进战的屋顶哨兵用匕首点掉；桥上小怪来了就清，保住场中 NPC。"
+                    "notes": "找绿色 NPC 领暗杀匕首，未进战的屋顶哨兵用匕首点掉；桥上小怪来了就清，保住场中 NPC。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "传送到地煞营，先找绿色 NPC 领暗杀匕首",
+                          "左右屋顶未进战的哨兵用匕首点掉",
+                          "桥上的小怪来了就清，保住场中天策 NPC",
+                          "哨兵已进战就别进场地硬打，先清桥上的怪"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1524,7 +2275,19 @@
                       "射落天上的小怪",
                       "落地的补掉"
                     ],
-                    "notes": "一人占一个箭塔，对话重弩用 QTE 射从天上落下的小怪；漏到地上的要补掉。"
+                    "notes": "一人占一个箭塔，对话重弩用 QTE 射从天上落下的小怪；漏到地上的要补掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "派五六个输出，优先外功，一人找一个箭塔",
+                          "跳上箭塔到重弩旁，关卡开始后对话重弩",
+                          "用 QTE 射从天上落下的小怪",
+                          "落地的也要补掉，保住绿色 NPC"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1546,7 +2309,19 @@
                       "雷狼往药师观方向走"
                     ],
                     "notes": "先单点掉雷狼附近的三骑兵，再上左右山坡推滚石，把石头挡在雷狼的去路上。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开时雷狼身边有三只骑兵，安排单点职业先打掉",
+                          "其他人上左右两边山坡，站在滚石背后用技能推",
+                          "把滚石推到雷狼前进的路上挡住它",
+                          "雷狼往药师观方向走，不是右转；滚石别推偏"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1573,7 +2348,18 @@
                       "对话战马旁 NPC",
                       "接雷狼剧情"
                     ],
-                    "notes": "两关都结束后开箱子，再找战马旁的 NPC 对话，接上雷狼剧情。"
+                    "notes": "两关都结束后开箱子，再找战马旁的 NPC 对话，接上雷狼剧情。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "两关倒计时都走完，开箱子",
+                          "打完箱子，找战马旁的 NPC 对话",
+                          "接上雷狼剧情，再去下一段"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1620,7 +2406,19 @@
                       "看本轮开出哪几关",
                       "按组分别传送"
                     ],
-                    "notes": "对话朱剑秋选决一死战，看本轮开出哪几关，按预先分好的组去对应 NPC 传送。"
+                    "notes": "对话朱剑秋选决一死战，看本轮开出哪几关，按预先分好的组去对应 NPC 传送。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "到天罡营找朱剑秋，选决一死战",
+                          "看本轮开出哪几关",
+                          "按预先分好的组去对应的绿色 NPC 传送",
+                          "每组先确认自己在哪里、打哪一关"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1641,7 +2439,19 @@
                       "倒计时开始",
                       "按分关流程打"
                     ],
-                    "notes": "每组落地把绿色 NPC 的准备好了全对话完，倒计时才开始。"
+                    "notes": "每组落地把绿色 NPC 的准备好了全对话完，倒计时才开始。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "每组落地后先找落点的绿色 NPC",
+                          "组里每个人都要把准备好了对话一遍",
+                          "全组点完，倒计时才开始",
+                          "有人没点，全组都要等"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1668,7 +2478,25 @@
                       "拉住首领打掉"
                     ],
                     "notes": "据点派一奶加两三个输出，坦克拉住钱万贤，集火打掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "钱万贤",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "派一奶加两三个输出到据点，想修血可以再留一个；坦克拉住钱万贤，输出集火打掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -1689,7 +2517,19 @@
                       "离三到四尺以外打掉",
                       "全清完再进场"
                     ],
-                    "notes": "从门口领迷香，上屋顶从背后迷住哨兵再打掉；离三到四尺外动手，全部清完再进场地。"
+                    "notes": "从门口领迷香，上屋顶从背后迷住哨兵再打掉；离三到四尺外动手，全部清完再进场地。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "门口拿迷香，上屋顶从背后迷住哨兵再打掉",
+                          "迷住后离三到四尺以外打，别贴近，贴近会惊动旁边的兵",
+                          "屋顶哨兵全清完之前，谁都别进场地",
+                          "哨兵头上要有迷香效果再动手"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1710,7 +2550,19 @@
                       "草垛烧着出斥候",
                       "斥候控住打掉"
                     ],
-                    "notes": "草垛分上下两片，先烧台阶下的四团，清掉斥候再上台阶烧上面四团。"
+                    "notes": "草垛分上下两片，先烧台阶下的四团，清掉斥候再上台阶烧上面四团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "坦克和治疗从楼下先烧靠近门口的两团",
+                          "烧完下面两团，再点台阶下另外两团",
+                          "三到四个输出在斥候刷新点等；清掉斥候再带人上台阶",
+                          "上面四团一起点：三到四个输出分两边，坦克和治疗点上方的"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1731,7 +2583,24 @@
                       "先射突击兵",
                       "别露头"
                     ],
-                    "notes": "听到弓箭列阵所有人躲到盾牌后面；听到士兵突击，两边各上一人用重弩射突击兵。"
+                    "notes": "听到弓箭列阵所有人躲到盾牌后面；听到士兵突击，两边各上一人用重弩射突击兵。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "喊弓箭列阵",
+                            "then": "所有人缩回盾牌后面，别露头"
+                          },
+                          {
+                            "when": "喊士兵突击",
+                            "then": "两边各上一人用重弩射突击兵，先射突击兵再射弓箭手"
+                          }
+                        ],
+                        "default": "盾牌外面会被弓手秒；听到技能喊话再动"
+                      }
+                    }
                   }
                 },
                 {
@@ -1752,7 +2621,19 @@
                       "桥上来怪就清",
                       "保住场中天策兵"
                     ],
-                    "notes": "领暗杀匕首点掉未进战的屋顶哨兵；桥上的小怪来了就清，保住场中 NPC。"
+                    "notes": "领暗杀匕首点掉未进战的屋顶哨兵；桥上的小怪来了就清，保住场中 NPC。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "找绿色 NPC 领暗杀匕首",
+                          "左右屋顶未进战的哨兵用匕首点掉",
+                          "桥上的小怪来了就清，保住场中天策 NPC",
+                          "哨兵进战了就别硬上，先清桥上的怪"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1773,7 +2654,19 @@
                       "射落天上的小怪",
                       "落地的补掉"
                     ],
-                    "notes": "五六个输出一人占一个箭塔，对话重弩用 QTE 射落兵；漏到地上的有人补。"
+                    "notes": "五六个输出一人占一个箭塔，对话重弩用 QTE 射落兵；漏到地上的有人补。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "派五六个输出，优先外功，一人占一个箭塔",
+                          "跳上箭塔到重弩旁，关卡开始后对话重弩",
+                          "用 QTE 射从天而降的小怪",
+                          "漏到地上的补掉；绿色 NPC 不能死光"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1795,7 +2688,19 @@
                       "雷狼往药师观方向走"
                     ],
                     "notes": "先单点三骑兵，再上左右山坡推滚石，把石头挡在雷狼的去路上；雷狼朝药师观方向走。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开时雷狼周围有三只骑兵，安排单点职业先打掉",
+                          "其他人上左右两边山上，在滚石背后用技能推",
+                          "把滚石推到雷狼前面挡住它",
+                          "会调石头的留一个人专门修位置；雷狼朝药师观方向走"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1822,7 +2727,18 @@
                       "对话战马旁 NPC",
                       "接雷狼剧情"
                     ],
-                    "notes": "两关都结束后开箱子，再找战马旁的 NPC 对话，接上雷狼剧情。"
+                    "notes": "两关都结束后开箱子，再找战马旁的 NPC 对话，接上雷狼剧情。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "两关都过，开箱子",
+                          "打完箱子，找战马旁的 NPC 对话",
+                          "接上雷狼剧情，进下一段"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1882,7 +2798,18 @@
                       "雷狼现身",
                       "正式开打"
                     ],
-                    "notes": "把领地小怪清完，对话战马旁的 NPC 接剧情，雷狼出现后正式开打。"
+                    "notes": "把领地小怪清完，对话战马旁的 NPC 接剧情，雷狼出现后正式开打。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "青骓牧场打完箱子，对话战马旁的 NPC 接雷狼剧情",
+                          "先把领地的小怪清完，别带着小怪开首领",
+                          "清完雷狼出现，正式开打"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1910,7 +2837,19 @@
                       "别摔死在原地"
                     ],
                     "notes": "被抛上高空后，下坠时接聂云；落地前用二段跳或小轻功卸力，避免摔死。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点名的人会被抛向高空",
+                          "下坠时连续按聂云",
+                          "落地前用二段跳或小轻功卸力",
+                          "落地后回到输出位，别摔死"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1938,7 +2877,15 @@
                       "落地别停着"
                     ],
                     "notes": "狼之怒读条时扶摇起跳；跳晚了会被击飞，空中接小轻功或二段再落地。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "看到狼之怒读条就扶摇起跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -1960,7 +2907,25 @@
                       "首领易伤接着打"
                     ],
                     "notes": "狼之怒后出两头狼。先集火靠近人群的那只，尽快打掉一只，首领就会获得易伤。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "狼",
+                            "n": {
+                              "n": 2,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先集火靠近人群的那只；打掉一只首领获得易伤，再回头打首领"
+                      }
+                    }
                   }
                 }
               ]
@@ -1988,7 +2953,20 @@
                       "主坦把首领拉开"
                     ],
                     "notes": "最后一段首领脚下会出红色血迹。站进去会掉血，脚下出圈就小轻功离开；主坦把首领带出血迹。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -2036,7 +3014,15 @@
                       "加速可以按两次",
                       "别冲到雷狼前面"
                     ],
-                    "notes": "骑上天策战马，用枪扫近处、箭射远处；加速能按两次，别跑到雷狼和骑兵前面。"
+                    "notes": "骑上天策战马，用枪扫近处、箭射远处；加速能按两次，别跑到雷狼和骑兵前面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "骑上天策战马用 QTE：枪扫近处，箭射远处",
+                        "do": "别跑到雷狼或骑兵前面；加速能按两次但会透支，留一点"
+                      }
+                    }
                   }
                 },
                 {
@@ -2057,7 +3043,27 @@
                       "漏了敌方全体减伤",
                       "打断后继续扫"
                     ],
-                    "notes": "狼牙骑兵会读条支援，读出来全体敌方减伤；安排六个人轮流打断。"
+                    "notes": "狼牙骑兵会读条支援，读出来全体敌方减伤；安排六个人轮流打断。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "狼牙骑兵"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断的人",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "action": "interrupt",
+                        "requires": "安排六个人轮流打断"
+                      }
+                    }
                   }
                 },
                 {
@@ -2079,7 +3085,25 @@
                       "打掉越多附身越少"
                     ],
                     "notes": "追击时尽量打掉三只骑兵的血；雷狼掉多少血，正式开打就少多少；骑兵剩血会让全团带附身增伤。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "狼牙骑兵",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "追击时尽量打掉三只骑兵的血；剩血越多全团附身层数越高，优先保证打断"
+                      }
+                    }
                   }
                 }
               ]
@@ -2107,7 +3131,21 @@
                       "左半边多开减伤"
                     ],
                     "notes": "镇岳会往玩家头顶砸石头，被砸点三尺内的人一起吃伤害；隔四尺分散站，左半边多开减伤。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "spreadOut",
+                      "facts": {
+                        "who": {
+                          "role": "group",
+                          "name": "所有人"
+                        },
+                        "gap": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2128,7 +3166,23 @@
                       "内伤持续掉血",
                       "内伤招来骑兵"
                     ],
-                    "notes": "封岳随机点人击倒，四尺内的人一起吃伤害并得内伤；内伤持续掉血，还会被冲锋骑兵盯上。"
+                    "notes": "封岳随机点人击倒，四尺内的人一起吃伤害并得内伤；内伤持续掉血，还会被冲锋骑兵盯上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "act": "leave",
+                        "who": "others",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2150,7 +3204,23 @@
                       "内伤的人往边上带"
                     ],
                     "notes": "冲锋骑兵会朝带内伤的人冲，路线上的人会被撞倒；内伤的人把路线带向场地边上。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "冲锋骑兵"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "带内伤的人"
+                        },
+                        "dest": "edge",
+                        "cause": "朝带内伤的人冲，路线上的人都会被撞倒；把路线带向场地边上"
+                      }
+                    }
                   }
                 },
                 {
@@ -2172,7 +3242,24 @@
                       "被抛上天得坠云",
                       "驱散时身边会炸"
                     ],
-                    "notes": "撼岳读条时打掉护盾能打断；没断掉就抛一人上天并给坠云，驱散时身边的人会被炸到。"
+                    "notes": "撼岳读条时打掉护盾能打断；没断掉就抛一人上天并给坠云，驱散时身边的人会被炸到。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "撼岳读条时，打掉首领的护盾",
+                            "then": "可以打断撼岳"
+                          },
+                          {
+                            "when": "没断掉，有人被抛上天挂坠云",
+                            "then": "安排一个人在空处驱散，别贴着人群"
+                          }
+                        ],
+                        "default": "不能轻功；驱散时身边的人会被炸到并挂灼风"
+                      }
+                    }
                   }
                 },
                 {
@@ -2193,7 +3280,15 @@
                       "还会多一只骑兵",
                       "先保命再输出"
                     ],
-                    "notes": "每倒一个人，沙叱博的防御升一层并多一只冲锋骑兵，所以第一阶段先保命。"
+                    "notes": "每倒一个人，沙叱博的防御升一层并多一只冲锋骑兵，所以第一阶段先保命。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "每倒一个人，首领多一层防御还多一只冲锋骑兵",
+                        "do": "先保命；减员越多后面越肉"
+                      }
+                    }
                   }
                 }
               ]
@@ -2221,7 +3316,15 @@
                       "落地接小轻功"
                     ],
                     "notes": "狼之怒读条三秒，看到就扶摇起跳；跳晚或跳矮会被抛上天，落地前用小轻功或聂云卸力。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条三秒，看到就扶摇起跳；晚跳会被抛上天"
+                      }
+                    }
                   }
                 },
                 {
@@ -2243,7 +3346,19 @@
                       "正面叠流血消忠魂"
                     ],
                     "notes": "狼之怒后出两头狼，十秒内打掉一只首领就易伤；想消忠魂，安排人在正面吃流血，叠够层数换边。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "狼之怒后出两头狼，十秒内集火打掉一只，首领获得易伤",
+                          "想消忠魂：安排人在首领正面吃流血，每人叠两层后换到背后",
+                          "全团凑够层数消一层忠魂",
+                          "没消掉的忠魂之后会变成狼魂，让首领攻击越来越高"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2265,7 +3380,27 @@
                       "碰到带持续掉血"
                     ],
                     "notes": "狼消失后刷两把狼之力随机追人；被追的人自己上去碰一下让它消失，其他人别被碰。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "狼之力",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被追的人"
+                        },
+                        "dest": "open",
+                        "cause": "被追的人自己迎上去碰一下让它转向消失；其他人离远点，别被碰到"
+                      }
+                    }
                   }
                 },
                 {
@@ -2286,7 +3421,15 @@
                       "只躲狼之怒和狼之力",
                       "三阶段更吃个人躲避"
                     ],
-                    "notes": "也可以不消狼魂：除主坦外都别站正面，只躲狼之怒和狼之力；代价是三阶段个人躲避压力更大。"
+                    "notes": "也可以不消狼魂：除主坦外都别站正面，只躲狼之怒和狼之力；代价是三阶段个人躲避压力更大。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "除主坦外全团不站首领正面，让首领叠狼魂",
+                        "do": "只躲狼之怒和狼之力；三阶段每个人都要跳好藏离精失"
+                      }
+                    }
                   }
                 }
               ]
@@ -2313,7 +3456,15 @@
                       "读条时起跳",
                       "没跳起来会倒"
                     ],
-                    "notes": "藏离精失读条两秒，读完全团吃大伤害并挂持续掉血；提前挂好扶摇，读条时起跳。"
+                    "notes": "藏离精失读条两秒，读完全团吃大伤害并挂持续掉血；提前挂好扶摇，读条时起跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条两秒，提前挂好扶摇，读条就起跳"
+                      }
+                    }
                   }
                 },
                 {
@@ -2335,7 +3486,20 @@
                       "玩家踩了增伤但掉血"
                     ],
                     "notes": "雷狼之血每隔二十五秒留在首领脚下，站超过五秒会回血；主坦马上拉走，玩家踩了有增伤但会掉血变慢。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "tankKite"
+                      }
+                    }
                   }
                 },
                 {
@@ -2357,7 +3521,30 @@
                       "小轻功或后跳躲"
                     ],
                     "notes": "破釜沉舟每八秒随机点一个人，头顶落箭后爆炸，四尺内吃伤害并被眩晕；用小轻功或后跳躲。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2418,7 +3605,25 @@
                       "球不清不进下一段"
                     ],
                     "notes": "场地周围出两红一绿三个球，红球输出集火，绿球治疗奶掉；球没消掉首领不进下一段。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "红球",
+                            "to": "输出",
+                            "verb": "集火打掉"
+                          },
+                          {
+                            "from": "绿球",
+                            "to": "治疗",
+                            "verb": "奶掉"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2439,7 +3644,15 @@
                       "节奏不变",
                       "继续压到四成"
                     ],
-                    "notes": "首领血量到七成会回满一次，不是打错；照原来的节奏继续压血。"
+                    "notes": "首领血量到七成会回满一次，不是打错；照原来的节奏继续压血。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "血量到七成，首领会回满一次",
+                        "do": "不是打错；节奏不变，照原来的继续压血、球还是要清"
+                      }
+                    }
                   }
                 }
               ]
@@ -2467,7 +3680,20 @@
                       "出来的人要换下一位"
                     ],
                     "notes": "空涟湮会在地上转出绿圈，安排好的治疗踩进去，读秒后被传进内场；出来会带不能再进的标记。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "绿圈"
+                        },
+                        "act": "enter",
+                        "who": "安排好的治疗",
+                        "inside": "安排好的治疗"
+                      }
+                    }
                   }
                 },
                 {
@@ -2488,7 +3714,19 @@
                       "血转成蓝再刷满",
                       "血蓝都满再出来"
                     ],
-                    "notes": "进内场后对着小七奶：先奶满血，血会转成三成多的蓝，再把蓝刷满；血蓝都满才出来。"
+                    "notes": "进内场后对着小七奶：先奶满血，血会转成三成多的蓝，再把蓝刷满；血蓝都满才出来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进内场只面对首领和小七，不用管外场",
+                          "对着小七把血奶满；血每满一次会转成三成多的蓝",
+                          "再把蓝刷满",
+                          "血和蓝都满了，内场才算做完；出来前说一声"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2515,7 +3753,19 @@
                       "绿球交给治疗",
                       "连线会秒人"
                     ],
-                    "notes": "中间和场外各出两红一绿。中间的球先处理，红球输出打、绿球治疗奶；连线碰到会倒。"
+                    "notes": "中间和场外各出两红一绿。中间的球先处理，红球输出打、绿球治疗奶；连线碰到会倒。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领跳回场地中心，中间和场外各出两红一绿",
+                          "先处理中间的：红球输出打，绿球治疗奶",
+                          "别碰连线，连线上碰到会倒",
+                          "一个球消失后，剩下的会朝首领靠拢"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2537,7 +3787,21 @@
                       "站进粉色保护圈"
                     ],
                     "notes": "压到四成锁血进剧情，小七出现在场中放粉色保护圈，两秒后放天狼斩；全员站进她的圈里。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "小七"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "所有人"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2589,7 +3853,24 @@
                       "叠到八层会倒",
                       "主坦和近战轮换"
                     ],
-                    "notes": "龙战会点离首领最近和最远的人，每层持续掉血，叠到八层直接倒；让主坦和近战轮换吃。"
+                    "notes": "龙战会点离首领最近和最远的人，每层持续掉血，叠到八层直接倒；让主坦和近战轮换吃。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "龙战",
+                        "max": {
+                          "n": 8,
+                          "unit": "stacks"
+                        },
+                        "subject": {
+                          "role": "group",
+                          "name": "主坦和近战"
+                        },
+                        "onMax": "叠到八层会倒",
+                        "action": "离首领最近和最远的人轮流吃龙战；让主坦和近战换着吃，别让同一个人一直站最近或最远"
+                      }
+                    }
                   }
                 },
                 {
@@ -2610,7 +3891,15 @@
                       "飞太高会倒",
                       "拉下来也能救"
                     ],
-                    "notes": "天浮会随机托起一人，要治疗把他的吸收量奶爆；飞太高会倒，唐门子母飞爪可以拉下。"
+                    "notes": "天浮会随机托起一人，要治疗把他的吸收量奶爆；飞太高会倒，唐门子母飞爪可以拉下。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被点天浮的人会慢慢升空，治疗要尽快奶爆吸收量",
+                        "do": "飞得太高会直接倒；唐门子母飞爪可以把他拉下来，别只奶团血"
+                      }
+                    }
                   }
                 },
                 {
@@ -2633,7 +3922,30 @@
                       "打掉奶爆都有庇佑"
                     ],
                     "notes": "场地八个点随机出四个球：两绿一金一蓝。输出打金球，治疗奶爆蓝球；绿球快爆时六尺内的人靠近吃庇佑。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "金球",
+                            "to": "输出",
+                            "verb": "打掉"
+                          },
+                          {
+                            "from": "蓝球",
+                            "to": "治疗",
+                            "verb": "奶爆"
+                          },
+                          {
+                            "from": "绿球",
+                            "to": "附近最多十个人",
+                            "verb": "快爆时靠过去吃庇佑"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2654,7 +3966,30 @@
                       "金球撞了首领回血",
                       "蓝球撞了首领回蓝"
                     ],
-                    "notes": "没打掉的球会撞首领：绿球让全团掉血并中麻痹，金球给首领回血，蓝球吸蓝并给首领回蓝。"
+                    "notes": "没打掉的球会撞首领：绿球让全团掉血并中麻痹，金球给首领回血，蓝球吸蓝并给首领回蓝。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "绿球",
+                            "to": "全团",
+                            "verb": "撞首领时全团掉血并中麻痹"
+                          },
+                          {
+                            "from": "金球",
+                            "to": "首领",
+                            "verb": "撞上后回血"
+                          },
+                          {
+                            "from": "蓝球",
+                            "to": "首领",
+                            "verb": "吸走全团内力并给首领回蓝"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2675,7 +4010,15 @@
                       "杀球奶爆都有庇佑",
                       "血线别压太急"
                     ],
-                    "notes": "血量到八十五和七十附近会放突厥秘术·斩，全团大伤害；身上有庇佑才能顶住。"
+                    "notes": "血量到八十五和七十附近会放突厥秘术·斩，全团大伤害；身上有庇佑才能顶住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "血量到八十五和七十附近各放一次；身上有庇佑才顶得住"
+                      }
+                    }
                   }
                 },
                 {
@@ -2697,7 +4040,22 @@
                       "别大范围乱跑"
                     ],
                     "notes": "血量低于八十五后，龙战换成乾元·洄梦：朝随机一名玩家放扇形，各队散开、别重叠。",
-                    "angle": 30
+                    "angle": 30,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "阿史那从礼"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2718,7 +4076,19 @@
                       "不打的绿球撞完",
                       "不刷新新球再压七成"
                     ],
-                    "notes": "压七成前等不打的最后那颗绿球撞完，场上不再刷新新球，再进下一段。"
+                    "notes": "压七成前等不打的最后那颗绿球撞完，场上不再刷新新球，再进下一段。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "压到七成以下前，先看场上球的状态",
+                          "等最后一颗不打的绿球撞完",
+                          "确认场上不再刷新新球",
+                          "再压七成进下一段"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2745,7 +4115,17 @@
                       "减伤别省",
                       "换仇前看层数"
                     ],
-                    "notes": "进 P2 后主坦会叠毒溅，每层持续掉血；主坦减伤别省，治疗盯住，层数高了配合换仇。"
+                    "notes": "进 P2 后主坦会叠毒溅，每层持续掉血；主坦减伤别省，治疗盯住，层数高了配合换仇。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前主坦",
+                        "to": "接手的T",
+                        "trigger": "进 P2 后主坦叠毒溅，每层持续掉血；层数高了配合换仇，减伤别省，治疗盯住",
+                        "limit": "别让主坦顶到高层，换仇前先看层数"
+                      }
+                    }
                   }
                 },
                 {
@@ -2766,7 +4146,19 @@
                       "传给踩圈的治疗",
                       "带天怒的人不能倒"
                     ],
-                    "notes": "天怒会在人身上跳并加层，带的人不能倒；让带天怒的治疗踩空涟湮圈进内场再把层数带进去。"
+                    "notes": "天怒会在人身上跳并加层，带的人不能倒；让带天怒的治疗踩空涟湮圈进内场再把层数带进去。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "天怒在身上跳，每隔几秒换人并加一层；带天怒的人不能倒",
+                          "让带天怒的治疗踩空涟湮圈进内场",
+                          "外场驱散天怒会把层数传给圈里的人",
+                          "没圈的时候别乱驱散天怒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2788,7 +4180,25 @@
                       "全团集火打靛云"
                     ],
                     "notes": "天罚·洪流给五个人挂红雷，被点的叠在一起会出靛云；全团立刻集火打掉，拖久了自爆。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "叠点"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "被点的五个人",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2809,7 +4219,26 @@
                       "还会吃持续伤害",
                       "打掉靛云就解"
                     ],
-                    "notes": "靛云出后约十秒全团中流蓝，持续掉蓝又吃持续伤害；打掉靛云就解除并还蓝。"
+                    "notes": "靛云出后约十秒全团中流蓝，持续掉蓝又吃持续伤害；打掉靛云就解除并还蓝。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "靛云",
+                            "to": "全团",
+                            "verb": "约十秒后全团中流蓝，持续掉蓝又吃激流持续伤害"
+                          },
+                          {
+                            "from": "全团",
+                            "to": "靛云",
+                            "verb": "打掉靛云就驱散流蓝并还蓝",
+                            "after": "靛云是这一段的转火重点"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2831,7 +4260,19 @@
                       "不救会变回敌方"
                     ],
                     "notes": "集火把受蛊惑的天策士兵打到残血，它会变成绿名；治疗在限定时间内奶满才救下。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "帐篷里刷出受蛊惑的天策士兵，集火打到残血",
+                          "它会变绿名",
+                          "治疗在限定时间内把它奶满才救下",
+                          "没奶满会变回敌方；先集火一只，打稳定再换另一只"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2853,7 +4294,20 @@
                       "没人踩会团灭"
                     ],
                     "notes": "天罚激流之后场上出现绿色毒圈；安排带天怒的治疗踩进去，八秒后会被传进内场。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "绿圈"
+                        },
+                        "act": "enter",
+                        "who": "带天怒的治疗",
+                        "inside": "带天怒的治疗"
+                      }
+                    }
                   }
                 },
                 {
@@ -2874,7 +4328,18 @@
                       "天怒层数越高奶得越多",
                       "小七血蓝都奶满"
                     ],
-                    "notes": "治疗被传进内场后只对小七猛奶；天怒层数越高，她受到的疗伤越高。血蓝都奶满再出来。"
+                    "notes": "治疗被传进内场后只对小七猛奶；天怒层数越高，她受到的疗伤越高。血蓝都奶满再出来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被传进内场后只面对小七，拼命奶她",
+                          "身上天怒层数越高，小七受到的疗伤越高",
+                          "把小七的血蓝都奶满，再出来继续"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2896,7 +4361,21 @@
                       "被点的人别抱团"
                     ],
                     "notes": "天行漫随机点三个人，他们会挨天行云打并帮团队削首领的蓝；被点的各去一个点，别抱团。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "spreadOut",
+                      "facts": {
+                        "who": {
+                          "role": "group",
+                          "name": "被点的三个人",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2918,7 +4397,19 @@
                       "同色内外一起打"
                     ],
                     "notes": "天羽散刷出内外两圈三色球；人只能站两条线之间，等两圈靠近时把同色的内外两颗一起打掉或奶爆。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "天羽散读完后推开身边人，刷出内外两圈球，球连着线",
+                          "只能站在内外两圈的线之间，越线会被秒",
+                          "等内外两圈靠近，把同色的内外两颗一起打掉或奶爆",
+                          "再处理剩下的球"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2940,7 +4431,21 @@
                       "圈外会被天狼斩打"
                     ],
                     "notes": "四成触发天狼斩，小七出现开保护圈；全员站进圈里。压之前确认小七血蓝满、首领蓝量低。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stackGather",
+                      "facts": {
+                        "at": {
+                          "role": "point",
+                          "name": "小七"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全员"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2961,7 +4466,28 @@
                       "不烧会出天策士兵",
                       "四座都烧出圣狼灵"
                     ],
-                    "notes": "开打前可拿火把烧帐篷，烧得越多全程伤害越高；不烧则 P2 出受蛊惑的天策士兵，四座都烧则出圣狼灵。"
+                    "notes": "开打前可拿火把烧帐篷，烧得越多全程伤害越高；不烧则 P2 出受蛊惑的天策士兵，四座都烧则出圣狼灵。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "烧帐篷",
+                            "then": "烧得越多全程伤害越高"
+                          },
+                          {
+                            "when": "不烧帐篷",
+                            "then": "P2 会出受蛊惑的天策士兵"
+                          },
+                          {
+                            "when": "四座都烧",
+                            "then": "改成出圣狼灵"
+                          }
+                        ],
+                        "default": "开打前团队先定好烧几座，别开打以后再改"
+                      }
+                    }
                   }
                 }
               ]
@@ -3021,7 +4547,18 @@
                       "六只全清掉",
                       "清完再开首领"
                     ],
-                    "notes": "进本跟着马功把场中的六只小怪清完，再去开黑齿元佑。"
+                    "notes": "进本跟着马功把场中的六只小怪清完，再去开黑齿元佑。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进本跟着马功走，先把场中的六只小怪清掉",
+                          "六只全清掉，别留",
+                          "清完再开黑齿元佑，别带着小怪开首领"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3049,7 +4586,23 @@
                       "击杀会削首领层数"
                     ],
                     "notes": "P1 场地四方随机刷两只小怪直奔首领，走到身边就献祭；每击杀一只，首领层数就少一截。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "add",
+                          "name": "小怪",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -3071,7 +4624,23 @@
                       "旋风别卷人群"
                     ],
                     "notes": "卫士会盯人追打，副坦把它拉住带离人群；别让它献祭，否则首领加内功防御。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "黑齿卫士"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "副坦"
+                        },
+                        "dest": "open",
+                        "cause": "卫士盯人追打；副坦把它拉住带离人群，别让它献祭给首领加内功防御"
+                      }
+                    }
                   }
                 },
                 {
@@ -3093,7 +4662,25 @@
                       "别让它献祭"
                     ],
                     "notes": "祭司会给身边的小怪回血，读条还会打全团；坦克把它拉出人群，集火打掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "黑齿祭司",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "会给身边小怪回血，还会读条打全团；坦克把它拉出人群，别让它献祭"
+                      }
+                    }
                   }
                 },
                 {
@@ -3115,7 +4702,19 @@
                       "巫师别献祭"
                     ],
                     "notes": "巫师会随机点人脚下出绿圈，站进去会叠层；叠满降攻、降疗、降仇恨。出圈，集火打掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 },
                 {
@@ -3136,7 +4735,22 @@
                       "被点的出人群",
                       "别扫进大团"
                     ],
-                    "notes": "夺魄打击随机点人，近身时会变成扇形；被点的离开人群，坦克把面向带开。"
+                    "notes": "夺魄打击随机点人，近身时会变成扇形；被点的离开人群，坦克把面向带开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "黑齿元佑"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3165,7 +4779,19 @@
                       "奶满就去打首领"
                     ],
                     "notes": "P2 入口右边三个牢笼会出三个残血天策士兵，被首领牵着走；治疗奶满后他们会去帮打并消一层 buff。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进入 P2，入口右边的三个牢笼出三个残血天策士兵",
+                          "他们被首领牵着走；治疗提前站到牢笼边，把他们奶满",
+                          "奶满的士兵会跑去打首领，还会消掉首领一层 buff",
+                          "没奶住死了会变成鬼魅，追着治疗咬"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3186,7 +4812,18 @@
                       "内力空了才掉血",
                       "转火别停"
                     ],
-                    "notes": "黑齿元佑用海纳百川的内力挡伤害；攻击先打空它的内力，空了才会掉真正血量。"
+                    "notes": "黑齿元佑用海纳百川的内力挡伤害；攻击先打空它的内力，空了才会掉真正血量。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进 P2 后黑齿元佑身上有海纳百川",
+                          "攻击先打它的内力，内力打空之后才会掉真正血量",
+                          "内力空了就集火，别停手"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3214,7 +4851,28 @@
                       "两边没人会团灭"
                     ],
                     "notes": "首领读条五秒，左右出真圈和幻圈；站幻圈变鬼，站真圈变回人。两边都没人站会全团吃大伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "站进幻圈",
+                            "then": "读条结束变成鬼魅，用 QTE 一技能打怪"
+                          },
+                          {
+                            "when": "站进真圈",
+                            "then": "变回人"
+                          },
+                          {
+                            "when": "两边都没有人站",
+                            "then": "全团吃大量伤害"
+                          }
+                        ],
+                        "default": "变鬼组要提前站好，别等读条完了才动"
+                      }
+                    }
                   }
                 },
                 {
@@ -3236,7 +4894,25 @@
                       "打掉再回来"
                     ],
                     "notes": "鬼魅会追着治疗咬，普通攻击打不动；变鬼的玩家用 QTE 一技能撕裂点掉它们。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "鬼魅",
+                            "to": "治疗",
+                            "verb": "追着治疗咬"
+                          },
+                          {
+                            "from": "变鬼的玩家",
+                            "to": "鬼魅",
+                            "verb": "用 QTE 一技能撕裂打掉"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3257,7 +4933,19 @@
                       "下次进真圈变回",
                       "第二组接上"
                     ],
-                    "notes": "提前分两组，每组四人；第一组进幻圈变鬼，下一次读条进真圈变回来，第二组接上，如此轮换。"
+                    "notes": "提前分两组，每组四人；第一组进幻圈变鬼，下一次读条进真圈变回来，第二组接上，如此轮换。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "提前分两组，每组四个人",
+                          "第一组进幻圈变鬼",
+                          "下一次读条去真圈变回人",
+                          "第二组接着进幻圈，如此轮换"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3279,7 +4967,19 @@
                       "被点的远离，治疗看好"
                     ],
                     "notes": "第三轮亦幻亦真读条后约十秒，首领会瞬移到人群里随机点一人放黑齿折磨；被点的离开人群。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 },
                 {
@@ -3300,7 +5000,24 @@
                       "主T拉去另一边消层",
                       "别让它一直站同边"
                     ],
-                    "notes": "首领站在真半场叠真层，站在幻半场叠幻层；任意一种到二十五层会团灭，主坦要来回拉它消层。"
+                    "notes": "首领站在真半场叠真层，站在幻半场叠幻层；任意一种到二十五层会团灭，主坦要来回拉它消层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "真幻层数",
+                        "max": {
+                          "n": 25,
+                          "unit": "stacks"
+                        },
+                        "subject": {
+                          "role": "boss",
+                          "name": "黑齿元佑"
+                        },
+                        "onMax": "叠到二十五层会团灭",
+                        "action": "首领站哪边叠哪边；主坦把它从一边拉到另一边消层，别一直站同一边"
+                      }
+                    }
                   }
                 }
               ]
@@ -3348,7 +5065,23 @@
                       "献祭给防御或回血"
                     ],
                     "notes": "P1 首领有二十层御体，三十秒左右刷三只小怪；每杀一只消一层，小怪走进首领身边就献祭。",
-                    "count": 20
+                    "count": 20,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "御体",
+                        "max": {
+                          "n": 20,
+                          "unit": "stacks"
+                        },
+                        "subject": {
+                          "role": "boss",
+                          "name": "黑齿元佑"
+                        },
+                        "action": "每杀一只小怪少一层；小怪走进首领身边就献祭，先拦小怪别让任何一只走过去"
+                      }
+                    }
                   }
                 },
                 {
@@ -3370,7 +5103,18 @@
                       "破盾后集火秒掉"
                     ],
                     "notes": "坦克把卫士拉到首领面前，让夺魄打击的扇形扫掉它的聚魄；破盾后集火，别让它献祭。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "卫士身上有聚魄，不破打不动",
+                          "坦克把它拉到首领面前，让夺魄打击的扇形扫到它",
+                          "聚魄破掉后集火打掉，别让它献祭"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3392,7 +5136,19 @@
                       "优先打掉巫师"
                     ],
                     "notes": "巫师随机点人脚下出绿毒圈，站着每层掉血并叠噬皮；叠满变腐骨，攻击、治疗都被削。出圈集火杀掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 },
                 {
@@ -3414,7 +5170,25 @@
                       "献祭给首领回血"
                     ],
                     "notes": "祭司会给身边的小怪回血并打全团；坦克把它拉出人群，集火打掉，别让它献祭。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "黑齿祭司",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "会给身边小怪回血并打全团；坦克把它拉出人群，别让它跟其他小怪站一起"
+                      }
+                    }
                   }
                 },
                 {
@@ -3436,7 +5210,23 @@
                       "可以放掉不管"
                     ],
                     "notes": "暗影会追人打，层数高了在八尺内反弹伤害，击杀还会封内；一般放掉，八尺外输出。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "黑齿暗影"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "被追的人"
+                        },
+                        "dest": "open",
+                        "cause": "暗影追人打；层数到五层会在八尺内反弹伤害，击杀还会封内，一般放掉在八尺外输出"
+                      }
+                    }
                   }
                 },
                 {
@@ -3457,7 +5247,22 @@
                       "拉卫士来吃这一下",
                       "别让扇形扫大团"
                     ],
-                    "notes": "夺魄打击随机点人，五尺内会变成扇形；坦克把卫士拉来吃这一下破聚魄，别让扇形扫进大团。"
+                    "notes": "夺魄打击随机点人，五尺内会变成扇形；坦克把卫士拉来吃这一下破聚魄，别让扇形扫进大团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "黑齿元佑"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3485,7 +5290,19 @@
                       "首领半血再来一波"
                     ],
                     "notes": "P2 左右各三个牢笼出天策士兵，六治疗各奶一个；奶满会去消首领 buff，首领半血再来一波。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进入 P2，左右两边各三个牢笼出六个残血天策士兵",
+                          "六个治疗提前站到两边，各奶一个，尽量全奶满",
+                          "奶满的士兵会去消首领的 buff",
+                          "没奶住死了会变鬼魅；首领半血时会再刷一波"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3506,7 +5323,18 @@
                       "空了才掉血",
                       "转火别断"
                     ],
-                    "notes": "黑齿元佑用海纳百川的内力挡伤害；先打空它的内力，空了才会掉真正血量。"
+                    "notes": "黑齿元佑用海纳百川的内力挡伤害；先打空它的内力，空了才会掉真正血量。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "进 P2 后黑齿元佑有海纳百川，用内力挡伤害",
+                          "攻击先打空它的内力",
+                          "空了才会掉真正血量；全团集火，别断转火"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3528,7 +5356,28 @@
                       "两边没人会团灭"
                     ],
                     "notes": "首领读条五秒，左右出真圈和幻圈；站幻圈的人变鬼，两边都没人站会全团吃致命伤害。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "站进幻圈",
+                            "then": "读条结束变成鬼魅"
+                          },
+                          {
+                            "when": "站进真圈",
+                            "then": "变回人"
+                          },
+                          {
+                            "when": "两边都没人站",
+                            "then": "全团吃致命伤害"
+                          }
+                        ],
+                        "default": "变鬼组提前站好，别等读条完才动"
+                      }
+                    }
                   }
                 },
                 {
@@ -3549,7 +5398,19 @@
                       "真圈变回，下一组接上",
                       "变鬼有时间限制"
                     ],
-                    "notes": "提前分两组，每组四人；第一组进幻圈变鬼，跑到真圈那侧等，下一次读条进真圈变回，第二组接上。"
+                    "notes": "提前分两组，每组四人；第一组进幻圈变鬼，跑到真圈那侧等，下一次读条进真圈变回，第二组接上。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "提前分两组，每组四个人",
+                          "第一组进幻圈变鬼，跑到真圈那一侧等",
+                          "下一次读条进真圈变回人",
+                          "第二组同时接上，如此轮换；变鬼有时间限制"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3570,7 +5431,32 @@
                       "三技能还魂回蓝",
                       "四技能加速保命"
                     ],
-                    "notes": "鬼形态的 QTE 有四个技能：一撕裂打鬼魅和首领；二驱散帮队友驱噬魄；三还魂给队友回蓝；四加速自保。"
+                    "notes": "鬼形态的 QTE 有四个技能：一撕裂打鬼魅和首领；二驱散帮队友驱噬魄；三还魂给队友回蓝；四加速自保。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "一技能撕裂",
+                            "then": "对鬼魅或首领造成伤害，是清鬼魅的主力"
+                          },
+                          {
+                            "when": "二技能驱散",
+                            "then": "读条驱散队友身上的噬魄"
+                          },
+                          {
+                            "when": "三技能还魂",
+                            "then": "给队友回蓝"
+                          },
+                          {
+                            "when": "四技能加速",
+                            "then": "让自己跑快一点保命"
+                          }
+                        ],
+                        "default": "鬼魅只有鬼形态能打；其他三个技能都有冷却"
+                      }
+                    }
                   }
                 },
                 {
@@ -3592,7 +5478,28 @@
                       "浅色半场点噬魄"
                     ],
                     "notes": "变鬼的人站深色半场，过会儿首领脚下刷四只鬼魅；站浅色半场，首领会点四人噬魄抽蓝，蓝空会倒并刷鬼。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "变鬼的人站深色半场",
+                            "then": "过一会儿首领脚下刷四只鬼魅"
+                          },
+                          {
+                            "when": "变鬼的人站浅色半场",
+                            "then": "首领会点四个人挂噬魄，持续抽蓝"
+                          },
+                          {
+                            "when": "噬魄的人蓝空了",
+                            "then": "会倒并刷出鬼魅；让鬼形态用驱散或还魂帮他"
+                          }
+                        ],
+                        "default": "变鬼的人站到安排好的那一侧，别乱换半场"
+                      }
+                    }
                   }
                 },
                 {
@@ -3613,7 +5520,24 @@
                       "主T来回拉消层",
                       "第三轮前先换边"
                     ],
-                    "notes": "首领站哪边就叠哪边的层，任意一种到二十五层会团灭；主坦在两边来回带它消层。"
+                    "notes": "首领站哪边就叠哪边的层，任意一种到二十五层会团灭；主坦在两边来回带它消层。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "真幻层数",
+                        "max": {
+                          "n": 25,
+                          "unit": "stacks"
+                        },
+                        "subject": {
+                          "role": "boss",
+                          "name": "黑齿元佑"
+                        },
+                        "onMax": "到二十五层会团灭",
+                        "action": "首领站哪边叠哪种；主坦在两边来回拉它消层，第三轮亦幻亦真前先拉到真半场把真层消掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -3635,7 +5559,19 @@
                       "被点的离开大团"
                     ],
                     "notes": "第三轮亦幻亦真读条后约十秒，首领会瞬移到人群里随机点一人放黑齿折磨；被点的离开大团，治疗盯血。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -3694,7 +5630,18 @@
                       "两边出火焰",
                       "苏曼莎进战"
                     ],
-                    "notes": "对话李承恩开剧情，清小怪到两边出现火焰特效，苏曼莎才会进入战斗。"
+                    "notes": "对话李承恩开剧情，清小怪到两边出现火焰特效，苏曼莎才会进入战斗。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "对话李承恩开剧情，先清场上的小怪",
+                          "清到两边出现火焰特效，苏曼莎才会进战",
+                          "小怪别全清空，留一只控火箭雨"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3716,7 +5663,23 @@
                       "打掉再清别的"
                     ],
                     "notes": "断罪舞者会追着治疗打并封内；先控住，第一时间集火打掉，别让它贴到治疗。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "断罪舞者"
+                        },
+                        "target": {
+                          "role": "group",
+                          "name": "治疗"
+                        },
+                        "dest": "open",
+                        "cause": "会追着治疗打并封内；先控住，第一时间集火打掉"
+                      }
+                    }
                   }
                 },
                 {
@@ -3738,7 +5701,18 @@
                       "火箭雨前再打死"
                     ],
                     "notes": "狼牙巫医会给周围小怪回血。通常留着它，等火箭雨快到再打死，重置倒计时。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "狼牙巫医会站在原地给周围的小怪回血",
+                          "先留着它，别把最后一只小怪打掉",
+                          "等火箭雨快到了再打死，重置倒计时"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3759,7 +5733,18 @@
                       "弓手会远离一仇",
                       "别离开大团去追"
                     ],
-                    "notes": "其他小怪有的封内、有的伤害高；先处理会封内的，弓手自动远离一仇，别追。"
+                    "notes": "其他小怪有的封内、有的伤害高；先处理会封内的，弓手自动远离一仇，别追。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "先看有没有封内的怪，有的话先处理",
+                          "其他小怪有的伤害高，保治疗和读条职业",
+                          "弓手会自动远离一仇，别追着跑"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -3786,7 +5771,15 @@
                       "提前打掉最后一只小怪",
                       "别把倒计时拖爆"
                     ],
-                    "notes": "小怪刷新后九十秒苏曼莎会放火箭雨，对每个玩家造成可叠加的纵向伤害；提前打掉最后一只小怪。"
+                    "notes": "小怪刷新后九十秒苏曼莎会放火箭雨，对每个玩家造成可叠加的纵向伤害；提前打掉最后一只小怪。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "小怪刷新九十秒后放；倒计时剩三十秒左右提前打掉最后一只小怪"
+                      }
+                    }
                   }
                 },
                 {
@@ -3808,7 +5801,26 @@
                       "远程散开近战贴首领"
                     ],
                     "notes": "冰雨舞随机在五个人脚下出白圈，站圈里会叠减速，叠到五层直接秒；远程散开，近战贴着首领打。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -3830,7 +5842,23 @@
                       "贴太近会被封内"
                     ],
                     "notes": "苏曼莎会追一名玩家，被点的往她身边靠，但别贴到两尺内；太近会被小飞银针封内。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "苏曼莎"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "open",
+                        "cause": "全程追人；被点的带着走，别贴到两尺内，别把人带进大团"
+                      }
+                    }
                   }
                 }
               ]
@@ -3880,7 +5908,19 @@
                       "拖太久会放火箭雨"
                     ],
                     "notes": "小怪一波波刷，拖太久会放火箭雨；清完一波会刷新下一波，趁空档打苏曼莎。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "小怪一波波刷，里面有巫医、斥候、弓部、断罪舞者和刀锋、射手",
+                          "巫医先单点，断罪舞者先控住，精英斥候和弓部优先打掉",
+                          "小怪拖太久会触发火箭雨，对每个玩家造成可叠加伤害",
+                          "清完一波会刷新下一波，趁空档打苏曼莎"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -3901,7 +5941,25 @@
                       "别留它奶人"
                     ],
                     "notes": "狼牙巫医会给附近小怪回血，安排单体输出先点掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "狼牙巫医",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "会给附近的小怪回血，安排单体输出先点掉它"
+                      }
+                    }
                   }
                 },
                 {
@@ -3922,7 +5980,23 @@
                       "别让它贴到治疗"
                     ],
                     "notes": "断罪舞者优先追治疗，先控住再集火，别让它贴到治疗。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "断罪舞者"
+                        },
+                        "target": {
+                          "role": "group",
+                          "name": "治疗"
+                        },
+                        "dest": "open",
+                        "cause": "会优先追治疗；先控住，再集火打掉，别让它贴到治疗"
+                      }
+                    }
                   }
                 },
                 {
@@ -3943,7 +6017,25 @@
                       "优先集火这两个"
                     ],
                     "notes": "精英斥候和弓部伤害高，优先集火；出风舞时按对应顺序先清。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "狼牙精英斥候"
+                          },
+                          {
+                            "role": "add",
+                            "name": "精英弓部"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "两个都优先集火；精英斥候可被拉住，弓部能被控，出风舞时按对应顺序先清"
+                      }
+                    }
                   }
                 }
               ]
@@ -3971,7 +6063,23 @@
                       "别带进人群"
                     ],
                     "notes": "苏曼莎会点仇恨最低的玩家全程跟随；被点的把她往空处带，别贴到两尺内，也别带进人群。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "苏曼莎"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "dest": "open",
+                        "cause": "点仇恨最低的玩家全程跟随；被点的把她往空处带，别贴到两尺内，别带进人群"
+                      }
+                    }
                   }
                 },
                 {
@@ -3992,7 +6100,24 @@
                       "全团背对她输出",
                       "结束后立刻转回正面"
                     ],
-                    "notes": "苏曼莎每隔一段时间进入花前；期间面向她会被魅惑，全团背对她输出，结束后立刻转回正面。"
+                    "notes": "苏曼莎每隔一段时间进入花前；期间面向她会被魅惑，全团背对她输出，结束后立刻转回正面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "花前期间面向苏曼莎",
+                            "then": "会被魅惑，全团背对她输出"
+                          },
+                          {
+                            "when": "花前一结束",
+                            "then": "立刻转回正面，别转错"
+                          }
+                        ],
+                        "default": "期间可以顺手清小怪或打首领"
+                      }
+                    }
                   }
                 },
                 {
@@ -4014,7 +6139,26 @@
                       "远程散开近战贴首领"
                     ],
                     "notes": "冰雨舞随机在五个人脚下出白圈，站圈里会叠减速，叠到五层冻结；远程散开，近战贴首领打。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 },
                 {
@@ -4036,7 +6180,19 @@
                       "被点的跑起来别停"
                     ],
                     "notes": "站苏曼莎八尺外会被点有色花雨：先定身，随后她朝被注视的人读条，读完脚下出延迟伤害；被点的读条就跑。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "站在苏曼莎八尺外的人有可能会被点有色花雨",
+                          "先被定住几秒",
+                          "随后苏曼莎会朝被注视的人读条",
+                          "被点的人读条一开始就跑，别停；读完脚下出延迟伤害"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4057,7 +6213,26 @@
                       "看到扇形就侧移",
                       "被命中各带负面"
                     ],
-                    "notes": "苏曼莎蹲下可能放毒刃舞、千丝舞或断罪舞：正背两个方向会出扇形，千丝舞朝随机玩家射绿线，看到就侧移。"
+                    "notes": "苏曼莎蹲下可能放毒刃舞、千丝舞或断罪舞：正背两个方向会出扇形，千丝舞朝随机玩家射绿线，看到就侧移。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "苏曼莎"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          },
+                          {
+                            "facing": "back"
+                          }
+                        ],
+                        "timing": "simultaneous"
+                      }
+                    }
                   }
                 },
                 {
@@ -4079,7 +6254,32 @@
                       "终风先杀斥候",
                       "歌舞升平先控断罪舞者"
                     ],
-                    "notes": "苏曼莎放谷风、北风、终风或歌舞升平时，场上小怪会获得对应风舞效果；按风舞先清对应小怪。"
+                    "notes": "苏曼莎放谷风、北风、终风或歌舞升平时，场上小怪会获得对应风舞效果；按风舞先清对应小怪。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "谷风",
+                            "then": "斥候会放风牙，命中禁疗；先杀斥候"
+                          },
+                          {
+                            "when": "北风",
+                            "then": "弓部会放致命猎杀，命中禁疗；先杀弓部"
+                          },
+                          {
+                            "when": "终风",
+                            "then": "斥候会放牙风牙，穿透伤害容易秒人；先杀斥候"
+                          },
+                          {
+                            "when": "歌舞升平",
+                            "then": "断罪舞者会带反伤；先控住打掉"
+                          }
+                        ],
+                        "default": "看到风就先清对应的小怪"
+                      }
+                    }
                   }
                 }
               ]
@@ -4139,7 +6339,28 @@
                       "先到四成的会锁血",
                       "另一个没到会回满"
                     ],
-                    "notes": "令狐伤和苏曼莎同时在场，两个都要压到四成；任意一个先到会锁血，贴在一起也会回满。"
+                    "notes": "令狐伤和苏曼莎同时在场，两个都要压到四成；任意一个先到会锁血，贴在一起也会回满。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "任意一个先到四成",
+                            "then": "会锁血"
+                          },
+                          {
+                            "when": "过一段时间另一个还没到四成",
+                            "then": "它就回满"
+                          },
+                          {
+                            "when": "两只首领贴在一起",
+                            "then": "也会回满"
+                          }
+                        ],
+                        "default": "两个都要压到四成；别只压一个，别贴太近"
+                      }
+                    }
                   }
                 },
                 {
@@ -4161,7 +6382,19 @@
                       "提前打掉最后一只"
                     ],
                     "notes": "场上的小怪刷新后一百五十秒令狐伤放火箭雨；起手清小怪留一只，倒计时快到时打掉最后一只。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "场上的小怪刷新后一百五十秒，令狐伤会放火箭雨",
+                          "起手先清小怪，留一只控时间",
+                          "倒计时剩三十秒左右，把最后一只小怪打死",
+                          "小怪别全清光，留一只卡倒计时"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4182,7 +6415,25 @@
                       "两只距离拉开",
                       "别把首领拉到一起"
                     ],
-                    "notes": "令狐伤固定拉到右下，苏曼莎点名的人往左上带，两只首领之间拉开距离。"
+                    "notes": "令狐伤固定拉到右下，苏曼莎点名的人往左上带，两只首领之间拉开距离。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "令狐伤"
+                        },
+                        "groups": [
+                          {
+                            "role": "boss",
+                            "name": "苏曼莎",
+                            "at": "far"
+                          }
+                        ],
+                        "rule": "令狐伤固定拉到右下，主坦把他定住；苏曼莎点名的人往左上角带，两只拉开距离"
+                      }
+                    }
                   }
                 }
               ]
@@ -4209,7 +6460,19 @@
                       "画面变暗按两次 QTE",
                       "背对或按错会直接倒"
                     ],
-                    "notes": "令狐伤回楼梯点名，把被点的人抓到杨宁前，一秒后画面变暗进入两次 QTE；正面对楼梯，按对两次。"
+                    "notes": "令狐伤回楼梯点名，把被点的人抓到杨宁前，一秒后画面变暗进入两次 QTE；正面对楼梯，按对两次。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "令狐伤回到场地中间、楼梯处，随机点一名玩家",
+                          "被点的会位移到杨宁前面，一秒后画面变暗",
+                          "进入两次随机 QTE，按技能栏左下角亮起的键",
+                          "按对两次就过；全程正面对楼梯，背对或按错会直接倒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4231,7 +6494,19 @@
                       "人太少杨宁会倒"
                     ],
                     "notes": "令狐伤点杨宁时会冲过去放月下千乱，要两三个满血满蓝的人站进杨宁十尺内承伤；人太少杨宁会倒。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "满血满蓝的人"
+                        },
+                        "at": "杨宁十尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -4252,7 +6527,24 @@
                       "层数高了主副坦换仇",
                       "谷风五层出盘蛇气弹"
                     ],
-                    "notes": "无风时令狐伤盯第二仇恨，四尺内叠金蛇毒；谷风时叠到五层会放出盘蛇气弹飞向苏曼莎，让她反弹内功。"
+                    "notes": "无风时令狐伤盯第二仇恨，四尺内叠金蛇毒；谷风时叠到五层会放出盘蛇气弹飞向苏曼莎，让她反弹内功。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "无风时",
+                            "then": "盯第二仇恨，四尺内叠金蛇毒；层数高了主副坦换仇"
+                          },
+                          {
+                            "when": "谷风时叠到五层",
+                            "then": "在二仇脚下放盘蛇气弹，飞向苏曼莎并让她反弹内功"
+                          }
+                        ],
+                        "default": "无风时的毒还能靠跑、扶摇减缓；主副坦轮换仇恨消层"
+                      }
+                    }
                   }
                 },
                 {
@@ -4273,7 +6565,15 @@
                       "内功停手别打她",
                       "等反弹消了再转火"
                     ],
-                    "notes": "盘蛇气弹让苏曼莎获得反弹内功的增益；内功输出停手别打她，等反弹消了再转火。"
+                    "notes": "盘蛇气弹让苏曼莎获得反弹内功的增益；内功输出停手别打她，等反弹消了再转火。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "苏曼莎身上有内功反弹时，内功输出停手别打她",
+                        "do": "盘蛇气弹飞到苏曼莎身上会给她反弹内功；等反弹消失了再转火"
+                      }
+                    }
                   }
                 },
                 {
@@ -4294,7 +6594,26 @@
                       "慢了会出地龙剑吼",
                       "被点的被击飞"
                     ],
-                    "notes": "苏曼莎放歌舞升平后，令狐伤身上会挂可驱散的增益；立刻选中他驱散，慢了会出地龙剑吼。"
+                    "notes": "苏曼莎放歌舞升平后，令狐伤身上会挂可驱散的增益；立刻选中他驱散，慢了会出地龙剑吼。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "苏曼莎",
+                            "to": "令狐伤",
+                            "verb": "放歌舞升平，令狐伤身上挂可驱散的增益"
+                          },
+                          {
+                            "from": "有驱散技能的人",
+                            "to": "令狐伤",
+                            "verb": "第一时间选中他驱散",
+                            "after": "慢了会放出地龙剑吼"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4316,7 +6635,19 @@
                       "debuff 消失别停"
                     ],
                     "notes": "终风时令狐伤点名千切子寒光，被点的人带着 debuff 出人群沿场边一直走；debuff 消失时原地会炸。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "to": "edge",
+                        "via": "run"
+                      }
+                    }
                   }
                 },
                 {
@@ -4338,7 +6669,24 @@
                       "秘剑金蛇四道剑气往外冲"
                     ],
                     "notes": "无风时令狐伤会放白蛇吐信和秘剑·金蛇：白蛇追人碰到禁疗，挂扶摇跳开；秘剑·金蛇读条后四道剑气往外冲。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "白蛇吐信：白色蛇影追人",
+                            "then": "提前挂扶摇，被追的跳开；碰到会禁疗"
+                          },
+                          {
+                            "when": "秘剑·金蛇读条两秒",
+                            "then": "近战离开近战位，四道金蛇剑气往外冲"
+                          }
+                        ],
+                        "default": "剑气命中会击飞还带减益；别硬吃"
+                      }
+                    }
                   }
                 },
                 {
@@ -4360,7 +6708,23 @@
                       "被碰到会掉血又叠层"
                     ],
                     "notes": "北风冬湖时刷两道白龙剑走随机游走，碰到人连续掉血，碰到杨宁会让他重伤；大团远离杨宁。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "白龙剑走",
+                          "n": {
+                            "n": 2,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -4382,7 +6746,30 @@
                       "别站在剑影中间"
                     ],
                     "notes": "终风时令狐伤在随机三个玩家脚下落巨剑，三秒后剑下四尺范围造成大量伤害；看到就走。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -4409,7 +6796,18 @@
                       "少了她后面的干扰",
                       "最后收令狐伤"
                     ],
-                    "notes": "两个首领都到四成后，先集火苏曼莎减少干扰，回头再集火令狐伤收掉。"
+                    "notes": "两个首领都到四成后，先集火苏曼莎减少干扰，回头再集火令狐伤收掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "两个都到四成后，先集火苏曼莎",
+                          "苏曼莎一倒，就少了谷风和她的 QTE",
+                          "回头集火令狐伤，收掉这一场"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -4458,7 +6856,18 @@
                       "两只首领分开",
                       "有蓝远程离苏曼莎十五尺外"
                     ],
-                    "notes": "开场把令狐伤拉到右下，苏曼莎点名的人往左上带，两只首领分开；有蓝远程离苏曼莎十五尺外。"
+                    "notes": "开场把令狐伤拉到右下，苏曼莎点名的人往左上带，两只首领分开；有蓝远程离苏曼莎十五尺外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开场两个主坦把令狐伤拉到右下，固定住",
+                          "苏曼莎点名的人往左上角带，把她和令狐伤分开",
+                          "有蓝远程和治疗尽量离苏曼莎十五尺外，别被终风抽蓝"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4480,7 +6889,18 @@
                       "精英斥候和弓部优先",
                       "两分钟一轮"
                     ],
-                    "notes": "八人小怪组清左半场，右边留一只；集火顺序是巫医、精英斥候和弓部，两分钟一轮。"
+                    "notes": "八人小怪组清左半场，右边留一只；集火顺序是巫医、精英斥候和弓部，两分钟一轮。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "八人小怪组清左半场，右边留一只",
+                          "集火顺序：巫医先单点，精英斥候和弓部优先，其他小怪清掉",
+                          "小怪大约两分钟刷一轮，别拖到狂暴"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4501,7 +6921,15 @@
                       "提前打掉最后一只小怪",
                       "清完会重置倒计时"
                     ],
-                    "notes": "小怪刷新后一百五十秒令狐伤放火箭雨，全团吃可叠加伤害；提前打掉最后一只，小怪全清会重置倒计时。"
+                    "notes": "小怪刷新后一百五十秒令狐伤放火箭雨，全团吃可叠加伤害；提前打掉最后一只，小怪全清会重置倒计时。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "小怪刷新一百五十秒后放；倒计时剩三十秒左右打掉留的那只小怪"
+                      }
+                    }
                   }
                 }
               ]
@@ -4528,7 +6956,19 @@
                       "变暗后按两次 QTE",
                       "背对或按错会倒"
                     ],
-                    "notes": "令狐伤回楼梯点名，把被点的人抓到杨宁前，一秒后画面变暗进入两次 QTE；正面对楼梯，按对两次。"
+                    "notes": "令狐伤回楼梯点名，把被点的人抓到杨宁前，一秒后画面变暗进入两次 QTE；正面对楼梯，按对两次。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "令狐伤回到楼梯处，随机点一名玩家",
+                          "被点的会位移到杨宁前面，一秒后画面变暗",
+                          "进入两次随机 QTE，按技能栏亮起的键",
+                          "按对两次就过；正面对楼梯，背对或按错会直接倒"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4550,7 +6990,19 @@
                       "太多太少都不行"
                     ],
                     "notes": "点到杨宁时，令狐伤冲过去放月下千乱，需要满血满蓝的人进杨宁十尺内承伤；太少杨宁会倒，太多也团灭。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "满血满蓝的人"
+                        },
+                        "at": "杨宁十尺内"
+                      }
+                    }
                   }
                 },
                 {
@@ -4571,7 +7023,18 @@
                       "保持正面对令狐伤",
                       "别侧着身躲 QTE"
                     ],
-                    "notes": "花前约三十秒所有人背对苏曼莎，倒计时一结束立刻转向楼梯、正面对令狐伤，准备接他的点名。"
+                    "notes": "花前约三十秒所有人背对苏曼莎，倒计时一结束立刻转向楼梯、正面对令狐伤，准备接他的点名。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "苏曼莎花前 QTE 持续约三十秒，期间所有人背对苏曼莎",
+                          "倒计时一结束，立刻转向楼梯，正面对令狐伤",
+                          "转慢了被点到，就算背对也会直接倒"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -4598,7 +7061,24 @@
                       "层数高了主副坦换仇",
                       "谷风五层就出气弹"
                     ],
-                    "notes": "无风时令狐伤盯第二仇恨，四尺内叠金蛇毒；谷风时叠到五层放盘蛇气弹飞向苏曼莎，让她反弹内功。"
+                    "notes": "无风时令狐伤盯第二仇恨，四尺内叠金蛇毒；谷风时叠到五层放盘蛇气弹飞向苏曼莎，让她反弹内功。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "无风时",
+                            "then": "盯第二仇恨，四尺内叠金蛇毒；靠跑和扶摇能减缓，主副坦轮换仇消层"
+                          },
+                          {
+                            "when": "谷风时叠到五层",
+                            "then": "二仇脚下放盘蛇气弹飞向苏曼莎，让她获得内功反弹"
+                          }
+                        ],
+                        "default": "毒层数高了就换仇，别让一个人顶到倒"
+                      }
+                    }
                   }
                 },
                 {
@@ -4620,7 +7100,23 @@
                       "被追的跳开"
                     ],
                     "notes": "令狐伤血量低于九成后放白蛇吐信，蛇影场内快速追人；碰到会吃伤害并禁疗五秒，提前挂扶摇跳开。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "蛇影"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "被追的人"
+                        },
+                        "dest": "open",
+                        "cause": "白色蛇影场内快速追人；碰到吃伤害并禁疗五秒，提前挂扶摇跳开"
+                      }
+                    }
                   }
                 },
                 {
@@ -4642,7 +7138,22 @@
                       "看到读条就离开近战位"
                     ],
                     "notes": "令狐伤跳起读条两秒，朝四个方向放出金蛇剑气；命中会击飞并带减益，近战看到读条就退。",
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "令狐伤"
+                        },
+                        "shape": "rect",
+                        "n": {
+                          "n": 4,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4664,7 +7175,24 @@
                       "银狐七步碰到会减速"
                     ],
                     "notes": "四个分身：狼影豸突冲向被点名的人，路径经过杨宁会伤他；银狐七步走向被点名的人，碰到会减速。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "血量高于七成",
+                            "then": "四个分身狼影豸突冲向被点名的人，路径经过杨宁会伤到他"
+                          },
+                          {
+                            "when": "血量低于七成",
+                            "then": "分身银狐七步走向被点名的人，碰到会减速"
+                          }
+                        ],
+                        "default": "所有人看清分身位置，远程别站在杨宁背后这条线上"
+                      }
+                    }
                   }
                 },
                 {
@@ -4685,7 +7213,24 @@
                       "叠到五层放盘蛇气弹",
                       "苏曼莎获得内功反弹"
                     ],
-                    "notes": "谷风时金蛇剑意第七重对第二仇恨必中，叠到五层会在二仇脚下放盘蛇气弹飞向苏曼莎，让她反弹内功。"
+                    "notes": "谷风时金蛇剑意第七重对第二仇恨必中，叠到五层会在二仇脚下放盘蛇气弹飞向苏曼莎，让她反弹内功。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "金蛇毒",
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "subject": {
+                          "role": "player",
+                          "name": "第二仇恨"
+                        },
+                        "onMax": "叠到五层放盘蛇气弹",
+                        "action": "谷风时金蛇剑意第七重对第二仇恨必中；换仇要快，别让毒层数堆高"
+                      }
+                    }
                   }
                 },
                 {
@@ -4707,7 +7252,23 @@
                       "大团远离杨宁"
                     ],
                     "notes": "北风冬湖时白龙剑走会在场内来回弹，碰到人连续掉血、撞到杨宁会重伤；大团远离杨宁。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "白龙剑走",
+                          "n": {
+                            "n": 2,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -4729,7 +7290,30 @@
                       "别站在剑影里"
                     ],
                     "notes": "终风且血量高于七成时，令狐伤在五个人脚下落巨剑，三秒后剑下四尺造成大量穿透伤害；看到就走。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -4751,7 +7335,20 @@
                       "debuff 消失别停"
                     ],
                     "notes": "终风且血量低于七成时点千切子寒光，被点的人带 debuff 出人群沿场边一直走；debuff 消失时原地会结算。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "to": "designated",
+                        "destName": "杨宁背后的墙边",
+                        "via": "run"
+                      }
+                    }
                   }
                 },
                 {
@@ -4772,7 +7369,26 @@
                       "第一时间驱散他",
                       "慢了会出地龙剑吼"
                     ],
-                    "notes": "苏曼莎放歌舞升平后，令狐伤身上会挂可驱散增益；立刻驱散，慢了会出地龙剑吼和地颤。"
+                    "notes": "苏曼莎放歌舞升平后，令狐伤身上会挂可驱散增益；立刻驱散，慢了会出地龙剑吼和地颤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "苏曼莎",
+                            "to": "令狐伤",
+                            "verb": "放歌舞升平，令狐伤身上挂可驱散增益"
+                          },
+                          {
+                            "from": "会驱散的人",
+                            "to": "令狐伤",
+                            "verb": "第一时间选中他驱散",
+                            "after": "慢了会放地龙崛起和地颤"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -4793,7 +7409,23 @@
                       "十五尺外掉血上限",
                       "有蓝职业站外圈"
                     ],
-                    "notes": "终风时离苏曼莎十五尺内内力消耗提高，十五尺外气血上限会降；有蓝远程和治疗尽量站十五尺外。"
+                    "notes": "终风时离苏曼莎十五尺内内力消耗提高，十五尺外气血上限会降；有蓝远程和治疗尽量站十五尺外。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "苏曼莎"
+                        },
+                        "act": "leave",
+                        "who": "有蓝的远程和治疗",
+                        "r": {
+                          "n": 15,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -4820,7 +7452,18 @@
                       "少了花前和谷风的干扰",
                       "最后收令狐伤"
                     ],
-                    "notes": "两个首领都到四成后，先集火苏曼莎，少了花前和谷风的干扰，回头再集火令狐伤收掉。"
+                    "notes": "两个首领都到四成后，先集火苏曼莎，少了花前和谷风的干扰，回头再集火令狐伤收掉。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "两个都到四成后，先集火苏曼莎",
+                          "苏曼莎一倒，花前 QTE 和谷风就没了",
+                          "回头集火令狐伤，收掉这一场"
+                        ]
+                      }
+                    }
                   }
                 }
               ]

@@ -82,7 +82,17 @@
                     ],
                     "notes": "电刃是面前矩形；当前T身上电流到三四层就由副T接仇，别等五层。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "当前 T",
+                        "to": "副 T",
+                        "trigger": "当前 T 叠到 3 到 4 层电流就换仇",
+                        "limit": "五层电流直接重伤；看见双重电刃，当前 T 已有三层就换，四重电刃一层就换"
+                      }
+                    }
                   }
                 },
                 {
@@ -109,7 +119,21 @@
                       "别让首领面向扫球"
                     ],
                     "notes": "被点的远程按顺序到1到4号点落球；球与球之间留出距离，别让首领的电刃扫到球。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "spreadOut",
+                      "facts": {
+                        "who": {
+                          "role": "player",
+                          "name": "被点的远程"
+                        },
+                        "gap": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -133,7 +157,24 @@
                     ],
                     "notes": "淬电层数耗完、最后一刀劈完后再拉风旋；让风旋扫过雷球，最后由10号点坦克接回面向。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "风旋"
+                        },
+                        "target": {
+                          "role": "player",
+                          "name": "5号点坦克"
+                        },
+                        "dest": "designated",
+                        "destName": "残留雷球",
+                        "cause": "坦克带风旋扫雷球，10 号点接回面向"
+                      }
+                    }
                   }
                 },
                 {
@@ -157,7 +198,15 @@
                     ],
                     "notes": "雷元归枢会召回场上残留雷球，球没清完就是团灭；一直伤害能减伤，条读完的穿透伤害要求全团满血。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "持续 AOE 减伤，结算前满血"
+                      }
+                    }
                   }
                 },
                 {
@@ -183,7 +232,28 @@
                     ],
                     "notes": "顺时针回合的雷球绕场而来，全团跟着顺时针走；发完球后首领会把人往外推，这时要贴近首领顶住。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "首领顺时针依次发一圈雷球",
+                            "then": "全团提早到 5 号点右侧，顺着顺时针方向走，别碰到雷球"
+                          },
+                          {
+                            "when": "雷球发完后首领一直向外推人",
+                            "then": "马上靠近首领，按住 W 抵抗推力"
+                          },
+                          {
+                            "when": "被烫到",
+                            "then": "叠烧伤，全程不消，三层就重伤；阴 buff 和阳 buff 别撞在一起"
+                          }
+                        ],
+                        "default": "这时候不是离得越远越安全；推人开始后要贴回首领身边"
+                      }
+                    }
                   }
                 },
                 {
@@ -212,7 +282,27 @@
                       "别站两圈交叠"
                     ],
                     "notes": "踩圈拿同色buff和麻痹；同色可用QTE传功叠层，异色相撞会同时消掉buff并重伤交叠范围里的人。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "同色 buff 队友",
+                            "to": "已有同色 buff 的队友",
+                            "verb": "QTE 传功，两人层数相加",
+                            "after": "麻痹不增加；不能传给没 buff 的人"
+                          },
+                          {
+                            "from": "阴、阳异色",
+                            "to": "首领钢羽铁壁",
+                            "verb": "相撞消掉 buff，只在破盾时做",
+                            "after": "两人 buff 消失，交叠处重伤"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -239,7 +329,27 @@
                       "30秒易伤"
                     ],
                     "notes": "一阴一阳带着不低于1层的buff到首领身边相撞，消掉钢羽铁壁；破盾后30秒易伤。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "阴 buff 玩家",
+                            "to": "钢羽铁壁",
+                            "verb": "带最少 1 层阴 buff 撞首领",
+                            "after": "与阳 buff 玩家一起消掉 1 层盾"
+                          },
+                          {
+                            "from": "阳 buff 玩家",
+                            "to": "钢羽铁壁",
+                            "verb": "带最少 1 层阳 buff 撞首领",
+                            "after": "撞完 buff 清空，破盾后 30 秒易伤"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -269,7 +379,19 @@
                     ],
                     "notes": "逆时针回合先逆着雷球绕场；首领吸人后改为顺时针走开，吸球结束时扶摇起跳。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "第二次雷曜磁旋按逆时针发球：全团提早到 5 号点左侧，逆时针移动躲球",
+                          "首领读条吸人后，调头顺时针走，避开被吸回来的雷球",
+                          "吸球结束时挂扶摇跳起，躲开落地 AOE",
+                          "阳 buff 先去远处，阴 buff 留在大团，给移动的人让出位置"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -299,7 +421,19 @@
                       "刷新雷圈补到3层"
                     ],
                     "notes": "出2层盾时阴、阳两边各备最少4层，先用各带2层的两人破2层盾；两波之间刷新雷圈，下一组补到各3层后破3层盾。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领先开 2 层盾：阴、阳两边各备最少 4 层",
+                          "先用一阴一阳各带最少 2 层撞掉 2 层盾；撞完这两人 buff 清空",
+                          "两波盾之间刷新一组雷圈：下一组踩新圈，把阴、阳都补到最少 3 层",
+                          "再撞 3 层盾；破掉后首领掉 5% 气血，并进入 30 秒易伤"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -325,7 +459,19 @@
                       "看连击数认刀数"
                     ],
                     "notes": "被点的远程在14号点中间引导；带阳buff的玩家到鸟的路径上消掉阴盾。破盾后看连击数或中和电击次数，确认 Boss 还要劈几刀。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "被点的远程站到 14 号点中间引导方向",
+                          "提早安排一名带阳 buff 的玩家站在鸟的路径上，撞掉阴盾",
+                          "看破盾人右上角的连击数，或伤害统计里的中和电击次数，确认这一轮刀数",
+                          "坦克等首领把刀劈完，再把面向带回 5 号点引风"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -347,7 +493,28 @@
                       "打断读条"
                     ],
                     "notes": "衡鹊普攻会给当前一仇叠阴之刻印，可被奶妈驱散；被点扑咬的远程要队友打断。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "衡鹊普攻当前一仇",
+                            "then": "叠阴之刻印：奶妈及时驱散"
+                          },
+                          {
+                            "when": "衡鹊任意点名远程扑咬",
+                            "then": "看见读条就打断"
+                          },
+                          {
+                            "when": "带刻印的人被异属性鸟或首领打到",
+                            "then": "会直接重伤，坦克要留意鸟的攻击"
+                          }
+                        ],
+                        "default": "刻印能驱散，别把驱散技能全留给后面的磁雷聚合"
+                      }
+                    }
                   }
                 },
                 {
@@ -370,7 +537,15 @@
                     ],
                     "notes": "雷罗电网铺满地面，要扶摇起跳并用二段跳或小轻功续滞空，等地面伤害结束再落地。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读完电网起跳，二段跳滞空"
+                      }
+                    }
                   }
                 },
                 {
@@ -399,7 +574,23 @@
                     ],
                     "notes": "磁雷聚合·阳读条时，把压到一成血的阴鸟带到首领脚底击杀，用鸟的爆炸打断首领；鸟血高于一成时不吃控制。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "鲁念雪"
+                        },
+                        "by": {
+                          "role": "player",
+                          "name": "坦克"
+                        },
+                        "action": "interrupt",
+                        "requires": "先把阴属性衡鹊压到一成血，坦克带到首领脚底；读条开始后打死，用爆炸打断磁雷聚合"
+                      }
+                    }
                   }
                 },
                 {
@@ -426,7 +617,18 @@
                     ],
                     "notes": "四向连发时和首领保持十尺左右，左右横移躲球；发完球马上贴近中场，按住前进键抵抗外推。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领从四个方向轮流发球：和首领保持十尺左右距离，左右横移躲球",
+                          "发完球后首领会向外推人：马上靠近中场，按住 W 抵抗",
+                          "阴 buff 和阳 buff 分成两边半场躲，别撞在一起"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -454,7 +656,27 @@
                     ],
                     "notes": "一阴一阳各带最少4层buff到首领身边相撞，消掉4层钢羽铁壁；破盾后30秒易伤。",
                     "count": 2,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "阴 buff 玩家",
+                            "to": "钢羽铁壁",
+                            "verb": "带 4 层以上阴 buff 撞首领",
+                            "after": "与阳 buff 玩家一起消掉 4 层盾"
+                          },
+                          {
+                            "from": "阳 buff 玩家",
+                            "to": "钢羽铁壁",
+                            "verb": "带 4 层以上阳 buff 撞首领",
+                            "after": "破盾后掉 10% 气血，30 秒易伤"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -483,7 +705,36 @@
                       "刀数6至9"
                     ],
                     "notes": "两只鸟的盾色和名字不一定一致，提早在7号点安排两名阳buff、1号点安排两名阴buff；同色盾刀数相加，异色盾相减，结果在6到9刀。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "脚底是阳盾",
+                            "then": "安排两名阳 buff 玩家站 7 号点破盾"
+                          },
+                          {
+                            "when": "脚底是阴盾",
+                            "then": "安排两名阴 buff 玩家站 1 号点破盾"
+                          },
+                          {
+                            "when": "两只鸟同时碰到人",
+                            "then": "一起放范围伤害，团队减伤要交在这一下"
+                          },
+                          {
+                            "when": "阴鸟的读条",
+                            "then": "打断"
+                          },
+                          {
+                            "when": "阳鸟的读条",
+                            "then": "当前 T 开减伤"
+                          }
+                        ],
+                        "default": "按脚底颜色认盾，不按名字；同色盾刀数相加、异色盾相减，结果 6 到 9 刀"
+                      }
+                    }
                   }
                 }
               ]
@@ -513,7 +764,24 @@
                     ],
                     "notes": "双鸟阶段的地面电网照常用扶摇和小轻功躲；两只鸟还会放无视高度的矩形连线，人在空中也要横移避开。",
                     "count": 2,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "读到雷罗电网",
+                            "then": "全团挂扶摇起跳，用二段跳或小轻功留在空中躲地面电网"
+                          },
+                          {
+                            "when": "两只鸟放出矩形连线",
+                            "then": "矩形伤害不看高度，人在空中也要横移躲开"
+                          }
+                        ],
+                        "default": "没读条别提早跳；落地前看清地面电网消失"
+                      }
+                    }
                   }
                 },
                 {
@@ -539,7 +807,23 @@
                       "读条开始再打死"
                     ],
                     "notes": "两次磁雷聚合顺序任意；两只鸟都压到一成血，读到哪一种就把相反属性的鸟带到首领脚底打死，打断读条。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "鲁念雪"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "两只鸟都先压到一成血；阴鸟断阳读条，阳鸟断阴读条，读到哪种就带相反属性的鸟到首领脚底打死"
+                      }
+                    }
                   }
                 },
                 {
@@ -562,7 +846,15 @@
                     ],
                     "notes": "若放掉一跳磁雷聚合，雷元归枢时全团带易伤；这时先交减伤、无敌和护盾，并在条读完前满血。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "先交减伤，结算前抬满血"
+                      }
+                    }
                   }
                 },
                 {
@@ -585,7 +877,18 @@
                     ],
                     "notes": "四向吸回先和首领保持十尺左右横移躲球；读条吸人后往外走，吸球结束时扶摇起跳。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "发球阶段和首领保持十尺左右距离，左右横移躲球",
+                          "首领读条吸人后，全团往外走，避开被顺时针吸回去的雷球",
+                          "吸球结束时挂扶摇跳起；阴 buff 和阳 buff 分半场，别撞在一起"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -614,7 +917,19 @@
                     ],
                     "notes": "先一阴一阳各带最少5层破掉5层盾，再由下一组各带最少6层破掉6层盾；阴、阳两边都要备够11层可用层数。",
                     "count": 2,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "首领先开 5 层盾：一阴一阳各带最少 5 层先撞一次，撞完两人 buff 清空",
+                          "再开 6 层盾：换下一组一阴一阳各带最少 6 层",
+                          "阴、阳两边都要提早备够 11 层可用层数",
+                          "两次都破掉后首领掉 30% 气血并进入 30 秒易伤，是收尾窗口"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -691,7 +1006,21 @@
                     ],
                     "notes": "四把水枪共用同一个水池：除目标水枪外，其余水枪上的藤蔓都奶满，目标水枪的水柱才够长，能打到挡板。",
                     "count": 4,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "其余三把水枪的藤蔓",
+                            "to": "目标水枪",
+                            "verb": "全部奶满，水柱才够长",
+                            "after": "够长才能打到挡板，水柱击退，远离枪口"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -716,7 +1045,23 @@
                     ],
                     "notes": "维修机卒读清理时立刻打断；打断者会面对电磁迸射的面前矩形，要离大团、奶妈和场边远一点。",
                     "count": 4,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "维修机卒"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "指定打断手"
+                        },
+                        "action": "interrupt",
+                        "requires": "读到清理马上打断；打断后打断者远离大团、奶妈和场边，准备吃面前的电磁迸射矩形"
+                      }
+                    }
                   }
                 },
                 {
@@ -742,7 +1087,23 @@
                       "被推出区块会触发电磁震荡"
                     ],
                     "notes": "每个承伤圈最少五人，建议每点站六人；被击退后立刻按住方向键回到圈里，被推出区块会触发全团电磁震荡。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "除主坦外全团"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "承伤圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -771,7 +1132,28 @@
                     ],
                     "notes": "看首领颜色决定进出：蓝时蓝进红出，红时红进蓝出；同时出承伤时，先推拉再承伤，内侧被推的人站11.3到11.5尺。",
                     "count": 2,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "首领蓝色",
+                            "then": "蓝 buff 从内往外被推开，红 buff 从外往内被吸"
+                          },
+                          {
+                            "when": "首领红色",
+                            "then": "红 buff 从内往外被推开，蓝 buff 从外往内被吸"
+                          },
+                          {
+                            "when": "它和承伤同时出",
+                            "then": "先结算推拉，再结算承伤；内侧被推的人站离首领 11.3 到 11.5 尺"
+                          }
+                        ],
+                        "default": "同色相斥，异色相吸；被推的人站内圈，被拉的人站外侧，全团提早分好内外两组"
+                      }
+                    }
                   }
                 },
                 {
@@ -800,7 +1182,22 @@
                     ],
                     "notes": "被点的远程到1号点外侧、内圈之外抱团；坦克开减伤站到红色激光面前。挡线坦克会叠熔解，一个T别挡到12层。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "千机源枢"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -830,7 +1227,20 @@
                     ],
                     "notes": "四名远程把电涌圈放外侧场边；主坦把五道炽灼炎轨依次分开排在1号区块，不能重叠。跑火走内侧，电涌圈二段跳，炎轨用轻功越过。",
                     "count": 5,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 },
                 {
@@ -859,7 +1269,32 @@
                     ],
                     "notes": "先看喷火口是不是换位再决定全团站位；看旋转喷火往1号还是3号，就奶满另一边的藤蔓，用水柱截断喷火，然后全团去缺口侧。",
                     "count": 2,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "喷火口没换位置",
+                            "then": "全团去 4 号区块；换了就去 2 号区块"
+                          },
+                          {
+                            "when": "旋转喷火往 1 号喷",
+                            "then": "奶满 3 号水枪的藤蔓，用水柱截断"
+                          },
+                          {
+                            "when": "旋转喷火往 3 号喷",
+                            "then": "奶满 1 号水枪的藤蔓，用水柱截断"
+                          },
+                          {
+                            "when": "喷火停下后",
+                            "then": "全团靠近喷火那一侧的锈蚀缺口，准备输出"
+                          }
+                        ],
+                        "default": "1 号、3 号藤蔓先奶到九成半以上，等方向确定再收尾"
+                      }
+                    }
                   }
                 },
                 {
@@ -882,7 +1317,19 @@
                       "3、4再去同一位置"
                     ],
                     "notes": "天枢雷劫点名1到4号，按先1、2后3、4的顺序去2号和4号区块边缘结算，结算完马上离开。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "天枢雷劫点四名远程，依次标上 1、2、3、4 号",
+                          "1 号、2 号先去 2 号和 4 号区块的边缘，结算一过立刻离开",
+                          "等 1、2 号结算完，3 号、4 号再去 2 号和 4 号区块边缘结算",
+                          "被点的有易伤就开减伤或让坦克保一下；没被点的别跟进结算区"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -907,7 +1354,22 @@
                       "约20秒窗口"
                     ],
                     "notes": "旋转喷火被水柱截断后，锈蚀的缺口会冒出在喷火朝向那一侧，全团过去集火，大约有20秒输出时间。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "锈蚀的缺口"
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group",
+                          "name": "全团"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -943,7 +1405,24 @@
                     ],
                     "notes": "靠近旋钮进入交互，按住QTE1把墙挪开，QTE2退出；两个旋钮都没人按着，墙就会弹回。交互时会叠筋力衰减，要轮换。",
                     "count": 4,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "筋力衰减",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "onMax": "十层会倒",
+                        "action": "按住 QTE1 移墙，QTE2 退出；输出叠到九层左右就换手，下一棒提前到旋钮旁接替"
+                      }
+                    }
                   }
                 },
                 {
@@ -967,7 +1446,19 @@
                     ],
                     "notes": "天枢雷炮会定时朝主坦落大圈；主坦在同一区块内前后走位躲开，别跨区块，同区块的队友远离主坦。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "主坦"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 },
                 {
@@ -991,7 +1482,23 @@
                       "别提早站旋钮旁"
                     ],
                     "notes": "P2四周会刷新蕴雷机瓮，每队集火打掉；它会朝旋钮放电磁激荡，得打断。机瓮第二次读条时安排人开1号和3号墙。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "蕴雷机瓮"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "每队先集火打掉自己这边的机瓮；电磁激荡读条时打断，第二次读条安排人开 1 号和 3 号墙"
+                      }
+                    }
                   }
                 },
                 {
@@ -1016,7 +1523,19 @@
                     ],
                     "notes": "P2墙体挤进中心，四组退到四角，每组一坦一奶；天枢雷罚前拉开1号和3号墙让四组人躲到两侧，同侧另一组坦接住，结算后复位。",
                     "count": 4,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "P2 墙体挤进场地中心：四组人退到四个角的安全点，每组一坦一奶",
+                          "天枢雷罚前把 1 号、3 号墙拉开，四组人分别躲到墙后",
+                          "一组坦拉开后由同侧另一组坦接手按住，别让墙弹回",
+                          "结算结束再把墙复位；每队一到两名打断，保证机瓮的电磁激荡有人断"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1039,7 +1558,21 @@
                     ],
                     "notes": "P2的缺口会随主坦带面向转动。主坦把面向带到让缺口朝向大团的位置，大团跟缺口站；换墙前先停手等面向稳定。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "主坦面向",
+                            "to": "缺口",
+                            "verb": "转到哪，缺口就跟到哪",
+                            "after": "主坦带面向，缺口跟着转；大团站缺口侧"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1070,7 +1603,21 @@
                     ],
                     "notes": "跑火从2号区块起顺时针绕一圈半，开墙顺序1、4、3、2、1、4；每面墙三人接力，叠到五到六层就换，最后一棒提早到下一面墙。",
                     "count": 6,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "天枢雷罚结束后，全团从 2 号区块开始顺时针跑火一圈半，最后停在 3、4 号区块之间",
+                          "依次开墙：1、4、3、2、1、4",
+                          "每面墙安排三个人：第一个拉门，第二个在他叠到三层时进交互",
+                          "第一个叠到五到六层松手开走；第二个人看见前方接替的人进入交互再松手",
+                          "第三个人提早跑到下一面墙的旋钮旁拉住；宁可多叠一层也别让墙弹回",
+                          "扇形结算前全团贴紧墙面，等结算完再走"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1100,7 +1647,19 @@
                     ],
                     "notes": "卫戍机卒刷新前五秒先开2号和4号墙；选一人贴近机卒引着，等引怪人走出墙体范围再松墙把它射进缺口，然后开缺口墙吃易伤。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "卫戍机卒刷新前 5 秒，安排两组各两名输出分别打开 2 号、4 号墙；全员离机卒刷新的大红圈远一点",
+                          "选一名腿长的玩家在机卒冒出时贴近它引着，等引怪的人走出墙体范围再松墙，把机卒射进缺口",
+                          "松早打不中，松晚机卒跑了；引怪的人还在墙里就别松手",
+                          "机卒射出后立刻打开缺口位置的墙，给全团交增益，吃 30 秒易伤再打 30 秒稳定输出"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1131,7 +1690,32 @@
                     ],
                     "notes": "三块板中受击最少的显示蓝色，至多的显示红色；每次熔火禁域结算后，蓝板会和缺口换位，并重置板子耐久。",
                     "count": 3,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "挡板受击最少",
+                            "then": "显示蓝色"
+                          },
+                          {
+                            "when": "受击居中",
+                            "then": "显示黄色"
+                          },
+                          {
+                            "when": "受击至多",
+                            "then": "显示红色"
+                          },
+                          {
+                            "when": "每次扇形熔火禁域结算后",
+                            "then": "蓝色挡板与缺口换位，并重置板子耐久"
+                          }
+                        ],
+                        "default": "想控制下一轮缺口，就别打你想让它去的那块板子；主坦面向往哪转，缺口跟着转"
+                      }
+                    }
                   }
                 },
                 {
@@ -1158,7 +1742,19 @@
                     ],
                     "notes": "三次熔火禁域把可站区域越压越小，最后一次只留面前四分之一场地；扇形读条时停手站好，结算后再动。",
                     "count": 3,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "P3 开打后会有三次熔火禁域：每次扇形结算后，可站的安全点域越来越少",
+                          "最后一次只留面前四分之一的场地",
+                          "扇形读条时停手，先让主坦把面向带到指定方向，大团提早进安全点",
+                          "扇形读条时板子会连续换位，这段时间别打板子，等结算后再打"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1184,7 +1780,20 @@
                     ],
                     "notes": "照固定路线修板子：下P3先打缺口，扇形一后缺口在左，扇形二后缺口在右，扇形三后缺口回到面前；激光旋转时补打指挥点名的板子。",
                     "count": 3,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "下 P3 先打缺口；副坦打面前、背面和右侧的板子，把首轮缺口引到侧面",
+                          "头一次扇形后缺口在左侧：输出缺口；等激光旋转时打面前和背面两块板子",
+                          "第二次扇形后缺口在右侧：输出缺口；激光时打侧面和背面",
+                          "第三次扇形后缺口回到面前：全团专心输出缺口，准备收尾",
+                          "只打指挥点名的板子，打错一块下一轮缺口就跑偏"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -1209,7 +1818,26 @@
                     ],
                     "notes": "激光从四块空地中间开始旋转，经过板子时先触发换位AOE；等AOE过去再跳起来躲激光，并打转到面前的板子。",
                     "count": 4,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "雷光激流",
+                          "n": {
+                            "n": 1,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "point",
+                          "name": "四块空场地的中间"
+                        },
+                        "dir": "unspecified"
+                      }
+                    }
                   }
                 },
                 {
@@ -1234,7 +1862,22 @@
                     ],
                     "notes": "P3的电流脉冲会把被点的远程推到面向同侧区块外沿；被推点要在内圈外，两到三个坦克轮换挡焚火一线。",
                     "count": 1,
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "千机源枢"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1258,7 +1901,22 @@
                     ],
                     "notes": "P3的玄磁激振接承伤仍按P1处理：先看颜色判推拉，再进承伤圈；被推的人站在离首领11.3到11.5尺的位置。",
                     "count": 4,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group"
+                        },
+                        "perZoneMin": {
+                          "n": 5,
+                          "unit": "people"
+                        },
+                        "at": "承伤圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -1287,7 +1945,15 @@
                     ],
                     "notes": "环境AOE每3秒跳一次、每4次升一档，第五档最痛并一直到结束；减伤和盾留到第三波扇形后的红圈点名。",
                     "count": 1,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "每 3 秒一跳，第五档最痛"
+                      }
+                    }
                   }
                 },
                 {
@@ -1312,7 +1978,20 @@
                     ],
                     "notes": "终盘主坦把五道炽灼炎轨从中间往另一侧分开排，不能重叠；远程排完电涌圈就走，最后首领生成熔火禁域时继续输出。",
                     "count": 5,
-                    "angle": 360
+                    "angle": 360,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "mode": "sequential",
+                        "origin": "marked",
+                        "act": "avoid"
+                      }
+                    }
                   }
                 }
               ]

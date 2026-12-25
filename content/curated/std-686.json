@@ -83,7 +83,42 @@
                       "扇形范围"
                     ],
                     "notes": "面前扇形结束后，首领还会朝背后再劈一扇。被点的近战先穿到背后，再穿回另一侧。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "back",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -108,7 +143,30 @@
                       "矩形范围",
                       "安全点"
                     ],
-                    "notes": "一条 8 尺宽、40 尺长的矩形从首领面向直伸出去。被挑飞的主T往两边横移，落地前二段跳。"
+                    "notes": "一条 8 尺宽、40 尺长的矩形从首领面向直伸出去。被挑飞的主T往两边横移，落地前二段跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 8,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 40,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -140,7 +198,15 @@
                       "别贪这一刀"
                     ],
                     "notes": "飞刃会点输出心法，蓄力三秒后炸。被点的只要停掉读条和引导，就不会吃到增伤。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被飞刃暗袭点名的两名输出先停手",
+                        "do": "停掉读条或引导，等飞刃落下再起技能；没被点的正常输出"
+                      }
+                    }
                   }
                 }
               ]
@@ -192,7 +258,42 @@
                       "扇形范围"
                     ],
                     "notes": "面前扇形结束后，首领还会朝背后再劈一扇。被点的近战先穿到背后，再穿回另一侧。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "back",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -217,7 +318,30 @@
                       "矩形范围",
                       "安全点"
                     ],
-                    "notes": "一条 8 尺宽、40 尺长的矩形从首领面向直伸出去。被挑飞的主T往两边横移，落地前二段跳。"
+                    "notes": "一条 8 尺宽、40 尺长的矩形从首领面向直伸出去。被挑飞的主T往两边横移，落地前二段跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 8,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 40,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -245,7 +369,30 @@
                       "安全点"
                     ],
                     "notes": "骆耀阳瞬移到被点的奶妈身后，朝她的面向劈出 120° 扇形。奶妈背对大团，出扇形后向侧面平移。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -277,7 +424,15 @@
                       "读完再继续"
                     ],
                     "notes": "飞刃会点四名输出，蓄力三秒。被点的停掉读条或引导就能少吃一段伤害。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被飞刃暗袭点名的四名输出先停手",
+                        "do": "停掉读条或引导，等飞刃落下再起技能；没被点的正常输出"
+                      }
+                    }
                   }
                 }
               ]
@@ -330,7 +485,42 @@
                       "扇形范围"
                     ],
                     "notes": "面前扇形结束后，首领还会朝背后再劈一扇。被点的近战先穿到背后，再穿回另一侧。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          },
+                          {
+                            "facing": "back",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 25,
+                              "unit": "ft"
+                            }
+                          }
+                        ],
+                        "timing": "sequential"
+                      }
+                    }
                   }
                 },
                 {
@@ -355,7 +545,30 @@
                       "矩形范围",
                       "安全点"
                     ],
-                    "notes": "一条 8 尺宽、40 尺长的矩形从首领面向直伸出去。被挑飞的主T往两边横移，落地前二段跳。"
+                    "notes": "一条 8 尺宽、40 尺长的矩形从首领面向直伸出去。被挑飞的主T往两边横移，落地前二段跳。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 8,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 40,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -383,7 +596,30 @@
                       "安全点"
                     ],
                     "notes": "骆耀阳瞬移到被点的奶妈身后，朝她的面向劈出 120° 扇形。奶妈背对大团，出扇形后向侧面平移。",
-                    "angle": 120
+                    "angle": 120,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 120,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 8,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -409,7 +645,15 @@
                       "六人被点"
                     ],
                     "notes": "英雄档点六名输出，蓄力三秒。被点者读条被打中会额外给首领叠行刑准备。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被飞刃暗袭点名的六名输出先停手",
+                        "do": "停掉读条或引导，飞刃落下再起技能；命中读条会叠伤痕并给首领加行刑准备"
+                      }
+                    }
                   }
                 }
               ]
@@ -441,7 +685,28 @@
                       "叠到三层",
                       "触发三刀六洞"
                     ],
-                    "notes": "被横断前后、斩雪、风卷残雪打中，或飞刃落下时还在读条，都会给首领叠一层行刑准备，三层开刑。"
+                    "notes": "被横断前后、斩雪、风卷残雪打中，或飞刃落下时还在读条，都会给首领叠一层行刑准备，三层开刑。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "行刑准备",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "三刀六洞",
+                        "action": "被横断前后、斩雪或风卷残雪打中，或飞刃落下时还在读条，都会给首领叠一层；别让首领攒满三层",
+                        "subject": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -466,7 +731,27 @@
                       "主T开减伤",
                       "别硬叠两层"
                     ],
-                    "notes": "断魂刀对当前一仇连砍五次，每刀叠加可驱散的雪谷真气。治疗每刀后驱散，主T开好减伤。"
+                    "notes": "断魂刀对当前一仇连砍五次，每刀叠加可驱散的雪谷真气。治疗每刀后驱散，主T开好减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "雪谷真气",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 2,
+                          "unit": "stacks"
+                        },
+                        "action": "治疗逐层驱散；主T从第二刀起开好减伤，别让主T带两层再接下一刀",
+                        "subject": {
+                          "role": "player",
+                          "name": "主T"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -493,7 +778,23 @@
                       "打断第一刀",
                       "三刀连劈"
                     ],
-                    "notes": "三刀依次为刺腰、穿胸、灌脑，三刀都能打断。优先断第一刀；灌脑会直接让目标没法复活。"
+                    "notes": "三刀依次为刺腰、穿胸、灌脑，三刀都能打断。优先断第一刀；灌脑会直接让目标没法复活。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "骆耀阳"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "行刑准备到三层后；优先断第一刀，第一刀没断就盯第三刀"
+                      }
+                    }
                   }
                 }
               ]
@@ -563,7 +864,30 @@
                       "扇形范围"
                     ],
                     "notes": "韦柔丝盯住被点的近战，蓄力四秒后朝他的方向劈出 30 尺长、90° 的扇形。被点者把扇形带离大团，读完回背后。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "韦柔丝"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -590,7 +914,32 @@
                       "近战穿背"
                     ],
                     "notes": "韦柔丝向前转身，同时在离她最远的玩家背后放出血影。两处都朝各自面向劈出 180° 扇形，近战和主T穿到另一侧。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "主T和近战被点名",
+                            "then": "穿到首领背后那一侧，躲开韦柔丝朝前劈出的 180° 扇形"
+                          },
+                          {
+                            "when": "最远的人被点名",
+                            "then": "站远并背对大团，让血影那一处 180° 扇形朝空场"
+                          },
+                          {
+                            "when": "扇形结束后",
+                            "then": "主T再穿回，把首领面向带回来"
+                          },
+                          {
+                            "when": "其余人",
+                            "then": "别站在两个扇形里；被扫到会击飞并挂流血"
+                          }
+                        ],
+                        "default": "韦柔丝与最远处血影同时各劈一处 180° 扇形"
+                      }
+                    }
                   }
                 }
               ]
@@ -622,7 +971,15 @@
                       "其余人远离"
                     ],
                     "notes": "条读完后只对当前一仇打出一次伤害。主T留在原位开减伤，其余人不用帮忙。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "狂龙怒吼只打当前一仇",
+                        "do": "主T留在原位开减伤硬吃，其余人远离首领面前"
+                      }
+                    }
                   }
                 }
               ]
@@ -674,7 +1031,30 @@
                       "扇形范围"
                     ],
                     "notes": "韦柔丝盯住被点的近战，蓄力四秒后朝他的方向劈出 30 尺长、90° 的扇形。被点者把扇形带离大团，读完回背后。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "韦柔丝"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -701,7 +1081,32 @@
                       "近战穿背"
                     ],
                     "notes": "韦柔丝向前转身，同时在离她最远的玩家背后放出血影。两处都朝各自面向劈出 180° 扇形，近战和主T穿到另一侧。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "主T和近战被点名",
+                            "then": "穿到首领背后那一侧，躲开韦柔丝朝前劈出的 180° 扇形"
+                          },
+                          {
+                            "when": "最远的人被点名",
+                            "then": "站远并背对大团，让血影那一处 180° 扇形朝空场"
+                          },
+                          {
+                            "when": "扇形结束后",
+                            "then": "主T再穿回，把首领面向带回来"
+                          },
+                          {
+                            "when": "其余人",
+                            "then": "别站在两个扇形里；被扫到会击飞并挂流血"
+                          }
+                        ],
+                        "default": "韦柔丝与最远处血影同时各劈一处 180° 扇形"
+                      }
+                    }
                   }
                 },
                 {
@@ -728,7 +1133,17 @@
                       "其余人远离"
                     ],
                     "notes": "读条时副T打强仇，让带震撼的主T退到安全位置；技能结束后再换回来。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "主T",
+                        "to": "副T",
+                        "trigger": "狂龙怒吼读条时，副T打强仇接成当前一仇",
+                        "limit": "技能读完主T再打强仇接回；带震撼的人别被普攻扫到"
+                      }
+                    }
                   }
                 },
                 {
@@ -753,7 +1168,24 @@
                       "普攻也会回蓝",
                       "满100会团灭"
                     ],
-                    "notes": "韦柔丝初始带着 20% 内力。葬魂血爪、血龙甩尾和普攻命中玩家都会回内力，满 100 就放大招。"
+                    "notes": "韦柔丝初始带着 20% 内力。葬魂血爪、血龙甩尾和普攻命中玩家都会回内力，满 100 就放大招。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "内力",
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "龙象般若功·狂",
+                        "action": "葬魂血爪、血龙甩尾和普攻命中都会回内力，满 100 就放出龙象般若功·狂；别让她打中人",
+                        "subject": {
+                          "role": "boss",
+                          "name": "韦柔丝"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -788,7 +1220,23 @@
                       "大团抱团减伤"
                     ],
                     "notes": "引气阶段全团每秒掉血，龙象气形会追离首领最近的人。被追的人沿外场绕圈，大团在标记点抱团减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "龙象气形"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被追的人"
+                        },
+                        "dest": "edge",
+                        "cause": "龙象气形追离首领最近的人；被追的人沿外场绕圈"
+                      }
+                    }
                   }
                 }
               ]
@@ -841,7 +1289,30 @@
                       "扇形范围"
                     ],
                     "notes": "韦柔丝盯住被点的近战，蓄力四秒后朝他的方向劈出 30 尺长、90° 的扇形。被点者把扇形带离大团，读完回背后。",
-                    "angle": 90
+                    "angle": 90,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "韦柔丝"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 90,
+                              "unit": "deg"
+                            },
+                            "r": {
+                              "n": 30,
+                              "unit": "ft"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -868,7 +1339,32 @@
                       "近战穿背"
                     ],
                     "notes": "韦柔丝向前转身，同时在离她最远的玩家背后放出血影。两处都朝各自面向劈出 180° 扇形，近战和主T穿到另一侧。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "主T和近战被点名",
+                            "then": "穿到首领背后那一侧，躲开韦柔丝朝前劈出的 180° 扇形"
+                          },
+                          {
+                            "when": "最远的人被点名",
+                            "then": "站远并背对大团，让血影那一处 180° 扇形朝空场"
+                          },
+                          {
+                            "when": "扇形结束后",
+                            "then": "主T再穿回，把首领面向带回来"
+                          },
+                          {
+                            "when": "其余人",
+                            "then": "别站在两个扇形里；被扫到会击飞并挂流血"
+                          }
+                        ],
+                        "default": "韦柔丝与最远处血影同时各劈一处 180° 扇形"
+                      }
+                    }
                   }
                 },
                 {
@@ -895,7 +1391,17 @@
                       "其余人远离"
                     ],
                     "notes": "读条时副T打强仇，让带震撼的主T退到安全位置；技能结束后再换回来。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "tankSwap",
+                      "facts": {
+                        "from": "主T",
+                        "to": "副T",
+                        "trigger": "狂龙怒吼读条时，副T打强仇接成当前一仇",
+                        "limit": "技能读完主T再打强仇接回；带震撼的人别被普攻扫到"
+                      }
+                    }
                   }
                 }
               ]
@@ -929,7 +1435,32 @@
                       "打对颜色",
                       "20秒后转色"
                     ],
-                    "notes": "红球只有外功打得动，蓝球只有内功打得动；打错会给球回血。二十秒后颜色互换，全团跟着换边。"
+                    "notes": "红球只有外功打得动，蓝球只有内功打得动；打错会给球回血。二十秒后颜色互换，全团跟着换边。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "红球",
+                            "then": "内功停手，只让外功打；打错伤害会让球回血"
+                          },
+                          {
+                            "when": "蓝球",
+                            "then": "外功停手，只让内功打"
+                          },
+                          {
+                            "when": "20 秒后转色",
+                            "then": "马上换人输出；转色前提醒全团停手换边"
+                          },
+                          {
+                            "when": "首领出球时无敌",
+                            "then": "别把爆发交给她，球打掉再回去打首领"
+                          }
+                        ],
+                        "default": "75% 起手是红球，转蓝；25% 起手是蓝球，转红"
+                      }
+                    }
                   }
                 },
                 {
@@ -954,7 +1485,24 @@
                       "普攻也会回蓝",
                       "满100会团灭"
                     ],
-                    "notes": "韦柔丝初始带着 20% 内力。葬魂血爪、血龙甩尾和普攻命中玩家都会回内力，满 100 就放大招。"
+                    "notes": "韦柔丝初始带着 20% 内力。葬魂血爪、血龙甩尾和普攻命中玩家都会回内力，满 100 就放大招。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "内力",
+                        "max": {
+                          "n": 100,
+                          "unit": "stacks"
+                        },
+                        "onMax": "龙象般若功·狂",
+                        "action": "葬魂血爪、血龙甩尾和普攻命中都会回内力，满 100 就团灭；别让她打中人",
+                        "subject": {
+                          "role": "boss",
+                          "name": "韦柔丝"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -983,7 +1531,23 @@
                       "大团抱团减伤"
                     ],
                     "notes": "引气阶段全团每秒掉血，龙象气形会追离首领最近的人。被追的人沿外场绕圈，大团在标记点抱团减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "龙象气形"
+                        },
+                        "target": {
+                          "role": "marked",
+                          "name": "被追的人"
+                        },
+                        "dest": "edge",
+                        "cause": "龙象气形追离首领最近的人；被追的人沿外场绕圈"
+                      }
+                    }
                   }
                 }
               ]
@@ -1050,7 +1614,26 @@
                       "靠近撞碎",
                       "漏球会增伤"
                     ],
-                    "notes": "宋泉回到场中间，场边分三波出冰晶球朝她移动。站在球路上靠近到两尺内把球撞碎，漏掉的球会让她叠冰晶。"
+                    "notes": "宋泉回到场中间，场边分三波出冰晶球朝她移动。站在球路上靠近到两尺内把球撞碎，漏掉的球会让她叠冰晶。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "冰晶球",
+                          "n": {
+                            "n": 6,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group"
+                        },
+                        "at": "edge"
+                      }
+                    }
                   }
                 }
               ]
@@ -1083,7 +1666,25 @@
                       "大团集火"
                     ],
                     "notes": "场边冒出冰晶花，宋泉同时盯住最近的人。大团先打花，主T贴住首领；花被打空会读条复活。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "冰晶花",
+                            "n": {
+                              "n": 1,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "花在场时宋泉减伤很高，大团先转火冰晶花；花被打空会读条复活，所有花倒地读条才会停"
+                      }
+                    }
                   }
                 },
                 {
@@ -1108,7 +1709,21 @@
                       "矩形范围",
                       "安全点"
                     ],
-                    "notes": "宋泉朝被点者的方向连放三段矩形，每段都会重新锁定方向。被点者起跳、二段跳加迎风回浪，把三段都躲在空中。"
+                    "notes": "宋泉朝被点者的方向连放三段矩形，每段都会重新锁定方向。被点者起跳、二段跳加迎风回浪，把三段都躲在空中。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "宋泉每次点名连放 3 条矩形，共点 3 人。",
+                          "被点凝冰立刻起跳，空中二段跳接迎风回浪：三段矩形都躲在空中，被点的要滞空。",
+                          "每段矩形紧跟着上一段，每段都会重新锁定方向。",
+                          "被点的倒地时，矩形会转给另一名玩家。",
+                          "其余人看见点名就离开被点者的正前方，别贴着他站。",
+                          "矩形打中会叠寒气；层数高了下一招就能带走你。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1158,7 +1773,26 @@
                       "靠近撞碎",
                       "漏球会增伤"
                     ],
-                    "notes": "宋泉回到场中间，场边分三波出冰晶球朝她移动。站在球路上靠近到两尺内把球撞碎，漏掉的球会让她叠冰晶。"
+                    "notes": "宋泉回到场中间，场边分三波出冰晶球朝她移动。站在球路上靠近到两尺内把球撞碎，漏掉的球会让她叠冰晶。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "冰晶球",
+                          "n": {
+                            "n": 9,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group"
+                        },
+                        "at": "edge"
+                      }
+                    }
                   }
                 },
                 {
@@ -1185,7 +1819,23 @@
                       "别接下一次冰伤"
                     ],
                     "notes": "寒气每层减速 30%，并让人多受 20% 阴性伤害。层数高了，下一招冰伤就更容易带走人。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "寒气",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 5,
+                          "unit": "stacks"
+                        },
+                        "action": "能躲就躲，别让寒气叠高；治疗看被挂多层的人，下一轮冰伤前抬好血线"
+                      }
+                    }
                   }
                 }
               ]
@@ -1218,7 +1868,25 @@
                       "大团集火"
                     ],
                     "notes": "场边三个点各出一朵冰晶花。团长分组转火，主T贴住首领；花被打空会读条复活。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "冰晶花",
+                            "n": {
+                              "n": 3,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "花在场时宋泉减伤很高，大团先转火冰晶花；花被打空会读条复活，所有花倒地读条才会停"
+                      }
+                    }
                   }
                 },
                 {
@@ -1243,7 +1911,21 @@
                       "矩形范围",
                       "安全点"
                     ],
-                    "notes": "宋泉朝被点者的方向连放三段矩形，每段都会重新锁定方向。被点者起跳、二段跳加迎风回浪，把三段都躲在空中。"
+                    "notes": "宋泉朝被点者的方向连放三段矩形，每段都会重新锁定方向。被点者起跳、二段跳加迎风回浪，把三段都躲在空中。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "宋泉每次点名连放 3 条矩形，共点 3 人。",
+                          "被点凝冰立刻起跳，空中二段跳接迎风回浪：三段矩形都躲在空中，被点的要滞空。",
+                          "每段矩形紧跟着上一段，每段都会重新锁定方向。",
+                          "被点的倒地时，矩形会转给另一名玩家。",
+                          "其余人看见点名就离开被点者的正前方，别贴着他站。",
+                          "矩形打中会叠寒气；层数高了下一招就能带走你。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1295,7 +1977,26 @@
                       "靠近撞碎",
                       "漏球会增伤"
                     ],
-                    "notes": "宋泉回到场中间，场边分三波出冰晶球朝她移动。站在球路上靠近到两尺内把球撞碎，漏掉的球会让她叠冰晶。"
+                    "notes": "宋泉回到场中间，场边分三波出冰晶球朝她移动。站在球路上靠近到两尺内把球撞碎，漏掉的球会让她叠冰晶。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "冰晶球",
+                          "n": {
+                            "n": 12,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "break",
+                        "by": {
+                          "role": "group"
+                        },
+                        "at": "edge"
+                      }
+                    }
                   },
                   "one": "十二颗冰晶球飞来，每人只撞一颗别叠寒气"
                 },
@@ -1322,7 +2023,24 @@
                       "冻结结束会重伤"
                     ],
                     "notes": "英雄档里寒气叠到两层就转成冻结，一秒后吃到致命伤害。每个人至多只能带一层。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "寒气",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 2,
+                          "unit": "stacks"
+                        },
+                        "onMax": "冻结",
+                        "action": "每个人把寒气控制在一层；已有一层的人离开冰伤路线，别再撞球或站矩形里"
+                      }
+                    }
                   }
                 }
               ]
@@ -1355,7 +2073,25 @@
                       "大团集火"
                     ],
                     "notes": "场边四个点各出一朵冰晶花。分四组同时打，主T贴住首领；花倒地后会读条复活。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "冰晶花",
+                            "n": {
+                              "n": 4,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "花在场时宋泉减伤很高，大团先转火冰晶花；花被打空会读条复活，所有花倒地读条才会停"
+                      }
+                    }
                   }
                 },
                 {
@@ -1380,7 +2116,21 @@
                       "矩形范围",
                       "安全点"
                     ],
-                    "notes": "宋泉朝被点者的方向连放三段矩形，每段都会重新锁定方向。被点者起跳、二段跳加迎风回浪，把三段都躲在空中。"
+                    "notes": "宋泉朝被点者的方向连放三段矩形，每段都会重新锁定方向。被点者起跳、二段跳加迎风回浪，把三段都躲在空中。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "宋泉每次点名连放 3 条矩形，共点 3 人。",
+                          "被点凝冰立刻起跳，空中二段跳接迎风回浪：三段矩形都躲在空中，被点的要滞空。",
+                          "每段矩形紧跟着上一段，每段都会重新锁定方向。",
+                          "被点的倒地时，矩形会转给另一名玩家。",
+                          "其余人看见点名就离开被点者的正前方，别贴着他站。",
+                          "矩形打中会叠寒气；层数高了下一招就能带走你。"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1413,7 +2163,25 @@
                       "按顺序破盾"
                     ],
                     "notes": "场边五个固定点各落一个水分身。先安排五个人贴住并破盾，盾破后再用舞蛇把它们冻住。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "水分身",
+                            "n": {
+                              "n": 5,
+                              "unit": "adds"
+                            }
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "先安排五个人贴住分身并破盾；盾破后用舞蛇的矩形把分身冻住，再靠近接击飞"
+                      }
+                    }
                   }
                 },
                 {
@@ -1441,7 +2209,26 @@
                       "舞蛇引分身"
                     ],
                     "notes": "三把阵剑立在场边，全部打掉才能解除勾阵。勾阵期间宋泉拿到寒域减伤，阵内一直掉血。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "阵剑",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "verb": "destroy",
+                        "by": {
+                          "role": "group"
+                        },
+                        "at": "edge"
+                      }
+                    }
                   }
                 },
                 {
@@ -1466,7 +2253,37 @@
                       "矩形范围",
                       "安全点"
                     ],
-                    "notes": "舞蛇朝被点者方向放出一条矩形。把矩形引到已经破盾的水分身上，被命中的无盾分身会被冻住。"
+                    "notes": "舞蛇朝被点者方向放出一条矩形。把矩形引到已经破盾的水分身上，被命中的无盾分身会被冻住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "宋泉"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 6,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1492,7 +2309,21 @@
                       "朝阵剑方向",
                       "撞碎阵剑"
                     ],
-                    "notes": "走到冻住的水分身身边会冒出击飞技能。沿自己与分身的连线把它踹向阵剑，撞上就能击碎阵剑。"
+                    "notes": "走到冻住的水分身身边会冒出击飞技能。沿自己与分身的连线把它踹向阵剑，撞上就能击碎阵剑。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "被冻水分身"
+                        },
+                        "verb": "push",
+                        "by": {
+                          "role": "player"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1561,7 +2392,27 @@
                       "其余人远离"
                     ],
                     "notes": "伍靖远朝当前一仇挥出 60° 扇形拳。负责承伤的一组站进扇形里分担，人越多伤害越低；没人分担就会追加全场伤害。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "cone",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 3,
+                          "unit": "people"
+                        },
+                        "at": "面前"
+                      }
+                    }
                   }
                 },
                 {
@@ -1588,7 +2439,27 @@
                       "别空圈"
                     ],
                     "notes": "主T被击飞到二十尺外的落点，黄圈冒出后要有人进去分担。二组提早靠近落点，主T自己也算一个。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "二组"
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 3,
+                          "unit": "people"
+                        },
+                        "at": "主T落点"
+                      }
+                    }
                   }
                 }
               ]
@@ -1619,7 +2490,23 @@
                       "看见就走",
                       "别贪读条"
                     ],
-                    "notes": "落石会在多个固定位置按顺序砸下，红圈冒出后短暂延迟才结算。看见红圈就离开，别站在落点里读条。"
+                    "notes": "落石会在多个固定位置按顺序砸下，红圈冒出后短暂延迟才结算。看见红圈就离开，别站在落点里读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "落石落点"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1645,7 +2532,19 @@
                       "其余人躲远"
                     ],
                     "notes": "第一段打首领脚底六尺，第二段跃向最远玩家并打十五尺范围。工具人在远处引第二段，其余人离两处都远一点。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "伍靖远蓄力后先炸自身周围六尺圈，近战先撤出脚底",
+                          "工具人提早站到最远，其余人别靠近落点",
+                          "首领跳到最远玩家位置，落地再炸十五尺圈",
+                          "被分到拉远的人也要离开落点，别把大招带回大团"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1699,7 +2598,31 @@
                       "其余人远离"
                     ],
                     "notes": "伍靖远朝当前一仇挥出 60° 扇形拳。负责承伤的一组站进扇形里分担，人越多伤害越低；没人分担就会追加全场伤害。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "cone",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 6,
+                          "unit": "people"
+                        },
+                        "at": "面前"
+                      }
+                    }
                   },
                   "one": "面前扇形拳，六人组进圈分担"
                 },
@@ -1727,7 +2650,31 @@
                       "别空圈"
                     ],
                     "notes": "主T被击飞到二十尺外的落点，黄圈冒出后要有人进去分担。二组提早靠近落点，主T自己也算一个。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "二组",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 6,
+                          "unit": "people"
+                        },
+                        "at": "主T落点"
+                      }
+                    }
                   }
                 },
                 {
@@ -1752,7 +2699,23 @@
                       "看见就走",
                       "别贪读条"
                     ],
-                    "notes": "落石会在多个固定位置按顺序砸下，红圈冒出后短暂延迟才结算。看见红圈就离开，别站在落点里读条。"
+                    "notes": "落石会在多个固定位置按顺序砸下，红圈冒出后短暂延迟才结算。看见红圈就离开，别站在落点里读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "落石落点"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1785,7 +2748,24 @@
                       "没被点的留中间"
                     ],
                     "notes": "爆裂弩箭点五名输出，五秒后在每人脚底三尺范围爆炸。被点者先出大团，其余人留在承伤位置。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1812,7 +2792,31 @@
                       "别空圈"
                     ],
                     "notes": "摔碑掌把主T摔到首领背后的落点，落点黄圈要承伤组进去分担；落点空着会团灭。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 6,
+                          "unit": "people"
+                        },
+                        "at": "首领背后"
+                      }
+                    }
                   }
                 },
                 {
@@ -1838,7 +2842,19 @@
                       "其余人躲远"
                     ],
                     "notes": "第一段打首领脚底六尺，第二段跃向最远玩家并打十五尺范围。工具人在远处引第二段，其余人离两处都远一点。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "伍靖远蓄力后先炸自身周围六尺圈，近战先撤出脚底",
+                          "工具人提早站到最远，其余人别靠近落点",
+                          "首领跳到最远玩家位置，落地再炸十五尺圈",
+                          "被分到拉远的人也要离开落点，别把大招带回大团"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1892,7 +2908,31 @@
                       "其余人远离"
                     ],
                     "notes": "伍靖远朝当前一仇挥出 60° 扇形拳。负责承伤的一组站进扇形里分担，人越多伤害越低；没人分担就会追加全场伤害。",
-                    "angle": 60
+                    "angle": 60,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "cone",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 6,
+                          "unit": "people"
+                        },
+                        "at": "面前"
+                      }
+                    }
                   },
                   "one": "面前扇形拳，六人组进圈分担"
                 },
@@ -1920,7 +2960,31 @@
                       "别空圈"
                     ],
                     "notes": "主T被击飞到二十尺外的落点，黄圈冒出后要有人进去分担。二组提早靠近落点，主T自己也算一个。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "二组",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 6,
+                          "unit": "people"
+                        },
+                        "at": "主T落点"
+                      }
+                    }
                   }
                 },
                 {
@@ -1947,7 +3011,31 @@
                       "别空圈"
                     ],
                     "notes": "摔碑掌把主T摔到首领背后的落点，落点黄圈要承伤组进去分担；落点空着会团灭。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "circle",
+                        "who": {
+                          "role": "group",
+                          "name": "承伤组",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "zones": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "perZoneMin": {
+                          "n": 6,
+                          "unit": "people"
+                        },
+                        "at": "首领背后"
+                      }
+                    }
                   }
                 },
                 {
@@ -1974,7 +3062,24 @@
                       "没被点的留中间"
                     ],
                     "notes": "爆裂弩箭点五名输出，五秒后在每人脚底三尺范围爆炸。被点者先出大团，其余人留在承伤位置。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "markedSpread",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "r": {
+                          "n": 3,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -1999,7 +3104,23 @@
                       "看见就走",
                       "别贪读条"
                     ],
-                    "notes": "落石会在多个固定位置按顺序砸下，红圈冒出后短暂延迟才结算。看见红圈就离开，别站在落点里读条。"
+                    "notes": "落石会在多个固定位置按顺序砸下，红圈冒出后短暂延迟才结算。看见红圈就离开，别站在落点里读条。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "落石落点"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 4,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2025,7 +3146,19 @@
                       "其余人躲远"
                     ],
                     "notes": "第一段打首领脚底六尺，第二段跃向最远玩家并打十五尺范围。工具人在远处引第二段，其余人离两处都远一点。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "伍靖远蓄力后先炸自身周围六尺圈，近战先撤出脚底",
+                          "工具人提早站到最远，其余人别靠近落点",
+                          "首领跳到最远玩家位置，落地再炸十五尺圈",
+                          "被分到拉远的人也要离开落点，别把大招带回大团"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2057,7 +3190,20 @@
                       "地裂永久留场",
                       "后绕着走"
                     ],
-                    "notes": "伍靖远蓄力九秒后砸向全场，并在原地留下一直到战斗结束的地裂。全团先撤出红圈，后把首领带开，别踩地裂。"
+                    "notes": "伍靖远蓄力九秒后砸向全场，并在原地留下一直到战斗结束的地裂。全团先撤出红圈，后把首领带开，别踩地裂。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "persistentPools",
+                      "facts": {
+                        "pools": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "mode": "persistent",
+                        "origin": "boss",
+                        "act": "tankKite"
+                      }
+                    }
                   }
                 }
               ]
@@ -2088,7 +3234,23 @@
                       "被点者出大团",
                       "读完回承伤位"
                     ],
-                    "notes": "破军之势头一次叠两层，第二次四层，第三次六层。每打一拳都会带一次爆裂弩箭，被点的五个人先出大团。"
+                    "notes": "破军之势头一次叠两层，第二次四层，第三次六层。每打一拳都会带一次爆裂弩箭，被点的五个人先出大团。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "破军之势",
+                        "max": {
+                          "n": 6,
+                          "unit": "stacks"
+                        },
+                        "action": "第一次两层、第二次四层、第三次六层，层数打完才停；每一拳都带爆裂弩箭，被点五人先出大团，爆炸完回承伤组",
+                        "subject": {
+                          "role": "boss",
+                          "name": "伍靖远"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2119,7 +3281,19 @@
                       "路径边缘",
                       "安全点"
                     ],
-                    "notes": "场地上会冒出一条金线，标出伍靖远将要冲撞的路径。金线两侧才是安全点，冲撞期间还会穿插落石和狂风卷叶。"
+                    "notes": "场地上会冒出一条金线，标出伍靖远将要冲撞的路径。金线两侧才是安全点，冲撞期间还会穿插落石和狂风卷叶。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "boss",
+                          "name": "伍靖远"
+                        },
+                        "follow": "none",
+                        "route": "straight"
+                      }
+                    }
                   }
                 }
               ]
@@ -2187,7 +3361,33 @@
                       "安全点"
                     ],
                     "notes": "苏什点名两名远程，各自脚底朝面向冲出一条 4 尺宽、60 尺长的矩形。被点者散向场外，让长条指向空地。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 2,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2213,7 +3413,15 @@
                       "最后半秒",
                       "躲开缴械"
                     ],
-                    "notes": "沙影钩点名一人，蓄力四秒后跳到身边打一下并尝试缴械。在命中的最后半秒后跳或聂云，能躲过缴械。"
+                    "notes": "沙影钩点名一人，蓄力四秒后跳到身边打一下并尝试缴械。在命中的最后半秒后跳或聂云，能躲过缴械。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被沙影钩点中，在命中的最后半秒后跳或聂云",
+                        "do": "先撤出大团；命中时处在位移过程中就不会被缴械"
+                      }
+                    }
                   }
                 }
               ]
@@ -2244,7 +3452,38 @@
                       "被点的奶妈",
                       "安全点"
                     ],
-                    "notes": "苏什优先点奶妈，朝她的方向放出 20 尺宽的长条，连续两次。奶妈先靠近首领，再穿到背后把长条带到空场。"
+                    "notes": "苏什优先点奶妈，朝她的方向放出 20 尺宽的长条，连续两次。奶妈先靠近首领，再穿到背后把长条带到空场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "苏什"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的奶妈",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2272,7 +3511,22 @@
                       "起跳或后跳"
                     ],
                     "notes": "苏什优先点奶妈，蓄力后跳到她的位置，五尺范围打出伤害并把附近的人击退。被点的把落点带出大团，其余人起跳或后跳。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的奶妈"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2324,7 +3578,19 @@
                       "沙丘上种红柳",
                       "骆驼会停下吃"
                     ],
-                    "notes": "场边三棵成熟红柳能取种子。带着种子走到沙丘上使用，种出红柳；骆驼经过会停下来吃，吃完再继续绕场。"
+                    "notes": "场边三棵成熟红柳能取种子。带着种子走到沙丘上使用，种出红柳；骆驼经过会停下来吃，吃完再继续绕场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开怪先安排人打掉捆骆驼的树，骆驼才会开始绕场",
+                          "沿场边三棵成熟红柳取种子，走到想留骆驼的沙丘上使用，种成红柳",
+                          "骆驼经过会停下吃红柳，吃完再继续绕场",
+                          "别让苏什靠近骆驼，把首领带离它"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2350,7 +3616,25 @@
                       "红柳引它停",
                       "别让苏什靠近"
                     ],
-                    "notes": "打掉树桩后骆驼开始顺时针绕场。沙丘上的红柳能让它停下吃；苏什靠近会把它吓跑，黑沙暴前要让它站在正确位置。"
+                    "notes": "打掉树桩后骆驼开始顺时针绕场。沙丘上的红柳能让它停下吃；苏什靠近会把它吓跑，黑沙暴前要让它站在正确位置。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "add",
+                          "name": "骆驼",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "center": {
+                          "role": "point"
+                        },
+                        "dir": "cw"
+                      }
+                    }
                   }
                 },
                 {
@@ -2376,7 +3660,20 @@
                       "骆驼蹲下",
                       "黄圈躲风"
                     ],
-                    "notes": "黑沙暴有八个可能的风向。在上风口沙丘种红柳留住骆驼，风来时骆驼蹲下，全团站到下风侧的黄圈里才不被吹走。"
+                    "notes": "黑沙暴有八个可能的风向。在上风口沙丘种红柳留住骆驼，风来时骆驼蹲下，全团站到下风侧的黄圈里才不被吹走。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "黄圈"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "骆驼下风侧的黄圈"
+                      }
+                    }
                   }
                 }
               ]
@@ -2408,7 +3705,33 @@
                       "安全点"
                     ],
                     "notes": "苏什点名五名远程，各自朝面向冲出一条 4 尺宽、60 尺长的矩形。被点者散向场外，别把长条排进大团。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 5,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2434,7 +3757,15 @@
                       "最后半秒",
                       "躲开缴械"
                     ],
-                    "notes": "沙影钩点名一人，蓄力四秒后跳到身边打一下并尝试缴械。在命中的最后半秒后跳或聂云，能躲过缴械。"
+                    "notes": "沙影钩点名一人，蓄力四秒后跳到身边打一下并尝试缴械。在命中的最后半秒后跳或聂云，能躲过缴械。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被沙影钩点中，在命中的最后半秒后跳或聂云",
+                        "do": "先撤出大团；命中时处在位移过程中就不会被缴械"
+                      }
+                    }
                   }
                 }
               ]
@@ -2467,7 +3798,29 @@
                       "其余人让开"
                     ],
                     "notes": "苏什点三名玩家，各拉一条从首领到玩家的直线，蓄力六秒后打出沙弹。被点者散开，别让线穿过队友。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "苏什"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 3,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2493,7 +3846,15 @@
                       "抱团减伤"
                     ],
                     "notes": "苏什蓄力四秒后引导六秒，一直对全场打出五次伤害。全团抱团开减伤，治疗连续抬血；种红柳的人原地硬吃。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读完条后五连全场，每 1.5 秒一次，共 5 次"
+                      }
+                    }
                   }
                 },
                 {
@@ -2518,7 +3879,38 @@
                       "被点的奶妈",
                       "安全点"
                     ],
-                    "notes": "苏什优先点奶妈，朝她的方向放出 20 尺宽的长条，连续两次。奶妈先靠近首领，再穿到背后把长条带到空场。"
+                    "notes": "苏什优先点奶妈，朝她的方向放出 20 尺宽的长条，连续两次。奶妈先靠近首领，再穿到背后把长条带到空场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "苏什"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的奶妈",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2546,7 +3938,22 @@
                       "起跳或后跳"
                     ],
                     "notes": "苏什优先点奶妈，蓄力后跳到她的位置，五尺范围打出伤害并把附近的人击退。被点的把落点带出大团，其余人起跳或后跳。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的奶妈"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2598,7 +4005,19 @@
                       "沙丘上种红柳",
                       "骆驼会停下吃"
                     ],
-                    "notes": "场边三棵成熟红柳能取种子。带着种子走到沙丘上使用，种出红柳；骆驼经过会停下来吃，吃完再继续绕场。"
+                    "notes": "场边三棵成熟红柳能取种子。带着种子走到沙丘上使用，种出红柳；骆驼经过会停下来吃，吃完再继续绕场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开怪先安排人打掉捆骆驼的树，骆驼才会开始绕场",
+                          "沿场边三棵成熟红柳取种子，走到想留骆驼的沙丘上使用，种成红柳",
+                          "骆驼经过会停下吃红柳，吃完再继续绕场",
+                          "别让苏什靠近骆驼，把首领带离它"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2624,7 +4043,25 @@
                       "红柳引它停",
                       "别让苏什靠近"
                     ],
-                    "notes": "打掉树桩后骆驼开始顺时针绕场。沙丘上的红柳能让它停下吃；苏什靠近会把它吓跑，黑沙暴前要让它站在正确位置。"
+                    "notes": "打掉树桩后骆驼开始顺时针绕场。沙丘上的红柳能让它停下吃；苏什靠近会把它吓跑，黑沙暴前要让它站在正确位置。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "add",
+                          "name": "骆驼",
+                          "n": {
+                            "n": 2,
+                            "unit": "adds"
+                          }
+                        },
+                        "center": {
+                          "role": "point"
+                        },
+                        "dir": "cw"
+                      }
+                    }
                   }
                 },
                 {
@@ -2650,7 +4087,20 @@
                       "骆驼蹲下",
                       "黄圈躲风"
                     ],
-                    "notes": "黑沙暴有八个可能的风向。在上风口沙丘种红柳留住骆驼，风来时骆驼蹲下，全团站到下风侧的黄圈里才不被吹走。"
+                    "notes": "黑沙暴有八个可能的风向。在上风口沙丘种红柳留住骆驼，风来时骆驼蹲下，全团站到下风侧的黄圈里才不被吹走。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "黄圈"
+                        },
+                        "act": "enter",
+                        "who": "all",
+                        "inside": "骆驼下风侧的黄圈"
+                      }
+                    }
                   }
                 }
               ]
@@ -2683,7 +4133,19 @@
                       "沙丘十尺",
                       "找空隙站"
                     ],
-                    "notes": "苏什回到中场蓄力五秒，同时炸自己周围十五尺和每个沙丘周围十尺。站到圈与圈之间的空隙；场地没沙丘时会补一个。"
+                    "notes": "苏什回到中场蓄力五秒，同时炸自己周围十五尺和每个沙丘周围十尺。站到圈与圈之间的空隙；场地没沙丘时会补一个。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "苏什回到场中间蓄力五秒",
+                          "同时炸自己周围十五尺和每座沙丘周围十尺",
+                          "站到圈与圈之间的空隙，别贴着沙丘也别站中间",
+                          "场地没沙丘时会补一个，走位要算上新的沙丘"
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -2711,7 +4173,30 @@
                       "别碰流沙"
                     ],
                     "notes": "飞沙瀑每轮点三名玩家，脚底延迟后落沙炸六尺；被炸中会失明。队友靠近两尺按 QTE 可解除失明，没种红柳的沙丘会变成流沙。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2737,7 +4222,38 @@
                       "被点的奶妈",
                       "安全点"
                     ],
-                    "notes": "苏什优先点奶妈，朝她的方向放出 20 尺宽的长条，连续两次。奶妈先靠近首领，再穿到背后把长条带到空场。"
+                    "notes": "苏什优先点奶妈，朝她的方向放出 20 尺宽的长条，连续两次。奶妈先靠近首领，再穿到背后把长条带到空场。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "苏什"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 20,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "name": "被点的奶妈",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2770,7 +4286,19 @@
                       "其余人远离"
                     ],
                     "notes": "苏什连放平沙肘、扬沙膝、沉沙肘，每招都打当前一仇并挂损伤。三个T按顺序接仇，每人只接一招。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "苏什连放三招，每招都打当前一仇：平沙肘击退、扬沙膝击飞、沉沙肘击倒",
+                          "一仇吃第一招，二仇接第二招，三仇接第三招",
+                          "每个T只吃一招，同一个T不能连吃两招",
+                          "其余人远离苏什面前；被击倒或击飞时，治疗别追进面前"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -2802,7 +4330,33 @@
                       "安全点"
                     ],
                     "notes": "苏什点名八名远程，各自朝面向冲出一条 4 尺宽、60 尺长的矩形。被点者散向场外，尽量让长条朝空场。",
-                    "count": 8
+                    "count": 8,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "marked",
+                          "n": {
+                            "n": 8,
+                            "unit": "people"
+                          }
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 8,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 4,
+                          "unit": "ft"
+                        },
+                        "l": {
+                          "n": 60,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2828,7 +4382,15 @@
                       "最后半秒",
                       "躲开缴械"
                     ],
-                    "notes": "沙影钩点名一人，蓄力四秒后跳到身边打一下并尝试缴械。在命中的最后半秒后跳或聂云，能躲过缴械。"
+                    "notes": "沙影钩点名一人，蓄力四秒后跳到身边打一下并尝试缴械。在命中的最后半秒后跳或聂云，能躲过缴械。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "被沙影钩点中，在命中的最后半秒后跳或聂云",
+                        "do": "先撤出大团；命中时处在位移过程中就不会被缴械"
+                      }
+                    }
                   }
                 },
                 {
@@ -2855,7 +4417,29 @@
                       "其余人让开"
                     ],
                     "notes": "苏什点三名玩家，各拉一条从首领到玩家的直线，蓄力六秒后打出沙弹。被点者散开，别让线穿过队友。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "苏什"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 3,
+                          "unit": "rects"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -2881,7 +4465,15 @@
                       "抱团减伤"
                     ],
                     "notes": "苏什蓄力四秒后引导六秒，一直对全场打出五次伤害。全团抱团开减伤，治疗连续抬血；种红柳的人原地硬吃。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "mitigate",
+                        "timing": "读完条后五连全场，每 1.5 秒一次，共 5 次"
+                      }
+                    }
                   }
                 },
                 {
@@ -2909,7 +4501,22 @@
                       "起跳或后跳"
                     ],
                     "notes": "苏什优先点奶妈，蓄力后跳到她的位置，五尺范围打出伤害并把附近的人击退。被点的把落点带出大团，其余人起跳或后跳。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的奶妈"
+                        },
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -2976,7 +4583,19 @@
                       "路径范围",
                       "安全点"
                     ],
-                    "notes": "芭德朝一名远程的方向放出一道直线旋风。旋风会把碰到的人击飞并挂肌虚，走位时横着让开。"
+                    "notes": "芭德朝一名远程的方向放出一道直线旋风。旋风会把碰到的人击飞并挂肌虚，走位时横着让开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "直线旋风"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -3002,7 +4621,27 @@
                       "站箭头之间",
                       "让旋风绕外面"
                     ],
-                    "notes": "谋风·旋读条时首领脚底冒出三个相隔 120° 的箭头，三道旋风从中放出后逆时针绕场。贴近首领、站在箭头之间最安全。"
+                    "notes": "谋风·旋读条时首领脚底冒出三个相隔 120° 的箭头，三道旋风从中放出后逆时针绕场。贴近首领、站在箭头之间最安全。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "旋风",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "boss",
+                          "name": "芭德"
+                        },
+                        "dir": "ccw",
+                        "safe": "inside"
+                      }
+                    }
                   }
                 }
               ]
@@ -3034,7 +4673,30 @@
                       "离开大团"
                     ],
                     "notes": "沙爆掌点一名远程，在他脚底留沙种，三秒后炸开五尺范围。被点者离开大团，其余人别回到落点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 1,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -3085,7 +4747,19 @@
                       "路径范围",
                       "安全点"
                     ],
-                    "notes": "芭德朝一名远程的方向放出一道直线旋风。旋风会把碰到的人击飞并挂肌虚，走位时横着让开。"
+                    "notes": "芭德朝一名远程的方向放出一道直线旋风。旋风会把碰到的人击飞并挂肌虚，走位时横着让开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "直线旋风"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -3111,7 +4785,30 @@
                       "离开大团"
                     ],
                     "notes": "沙爆掌点三名远程，各自脚底留沙种，三秒后炸开五尺范围。被点者分别朝外走，别叠圈。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 3,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 3,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "one": "三名远程脚底落沙种，各自出大团"
                 },
@@ -3138,7 +4835,27 @@
                       "站箭头之间",
                       "让旋风绕外面"
                     ],
-                    "notes": "谋风·旋读条时首领脚底冒出三个相隔 120° 的箭头，三道旋风从中放出后逆时针绕场。贴近首领、站在箭头之间最安全。"
+                    "notes": "谋风·旋读条时首领脚底冒出三个相隔 120° 的箭头，三道旋风从中放出后逆时针绕场。贴近首领、站在箭头之间最安全。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "旋风",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "boss",
+                          "name": "芭德"
+                        },
+                        "dir": "ccw",
+                        "safe": "inside"
+                      }
+                    }
                   }
                 }
               ]
@@ -3171,7 +4888,22 @@
                       "顶风站住",
                       "别被吹出界"
                     ],
-                    "notes": "刚风从四个方向之一吹来，一直十秒并推动大家。全团到上风口抱团，治疗刷血开减伤，大家顶风站住别出界。"
+                    "notes": "刚风从四个方向之一吹来，一直十秒并推动大家。全团到上风口抱团，治疗刷血开减伤，大家顶风站住别出界。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "point",
+                          "name": "刚风"
+                        },
+                        "to": "toEdge"
+                      }
+                    }
                   }
                 },
                 {
@@ -3198,7 +4930,23 @@
                       "引到下风口"
                     ],
                     "notes": "芭德会任意放两道黄砂气旋，再点一名远程在脚底生成第三道。被点的把气旋引流到下风口，其余人别碰。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "黄砂气旋",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 }
               ]
@@ -3249,7 +4997,19 @@
                       "路径范围",
                       "安全点"
                     ],
-                    "notes": "芭德朝一名远程的方向放出一道直线旋风。旋风会把碰到的人击飞并挂肌虚，走位时横着让开。"
+                    "notes": "芭德朝一名远程的方向放出一道直线旋风。旋风会把碰到的人击飞并挂肌虚，走位时横着让开。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "直线旋风"
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 },
                 {
@@ -3275,7 +5035,30 @@
                       "离开大团"
                     ],
                     "notes": "沙爆掌点六名远程，各自脚底留沙种，三秒后炸开五尺范围。被点者分别朝外走，别叠圈。",
-                    "count": 6
+                    "count": 6,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 6,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 6,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave",
+                        "r": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   },
                   "one": "六名远程脚底落沙种，各自出大团"
                 },
@@ -3302,7 +5085,27 @@
                       "站箭头之间",
                       "让旋风绕外面"
                     ],
-                    "notes": "谋风·旋读条时首领脚底冒出三个相隔 120° 的箭头，三道旋风从中放出后逆时针绕场。贴近首领、站在箭头之间最安全。"
+                    "notes": "谋风·旋读条时首领脚底冒出三个相隔 120° 的箭头，三道旋风从中放出后逆时针绕场。贴近首领、站在箭头之间最安全。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "rotateAround",
+                      "facts": {
+                        "carrier": {
+                          "role": "object",
+                          "name": "旋风",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "center": {
+                          "role": "boss",
+                          "name": "芭德"
+                        },
+                        "dir": "ccw",
+                        "safe": "inside"
+                      }
+                    }
                   }
                 },
                 {
@@ -3329,7 +5132,22 @@
                       "顶风站住",
                       "别被吹出界"
                     ],
-                    "notes": "刚风从四个方向之一吹来，一直十秒并推动大家。全团到上风口抱团，治疗刷血开减伤，大家顶风站住别出界。"
+                    "notes": "刚风从四个方向之一吹来，一直十秒并推动大家。全团到上风口抱团，治疗刷血开减伤，大家顶风站住别出界。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "by": {
+                          "role": "point",
+                          "name": "刚风"
+                        },
+                        "to": "toEdge"
+                      }
+                    }
                   }
                 },
                 {
@@ -3356,7 +5174,23 @@
                       "引到下风口"
                     ],
                     "notes": "芭德会任意放两道黄砂气旋，再点一名远程在脚底生成第三道。被点的把气旋引流到下风口，其余人别碰。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "黄砂气旋",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   }
                 }
               ]
@@ -3390,7 +5224,32 @@
                       "圈边跳起躲"
                     ],
                     "notes": "四个固定点会按任意顺序砸下石柱，延迟后对落点中心打出致命伤害，并眩晕高度不够的人。离开红圈中心，圈边起跳可躲眩晕。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "红圈刚出现",
+                            "then": "先撤出中心，别站在落点正中"
+                          },
+                          {
+                            "when": "红圈中心",
+                            "then": "离中心很近会被直接砸死，别站里头跳"
+                          },
+                          {
+                            "when": "红圈边上",
+                            "then": "起跳能躲开伤害和眩晕"
+                          },
+                          {
+                            "when": "四根石柱都立好",
+                            "then": "芭德升空，接下来打柱顶图腾；石柱还能挡住狂沙掌和狂沙爆裂"
+                          }
+                        ],
+                        "default": "飞沙石陨依次选四个固定点落石柱，顺序任意，每个落点延迟几秒才砸下"
+                      }
+                    }
                   }
                 }
               ]
@@ -3424,7 +5283,26 @@
                       "高温每秒掉血"
                     ],
                     "notes": "四根石柱立好后，柱顶各冒出一个异族图腾，芭德升空无敌。全团跳上石柱打掉四个图腾；地面会一直受高温伤害。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "pillarsSafe",
+                      "facts": {
+                        "pillars": {
+                          "n": 4,
+                          "unit": "pillars"
+                        },
+                        "who": {
+                          "role": "group",
+                          "name": "全团"
+                        },
+                        "center": {
+                          "role": "boss",
+                          "name": "芭德"
+                        },
+                        "active": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -3456,7 +5334,33 @@
                       "被点的",
                       "石柱挡线"
                     ],
-                    "notes": "芭德盯住一名远程并拉出射线，蓄力后一直引导。被点者绕到石柱背面让柱子挡线；射线打碎挡路的石柱后才会消失。"
+                    "notes": "芭德盯住一名远程并拉出射线，蓄力后一直引导。被点者绕到石柱背面让柱子挡线；射线打碎挡路的石柱后才会消失。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "芭德"
+                        },
+                        "aim": "eachMarked",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        },
+                        "w": {
+                          "n": 2,
+                          "unit": "ft"
+                        },
+                        "targets": {
+                          "role": "marked",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -3483,7 +5387,28 @@
                       "躲柱子后面",
                       "别露在侧面"
                     ],
-                    "notes": "狂沙爆裂读条六秒后对全场打出致死伤害。石柱后方六尺宽、二十尺长的区域才是安全点；全团都要找到掩体。"
+                    "notes": "狂沙爆裂读条六秒后对全场打出致死伤害。石柱后方六尺宽、二十尺长的区域才是安全点；全团都要找到掩体。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "站在石柱后方掩体内",
+                            "then": "每根石柱后方六尺宽、二十尺长、低于五尺的区域是安全点，全团都躲进去"
+                          },
+                          {
+                            "when": "露在柱子前、柱子外侧或两柱空隙",
+                            "then": "没被石柱挡住，读条结束直接重伤"
+                          },
+                          {
+                            "when": "技能结束",
+                            "then": "至多打碎两根石柱，提早认好下一根掩体"
+                          }
+                        ],
+                        "default": "狂沙爆裂读条六秒，结束时结算；别站在两根柱子的空隙里"
+                      }
+                    }
                   }
                 }
               ]

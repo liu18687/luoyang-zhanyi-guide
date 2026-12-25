@@ -87,7 +87,28 @@
                       "八重：8尺内外换层",
                       "令狐伤：贴脚下转毒"
                     ],
-                    "notes": "老一在赵淮、八重妙法村正、令狐伤里随机出一只。进本先看名字，再喊对应打法；三只都打到半血过关。"
+                    "notes": "老一在赵淮、八重妙法村正、令狐伤里随机出一只。进本先看名字，再喊对应打法；三只都打到半血过关。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "首领是赵淮",
+                            "then": "拉在桥头、面向朝桥尾，其他人站背后躲火球"
+                          },
+                          {
+                            "when": "首领是八重妙法村正",
+                            "then": "按8尺内外换层"
+                          },
+                          {
+                            "when": "首领是令狐伤",
+                            "then": "全队贴脚下打，先转走治疗的毒"
+                          }
+                        ],
+                        "default": "三只只出一只，都打到半血过关；开怪前把扶摇挂好"
+                      }
+                    }
                   }
                 }
               ]
@@ -114,7 +135,25 @@
                       "其他人站背后输出",
                       "赵淮吃仇不跟人走"
                     ],
-                    "notes": "赵淮是固定首领，会停在桥头或桥中。一仇开怪前把他带到桥的一端、面向朝桥尾；其他人站背后输出，别站正面。"
+                    "notes": "赵淮是固定首领，会停在桥头或桥中。一仇开怪前把他带到桥的一端、面向朝桥尾；其他人站背后输出，别站正面。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "赵淮"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "其他人",
+                            "at": "separate"
+                          }
+                        ],
+                        "rule": "一仇把赵淮带到桥头，面向朝桥尾；其他人绕到他背后输出，别站正面"
+                      }
+                    }
                   }
                 },
                 {
@@ -135,7 +174,25 @@
                       "治疗给减伤刷血",
                       "其他人继续输出"
                     ],
-                    "notes": "红莲剑点一个人，打中挂灼烧。治疗给被点的人减伤、把血刷住；其他人照常输出。"
+                    "notes": "红莲剑点一个人，打中挂灼烧。治疗给被点的人减伤、把血刷住；其他人照常输出。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "红莲剑",
+                            "to": "被点的人",
+                            "verb": "点名打中，挂灼烧持续掉血"
+                          },
+                          {
+                            "from": "治疗",
+                            "to": "被点的人",
+                            "verb": "给减伤，盯住血刷住"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -157,7 +214,20 @@
                       "线不断赵淮涨蓝"
                     ],
                     "notes": "月泉汲取点名一个人并拉出一条线吸蓝。被点的往桥尾跑，把线拉断；线不断，赵淮涨蓝更快。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked",
+                          "name": "被点名的人"
+                        },
+                        "to": "designated",
+                        "destName": "桥尾",
+                        "via": "run"
+                      }
+                    }
                   }
                 },
                 {
@@ -180,7 +250,24 @@
                       "先挂扶摇，跳过火球"
                     ],
                     "notes": "赵淮聚气会放朱雀剑：燃鼎沿桥推长条，之炎推一个火球。聚气时挂好扶摇，火球贴脸就起跳二段跳；落回地面贴回赵淮背后。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "朱雀燃鼎：沿桥推长条",
+                            "then": "往桥侧让开"
+                          },
+                          {
+                            "when": "朱雀之炎：火球横扫整座桥",
+                            "then": "起跳，二段跳躲"
+                          }
+                        ],
+                        "default": "蓝满层满聚气时先挂好扶摇；落回地面贴回赵淮背后"
+                      }
+                    }
                   }
                 }
               ]
@@ -209,7 +296,30 @@
                       "合解乱",
                       "乱解散"
                     ],
-                    "notes": "八重的三个减益互相顶替：散顶掉合，合顶掉乱，乱顶掉散。任意一种叠到3层就放阳炎。"
+                    "notes": "八重的三个减益互相顶替：散顶掉合，合顶掉乱，乱顶掉散。任意一种叠到3层就放阳炎。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "散",
+                            "to": "合",
+                            "verb": "顶掉"
+                          },
+                          {
+                            "from": "合",
+                            "to": "乱",
+                            "verb": "顶掉"
+                          },
+                          {
+                            "from": "乱",
+                            "to": "散",
+                            "verb": "顶掉"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -231,7 +341,28 @@
                       "散叠两层再回圈"
                     ],
                     "notes": "合只在8尺内叠，散只在8尺外叠。合叠到2层立刻退到8尺外吃散；散把合顶掉后再回8尺内输出。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "recognitionTable",
+                      "facts": {
+                        "rows": [
+                          {
+                            "when": "8尺内",
+                            "then": "叠合"
+                          },
+                          {
+                            "when": "8尺外",
+                            "then": "叠散"
+                          },
+                          {
+                            "when": "合叠到2层",
+                            "then": "立刻退到8尺外吃散，等散把合顶掉再回8尺内"
+                          }
+                        ],
+                        "default": "8尺是硬线；散叠两层再回圈"
+                      }
+                    }
                   }
                 },
                 {
@@ -253,7 +384,24 @@
                       "减伤和血留到3层"
                     ],
                     "notes": "合、散、乱任意一种叠到3层，八重就放阳炎；伤害高还附带减疗。3层前把血抬满，减伤留到这一刻。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "合、散、乱任意一种",
+                        "step": {
+                          "n": 1,
+                          "unit": "stacks"
+                        },
+                        "max": {
+                          "n": 3,
+                          "unit": "stacks"
+                        },
+                        "onMax": "阳炎高伤落下，附带减疗",
+                        "action": "3层前把血抬满，减伤留到阳炎"
+                      }
+                    }
                   }
                 },
                 {
@@ -275,7 +423,19 @@
                       "被传出去二段跳接聂云回桥"
                     ],
                     "notes": "百鬼阵随机在场上出传送圈，过一会儿生效，把圈里的人传到桥外。脚下出圈就走；被传出去就二段跳接聂云回桥。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "point",
+                          "name": "百鬼阵"
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 }
               ]
@@ -303,7 +463,23 @@
                       "被点的往圈外走"
                     ],
                     "notes": "金蛇点名一个人，跳起砸一圈；落点附近的人会叠一层毒。被点的人往外走，人群别围着落点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被点的人",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "all"
+                      }
+                    }
                   }
                 },
                 {
@@ -324,7 +500,25 @@
                       "先把治疗的毒转走",
                       "最后由一仇接住"
                     ],
-                    "notes": "金蛇毒会让屏幕右下角出现驱散交互键。点下去毒会转到下一个人身上：先把治疗的毒转走，再由一仇接住。"
+                    "notes": "金蛇毒会让屏幕右下角出现驱散交互键。点下去毒会转到下一个人身上：先把治疗的毒转走，再由一仇接住。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "中金蛇毒的人",
+                            "to": "下一个人",
+                            "verb": "点右下角驱散键，把毒转过去"
+                          },
+                          {
+                            "from": "治疗",
+                            "to": "一仇",
+                            "verb": "先把治疗的毒转走，再由一仇接住"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -346,7 +540,22 @@
                       "贴首领脚下只吃一下"
                     ],
                     "notes": "令狐伤血下七成五以后放白蛇风刃：站桥一头把刀气推到另一头，到头返回。全队贴首领脚下输出，别追着刀气跑。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "令狐伤"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -417,7 +626,27 @@
                       "近战先退到圈外"
                     ],
                     "notes": "柳雪乾挑空一仇，再扑向落点砸一圈。一仇落地前二段跳；近战退出落点六尺，别站在圈里。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "一仇",
+                          "n": {
+                            "n": 1,
+                            "unit": "people"
+                          }
+                        },
+                        "act": "leave",
+                        "who": "others",
+                        "r": {
+                          "n": 6,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -439,7 +668,23 @@
                       "治疗给减伤刷血"
                     ],
                     "notes": "裂尘式点名一个人，冲过来击倒并在落点放范围伤害。被点的往人群外走，其他人走开或挂扶摇；治疗给被点的人减伤。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "boss",
+                          "name": "柳雪乾"
+                        },
+                        "target": {
+                          "role": "group",
+                          "name": "被点的人"
+                        },
+                        "dest": "open",
+                        "cause": "裂尘式"
+                      }
+                    }
                   }
                 },
                 {
@@ -461,7 +706,22 @@
                       "先安排打断读条"
                     ],
                     "notes": "柳雪乾掉到七成五左右，韩梨进场帮忙：她会点人沉默，也会读条给柳雪乾回血。别转火韩梨，先把打断分好。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "韩梨"
+                          }
+                        ],
+                        "action": "ignore",
+                        "threshold": "柳雪乾掉到七成五左右",
+                        "note": "韩梨进场别转火她；先安排打断闹须弥·望"
+                      }
+                    }
                   }
                 },
                 {
@@ -483,7 +743,24 @@
                       "治疗盯紧一仇血线"
                     ],
                     "notes": "柳雪乾开场就叠刀气，叠到10层变成霸王盛宴，伤害加一档并持续两分钟。治疗盯紧一仇血线，减伤留到10层后。",
-                    "count": 10
+                    "count": 10,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "stateStack",
+                      "facts": {
+                        "state": "刀气",
+                        "max": {
+                          "n": 10,
+                          "unit": "stacks"
+                        },
+                        "onMax": "变成霸王盛宴，伤害加一档",
+                        "action": "治疗盯紧一仇血线，减伤留到10层后",
+                        "subject": {
+                          "role": "boss",
+                          "name": "柳雪乾"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -511,7 +788,27 @@
                       "漏断柳雪乾回血"
                     ],
                     "notes": "韩梨读闹须弥·望给柳雪乾回血，读到条就必须打断。安排两个人轮着断；漏一次，柳雪乾就回一口血。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "add",
+                          "name": "韩梨"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "两名打断者",
+                          "n": {
+                            "n": 2,
+                            "unit": "people"
+                          }
+                        },
+                        "action": "interrupt",
+                        "requires": "安排两个人轮着断，漏一次柳雪乾就回血"
+                      }
+                    }
                   }
                 },
                 {
@@ -532,7 +829,23 @@
                       "风车10尺，除了T都出圈",
                       "被圈住就扶摇跳出来"
                     ],
-                    "notes": "韩梨在一个人脚下放封闭圈；过两秒，柳雪乾冲进圈心转10尺风车。圈一出就往10尺外跑，除了T都出圈；被困住就扶摇跳出来。"
+                    "notes": "韩梨在一个人脚下放封闭圈；过两秒，柳雪乾冲进圈心转10尺风车。圈一出就往10尺外跑，除了T都出圈；被困住就扶摇跳出来。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked",
+                          "name": "被困在圈里的人"
+                        },
+                        "act": "leave",
+                        "who": "除T以外的所有人",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -554,7 +867,23 @@
                       "治疗被点先保自己血"
                     ],
                     "notes": "韩梨会满场跑，突然冲向一个目标，也会点人沉默；治疗和T都会被点。被冲的别往人群里带；治疗被点前先把自己的血抬好。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "chaseKite",
+                      "facts": {
+                        "pursuer": {
+                          "role": "add",
+                          "name": "韩梨"
+                        },
+                        "target": {
+                          "role": "group",
+                          "name": "被冲的人"
+                        },
+                        "dest": "open",
+                        "cause": "风切与沉默"
+                      }
+                    }
                   }
                 }
               ]
@@ -621,7 +950,30 @@
                       "互动后首领现身",
                       "开怪前先站好位"
                     ],
-                    "notes": "柳贯角之影要走进圆台开怪：圆台右侧有一把古朴的剑，互动后首领出现。五个人进圆台、站位对了再互动。"
+                    "notes": "柳贯角之影要走进圆台开怪：圆台右侧有一把古朴的剑，互动后首领出现。五个人进圆台、站位对了再互动。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "objectInteraction",
+                      "facts": {
+                        "object": {
+                          "role": "object",
+                          "name": "古朴的剑"
+                        },
+                        "verb": "activate",
+                        "by": {
+                          "role": "group",
+                          "name": "五个人",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "need": {
+                          "n": 5,
+                          "unit": "people"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -643,7 +995,23 @@
                       "漏了被断读条还吃击退"
                     ],
                     "notes": "龙骧会点名一个人并读条，读到就打断。队里留两个人轮着断；漏了，被点名的人读条会被断，还会被击退一段距离。",
-                    "count": 2
+                    "count": 2,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "interruptCast",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "柳贯角之影"
+                        },
+                        "by": {
+                          "role": "group",
+                          "name": "打断者"
+                        },
+                        "action": "interrupt",
+                        "requires": "留两个人轮着来"
+                      }
+                    }
                   }
                 },
                 {
@@ -665,7 +1033,26 @@
                       "被击飞落地前二段跳"
                     ],
                     "notes": "擒王暴麟击打正面180度，被挑飞的人仇恨清空。一仇把面向拉离人群，其他人站背后10尺内；被击飞的人落地前二段跳。",
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "柳贯角之影"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -687,7 +1074,30 @@
                       "被击飞落地前二段跳"
                     ],
                     "notes": "刀啸雷鸣会劈脱战位置和被击飞的玩家。全队站首领背后10尺内输出，别脱战；被击飞的人在落地前二段跳。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "formation",
+                      "facts": {
+                        "center": {
+                          "role": "boss",
+                          "name": "柳贯角之影"
+                        },
+                        "groups": [
+                          {
+                            "role": "group",
+                            "name": "全队",
+                            "at": "withCenter"
+                          }
+                        ],
+                        "gap": {
+                          "min": 0,
+                          "max": 10,
+                          "unit": "ft"
+                        },
+                        "rule": "全队站在首领背后10尺范围内输出，别脱战；被击飞落地前二段跳"
+                      }
+                    }
                   }
                 }
               ]
@@ -715,7 +1125,23 @@
                       "墙散回位抱团刷血"
                     ],
                     "notes": "血下七成，柳贯角之影喊话后隐身放刀墙。全队挂扶摇退到10尺以外，墙散再回首领背后；奶妈趁这段时间把团血抬满。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "boss",
+                          "name": "柳贯角之影"
+                        },
+                        "act": "leave",
+                        "who": "all",
+                        "r": {
+                          "n": 10,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 }
               ]

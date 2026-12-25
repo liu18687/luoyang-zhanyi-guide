@@ -79,7 +79,19 @@
                       "打完一圈回猴形态"
                     ],
                     "notes": "连玉良按猴、虎、熊顺序轮转，熊形态打完又回猴。听喊话认形态：猴开减伤，虎进正面分摊，熊散开躲落石。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "连玉良开场是猴形态：疾风若电打当前一仇，主T开减伤",
+                          "疾风若电打完三次，转虎形态：唳风爪，全员进正面叠着分摊",
+                          "唳风爪打完三次，转熊形态：蛮熊劲和落石，彼此拉开、躲落石",
+                          "撑过熊形态回猴形态，再从头转一圈"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -110,7 +122,15 @@
                       "其他人别抢仇恨"
                     ],
                     "notes": "猴形态的疾风若电连续打当前一仇。主T起手开减伤，治疗把单加拉满；其他人别把仇恨抢过去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "疾风若电连着打当前一仇，伤害很高",
+                        "do": "主T看到起手就开减伤，治疗把单加拉满；其他人别抢一仇"
+                      }
+                    }
                   }
                 }
               ]
@@ -141,7 +161,19 @@
                       "和队友叠着分摊"
                     ],
                     "notes": "唳风爪在虎形态朝正面打扇形。全队进正面抱团分摊；单吃容易倒，分摊完再回位。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "cone",
+                        "who": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "at": "首领正面"
+                      }
+                    }
                   }
                 }
               ]
@@ -172,7 +204,25 @@
                       "留在治疗范围里"
                     ],
                     "notes": "熊形态给每个人挂蛮熊劲，五尺内会被队友的掉血波及。全队散开五尺以上，同时别跑出治疗范围。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "spreadOut",
+                      "facts": {
+                        "who": {
+                          "role": "group",
+                          "name": "全员",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "gap": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -197,7 +247,26 @@
                       "别踩队友的圈"
                     ],
                     "notes": "熊形态的撼岳掌在五个人脚下各放一个落石圈。脚下亮圈就出去，落石落下前别回原地。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -249,7 +318,19 @@
                       "打完又回猴形态"
                     ],
                     "notes": "连玉良猴、虎、熊依次轮转，熊打完回猴。看首领喊话认当前形态：猴开减伤，虎进正面，熊散开躲落石。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "连玉良开场是猴形态：疾风若电打当前一仇，主T开减伤",
+                          "疾风若电打完三次，转虎形态：唳风爪，全员进正面叠着分摊",
+                          "唳风爪打完三次，转熊形态：蛮熊劲和落石，彼此拉开、躲落石",
+                          "撑过熊形态回猴形态，再从头转一圈"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -280,7 +361,15 @@
                       "其他人别抢一仇"
                     ],
                     "notes": "猴形态的疾风若电连续攻击当前一仇。主T起手开减伤，治疗单加拉满；其他人别把仇恨抢过去。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "疾风若电连着打当前一仇，伤害很高",
+                        "do": "主T一起手就交减伤，治疗把单加拉满；其他人别抢一仇"
+                      }
+                    }
                   }
                 }
               ]
@@ -311,7 +400,19 @@
                       "和队友叠着分摊"
                     ],
                     "notes": "唳风爪在虎形态朝正面打扇形。全队进正面叠着分摊这口伤害，分摊完再回位。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "soakZone",
+                      "facts": {
+                        "shape": "cone",
+                        "who": {
+                          "role": "group",
+                          "name": "全员"
+                        },
+                        "at": "首领正面"
+                      }
+                    }
                   }
                 }
               ]
@@ -342,7 +443,25 @@
                       "留在治疗范围里"
                     ],
                     "notes": "熊形态给每个人挂蛮熊劲，五尺内会被队友的掉血波及。全队散开五尺以上，别跑出治疗范围。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "spreadOut",
+                      "facts": {
+                        "who": {
+                          "role": "group",
+                          "name": "全员",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "gap": {
+                          "n": 5,
+                          "unit": "ft"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -367,7 +486,26 @@
                       "别踩队友的圈"
                     ],
                     "notes": "熊形态的撼岳掌在五个人脚下各放一个落石圈。脚下亮圈就出去，落石落下前别回原地。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fallingMarks",
+                      "facts": {
+                        "marked": {
+                          "role": "marked",
+                          "n": {
+                            "n": 5,
+                            "unit": "people"
+                          }
+                        },
+                        "marks": {
+                          "n": 5,
+                          "unit": "zones"
+                        },
+                        "at": "markedFeet",
+                        "act": "leave"
+                      }
+                    }
                   }
                 }
               ]
@@ -436,7 +574,26 @@
                     ],
                     "notes": "扫没有读条，打首领正前方 180° 的范围。文闰一没有固定仇恨可靠，所有人平时就站到背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "文闰一"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -467,7 +624,22 @@
                       "跳起来也会打到"
                     ],
                     "notes": "挑打正面长方形，地上先亮红框。看到预警马上往左右走，别顺着长方形后退，跳起来也躲不掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "文闰一"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -499,7 +671,15 @@
                       "震完再抬血"
                     ],
                     "notes": "震是全屏技能，读条完所有人都被震晕两秒。震前把治疗和减伤安排好，震完再交技能。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "血到四成后约每 30 秒一次，全队眩晕 2 秒"
+                      }
+                    }
                   }
                 }
               ]
@@ -530,7 +710,15 @@
                       "开减伤等治疗单加"
                     ],
                     "notes": "震后有人带上噪音，带噪音的会被七指禅点名。被点的人离开人群并开减伤，治疗单独照看。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "震后带噪音的人会被七指禅点名",
+                        "do": "被点的人立刻离开人群、开减伤，治疗单独照看"
+                      }
+                    }
                   }
                 }
               ]
@@ -582,7 +770,26 @@
                     ],
                     "notes": "扫没有读条，打首领正前方 180° 的范围。文闰一没有固定仇恨可依靠，所有人平时就站到背后。",
                     "count": 1,
-                    "angle": 180
+                    "angle": 180,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "文闰一"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front",
+                            "angle": {
+                              "n": 180,
+                              "unit": "deg"
+                            }
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -613,7 +820,22 @@
                       "跳起来也躲不掉"
                     ],
                     "notes": "挑是正面长方形伤害，原地亮红框。看到预警马上往左右走，别顺着长方形后退，跳起来也躲不掉。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "文闰一"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -645,7 +867,15 @@
                       "震完再抬血"
                     ],
                     "notes": "震是全屏技能，读条完所有人都被震晕两秒。震前把治疗和减伤安排好，震完再交技能。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "none",
+                        "timing": "血到四成后约每 30 秒一次，全队眩晕 2 秒"
+                      }
+                    }
                   }
                 }
               ]
@@ -676,7 +906,15 @@
                       "开减伤等治疗单加"
                     ],
                     "notes": "震后有人带噪音，带噪音的会被七指禅点名。被点的人离队开减伤，治疗单独照看。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "震后带噪音的人会被七指禅点名",
+                        "do": "被点的人立刻离开人群、开减伤，治疗单独照看"
+                      }
+                    }
                   }
                 }
               ]
@@ -745,7 +983,22 @@
                       "或绕到背后"
                     ],
                     "notes": "排山倒海朝正前方放一块大矩形，地上先亮预警。看到就往两侧走，别顺着矩形后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹无咎"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -770,7 +1023,22 @@
                       "等矩形消失再回位"
                     ],
                     "notes": "翻云覆雨从首领的前、后、左、右各放一条矩形，四条拼成十字。看到预警往最近斜角走，等矩形结束再回来。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹无咎"
+                        },
+                        "shape": "rect",
+                        "n": {
+                          "n": 4,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -801,7 +1069,22 @@
                       "让魔念落在远处"
                     ],
                     "notes": "心魔掌点名后把玩家拉到首领身边，被点的人马上聂云离队，让随后出现的魔念离首领远一点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "尹无咎"
+                        },
+                        "to": "toCaster"
+                      }
+                    }
                   }
                 }
               ]
@@ -833,7 +1116,22 @@
                       "别打自己的魔念"
                     ],
                     "notes": "心魔掌后生一颗魔念，转阶段时每人各一颗。魔念慢慢走向首领或心魔，碰到就回血。队友转火，被点的人别打自己的。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "魔念"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "魔念碰到首领或心魔会回 15% 气血",
+                        "note": "队友转火打掉，被点的人别打自己的魔念"
+                      }
+                    }
                   }
                 }
               ]
@@ -865,7 +1163,19 @@
                       "被击退后马上回位"
                     ],
                     "notes": "转阶段后心魔周围不能空着。超过五秒没人贴着心魔，就会每两秒对全队造成伤害并击退。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "把本体打到血条见底，它拉所有人到身边，召出尹无咎的心魔",
+                          "被拉过去立刻聂云往外跑；约两秒后每人脚下出一颗魔念",
+                          "放好球就回心魔身边",
+                          "心魔周围没人超五秒，就会每两秒全屏掉血并击退"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -897,7 +1207,22 @@
                       "心魔掉过的血不回满"
                     ],
                     "notes": "本体见底后召出心魔，必须先清魔念，再全力集火心魔。三十秒内打掉就通关；没打掉回第一阶段，但心魔掉过的血保留。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "心魔"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "三十秒内打掉",
+                        "note": "本体打不动；先清魔念再集火心魔，没打掉回第一阶段，心魔掉过的血保留"
+                      }
+                    }
                   }
                 }
               ]
@@ -949,7 +1274,22 @@
                       "或绕到背后"
                     ],
                     "notes": "排山倒海朝正前方放一块大矩形，地上先亮预警。看到就往两侧走，别顺着矩形后退。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹无咎"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 },
                 {
@@ -974,7 +1314,22 @@
                       "等矩形消失再回位"
                     ],
                     "notes": "翻云覆雨从前、后、左、右各放一条矩形，四条拼成十字。看到预警往最近斜角走，结束后再回来。",
-                    "count": 4
+                    "count": 4,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "radialVolley",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "尹无咎"
+                        },
+                        "shape": "rect",
+                        "n": {
+                          "n": 4,
+                          "unit": "directions"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -1005,7 +1360,22 @@
                       "让魔念落在远处"
                     ],
                     "notes": "心魔掌点名把玩家拉到首领身边，被点的人马上聂云离队，让魔念离首领远一点。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "forcedMove",
+                      "facts": {
+                        "target": {
+                          "role": "marked",
+                          "name": "被点的人"
+                        },
+                        "by": {
+                          "role": "boss",
+                          "name": "尹无咎"
+                        },
+                        "to": "toCaster"
+                      }
+                    }
                   }
                 }
               ]
@@ -1037,7 +1407,22 @@
                       "别打自己的魔念"
                     ],
                     "notes": "心魔掌后出一颗魔念，转阶段每人一颗。魔念走向首领或心魔，碰到就回血。队友转火，被点的人别打自己的。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "魔念"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "魔念碰到首领或心魔会回 15% 气血",
+                        "note": "队友转火打掉，被点的人别打自己的魔念"
+                      }
+                    }
                   }
                 }
               ]
@@ -1069,7 +1454,19 @@
                       "被击退后马上回位"
                     ],
                     "notes": "转阶段后心魔周围不能空着。超过五秒没人贴着心魔，就会每两秒对全队造成伤害并击退。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "把本体打到血条见底，它拉所有人到身边，召出心魔",
+                          "被拉过去立刻聂云往外跑；两秒后每人脚下出一颗魔念",
+                          "放好球就回心魔身边守人",
+                          "心魔周围空超五秒，就每两秒全屏掉血并击退"
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -1101,7 +1498,22 @@
                       "心魔掉过的血不回满"
                     ],
                     "notes": "本体见底召出心魔，先清魔念，再全力集火心魔。三十秒内打掉通关；没打掉回第一阶段，心魔掉过的血保留。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "心魔"
+                          }
+                        ],
+                        "action": "focus",
+                        "threshold": "三十秒内打掉",
+                        "note": "本体打不动；先清魔念再集火心魔，没打掉回第一阶段，心魔掉过的血保留"
+                      }
+                    }
                   }
                 }
               ]

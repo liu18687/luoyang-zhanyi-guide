@@ -73,7 +73,22 @@
                       "背后落点"
                     ],
                     "notes": "秽怨之气扫秽鬼面前扇形。站进去的人马上往两侧走，绕到它背后；一仇把面向带离人群。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "秽鬼"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -96,7 +111,17 @@
                       "往场中走开"
                     ],
                     "notes": "秽混影绰让秽鬼换到一名玩家背后并出手。被闪到身后的人立刻离开原位；全队别贴战斗区域边缘站。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked"
+                        },
+                        "to": "center"
+                      }
+                    }
                   }
                 }
               ]
@@ -125,7 +150,15 @@
                       "空中躲过这一下"
                     ],
                     "notes": "秽气冲天读条结束后打全场。快结束时全队扶摇跳，人在空中不会被击中，也不留秽气。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条快结束时"
+                      }
+                    }
                   },
                   "thresholds": [
                     "秽气冲天读条很慢，看到条就挂扶摇，快结束时起跳。"
@@ -150,7 +183,21 @@
                       "秽气活着，首领减伤",
                       "落地转火清掉"
                     ],
-                    "notes": "每有一名玩家被秽气冲天命中，脚下就留下一个秽气；秽气活着，秽鬼就减伤。落地先打秽气。"
+                    "notes": "每有一名玩家被秽气冲天命中，脚下就留下一个秽气；秽气活着，秽鬼就减伤。落地先打秽气。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "秽气"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "被秽气冲天命中的人脚下留下秽气；落地先转火打掉，秽气活着秽鬼就减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -201,7 +248,22 @@
                       "背后落点"
                     ],
                     "notes": "秽怨之气扫秽鬼面前扇形。站进去的人马上往两侧走，绕到它背后；一仇把面向带离人群。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "frontCone",
+                      "facts": {
+                        "caster": {
+                          "role": "boss",
+                          "name": "秽鬼"
+                        },
+                        "casts": [
+                          {
+                            "facing": "front"
+                          }
+                        ]
+                      }
+                    }
                   }
                 },
                 {
@@ -224,7 +286,17 @@
                       "往场中走开"
                     ],
                     "notes": "秽混影绰让秽鬼换到一名玩家背后并出手。被闪到身后的人立刻离开原位；全队别贴战斗区域边缘站。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movePath",
+                      "facts": {
+                        "mover": {
+                          "role": "marked"
+                        },
+                        "to": "center"
+                      }
+                    }
                   }
                 }
               ]
@@ -253,7 +325,15 @@
                       "空中躲过这一下"
                     ],
                     "notes": "秽气冲天读条结束后打全场。快结束时全队扶摇跳，人在空中不会被击中，也不留秽气。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "fullFieldAoe",
+                      "facts": {
+                        "answer": "jump",
+                        "timing": "读条快结束时"
+                      }
+                    }
                   },
                   "thresholds": [
                     "秽气冲天读条很慢，看到条就挂扶摇，快结束时起跳。"
@@ -278,7 +358,21 @@
                       "秽气活着，首领减伤",
                       "落地转火清掉"
                     ],
-                    "notes": "每有一名玩家被秽气冲天命中，脚下就留下一个秽气；秽气活着，秽鬼就减伤。落地先打秽气。"
+                    "notes": "每有一名玩家被秽气冲天命中，脚下就留下一个秽气；秽气活着，秽鬼就减伤。落地先打秽气。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "addsFocus",
+                      "facts": {
+                        "adds": [
+                          {
+                            "role": "add",
+                            "name": "秽气"
+                          }
+                        ],
+                        "action": "focus",
+                        "note": "被秽气冲天命中的人脚下留下秽气；落地先转火打掉，秽气活着秽鬼就减伤"
+                      }
+                    }
                   }
                 }
               ]
@@ -344,7 +438,40 @@
                       "金盾去火阵"
                     ],
                     "notes": "观勒和尚开场随机获得五行护盾。一仇看清护盾属性，把首领带到相克阵眼；盾消失前全队打不出伤害。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "火盾",
+                            "to": "水阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "水盾",
+                            "to": "土阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "土盾",
+                            "to": "木阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "木盾",
+                            "to": "金阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "金盾",
+                            "to": "火阵",
+                            "verb": "相克破盾"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -372,7 +499,18 @@
                       "先带离人群",
                       "爆炸前走出圈"
                     ],
-                    "notes": "爆石落玩家脚下，圈内会被减速，稍后爆炸造成伤害。被点的人把石头带离人群，趁没炸先走出去；多个石头叠一起就开减伤。"
+                    "notes": "爆石落玩家脚下，圈内会被减速，稍后爆炸造成伤害。被点的人把石头带离人群，趁没炸先走出去；多个石头叠一起就开减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -402,7 +540,23 @@
                       "队友让开直线路径"
                     ],
                     "notes": "露珠锁定一名玩家后放出三颗水球，沿直线追过去，撞到路径上的人造成伤害。被点的先远离人群，水球靠近时扶摇跳；其他人提前让开这条线。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "水球",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   },
                   "thresholds": [
                     "露珠点名后约 4 到 5 秒，三颗水球出发。",
@@ -434,7 +588,15 @@
                       "治疗抬血",
                       "其他人照常走位"
                     ],
-                    "notes": "燃木掌让中招的人持续受火伤。伤害不高，不用专门躲；治疗照看中招者血线，其他人继续躲爆石和露珠。"
+                    "notes": "燃木掌让中招的人持续受火伤。伤害不高，不用专门躲；治疗照看中招者血线，其他人继续躲爆石和露珠。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "燃木掌命中后持续掉火伤",
+                        "do": "治疗抬住中招者的血线；不用专门躲，其他人照常走位"
+                      }
+                    }
                   }
                 }
               ]
@@ -488,7 +650,40 @@
                       "金盾去火阵"
                     ],
                     "notes": "观勒和尚开场随机获得五行护盾。一仇看清护盾属性，把首领带到相克阵眼；盾消失前全队打不出伤害。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "relationshipMap",
+                      "facts": {
+                        "links": [
+                          {
+                            "from": "火盾",
+                            "to": "水阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "水盾",
+                            "to": "土阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "土盾",
+                            "to": "木阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "木盾",
+                            "to": "金阵",
+                            "verb": "相克破盾"
+                          },
+                          {
+                            "from": "金盾",
+                            "to": "火阵",
+                            "verb": "相克破盾"
+                          }
+                        ]
+                      }
+                    }
                   }
                 }
               ]
@@ -516,7 +711,18 @@
                       "先带离人群",
                       "爆炸前走出圈"
                     ],
-                    "notes": "爆石落玩家脚下，圈内会被减速，稍后爆炸造成伤害。被点的人把石头带离人群，趁没炸先走出去；多个石头叠一起就开减伤。"
+                    "notes": "爆石落玩家脚下，圈内会被减速，稍后爆炸造成伤害。被点的人把石头带离人群，趁没炸先走出去；多个石头叠一起就开减伤。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "groundCircle",
+                      "facts": {
+                        "origin": {
+                          "role": "marked"
+                        },
+                        "act": "leave",
+                        "who": "marked"
+                      }
+                    }
                   }
                 }
               ]
@@ -546,7 +752,23 @@
                       "队友让开直线路径"
                     ],
                     "notes": "露珠锁定一名玩家后放出三颗水球，沿直线追过去，撞到路径上的人造成伤害。被点的先远离人群，水球靠近时扶摇跳；其他人提前让开这条线。",
-                    "count": 3
+                    "count": 3,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "movingHazard",
+                      "facts": {
+                        "hazard": {
+                          "role": "object",
+                          "name": "水球",
+                          "n": {
+                            "n": 3,
+                            "unit": "objects"
+                          }
+                        },
+                        "follow": "randomPlayer",
+                        "route": "straight"
+                      }
+                    }
                   },
                   "thresholds": [
                     "露珠点名后约 4 到 5 秒，三颗水球出发。",
@@ -578,7 +800,15 @@
                       "治疗抬血",
                       "其他人照常走位"
                     ],
-                    "notes": "燃木掌让中招的人持续受火伤。伤害不高，不用专门躲；治疗照看中招者血线，其他人继续躲爆石和露珠。"
+                    "notes": "燃木掌让中招的人持续受火伤。伤害不高，不用专门躲；治疗照看中招者血线，其他人继续躲爆石和露珠。",
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "燃木掌命中后持续掉火伤",
+                        "do": "治疗抬住中招者的血线；不用专门躲，其他人照常走位"
+                      }
+                    }
                   }
                 }
               ]
@@ -640,7 +870,15 @@
                       "其他人站背后"
                     ],
                     "notes": "断风斩对天空当前一仇造成大量伤害，其他人不会被这一招打到。一仇看到就开减伤，治疗把一仇血线看紧。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "断风斩只打当前一仇的重击",
+                        "do": "一仇开减伤，治疗抬一仇血线；其他人别站正面、别抢仇"
+                      }
+                    }
                   }
                 },
                 {
@@ -663,7 +901,22 @@
                       "别贴场边"
                     ],
                     "notes": "飓风斩蓄力后从天空正面放出矩形范围伤害，命中会被击退。看到正面长条就离开，别顺着长条后退，也别贴场边站。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "天空"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -693,7 +946,19 @@
                       "落地前二段跳或小轻功"
                     ],
                     "notes": "天空在开打 1 分 38 秒后放堕天：全队先被击飞一次，下落到一半时再被击飞到高处。第二次被击飞后，在落地前接二段跳或小轻功，别摔死；也可以在 1 分 38 秒前把天空打掉。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开打 1 分 38 秒后放堕天，全队第一次被击飞，先别动",
+                          "下落到一半左右第二次被击飞，弹到更高处",
+                          "第二次击飞后，落地前用二段跳或小轻功；别在第一次击飞后提前按",
+                          "输出够就在 1 分 38 秒前打死天空，跳过这一招"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "开打 1 分 38 秒后放堕天。",
@@ -747,7 +1012,15 @@
                       "其他人站背后"
                     ],
                     "notes": "断风斩对天空当前一仇造成大量伤害，其他人不会被这一招打到。一仇看到就开减伤，治疗把一仇血线看紧。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "textBrief",
+                      "facts": {
+                        "keyPoint": "断风斩只打当前一仇的重击",
+                        "do": "一仇开减伤，治疗抬一仇血线；其他人别站正面、别抢仇"
+                      }
+                    }
                   }
                 },
                 {
@@ -770,7 +1043,22 @@
                       "别贴场边"
                     ],
                     "notes": "飓风斩蓄力后从天空正面放出矩形范围伤害，命中会被击退。看到正面长条就离开，别顺着长条后退，也别贴场边站。",
-                    "count": 1
+                    "count": 1,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "lineCleave",
+                      "facts": {
+                        "from": {
+                          "role": "boss",
+                          "name": "天空"
+                        },
+                        "aim": "forward",
+                        "n": {
+                          "n": 1,
+                          "unit": "rects"
+                        }
+                      }
+                    }
                   }
                 }
               ]
@@ -800,7 +1088,19 @@
                       "落地前二段跳或小轻功"
                     ],
                     "notes": "天空在开打 1 分 38 秒后放堕天：全队先被击飞一次，下落到一半时再被击飞到高处。第二次被击飞后，在落地前接二段跳或小轻功，别摔死；也可以在 1 分 38 秒前把天空打掉。",
-                    "count": 5
+                    "count": 5,
+                    "visual": {
+                      "schema": "tactical.visual/v5",
+                      "model": "orderedSteps",
+                      "facts": {
+                        "steps": [
+                          "开打 1 分 38 秒后放堕天，全队第一次被击飞，先别动",
+                          "下落到一半左右第二次被击飞，弹到更高处",
+                          "第二次击飞后，落地前用二段跳或小轻功；别在第一次击飞后提前按",
+                          "输出够就在 1 分 38 秒前打死天空，跳过这一招"
+                        ]
+                      }
+                    }
                   },
                   "thresholds": [
                     "开打 1 分 38 秒后放堕天。",
